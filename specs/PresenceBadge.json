@@ -1,0 +1,60 @@
+{
+  "name": "PresenceBadge",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-badge-presencebadge--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 PresenceBadge: a Badge variant showing a user's presence status.",
+  "properties": [
+    {
+      "name": "Status",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "available",
+      "description": "Real PresenceBadgeProps.status / PresenceBadgeStatus union, verified in the installed @fluentui/react-badge type declarations.",
+      "enumValues": [
+        { "name": "available", "displayName": "Available" },
+        { "name": "away", "displayName": "Away" },
+        { "name": "busy", "displayName": "Busy" },
+        { "name": "do-not-disturb", "displayName": "Do not disturb" },
+        { "name": "offline", "displayName": "Offline" },
+        { "name": "out-of-office", "displayName": "Out of office" },
+        { "name": "blocked", "displayName": "Blocked" },
+        { "name": "unknown", "displayName": "Unknown" }
+      ]
+    },
+    {
+      "name": "OutOfOffice",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real PresenceBadgeProps.outOfOffice: combines with any status to show an out-of-office variant."
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Real PresenceBadgeProps.size (Pick<BadgeProps,'size'>).",
+      "enumValues": [
+        { "name": "tiny", "displayName": "Tiny" },
+        { "name": "extra-small", "displayName": "Extra small" },
+        { "name": "small", "displayName": "Small" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "large", "displayName": "Large" },
+        { "name": "extra-large", "displayName": "Extra large" }
+      ]
+    }
+  ],
+  "events": [],
+  "unmappedProps": [],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-badge 9.x PresenceBadgeProps/PresenceBadgeStatus type declarations. PresenceBadge has no label/children slot in the real type (icon-only); it is a static display component — no events."
+}

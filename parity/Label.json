@@ -1,0 +1,23 @@
+{
+  "component": "Label",
+  "stories": [
+    {
+      "id": "components-label-label--default",
+      "status": "verified",
+      "mapsTo": [
+        "Content",
+        "Size",
+        "Weight",
+        "Disabled",
+        "Required"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-label 9.x LabelProps type declarations (node_modules/@fluentui/react-label/dist/index.d.ts). Label is a static display component — no events."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "required (string/slot content form)",
+      "reason": "LabelProps.required accepts boolean | Slot<'span'>; only the boolean (default asterisk) form is exposed, since arbitrary slot content isn't expressible in PCF."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Badge_Display_Key" xml:space="preserve">
+    <value>Badge</value>
+  </data>
+  <data name="Badge_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Badge: a short status or category indicator.</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Badge content (children). Badges are usually short (a number, short word or single icon).</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Real BadgeProps.appearance, verified in the installed @fluentui/react-badge type declarations.</value>
+  </data>
+  <data name="Appearance_filled_Display_Key" xml:space="preserve">
+    <value>Filled</value>
+  </data>
+  <data name="Appearance_ghost_Display_Key" xml:space="preserve">
+    <value>Ghost</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_tint_Display_Key" xml:space="preserve">
+    <value>Tint</value>
+  </data>
+  <data name="Color_Display_Key" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Color_Desc_Key" xml:space="preserve">
+    <value>Real BadgeProps.color.</value>
+  </data>
+  <data name="Color_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="Color_danger_Display_Key" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="Color_important_Display_Key" xml:space="preserve">
+    <value>Important</value>
+  </data>
+  <data name="Color_informative_Display_Key" xml:space="preserve">
+    <value>Informative</value>
+  </data>
+  <data name="Color_severe_Display_Key" xml:space="preserve">
+    <value>Severe</value>
+  </data>
+  <data name="Color_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Color_success_Display_Key" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Color_warning_Display_Key" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Shape_Display_Key" xml:space="preserve">
+    <value>Shape</value>
+  </data>
+  <data name="Shape_Desc_Key" xml:space="preserve">
+    <value>Real BadgeProps.shape.</value>
+  </data>
+  <data name="Shape_circular_Display_Key" xml:space="preserve">
+    <value>Circular</value>
+  </data>
+  <data name="Shape_rounded_Display_Key" xml:space="preserve">
+    <value>Rounded</value>
+  </data>
+  <data name="Shape_square_Display_Key" xml:space="preserve">
+    <value>Square</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Real BadgeProps.size.</value>
+  </data>
+  <data name="Size_tiny_Display_Key" xml:space="preserve">
+    <value>Tiny</value>
+  </data>
+  <data name="Size_extra-small_Display_Key" xml:space="preserve">
+    <value>Extra small</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Size_extra-large_Display_Key" xml:space="preserve">
+    <value>Extra large</value>
+  </data>
+</root>

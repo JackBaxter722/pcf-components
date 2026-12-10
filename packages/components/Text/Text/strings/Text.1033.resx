@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Text_Display_Key" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Text_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Text: the typography/styling abstraction component.</value>
+  </data>
+  <data name="Content_Display_Key" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Content_Desc_Key" xml:space="preserve">
+    <value>Text content (children).</value>
+  </data>
+  <data name="Align_Display_Key" xml:space="preserve">
+    <value>Align</value>
+  </data>
+  <data name="Align_Desc_Key" xml:space="preserve">
+    <value>Real TextProps.align, verified in the installed @fluentui/react-text type declarations.</value>
+  </data>
+  <data name="Align_start_Display_Key" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Align_center_Display_Key" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Align_end_Display_Key" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Align_justify_Display_Key" xml:space="preserve">
+    <value>Justify</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Real TextProps.size (100|200|300|400|500|600|700|800|900|1000); PCF Enum values must be strings, the index.ts converts back to a number.</value>
+  </data>
+  <data name="Size_100_Display_Key" xml:space="preserve">
+    <value>100</value>
+  </data>
+  <data name="Size_200_Display_Key" xml:space="preserve">
+    <value>200</value>
+  </data>
+  <data name="Size_300_Display_Key" xml:space="preserve">
+    <value>300 (default)</value>
+  </data>
+  <data name="Size_400_Display_Key" xml:space="preserve">
+    <value>400</value>
+  </data>
+  <data name="Size_500_Display_Key" xml:space="preserve">
+    <value>500</value>
+  </data>
+  <data name="Size_600_Display_Key" xml:space="preserve">
+    <value>600</value>
+  </data>
+  <data name="Size_700_Display_Key" xml:space="preserve">
+    <value>700</value>
+  </data>
+  <data name="Size_800_Display_Key" xml:space="preserve">
+    <value>800</value>
+  </data>
+  <data name="Size_900_Display_Key" xml:space="preserve">
+    <value>900</value>
+  </data>
+  <data name="Size_1000_Display_Key" xml:space="preserve">
+    <value>1000</value>
+  </data>
+  <data name="Weight_Display_Key" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="Weight_Desc_Key" xml:space="preserve">
+    <value>Real TextProps.weight.</value>
+  </data>
+  <data name="Weight_regular_Display_Key" xml:space="preserve">
+    <value>Regular</value>
+  </data>
+  <data name="Weight_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Weight_semibold_Display_Key" xml:space="preserve">
+    <value>Semibold</value>
+  </data>
+  <data name="Weight_bold_Display_Key" xml:space="preserve">
+    <value>Bold</value>
+  </data>
+  <data name="Font_Display_Key" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="Font_Desc_Key" xml:space="preserve">
+    <value>Real TextProps.font.</value>
+  </data>
+  <data name="Font_base_Display_Key" xml:space="preserve">
+    <value>Base</value>
+  </data>
+  <data name="Font_monospace_Display_Key" xml:space="preserve">
+    <value>Monospace</value>
+  </data>
+  <data name="Font_numeric_Display_Key" xml:space="preserve">
+    <value>Numeric</value>
+  </data>
+  <data name="Italic_Display_Key" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="Italic_Desc_Key" xml:space="preserve">
+    <value>Real TextProps.italic.</value>
+  </data>
+  <data name="Underline_Display_Key" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="Underline_Desc_Key" xml:space="preserve">
+    <value>Real TextProps.underline.</value>
+  </data>
+  <data name="Strikethrough_Display_Key" xml:space="preserve">
+    <value>Strikethrough</value>
+  </data>
+  <data name="Strikethrough_Desc_Key" xml:space="preserve">
+    <value>Real TextProps.strikethrough.</value>
+  </data>
+  <data name="Block_Display_Key" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="Block_Desc_Key" xml:space="preserve">
+    <value>Real TextProps.block: applies a block display for the content.</value>
+  </data>
+  <data name="Truncate_Display_Key" xml:space="preserve">
+    <value>Truncate</value>
+  </data>
+  <data name="Truncate_Desc_Key" xml:space="preserve">
+    <value>Real TextProps.truncate (only takes effect with Block/wrap=false, per Fluent docs).</value>
+  </data>
+  <data name="Wrap_Display_Key" xml:space="preserve">
+    <value>Wrap</value>
+  </data>
+  <data name="Wrap_Desc_Key" xml:space="preserve">
+    <value>Real TextProps.wrap.</value>
+  </data>
+</root>

@@ -1,0 +1,29 @@
+{
+  "component": "Text",
+  "stories": [
+    {
+      "id": "components-text-text--default",
+      "status": "verified",
+      "mapsTo": [
+        "Content",
+        "Align",
+        "Size",
+        "Weight",
+        "Font",
+        "Italic",
+        "Underline",
+        "Strikethrough",
+        "Block",
+        "Truncate",
+        "Wrap"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-text 9.x TextProps type declarations (node_modules/@fluentui/react-text/dist/index.d.ts). Text is a static display component — no events."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "Body1/Body1Strong/.../Title1/Title2/Title3/LargeTitle/Display preset components",
+      "reason": "These are thin wrapper exports over the same Text with fixed size/weight/font presets (TextPresetProps = Omit<TextProps,'font'|'size'|'weight'>); fully reproducible by setting Size/Weight/Font directly on this control, so not separately wrapped."
+    }
+  ]
+}

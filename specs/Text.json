@@ -1,0 +1,139 @@
+{
+  "name": "Text",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-text-text--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 Text: the typography/styling abstraction component.",
+  "properties": [
+    {
+      "name": "Content",
+      "ofType": "Multiple",
+      "usage": "input",
+      "required": true,
+      "description": "Text content (children)."
+    },
+    {
+      "name": "Align",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "start",
+      "description": "Real TextProps.align, verified in the installed @fluentui/react-text type declarations.",
+      "enumValues": [
+        { "name": "start", "displayName": "Start" },
+        { "name": "center", "displayName": "Center" },
+        { "name": "end", "displayName": "End" },
+        { "name": "justify", "displayName": "Justify" }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "300",
+      "description": "Real TextProps.size (100|200|300|400|500|600|700|800|900|1000); PCF Enum values must be strings, the index.ts converts back to a number.",
+      "enumValues": [
+        { "name": "100", "displayName": "100" },
+        { "name": "200", "displayName": "200" },
+        { "name": "300", "displayName": "300 (default)" },
+        { "name": "400", "displayName": "400" },
+        { "name": "500", "displayName": "500" },
+        { "name": "600", "displayName": "600" },
+        { "name": "700", "displayName": "700" },
+        { "name": "800", "displayName": "800" },
+        { "name": "900", "displayName": "900" },
+        { "name": "1000", "displayName": "1000" }
+      ]
+    },
+    {
+      "name": "Weight",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "regular",
+      "description": "Real TextProps.weight.",
+      "enumValues": [
+        { "name": "regular", "displayName": "Regular" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "semibold", "displayName": "Semibold" },
+        { "name": "bold", "displayName": "Bold" }
+      ]
+    },
+    {
+      "name": "Font",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "base",
+      "description": "Real TextProps.font.",
+      "enumValues": [
+        { "name": "base", "displayName": "Base" },
+        { "name": "monospace", "displayName": "Monospace" },
+        { "name": "numeric", "displayName": "Numeric" }
+      ]
+    },
+    {
+      "name": "Italic",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real TextProps.italic."
+    },
+    {
+      "name": "Underline",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real TextProps.underline."
+    },
+    {
+      "name": "Strikethrough",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real TextProps.strikethrough."
+    },
+    {
+      "name": "Block",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real TextProps.block: applies a block display for the content."
+    },
+    {
+      "name": "Truncate",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real TextProps.truncate (only takes effect with Block/wrap=false, per Fluent docs)."
+    },
+    {
+      "name": "Wrap",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Real TextProps.wrap."
+    }
+  ],
+  "events": [],
+  "unmappedProps": [
+    {
+      "prop": "Body1/Body1Strong/.../Title1/Title2/Title3/LargeTitle/Display preset components",
+      "reason": "These are thin wrapper exports over the same Text with fixed size/weight/font presets (TextPresetProps = Omit<TextProps,'font'|'size'|'weight'>); fully reproducible by setting Size/Weight/Font directly on this control, so not separately wrapped."
+    }
+  ],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-text 9.x TextProps type declarations (node_modules/@fluentui/react-text/dist/index.d.ts). Text is a static display component — no events."
+}

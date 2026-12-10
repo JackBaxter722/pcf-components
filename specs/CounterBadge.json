@@ -1,0 +1,104 @@
+{
+  "name": "CounterBadge",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-badge-counterbadge--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 CounterBadge: a Badge variant for displaying a numeric count.",
+  "properties": [
+    {
+      "name": "Count",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Real CounterBadgeProps.count, verified in the installed @fluentui/react-badge type declarations."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "filled",
+      "description": "Real CounterBadgeProps.appearance (narrower than Badge's: filled/ghost only).",
+      "enumValues": [
+        { "name": "filled", "displayName": "Filled" },
+        { "name": "ghost", "displayName": "Ghost" }
+      ]
+    },
+    {
+      "name": "Color",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "brand",
+      "description": "Real CounterBadgeProps.color (narrower than Badge's: Extract<BadgeProps['color'], 'brand'|'danger'|'important'|'informative'>).",
+      "enumValues": [
+        { "name": "brand", "displayName": "Brand" },
+        { "name": "danger", "displayName": "Danger" },
+        { "name": "important", "displayName": "Important" },
+        { "name": "informative", "displayName": "Informative" }
+      ]
+    },
+    {
+      "name": "Shape",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "circular",
+      "description": "Real CounterBadgeProps.shape (narrower than Badge's: circular/rounded only).",
+      "enumValues": [
+        { "name": "circular", "displayName": "Circular" },
+        { "name": "rounded", "displayName": "Rounded" }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Inherited from BadgeProps.size.",
+      "enumValues": [
+        { "name": "tiny", "displayName": "Tiny" },
+        { "name": "extra-small", "displayName": "Extra small" },
+        { "name": "small", "displayName": "Small" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "large", "displayName": "Large" },
+        { "name": "extra-large", "displayName": "Extra large" }
+      ]
+    },
+    {
+      "name": "Dot",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real CounterBadgeProps.dot: shows a dot without the count."
+    },
+    {
+      "name": "ShowZero",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real CounterBadgeProps.showZero."
+    },
+    {
+      "name": "OverflowCount",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "99",
+      "description": "Real CounterBadgeProps.overflowCount: max number displayed before overflow formatting."
+    }
+  ],
+  "events": [],
+  "unmappedProps": [],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-badge 9.x CounterBadgeProps type declarations. CounterBadge is a static display component — no events."
+}

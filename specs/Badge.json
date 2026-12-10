@@ -1,0 +1,89 @@
+{
+  "name": "Badge",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-badge-badge--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 Badge: a short status or category indicator.",
+  "properties": [
+    {
+      "name": "Label",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Badge content (children). Badges are usually short (a number, short word or single icon)."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "filled",
+      "description": "Real BadgeProps.appearance, verified in the installed @fluentui/react-badge type declarations.",
+      "enumValues": [
+        { "name": "filled", "displayName": "Filled" },
+        { "name": "ghost", "displayName": "Ghost" },
+        { "name": "outline", "displayName": "Outline" },
+        { "name": "tint", "displayName": "Tint" }
+      ]
+    },
+    {
+      "name": "Color",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "brand",
+      "description": "Real BadgeProps.color.",
+      "enumValues": [
+        { "name": "brand", "displayName": "Brand" },
+        { "name": "danger", "displayName": "Danger" },
+        { "name": "important", "displayName": "Important" },
+        { "name": "informative", "displayName": "Informative" },
+        { "name": "severe", "displayName": "Severe" },
+        { "name": "subtle", "displayName": "Subtle" },
+        { "name": "success", "displayName": "Success" },
+        { "name": "warning", "displayName": "Warning" }
+      ]
+    },
+    {
+      "name": "Shape",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "circular",
+      "description": "Real BadgeProps.shape.",
+      "enumValues": [
+        { "name": "circular", "displayName": "Circular" },
+        { "name": "rounded", "displayName": "Rounded" },
+        { "name": "square", "displayName": "Square" }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Real BadgeProps.size.",
+      "enumValues": [
+        { "name": "tiny", "displayName": "Tiny" },
+        { "name": "extra-small", "displayName": "Extra small" },
+        { "name": "small", "displayName": "Small" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "large", "displayName": "Large" },
+        { "name": "extra-large", "displayName": "Extra large" }
+      ]
+    }
+  ],
+  "events": [],
+  "unmappedProps": [
+    { "prop": "icon", "reason": "Deferred to Phase 2 icon-registry pass (ADR-0003)." },
+    { "prop": "iconPosition", "reason": "Meaningless without the deferred icon prop; deferred alongside it." }
+  ],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-badge 9.x BadgeProps/BadgeSlots type declarations (node_modules/@fluentui/react-badge/dist/index.d.ts). Badge is a static display component — no events."
+}

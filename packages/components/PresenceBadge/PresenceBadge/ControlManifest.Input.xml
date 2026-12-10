@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="PresenceBadge" version="0.0.1" display-name-key="PresenceBadge_Display_Key" description-key="PresenceBadge_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Status" display-name-key="Status_Display_Key" description-key="Status_Desc_Key" of-type="Enum" usage="input" required="false" default-value="available">
+      <value name="available" display-name-key="Status_available_Display_Key">available</value>
+      <value name="away" display-name-key="Status_away_Display_Key">away</value>
+      <value name="busy" display-name-key="Status_busy_Display_Key">busy</value>
+      <value name="do-not-disturb" display-name-key="Status_do-not-disturb_Display_Key">do-not-disturb</value>
+      <value name="offline" display-name-key="Status_offline_Display_Key">offline</value>
+      <value name="out-of-office" display-name-key="Status_out-of-office_Display_Key">out-of-office</value>
+      <value name="blocked" display-name-key="Status_blocked_Display_Key">blocked</value>
+      <value name="unknown" display-name-key="Status_unknown_Display_Key">unknown</value>
+    </property>
+    <property name="OutOfOffice" display-name-key="OutOfOffice_Display_Key" description-key="OutOfOffice_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="tiny" display-name-key="Size_tiny_Display_Key">tiny</value>
+      <value name="extra-small" display-name-key="Size_extra-small_Display_Key">extra-small</value>
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+      <value name="extra-large" display-name-key="Size_extra-large_Display_Key">extra-large</value>
+    </property>
+
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/PresenceBadge.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

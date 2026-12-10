@@ -1,0 +1,71 @@
+{
+  "name": "Label",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-label-label--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 Label: a title/name for another component.",
+  "properties": [
+    {
+      "name": "Content",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": true,
+      "description": "Label text (children)."
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Real LabelProps.size, verified in the installed @fluentui/react-label type declarations.",
+      "enumValues": [
+        { "name": "small", "displayName": "Small" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "large", "displayName": "Large" }
+      ]
+    },
+    {
+      "name": "Weight",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "regular",
+      "description": "Real LabelProps.weight.",
+      "enumValues": [
+        { "name": "regular", "displayName": "Regular" },
+        { "name": "semibold", "displayName": "Semibold" }
+      ]
+    },
+    {
+      "name": "Disabled",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real LabelProps.disabled."
+    },
+    {
+      "name": "Required",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real LabelProps.required (boolean form only here — shows the default asterisk indicator)."
+    }
+  ],
+  "events": [],
+  "unmappedProps": [
+    {
+      "prop": "required (string/slot content form)",
+      "reason": "LabelProps.required accepts boolean | Slot<'span'>; only the boolean (default asterisk) form is exposed, since arbitrary slot content isn't expressible in PCF."
+    }
+  ],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-label 9.x LabelProps type declarations (node_modules/@fluentui/react-label/dist/index.d.ts). Label is a static display component — no events."
+}

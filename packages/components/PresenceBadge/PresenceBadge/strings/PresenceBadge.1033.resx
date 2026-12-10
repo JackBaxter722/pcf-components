@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PresenceBadge_Display_Key" xml:space="preserve">
+    <value>PresenceBadge</value>
+  </data>
+  <data name="PresenceBadge_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 PresenceBadge: a Badge variant showing a user&apos;s presence status.</value>
+  </data>
+  <data name="Status_Display_Key" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Status_Desc_Key" xml:space="preserve">
+    <value>Real PresenceBadgeProps.status / PresenceBadgeStatus union, verified in the installed @fluentui/react-badge type declarations.</value>
+  </data>
+  <data name="Status_available_Display_Key" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Status_away_Display_Key" xml:space="preserve">
+    <value>Away</value>
+  </data>
+  <data name="Status_busy_Display_Key" xml:space="preserve">
+    <value>Busy</value>
+  </data>
+  <data name="Status_do-not-disturb_Display_Key" xml:space="preserve">
+    <value>Do not disturb</value>
+  </data>
+  <data name="Status_offline_Display_Key" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Status_out-of-office_Display_Key" xml:space="preserve">
+    <value>Out of office</value>
+  </data>
+  <data name="Status_blocked_Display_Key" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="Status_unknown_Display_Key" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="OutOfOffice_Display_Key" xml:space="preserve">
+    <value>OutOfOffice</value>
+  </data>
+  <data name="OutOfOffice_Desc_Key" xml:space="preserve">
+    <value>Real PresenceBadgeProps.outOfOffice: combines with any status to show an out-of-office variant.</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Real PresenceBadgeProps.size (Pick&lt;BadgeProps,&apos;size&apos;&gt;).</value>
+  </data>
+  <data name="Size_tiny_Display_Key" xml:space="preserve">
+    <value>Tiny</value>
+  </data>
+  <data name="Size_extra-small_Display_Key" xml:space="preserve">
+    <value>Extra small</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Size_extra-large_Display_Key" xml:space="preserve">
+    <value>Extra large</value>
+  </data>
+</root>

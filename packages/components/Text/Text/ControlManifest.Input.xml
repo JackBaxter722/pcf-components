@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Text" version="0.0.1" display-name-key="Text_Display_Key" description-key="Text_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Content" display-name-key="Content_Display_Key" description-key="Content_Desc_Key" of-type="Multiple" usage="input" required="true" />
+    <property name="Align" display-name-key="Align_Display_Key" description-key="Align_Desc_Key" of-type="Enum" usage="input" required="false" default-value="start">
+      <value name="start" display-name-key="Align_start_Display_Key">start</value>
+      <value name="center" display-name-key="Align_center_Display_Key">center</value>
+      <value name="end" display-name-key="Align_end_Display_Key">end</value>
+      <value name="justify" display-name-key="Align_justify_Display_Key">justify</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="300">
+      <value name="100" display-name-key="Size_100_Display_Key">100</value>
+      <value name="200" display-name-key="Size_200_Display_Key">200</value>
+      <value name="300" display-name-key="Size_300_Display_Key">300</value>
+      <value name="400" display-name-key="Size_400_Display_Key">400</value>
+      <value name="500" display-name-key="Size_500_Display_Key">500</value>
+      <value name="600" display-name-key="Size_600_Display_Key">600</value>
+      <value name="700" display-name-key="Size_700_Display_Key">700</value>
+      <value name="800" display-name-key="Size_800_Display_Key">800</value>
+      <value name="900" display-name-key="Size_900_Display_Key">900</value>
+      <value name="1000" display-name-key="Size_1000_Display_Key">1000</value>
+    </property>
+    <property name="Weight" display-name-key="Weight_Display_Key" description-key="Weight_Desc_Key" of-type="Enum" usage="input" required="false" default-value="regular">
+      <value name="regular" display-name-key="Weight_regular_Display_Key">regular</value>
+      <value name="medium" display-name-key="Weight_medium_Display_Key">medium</value>
+      <value name="semibold" display-name-key="Weight_semibold_Display_Key">semibold</value>
+      <value name="bold" display-name-key="Weight_bold_Display_Key">bold</value>
+    </property>
+    <property name="Font" display-name-key="Font_Display_Key" description-key="Font_Desc_Key" of-type="Enum" usage="input" required="false" default-value="base">
+      <value name="base" display-name-key="Font_base_Display_Key">base</value>
+      <value name="monospace" display-name-key="Font_monospace_Display_Key">monospace</value>
+      <value name="numeric" display-name-key="Font_numeric_Display_Key">numeric</value>
+    </property>
+    <property name="Italic" display-name-key="Italic_Display_Key" description-key="Italic_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Underline" display-name-key="Underline_Display_Key" description-key="Underline_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Strikethrough" display-name-key="Strikethrough_Display_Key" description-key="Strikethrough_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Block" display-name-key="Block_Display_Key" description-key="Block_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Truncate" display-name-key="Truncate_Display_Key" description-key="Truncate_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Wrap" display-name-key="Wrap_Display_Key" description-key="Wrap_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Text.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

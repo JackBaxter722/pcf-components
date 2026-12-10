@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="CounterBadge" version="0.0.1" display-name-key="CounterBadge_Display_Key" description-key="CounterBadge_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Count" display-name-key="Count_Display_Key" description-key="Count_Desc_Key" of-type="Whole.None" usage="input" required="false" default-value="0" />
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="filled">
+      <value name="filled" display-name-key="Appearance_filled_Display_Key">filled</value>
+      <value name="ghost" display-name-key="Appearance_ghost_Display_Key">ghost</value>
+    </property>
+    <property name="Color" display-name-key="Color_Display_Key" description-key="Color_Desc_Key" of-type="Enum" usage="input" required="false" default-value="brand">
+      <value name="brand" display-name-key="Color_brand_Display_Key">brand</value>
+      <value name="danger" display-name-key="Color_danger_Display_Key">danger</value>
+      <value name="important" display-name-key="Color_important_Display_Key">important</value>
+      <value name="informative" display-name-key="Color_informative_Display_Key">informative</value>
+    </property>
+    <property name="Shape" display-name-key="Shape_Display_Key" description-key="Shape_Desc_Key" of-type="Enum" usage="input" required="false" default-value="circular">
+      <value name="circular" display-name-key="Shape_circular_Display_Key">circular</value>
+      <value name="rounded" display-name-key="Shape_rounded_Display_Key">rounded</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="tiny" display-name-key="Size_tiny_Display_Key">tiny</value>
+      <value name="extra-small" display-name-key="Size_extra-small_Display_Key">extra-small</value>
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+      <value name="extra-large" display-name-key="Size_extra-large_Display_Key">extra-large</value>
+    </property>
+    <property name="Dot" display-name-key="Dot_Display_Key" description-key="Dot_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowZero" display-name-key="ShowZero_Display_Key" description-key="ShowZero_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="OverflowCount" display-name-key="OverflowCount_Display_Key" description-key="OverflowCount_Desc_Key" of-type="Whole.None" usage="input" required="false" default-value="99" />
+
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/CounterBadge.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

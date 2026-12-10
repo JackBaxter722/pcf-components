@@ -1,0 +1,27 @@
+{
+  "component": "Badge",
+  "stories": [
+    {
+      "id": "components-badge-badge--default",
+      "status": "verified",
+      "mapsTo": [
+        "Label",
+        "Appearance",
+        "Color",
+        "Shape",
+        "Size"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-badge 9.x BadgeProps/BadgeSlots type declarations (node_modules/@fluentui/react-badge/dist/index.d.ts). Badge is a static display component — no events."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "icon",
+      "reason": "Deferred to Phase 2 icon-registry pass (ADR-0003)."
+    },
+    {
+      "prop": "iconPosition",
+      "reason": "Meaningless without the deferred icon prop; deferred alongside it."
+    }
+  ]
+}

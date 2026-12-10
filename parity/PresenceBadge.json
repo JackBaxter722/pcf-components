@@ -1,0 +1,16 @@
+{
+  "component": "PresenceBadge",
+  "stories": [
+    {
+      "id": "components-badge-presencebadge--default",
+      "status": "verified",
+      "mapsTo": [
+        "Status",
+        "OutOfOffice",
+        "Size"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-badge 9.x PresenceBadgeProps/PresenceBadgeStatus type declarations. PresenceBadge has no label/children slot in the real type (icon-only); it is a static display component — no events."
+    }
+  ],
+  "unmappedProps": []
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Label: a title/name for another component.</value>
+  </data>
+  <data name="Content_Display_Key" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Content_Desc_Key" xml:space="preserve">
+    <value>Label text (children).</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Real LabelProps.size, verified in the installed @fluentui/react-label type declarations.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Weight_Display_Key" xml:space="preserve">
+    <value>Weight</value>
+  </data>
+  <data name="Weight_Desc_Key" xml:space="preserve">
+    <value>Real LabelProps.weight.</value>
+  </data>
+  <data name="Weight_regular_Display_Key" xml:space="preserve">
+    <value>Regular</value>
+  </data>
+  <data name="Weight_semibold_Display_Key" xml:space="preserve">
+    <value>Semibold</value>
+  </data>
+  <data name="Disabled_Display_Key" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Disabled_Desc_Key" xml:space="preserve">
+    <value>Real LabelProps.disabled.</value>
+  </data>
+  <data name="Required_Display_Key" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="Required_Desc_Key" xml:space="preserve">
+    <value>Real LabelProps.required (boolean form only here — shows the default asterisk indicator).</value>
+  </data>
+</root>

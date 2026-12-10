@@ -1,0 +1,21 @@
+{
+  "component": "CounterBadge",
+  "stories": [
+    {
+      "id": "components-badge-counterbadge--default",
+      "status": "verified",
+      "mapsTo": [
+        "Count",
+        "Appearance",
+        "Color",
+        "Shape",
+        "Size",
+        "Dot",
+        "ShowZero",
+        "OverflowCount"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-badge 9.x CounterBadgeProps type declarations. CounterBadge is a static display component — no events."
+    }
+  ],
+  "unmappedProps": []
+}

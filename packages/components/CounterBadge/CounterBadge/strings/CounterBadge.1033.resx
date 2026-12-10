@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CounterBadge_Display_Key" xml:space="preserve">
+    <value>CounterBadge</value>
+  </data>
+  <data name="CounterBadge_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 CounterBadge: a Badge variant for displaying a numeric count.</value>
+  </data>
+  <data name="Count_Display_Key" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="Count_Desc_Key" xml:space="preserve">
+    <value>Real CounterBadgeProps.count, verified in the installed @fluentui/react-badge type declarations.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Real CounterBadgeProps.appearance (narrower than Badge&apos;s: filled/ghost only).</value>
+  </data>
+  <data name="Appearance_filled_Display_Key" xml:space="preserve">
+    <value>Filled</value>
+  </data>
+  <data name="Appearance_ghost_Display_Key" xml:space="preserve">
+    <value>Ghost</value>
+  </data>
+  <data name="Color_Display_Key" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Color_Desc_Key" xml:space="preserve">
+    <value>Real CounterBadgeProps.color (narrower than Badge&apos;s: Extract&lt;BadgeProps[&apos;color&apos;], &apos;brand&apos;|&apos;danger&apos;|&apos;important&apos;|&apos;informative&apos;&gt;).</value>
+  </data>
+  <data name="Color_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="Color_danger_Display_Key" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="Color_important_Display_Key" xml:space="preserve">
+    <value>Important</value>
+  </data>
+  <data name="Color_informative_Display_Key" xml:space="preserve">
+    <value>Informative</value>
+  </data>
+  <data name="Shape_Display_Key" xml:space="preserve">
+    <value>Shape</value>
+  </data>
+  <data name="Shape_Desc_Key" xml:space="preserve">
+    <value>Real CounterBadgeProps.shape (narrower than Badge&apos;s: circular/rounded only).</value>
+  </data>
+  <data name="Shape_circular_Display_Key" xml:space="preserve">
+    <value>Circular</value>
+  </data>
+  <data name="Shape_rounded_Display_Key" xml:space="preserve">
+    <value>Rounded</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Inherited from BadgeProps.size.</value>
+  </data>
+  <data name="Size_tiny_Display_Key" xml:space="preserve">
+    <value>Tiny</value>
+  </data>
+  <data name="Size_extra-small_Display_Key" xml:space="preserve">
+    <value>Extra small</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Size_extra-large_Display_Key" xml:space="preserve">
+    <value>Extra large</value>
+  </data>
+  <data name="Dot_Display_Key" xml:space="preserve">
+    <value>Dot</value>
+  </data>
+  <data name="Dot_Desc_Key" xml:space="preserve">
+    <value>Real CounterBadgeProps.dot: shows a dot without the count.</value>
+  </data>
+  <data name="ShowZero_Display_Key" xml:space="preserve">
+    <value>ShowZero</value>
+  </data>
+  <data name="ShowZero_Desc_Key" xml:space="preserve">
+    <value>Real CounterBadgeProps.showZero.</value>
+  </data>
+  <data name="OverflowCount_Display_Key" xml:space="preserve">
+    <value>OverflowCount</value>
+  </data>
+  <data name="OverflowCount_Desc_Key" xml:space="preserve">
+    <value>Real CounterBadgeProps.overflowCount: max number displayed before overflow formatting.</value>
+  </data>
+</root>
