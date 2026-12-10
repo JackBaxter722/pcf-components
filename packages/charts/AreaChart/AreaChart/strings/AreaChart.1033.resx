@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AreaChart_Display_Key" xml:space="preserve">
+    <value>AreaChart</value>
+  </data>
+  <data name="AreaChart_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Charts AreaChart as a dataset of (series, x, y, colour) points, e.g. stacked or filled plant trends over time.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: ClearSelection.</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Chart title. In 9.3.30 the chart only uses it for its accessible name (aria-label); it is not drawn visually.</value>
+  </data>
+  <data name="Height_Display_Key" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="Height_Desc_Key" xml:space="preserve">
+    <value>Chart height in px. 0 = use the height allocated to the control by the host.</value>
+  </data>
+  <data name="Width_Display_Key" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="Width_Desc_Key" xml:space="preserve">
+    <value>Chart width in px. 0 = use the width allocated to the control by the host.</value>
+  </data>
+  <data name="XAxisTitle_Display_Key" xml:space="preserve">
+    <value>XAxisTitle</value>
+  </data>
+  <data name="XAxisTitle_Desc_Key" xml:space="preserve">
+    <value>X axis title. The chart needs &gt;= 55 px bottom margin for it (installed d.ts).</value>
+  </data>
+  <data name="YAxisTitle_Display_Key" xml:space="preserve">
+    <value>YAxisTitle</value>
+  </data>
+  <data name="YAxisTitle_Desc_Key" xml:space="preserve">
+    <value>Y axis title. The chart needs &gt;= 60 px left margin for it (installed d.ts).</value>
+  </data>
+  <data name="HideLegend_Display_Key" xml:space="preserve">
+    <value>HideLegend</value>
+  </data>
+  <data name="HideLegend_Desc_Key" xml:space="preserve">
+    <value>Hides the legend.</value>
+  </data>
+  <data name="HideTooltip_Display_Key" xml:space="preserve">
+    <value>HideTooltip</value>
+  </data>
+  <data name="HideTooltip_Desc_Key" xml:space="preserve">
+    <value>Hides the hover callout.</value>
+  </data>
+  <data name="EnabledLegendsWrapLines_Display_Key" xml:space="preserve">
+    <value>EnabledLegendsWrapLines</value>
+  </data>
+  <data name="EnabledLegendsWrapLines_Desc_Key" xml:space="preserve">
+    <value>Wraps legends onto several lines instead of an overflow menu.</value>
+  </data>
+  <data name="LegendsOverflowText_Display_Key" xml:space="preserve">
+    <value>LegendsOverflowText</value>
+  </data>
+  <data name="LegendsOverflowText_Desc_Key" xml:space="preserve">
+    <value>Text of the legend overflow button.</value>
+  </data>
+  <data name="Culture_Display_Key" xml:space="preserve">
+    <value>Culture</value>
+  </data>
+  <data name="Culture_Desc_Key" xml:space="preserve">
+    <value>Culture (e.g. en-GB) used to localize numbers and dates.</value>
+  </data>
+  <data name="UseUTC_Display_Key" xml:space="preserve">
+    <value>UseUTC</value>
+  </data>
+  <data name="UseUTC_Desc_Key" xml:space="preserve">
+    <value>Treat date x values as UTC for axis scale, ticks and callouts (chart default true).</value>
+  </data>
+  <data name="YMinValue_Display_Key" xml:space="preserve">
+    <value>YMinValue</value>
+  </data>
+  <data name="YMinValue_Desc_Key" xml:space="preserve">
+    <value>Minimum y axis value. Empty = automatic.</value>
+  </data>
+  <data name="YMaxValue_Display_Key" xml:space="preserve">
+    <value>YMaxValue</value>
+  </data>
+  <data name="YMaxValue_Desc_Key" xml:space="preserve">
+    <value>Maximum y axis value. Empty = automatic.</value>
+  </data>
+  <data name="XAxisTickCount_Display_Key" xml:space="preserve">
+    <value>XAxisTickCount</value>
+  </data>
+  <data name="XAxisTickCount_Desc_Key" xml:space="preserve">
+    <value>Approximate number of x axis ticks. 0 = chart default (6).</value>
+  </data>
+  <data name="YAxisTickCount_Display_Key" xml:space="preserve">
+    <value>YAxisTickCount</value>
+  </data>
+  <data name="YAxisTickCount_Desc_Key" xml:space="preserve">
+    <value>Number of y axis ticks. 0 = chart default (4).</value>
+  </data>
+  <data name="TickFormat_Display_Key" xml:space="preserve">
+    <value>TickFormat</value>
+  </data>
+  <data name="TickFormat_Desc_Key" xml:space="preserve">
+    <value>d3-format (numeric axis) or d3-time-format (date axis, e.g. %d/%m %H:%M) specifier for x tick labels.</value>
+  </data>
+  <data name="YAxisTickFormat_Display_Key" xml:space="preserve">
+    <value>YAxisTickFormat</value>
+  </data>
+  <data name="YAxisTickFormat_Desc_Key" xml:space="preserve">
+    <value>d3-format specifier for y tick labels (e.g. .1f). Invalid specifiers are ignored.</value>
+  </data>
+  <data name="StrokeWidth_Display_Key" xml:space="preserve">
+    <value>StrokeWidth</value>
+  </data>
+  <data name="StrokeWidth_Desc_Key" xml:space="preserve">
+    <value>Line stroke width in px. 0 = chart default.</value>
+  </data>
+  <data name="RotateXAxisLabels_Display_Key" xml:space="preserve">
+    <value>RotateXAxisLabels</value>
+  </data>
+  <data name="RotateXAxisLabels_Desc_Key" xml:space="preserve">
+    <value>Rotates x axis labels by 45 degrees.</value>
+  </data>
+  <data name="ShowXAxisLabelsTooltip_Display_Key" xml:space="preserve">
+    <value>ShowXAxisLabelsTooltip</value>
+  </data>
+  <data name="ShowXAxisLabelsTooltip_Desc_Key" xml:space="preserve">
+    <value>Ellipsizes x axis labels and shows the full label in a tooltip.</value>
+  </data>
+  <data name="Mode_Display_Key" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="Mode_Desc_Key" xml:space="preserve">
+    <value>Area fill mode: stacked on the previous series (tonexty) or down to zero (tozeroy).</value>
+  </data>
+  <data name="Mode_tonexty_Display_Key" xml:space="preserve">
+    <value>Tonexty</value>
+  </data>
+  <data name="Mode_tozeroy_Display_Key" xml:space="preserve">
+    <value>Tozeroy</value>
+  </data>
+  <data name="EnableGradient_Display_Key" xml:space="preserve">
+    <value>EnableGradient</value>
+  </data>
+  <data name="EnableGradient_Desc_Key" xml:space="preserve">
+    <value>Fills areas with a gradient.</value>
+  </data>
+  <data name="EnablePerfOptimization_Display_Key" xml:space="preserve">
+    <value>EnablePerfOptimization</value>
+  </data>
+  <data name="EnablePerfOptimization_Desc_Key" xml:space="preserve">
+    <value>Enables the chart&apos;s performance optimization for large series.</value>
+  </data>
+  <data name="SelectedSeries_Display_Key" xml:space="preserve">
+    <value>SelectedSeries</value>
+  </data>
+  <data name="SelectedSeries_Desc_Key" xml:space="preserve">
+    <value>Series (legend) of the most recently selected point or legend; empty after a legend is deselected.</value>
+  </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey (or record id) of the most recently clicked point; empty for legend selections.</value>
+  </data>
+  <data name="SelectedX_Display_Key" xml:space="preserve">
+    <value>SelectedX</value>
+  </data>
+  <data name="SelectedX_Desc_Key" xml:space="preserve">
+    <value>X value of the most recently clicked point (ISO 8601 for date axes).</value>
+  </data>
+  <data name="SelectedY_Display_Key" xml:space="preserve">
+    <value>SelectedY</value>
+  </data>
+  <data name="SelectedY_Desc_Key" xml:space="preserve">
+    <value>Y value of the most recently clicked point.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Points_Display_Key" xml:space="preserve">
+    <value>Points</value>
+  </data>
+  <data name="Points_Desc_Key" xml:space="preserve">
+    <value>Points to plot; one area per ItemSeries.</value>
+  </data>
+  <data name="ItemSeries_Display_Key" xml:space="preserve">
+    <value>ItemSeries</value>
+  </data>
+  <data name="ItemSeries_Desc_Key" xml:space="preserve">
+    <value>Series name; one line/area per distinct value (also the legend text).</value>
+  </data>
+  <data name="ItemX_Display_Key" xml:space="preserve">
+    <value>ItemX</value>
+  </data>
+  <data name="ItemX_Desc_Key" xml:space="preserve">
+    <value>X value: number, or date/time (ISO 8601 text or a date column). The first valid point decides the axis type.</value>
+  </data>
+  <data name="ItemXLabel_Display_Key" xml:space="preserve">
+    <value>ItemXLabel</value>
+  </data>
+  <data name="ItemXLabel_Desc_Key" xml:space="preserve">
+    <value>Optional text shown as the x value in the callout.</value>
+  </data>
+  <data name="ItemY_Display_Key" xml:space="preserve">
+    <value>ItemY</value>
+  </data>
+  <data name="ItemY_Desc_Key" xml:space="preserve">
+    <value>Y value.</value>
+  </data>
+  <data name="ItemColor_Display_Key" xml:space="preserve">
+    <value>ItemColor</value>
+  </data>
+  <data name="ItemColor_Desc_Key" xml:space="preserve">
+    <value>Series colour (hex / CSS colour); first non-empty value in the series wins. Text, not TwoOptions.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>Optional point key returned in SelectedKey/EventKey (default: record id).</value>
+  </data>
+</root>

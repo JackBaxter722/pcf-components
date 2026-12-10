@@ -1,5 +1,6 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
+import { SizeTracker, withSizeReporting } from "../../../core/size";
 import {
     Breadcrumb as FluentBreadcrumb,
     BreadcrumbButton,
@@ -31,6 +32,8 @@ export class Breadcrumb implements ComponentFramework.ReactControl<IInputs, IOut
         },
     });
 
+    private readonly size = new SizeTracker(() => this.notifyOutputChanged());
+
     constructor() {
         // Empty
     }
@@ -40,6 +43,7 @@ export class Breadcrumb implements ComponentFramework.ReactControl<IInputs, IOut
         notifyOutputChanged: () => void,
     ): void {
         this.notifyOutputChanged = notifyOutputChanged;
+        this.size.attach(context);
         this.context = context;
     }
 
@@ -126,7 +130,7 @@ export class Breadcrumb implements ComponentFramework.ReactControl<IInputs, IOut
         }
         (parts.endDisplayedItems ?? []).forEach((item, i, arr) => children.push(...renderItem(item, i < arr.length - 1)));
 
-        return React.createElement(
+        return withSizeReporting(this.size, React.createElement(
             "div",
             {
                 ref: (el: HTMLElement | null) => {
@@ -142,7 +146,7 @@ export class Breadcrumb implements ComponentFramework.ReactControl<IInputs, IOut
                 },
                 children,
             ),
-        );
+        ));
     }
 
     public getOutputs(): IOutputs {
@@ -151,6 +155,7 @@ export class Breadcrumb implements ComponentFramework.ReactControl<IInputs, IOut
             EventName: this.eventName,
             EventKey: this.eventKey,
             EventValue: this.eventValue,
+            ...this.size.outputs(),
         };
     }
 

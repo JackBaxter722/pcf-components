@@ -1,0 +1,86 @@
+{
+  "component": "Drawer",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-drawer@9.13.6"
+  ],
+  "stories": [
+    {
+      "id": "components-drawer--inline",
+      "status": "verified"
+    },
+    {
+      "id": "components-drawer--with-title",
+      "status": "verified"
+    },
+    {
+      "id": "components-drawer--position",
+      "status": "verified"
+    },
+    {
+      "id": "components-drawer--size",
+      "status": "verified"
+    },
+    {
+      "id": "components-drawer--custom-size",
+      "status": "verified"
+    },
+    {
+      "id": "components-drawer--separator",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "InputEvent",
+    "Open",
+    "Position",
+    "Size",
+    "CustomSize",
+    "Separator",
+    "ShowCloseButton",
+    "CloseLabel",
+    "Title",
+    "Body",
+    "UnmountOnClose",
+    "IsOpen",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against installed react-drawer .d.ts. Real exports: Drawer (type 'inline'|'overlay'), InlineDrawer, OverlayDrawer, DrawerHeader, DrawerHeaderTitle (slots root/heading, plus an `action` slot used for the close button), DrawerHeaderNavigation, DrawerBody, DrawerFooter. The control renders InlineDrawer only (equivalent to Drawer type=\"inline\"). OVERLAY EXCLUDED: OverlayDrawer is built on Dialog and portals to document.body (mountNode) with a modal backdrop and focus trap, which would escape the canvas-app control bounds and cannot be sized/positioned by the PCF container; an inline drawer stays inside the control rectangle, which is what a canvas control can control. Size map from the package styles: small=320px, medium=592px, large=940px, full=100vw (defaults to 'small'). CustomSize (Whole, px) overrides the size by setting the package's own --fui-Drawer--size CSS variable on the root, the same mechanism the 'custom-size' story uses (UNVERIFIED that story text matches; verified only that the variable drives width in useInlineDrawerStyles). 'full' is 100vw, i.e. viewport width, not control width, so it can overflow a canvas control. Position 'bottom' exists in the d.ts but is not offered: the d.ts notes it does not support size, and the task scoped start|end. Open state lives in the control (IsOpen output); the Open input is applied only when it changes, so after a user close Power Fx should set its bound variable false in OnDismiss. The close button is a text '✕' Button (no icon import, ADR-0003 size tier none). Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed.",
+  "unmappedProps": [
+    {
+      "prop": "type='overlay' / OverlayDrawer",
+      "reason": "Excluded: portals to document.body with a modal backdrop/focus trap (Dialog based); cannot be bounded by the canvas control (see parityNotes)."
+    },
+    {
+      "prop": "position='bottom'",
+      "reason": "Not offered; scoped to start|end. d.ts: bottom ignores size and uses a custom height."
+    },
+    {
+      "prop": "DrawerBody/DrawerHeader/DrawerFooter children",
+      "reason": "Arbitrary child slots are not expressible in PCF; content is Body text plus the Items dataset."
+    },
+    {
+      "prop": "DrawerHeaderNavigation",
+      "reason": "Navigation slot needs arbitrary children; not mapped."
+    },
+    {
+      "prop": "DrawerFooter",
+      "reason": "Needs arbitrary child buttons; not mapped (use Items/Body or Power Fx controls outside the drawer)."
+    },
+    {
+      "prop": "surfaceMotion",
+      "reason": "Motion slot props are not expressible in PCF."
+    },
+    {
+      "prop": "onOpenChange (overlay only)",
+      "reason": "Only exists on OverlayDrawer (Dialog props); inline has no such callback. OnDismiss covers the close button."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Nav_Display_Key" xml:space="preserve">
+    <value>Nav</value>
+  </data>
+  <data name="Nav_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 NavDrawer/NavDrawerHeader/NavDrawerBody/Hamburger/NavItem/NavCategory/NavCategoryItem/NavSubItemGroup/NavSubItem/NavSectionHeader/NavDivider as a dataset-driven inline navigation drawer with a hamburger toggle (bundled Fluent 9.68.0: Nav is absent from the 9.46.2 platform library).</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: Open, Close, Toggle (the hamburger drawer state).</value>
+  </data>
+  <data name="DefaultOpen_Display_Key" xml:space="preserve">
+    <value>DefaultOpen</value>
+  </data>
+  <data name="DefaultOpen_Desc_Key" xml:space="preserve">
+    <value>Initial drawer state (open = expanded) at control load.</value>
+  </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>Key of the selected item. Set from Power Fx to select an item; updated when the user selects one.</value>
+  </data>
+  <data name="Density_Display_Key" xml:space="preserve">
+    <value>Density</value>
+  </data>
+  <data name="Density_Desc_Key" xml:space="preserve">
+    <value>Vertical density of the items.</value>
+  </data>
+  <data name="Density_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Density_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Multiple_Display_Key" xml:space="preserve">
+    <value>Multiple</value>
+  </data>
+  <data name="Multiple_Desc_Key" xml:space="preserve">
+    <value>Allow several categories to be expanded at the same time.</value>
+  </data>
+  <data name="HamburgerLabel_Display_Key" xml:space="preserve">
+    <value>HamburgerLabel</value>
+  </data>
+  <data name="HamburgerLabel_Desc_Key" xml:space="preserve">
+    <value>Accessible label of the hamburger button (default &apos;Navigation&apos;).</value>
+  </data>
+  <data name="IsOpen_Display_Key" xml:space="preserve">
+    <value>IsOpen</value>
+  </data>
+  <data name="IsOpen_Desc_Key" xml:space="preserve">
+    <value>True while the drawer is open (expanded); false when collapsed.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event (item text, or open state).</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Items_Display_Key" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Items_Desc_Key" xml:space="preserve">
+    <value>Navigation entries in display order; ItemParentKey nests sub-items under a category.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemIconName_Display_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemIconName_Desc_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemParentKey_Display_Key" xml:space="preserve">
+    <value>ItemParentKey</value>
+  </data>
+  <data name="ItemParentKey_Desc_Key" xml:space="preserve">
+    <value>ItemParentKey</value>
+  </data>
+  <data name="ItemType_Display_Key" xml:space="preserve">
+    <value>ItemType</value>
+  </data>
+  <data name="ItemType_Desc_Key" xml:space="preserve">
+    <value>ItemType</value>
+  </data>
+  <data name="OnOpenChange_Display_Key" xml:space="preserve">
+    <value>OnOpenChange</value>
+  </data>
+  <data name="OnOpenChange_Desc_Key" xml:space="preserve">
+    <value>Raised when the user toggles the hamburger (not for InputEvent commands); IsOpen and EventValue (&apos;true&apos;/&apos;false&apos;) hold the new state.</value>
+  </data>
+</root>

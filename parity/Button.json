@@ -8,7 +8,9 @@
         "Label",
         "Appearance",
         "Shape",
-        "Disabled"
+        "Disabled",
+        "AutoWidth",
+        "AutoHeight"
       ],
       "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
     }

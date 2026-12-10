@@ -39,7 +39,9 @@
     "Resize",
     "Size",
     "Rows",
-    "MaxLength"
+    "MaxLength",
+    "AutoWidth",
+    "AutoHeight"
   ],
   "notes": "Prop surface read from the installed react-textarea/react-field .d.ts (TextareaProps: appearance, resize, size, value; FieldProps: orientation, validationState, required, size). Fluent 2 guidance site was unreachable from this environment (DNS-blocked), so no divergence against it could be checked; see docs/adr/0007. Standalone Field is not a control: its label/hint/validation props are folded into this control (same as Input). Textarea is controlled via the bound Value; OnChange is the PCF common-event.",
   "unmappedProps": [

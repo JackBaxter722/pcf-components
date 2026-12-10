@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DatePicker_Display_Key" xml:space="preserve">
+    <value>DatePicker</value>
+  </data>
+  <data name="DatePicker_Desc_Key" xml:space="preserve">
+    <value>Wraps the Fluent UI v9 DatePicker from the pre-1.0 @fluentui/react-datepicker-compat package inside Field as a date-only picker (e.g. inspection due date) with time-zone-safe SelectedDate/SelectedDateText outputs.</value>
+  </data>
+  <data name="SelectedDate_Display_Key" xml:space="preserve">
+    <value>SelectedDate</value>
+  </data>
+  <data name="SelectedDate_Desc_Key" xml:space="preserve">
+    <value>The selected day (date only). Null when empty.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: Open, Close, Clear, SetDate:&lt;yyyy-mm-dd&gt;.</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Field label.</value>
+  </data>
+  <data name="Hint_Display_Key" xml:space="preserve">
+    <value>Hint</value>
+  </data>
+  <data name="Hint_Desc_Key" xml:space="preserve">
+    <value>Field hint text shown under the control.</value>
+  </data>
+  <data name="Required_Display_Key" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="Required_Desc_Key" xml:space="preserve">
+    <value>Field required indicator.</value>
+  </data>
+  <data name="ValidationState_Display_Key" xml:space="preserve">
+    <value>ValidationState</value>
+  </data>
+  <data name="ValidationState_Desc_Key" xml:space="preserve">
+    <value>Field validation state.</value>
+  </data>
+  <data name="ValidationState_none_Display_Key" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="ValidationState_error_Display_Key" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ValidationState_warning_Display_Key" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ValidationState_success_Display_Key" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ValidationMessage_Display_Key" xml:space="preserve">
+    <value>ValidationMessage</value>
+  </data>
+  <data name="ValidationMessage_Desc_Key" xml:space="preserve">
+    <value>Field validation message.</value>
+  </data>
+  <data name="Orientation_Display_Key" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="Orientation_Desc_Key" xml:space="preserve">
+    <value>Label placement relative to the control.</value>
+  </data>
+  <data name="Orientation_vertical_Display_Key" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Orientation_horizontal_Display_Key" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Placeholder_Display_Key" xml:space="preserve">
+    <value>Placeholder</value>
+  </data>
+  <data name="Placeholder_Desc_Key" xml:space="preserve">
+    <value>Text shown while no date is selected.</value>
+  </data>
+  <data name="MinDate_Display_Key" xml:space="preserve">
+    <value>MinDate</value>
+  </data>
+  <data name="MinDate_Desc_Key" xml:space="preserve">
+    <value>Earliest selectable day.</value>
+  </data>
+  <data name="MaxDate_Display_Key" xml:space="preserve">
+    <value>MaxDate</value>
+  </data>
+  <data name="MaxDate_Desc_Key" xml:space="preserve">
+    <value>Latest selectable day.</value>
+  </data>
+  <data name="DateFormat_Display_Key" xml:space="preserve">
+    <value>DateFormat</value>
+  </data>
+  <data name="DateFormat_Desc_Key" xml:space="preserve">
+    <value>How the date is displayed in the input and parsed from typed text.</value>
+  </data>
+  <data name="DateFormat_iso_Display_Key" xml:space="preserve">
+    <value>Iso</value>
+  </data>
+  <data name="DateFormat_day-month-year_Display_Key" xml:space="preserve">
+    <value>Day Month Year</value>
+  </data>
+  <data name="DateFormat_month-day-year_Display_Key" xml:space="preserve">
+    <value>Month Day Year</value>
+  </data>
+  <data name="DateFormat_locale_Display_Key" xml:space="preserve">
+    <value>Locale</value>
+  </data>
+  <data name="FirstDayOfWeek_Display_Key" xml:space="preserve">
+    <value>FirstDayOfWeek</value>
+  </data>
+  <data name="FirstDayOfWeek_Desc_Key" xml:space="preserve">
+    <value>First day of the week in the calendar.</value>
+  </data>
+  <data name="FirstDayOfWeek_sunday_Display_Key" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="FirstDayOfWeek_monday_Display_Key" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="FirstDayOfWeek_tuesday_Display_Key" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="FirstDayOfWeek_wednesday_Display_Key" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="FirstDayOfWeek_thursday_Display_Key" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="FirstDayOfWeek_friday_Display_Key" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="FirstDayOfWeek_saturday_Display_Key" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="ShowWeekNumbers_Display_Key" xml:space="preserve">
+    <value>ShowWeekNumbers</value>
+  </data>
+  <data name="ShowWeekNumbers_Desc_Key" xml:space="preserve">
+    <value>Show week numbers in the calendar.</value>
+  </data>
+  <data name="AllowTextInput_Display_Key" xml:space="preserve">
+    <value>AllowTextInput</value>
+  </data>
+  <data name="AllowTextInput_Desc_Key" xml:space="preserve">
+    <value>Allow typing a date instead of only picking it.</value>
+  </data>
+  <data name="ShowGoToToday_Display_Key" xml:space="preserve">
+    <value>ShowGoToToday</value>
+  </data>
+  <data name="ShowGoToToday_Desc_Key" xml:space="preserve">
+    <value>Show the &apos;Go to today&apos; link.</value>
+  </data>
+  <data name="IsMonthPickerVisible_Display_Key" xml:space="preserve">
+    <value>IsMonthPickerVisible</value>
+  </data>
+  <data name="IsMonthPickerVisible_Desc_Key" xml:space="preserve">
+    <value>Show the month picker beside the day picker.</value>
+  </data>
+  <data name="HighlightCurrentMonth_Display_Key" xml:space="preserve">
+    <value>HighlightCurrentMonth</value>
+  </data>
+  <data name="HighlightCurrentMonth_Desc_Key" xml:space="preserve">
+    <value>Highlight the current month in the month picker.</value>
+  </data>
+  <data name="HighlightSelectedMonth_Display_Key" xml:space="preserve">
+    <value>HighlightSelectedMonth</value>
+  </data>
+  <data name="HighlightSelectedMonth_Desc_Key" xml:space="preserve">
+    <value>Highlight the selected month in the month picker.</value>
+  </data>
+  <data name="InlinePopup_Display_Key" xml:space="preserve">
+    <value>InlinePopup</value>
+  </data>
+  <data name="InlinePopup_Desc_Key" xml:space="preserve">
+    <value>Render the calendar inline in the DOM instead of a portal.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Appearance of the input (top-level DatePicker prop).</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_filled-darker_Display_Key" xml:space="preserve">
+    <value>Filled Darker</value>
+  </data>
+  <data name="Appearance_filled-lighter_Display_Key" xml:space="preserve">
+    <value>Filled Lighter</value>
+  </data>
+  <data name="Appearance_underline_Display_Key" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Size of the input (top-level DatePicker prop).</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="SelectedDateText_Display_Key" xml:space="preserve">
+    <value>SelectedDateText</value>
+  </data>
+  <data name="SelectedDateText_Desc_Key" xml:space="preserve">
+    <value>Selected day as ISO yyyy-MM-dd built from local date parts; empty when cleared.</value>
+  </data>
+  <data name="IsOpen_Display_Key" xml:space="preserve">
+    <value>IsOpen</value>
+  </data>
+  <data name="IsOpen_Desc_Key" xml:space="preserve">
+    <value>Whether the calendar popup is open.</value>
+  </data>
+  <data name="ValidationError_Display_Key" xml:space="preserve">
+    <value>ValidationError</value>
+  </data>
+  <data name="ValidationError_Desc_Key" xml:space="preserve">
+    <value>Last validation result: empty, invalid-input, out-of-bounds or required-input.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="OnOpenChange_Display_Key" xml:space="preserve">
+    <value>OnOpenChange</value>
+  </data>
+  <data name="OnOpenChange_Desc_Key" xml:space="preserve">
+    <value>Raised when the calendar opens or closes; IsOpen holds the new state.</value>
+  </data>
+</root>

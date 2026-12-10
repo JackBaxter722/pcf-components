@@ -1,6 +1,9 @@
 // GENERATED FILE — do not hand-edit. Source: specs/DataGrid.json
 export const InputEvents = {
-  // Populate with the control's real command prefixes once defined (ADR-0005).
-};
-export const OutputProperties = ["EventName", "EventColumn", "EventRowKey"] as const;
-export const Events = ["OnSort"] as const;
+  SetFocus: "SetFocus",
+  ClearSelection: "ClearSelection",
+  SetSelection: "SetSelection",
+  Sort: "Sort",
+} as const;
+export const OutputProperties = ["SelectedKeys", "EventName", "EventColumn", "EventRowKey", "EventValue", "AutoWidth", "AutoHeight"] as const;
+export const Events = ["OnSelect", "OnChange", "OnSort", "OnCellAction"] as const;

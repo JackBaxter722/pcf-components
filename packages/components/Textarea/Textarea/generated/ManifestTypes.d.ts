@@ -20,4 +20,6 @@ export interface IInputs {
 }
 export interface IOutputs {
     Value?: string;
+    AutoWidth?: number;
+    AutoHeight?: number;
 }

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="PeoplePicker" version="0.0.1" display-name-key="PeoplePicker_Display_Key" description-key="PeoplePicker_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="DefaultSelectedKeys" display-name-key="DefaultSelectedKeys_Display_Key" description-key="DefaultSelectedKeys_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Placeholder" display-name-key="Placeholder_Display_Key" description-key="Placeholder_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="outline">
+      <value name="outline" display-name-key="Appearance_outline_Display_Key">outline</value>
+      <value name="filled-darker" display-name-key="Appearance_filled-darker_Display_Key">filled-darker</value>
+      <value name="filled-lighter" display-name-key="Appearance_filled-lighter_Display_Key">filled-lighter</value>
+      <value name="underline" display-name-key="Appearance_underline_Display_Key">underline</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+      <value name="extra-large" display-name-key="Size_extra-large_Display_Key">extra-large</value>
+    </property>
+    <property name="Multiselect" display-name-key="Multiselect_Display_Key" description-key="Multiselect_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="Inline" display-name-key="Inline_Display_Key" description-key="Inline_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Label" display-name-key="Label_Display_Key" description-key="Label_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Hint" display-name-key="Hint_Display_Key" description-key="Hint_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Required" display-name-key="Required_Display_Key" description-key="Required_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ValidationState" display-name-key="ValidationState_Display_Key" description-key="ValidationState_Desc_Key" of-type="Enum" usage="input" required="false" default-value="none">
+      <value name="none" display-name-key="ValidationState_none_Display_Key">none</value>
+      <value name="error" display-name-key="ValidationState_error_Display_Key">error</value>
+      <value name="warning" display-name-key="ValidationState_warning_Display_Key">warning</value>
+      <value name="success" display-name-key="ValidationState_success_Display_Key">success</value>
+    </property>
+    <property name="ValidationMessage" display-name-key="ValidationMessage_Display_Key" description-key="ValidationMessage_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Orientation" display-name-key="Orientation_Display_Key" description-key="Orientation_Desc_Key" of-type="Enum" usage="input" required="false" default-value="vertical">
+      <value name="vertical" display-name-key="Orientation_vertical_Display_Key">vertical</value>
+      <value name="horizontal" display-name-key="Orientation_horizontal_Display_Key">horizontal</value>
+    </property>
+    <property name="SelectedKeys" display-name-key="SelectedKeys_Display_Key" description-key="SelectedKeys_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedText" display-name-key="SelectedText_Display_Key" description-key="SelectedText_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="IsOpen" display-name-key="IsOpen_Display_Key" description-key="IsOpen_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnSelect" />
+    <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
+    <data-set name="People" display-name-key="People_Display_Key" description-key="People_Desc_Key">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemSecondaryText" display-name-key="ItemSecondaryText_Display_Key" description-key="ItemSecondaryText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemDisabled" display-name-key="ItemDisabled_Display_Key" description-key="ItemDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
+      <property-set name="ItemImageUrl" display-name-key="ItemImageUrl_Display_Key" description-key="ItemImageUrl_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <resx path="strings/PeoplePicker.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

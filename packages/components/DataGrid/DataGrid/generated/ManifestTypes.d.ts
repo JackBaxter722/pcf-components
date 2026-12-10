@@ -5,11 +5,21 @@
 // Define IInputs and IOutputs Type. They should match with ControlManifest.
 export interface IInputs {
     InputEvent: ComponentFramework.PropertyTypes.StringProperty;
+    Size: ComponentFramework.PropertyTypes.EnumProperty<"extra-small" | "small" | "medium">;
+    SelectionMode: ComponentFramework.PropertyTypes.EnumProperty<"none" | "single" | "multiselect">;
+    SubtleSelection: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    InlineRowActions: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    ClientSideSort: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     Records: ComponentFramework.PropertyTypes.DataSet;
     Columns: ComponentFramework.PropertyTypes.DataSet;
+    RowActions: ComponentFramework.PropertyTypes.DataSet;
 }
 export interface IOutputs {
+    SelectedKeys?: string;
     EventName?: string;
     EventColumn?: string;
     EventRowKey?: string;
+    EventValue?: string;
+    AutoWidth?: number;
+    AutoHeight?: number;
 }

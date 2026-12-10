@@ -1,0 +1,113 @@
+{
+  "component": "Toast",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-toast@9.8.6",
+    "@fluentui/react-portal (via Toaster mountNode/inline)"
+  ],
+  "stories": [
+    {
+      "id": "components-toast--default",
+      "status": "verified"
+    },
+    {
+      "id": "components-toast--intent",
+      "status": "verified"
+    },
+    {
+      "id": "components-toast--toast-positions",
+      "status": "verified"
+    },
+    {
+      "id": "components-toast--offset",
+      "status": "verified"
+    },
+    {
+      "id": "components-toast--toaster-limit",
+      "status": "verified"
+    },
+    {
+      "id": "components-toast--pause-on-hover",
+      "status": "verified"
+    },
+    {
+      "id": "components-toast--dismiss-toast",
+      "status": "verified"
+    },
+    {
+      "id": "components-toast--dismiss-all",
+      "status": "verified"
+    },
+    {
+      "id": "components-toast--custom-timeout",
+      "status": "verified"
+    },
+    {
+      "id": "components-toast--inline",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "InputEvent",
+    "Position",
+    "OffsetHorizontal",
+    "OffsetVertical",
+    "Limit",
+    "DefaultTimeout",
+    "PauseOnHover",
+    "PauseOnWindowBlur",
+    "Politeness",
+    "Inline",
+    "ShowDismiss",
+    "DismissLabel",
+    "LastToastId",
+    "ToastCount",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against installed react-toast .d.ts/lib. Real exports: Toast, ToastTitle (slots root/media/action), ToastBody (root/subtitle), ToastFooter, ToastTrigger, Toaster, useToastController(toasterId) -> {dispatchToast, dismissToast, dismissAllToasts, updateToast, pauseToast, playToast}. ToasterProps = {position, offset, limit, pauseOnHover, pauseOnWindowBlur, timeout, priority, toasterId, shortcuts, announce, inline, mountNode}; ToastPosition = top-end|top-start|bottom-end|bottom-start|top|bottom; ToastIntent = info|success|error|warning; ToastPoliteness = assertive|polite. A PCF control cannot call useToastController imperatively, so a small React component (ToastHost) calls the hook, owns a per-instance unique toasterId and exposes dispatch/dismiss to the control; commands arriving before the host mounts are queued. COMMAND GRAMMAR (InputEvent): `Show:<intent>|<title>|<body>[|<timeoutMs>[|<toastId>]]`, `Dismiss:<toastId>`, `DismissAll`. Fields are separated by an unescaped `|`; to put a literal `|` in a field write `\\|`, and a literal backslash as `\\\\`; any other backslash is kept as-is. Intent is info|success|warning|error (case-insensitive; empty/unknown = info). Empty timeout = DefaultTimeout; a negative timeout never auto-dismisses (Timer.js: timeout < 0 renders no timer). Show with both title and body empty is ignored. The InputEvent dedup guard ignores a command string identical to the previous one, so to show the same toast again the string must differ (e.g. pass a unique toastId such as Text(Now(), \"hhmmssfff\")); a supplied toastId is also how Power Fx can later Dismiss a specific toast. Generated ids are `t<instance>-<n>`. A toast is counted in ToastCount from dispatch (including ones queued by Limit) until its status becomes dismissed/unmounted; OnDismiss fires once per toast (user dismiss, timeout or command) with EventKey = toast id. PORTAL CAVEAT: Toaster renders its toasts in a Portal on document.body (mountNode unset), so they are positioned against the browser viewport/app window, NOT the control rectangle, and take their theme from the nearest FluentProvider of the host's document (platform library theme); Inline=true renders them inside the control (Toaster `inline` => position:absolute) so they are clipped/placed by the control bounds instead. The 'Dismiss' action is a ToastTrigger-wrapped Link inside ToastTitle's action slot. Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed.",
+  "unmappedProps": [
+    {
+      "prop": "ToastFooter / ToastTitle media / ToastBody subtitle",
+      "reason": "Free-form child slots are not expressible; only title + body + dismiss link."
+    },
+    {
+      "prop": "Toast actions (custom ToastTrigger buttons)",
+      "reason": "Arbitrary action children not expressible; only the built-in dismiss link."
+    },
+    {
+      "prop": "Toast appearance='inverted'",
+      "reason": "Not offered in this version (UNVERIFIED which styles the prop drives)."
+    },
+    {
+      "prop": "updateToast / pauseToast / playToast",
+      "reason": "Exist on useToastController; not exposed as commands in this version."
+    },
+    {
+      "prop": "Toaster toasterId",
+      "reason": "Generated per instance so several Toast controls never share toasts."
+    },
+    {
+      "prop": "Toaster mountNode",
+      "reason": "A DOM node cannot be passed from Power Apps; use Inline to keep toasts inside the control."
+    },
+    {
+      "prop": "Toaster priority",
+      "reason": "Not exposed."
+    },
+    {
+      "prop": "Toaster shortcuts / announce",
+      "reason": "Function props are not expressible in PCF."
+    },
+    {
+      "prop": "Toast status callbacks (onStatusChange)",
+      "reason": "Consumed internally to drive ToastCount/OnDismiss."
+    }
+  ]
+}

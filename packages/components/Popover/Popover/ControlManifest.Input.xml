@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Popover" version="0.0.1" display-name-key="Popover_Display_Key" description-key="Popover_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Open" display-name-key="Open_Display_Key" description-key="Open_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="TriggerLabel" display-name-key="TriggerLabel_Display_Key" description-key="TriggerLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="TriggerAppearance" display-name-key="TriggerAppearance_Display_Key" description-key="TriggerAppearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="secondary">
+      <value name="secondary" display-name-key="TriggerAppearance_secondary_Display_Key">secondary</value>
+      <value name="primary" display-name-key="TriggerAppearance_primary_Display_Key">primary</value>
+      <value name="outline" display-name-key="TriggerAppearance_outline_Display_Key">outline</value>
+      <value name="subtle" display-name-key="TriggerAppearance_subtle_Display_Key">subtle</value>
+      <value name="transparent" display-name-key="TriggerAppearance_transparent_Display_Key">transparent</value>
+    </property>
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Body" display-name-key="Body_Display_Key" description-key="Body_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Position" display-name-key="Position_Display_Key" description-key="Position_Desc_Key" of-type="Enum" usage="input" required="false" default-value="below">
+      <value name="above" display-name-key="Position_above_Display_Key">above</value>
+      <value name="below" display-name-key="Position_below_Display_Key">below</value>
+      <value name="before" display-name-key="Position_before_Display_Key">before</value>
+      <value name="after" display-name-key="Position_after_Display_Key">after</value>
+    </property>
+    <property name="Align" display-name-key="Align_Display_Key" description-key="Align_Desc_Key" of-type="Enum" usage="input" required="false" default-value="center">
+      <value name="start" display-name-key="Align_start_Display_Key">start</value>
+      <value name="center" display-name-key="Align_center_Display_Key">center</value>
+      <value name="end" display-name-key="Align_end_Display_Key">end</value>
+    </property>
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="default">
+      <value name="default" display-name-key="Appearance_default_Display_Key">default</value>
+      <value name="brand" display-name-key="Appearance_brand_Display_Key">brand</value>
+      <value name="inverted" display-name-key="Appearance_inverted_Display_Key">inverted</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+    </property>
+    <property name="WithArrow" display-name-key="WithArrow_Display_Key" description-key="WithArrow_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="TrapFocus" display-name-key="TrapFocus_Display_Key" description-key="TrapFocus_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Inline" display-name-key="Inline_Display_Key" description-key="Inline_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="OpenOnHover" display-name-key="OpenOnHover_Display_Key" description-key="OpenOnHover_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="CloseOnScroll" display-name-key="CloseOnScroll_Display_Key" description-key="CloseOnScroll_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="IsOpen" display-name-key="IsOpen_Display_Key" description-key="IsOpen_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnSelect" />
+    <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
+    <data-set name="Items" display-name-key="Items_Display_Key" description-key="Items_Desc_Key">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemDisabled" display-name-key="ItemDisabled_Display_Key" description-key="ItemDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Popover.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

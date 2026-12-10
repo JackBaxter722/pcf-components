@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Toolbar_Display_Key" xml:space="preserve">
+    <value>Toolbar</value>
+  </data>
+  <data name="Toolbar_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Toolbar/ToolbarButton/ToolbarToggleButton/ToolbarRadioGroup/ToolbarRadioButton/ToolbarDivider: a dataset-driven command bar with buttons, toggle buttons, radio buttons and dividers.</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Toolbar size.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Vertical_Display_Key" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Vertical_Desc_Key" xml:space="preserve">
+    <value>Stack the items vertically.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Appearance of the buttons.</value>
+  </data>
+  <data name="Appearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Appearance_transparent_Display_Key" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="Appearance_primary_Display_Key" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="CheckedKeys_Display_Key" xml:space="preserve">
+    <value>CheckedKeys</value>
+  </data>
+  <data name="CheckedKeys_Desc_Key" xml:space="preserve">
+    <value>Comma-joined keys of the checked toggle/radio items.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event (Select or Change).</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Item text for a click; &apos;true&apos;/&apos;false&apos; (new checked state) for a change.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Items_Display_Key" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Items_Desc_Key" xml:space="preserve">
+    <value>Toolbar entries in display order.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemIconName_Display_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemIconName_Desc_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemType_Display_Key" xml:space="preserve">
+    <value>ItemType</value>
+  </data>
+  <data name="ItemType_Desc_Key" xml:space="preserve">
+    <value>ItemType</value>
+  </data>
+  <data name="ItemChecked_Display_Key" xml:space="preserve">
+    <value>ItemChecked</value>
+  </data>
+  <data name="ItemChecked_Desc_Key" xml:space="preserve">
+    <value>ItemChecked</value>
+  </data>
+  <data name="ItemValue_Display_Key" xml:space="preserve">
+    <value>ItemValue</value>
+  </data>
+  <data name="ItemValue_Desc_Key" xml:space="preserve">
+    <value>ItemValue</value>
+  </data>
+</root>

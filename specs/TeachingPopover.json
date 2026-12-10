@@ -1,0 +1,366 @@
+{
+  "name": "TeachingPopover",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-teachingpopover--default",
+    "components-teachingpopover--appearance-brand",
+    "components-teachingpopover--carousel",
+    "components-teachingpopover--carousel-brand"
+  ],
+  "template": "dataset",
+  "fluentDelivery": "bundled",
+  "usesIcons": true,
+  "sizeTier": "bundled-fluent",
+  "description": "Wraps Fluent UI v9 TeachingPopover (bundled, not in the platform library). Single-step mode shows Title/Body with primary/secondary footer buttons; filling the Steps dataset switches to the carousel variant.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.68.0 (nested copy in packages/components/TeachingPopover/node_modules)",
+    "@fluentui/react-teaching-popover@9.7.10 (nested under that react-components)",
+    "@fluentui/react-carousel@9.9.17 (nested; UseCarouselOptions)"
+  ],
+  "parityNotes": "TeachingPopover is ABSENT from the platform @fluentui/react-components@9.46.2 (grep of its dist/index.d.ts finds no TeachingPopover export), so this control is bundled (ADR-0002) and wraps its tree in its own FluentProvider(webLightTheme). Host theme changes therefore do NOT propagate (ADR-0004); the popover portal inherits this provider's theme (applyStylesToPortals default). Verified exports in the nested 9.68.0: TeachingPopover (= Popover props), TeachingPopoverTrigger, TeachingPopoverSurface, TeachingPopoverHeader (slots root/dismissButton/icon; renders a Lightbulb icon and a dismiss button by default; dismiss calls popover setOpen(false) and refocuses the trigger), TeachingPopoverBody (mediaLength, media slot), TeachingPopoverTitle, TeachingPopoverFooter (footerLayout horizontal|vertical, primary required / secondary optional Button slots), TeachingPopoverCarousel (defaultValue/value/onValueChange/onFinish/announcement), TeachingPopoverCarouselCard (value), TeachingPopoverCarouselFooter (layout, initialStepText, finalStepText, next/previous), TeachingPopoverCarouselNav + TeachingPopoverCarouselNavButton, TeachingPopoverCarouselPageCount. Evidence of divergence from plain Popover (useTeachingPopover.js): withArrow defaults to TRUE and trapFocus defaults to TRUE for TeachingPopover (Popover defaults both false); this control keeps those defaults. Carousel: the final-step button runs onFinish which toggles the popover closed (useTeachingPopoverCarousel.js), so finishing raises OnOpenChange(false); the control drives the carousel in controlled mode (value = CurrentStep) and resets to the first step each time it opens. Mode rule: Steps with >=1 row => carousel (each row = TeachingPopoverCarouselCard with ItemTitle as TeachingPopoverTitle and ItemText as body; Title/Body/Primary/Secondary are ignored); no rows => single step. Primary/Secondary footer buttons close the popover, set IsOpen=false and raise the custom OnPrimary/OnSecondary events (only OnSelect/OnChange may be common events); a footer needs a primary button, so single-step shows the footer only when PrimaryLabel is set. Surface appearance: 'brand' is passed through, 'default' omits the prop. Open state lives in the control (IsOpen); the Open input applies only when it changes (OpenState.syncInput); Open/Close/Toggle InputEvents update IsOpen without raising OnOpenChange, user-driven changes raise OnOpenChange (EventValue 'true'|'false'). Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed.",
+  "properties": [
+    {
+      "name": "InputEvent",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Imperative command channel: Open, Close, Toggle."
+    },
+    {
+      "name": "Open",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Controlled open state. Applied when the value changes; IsOpen reflects the live state."
+    },
+    {
+      "name": "TriggerLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Text of the trigger button."
+    },
+    {
+      "name": "TriggerAppearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "secondary",
+      "description": "Appearance of the trigger button.",
+      "enumValues": [
+        {
+          "name": "secondary",
+          "displayName": "Secondary"
+        },
+        {
+          "name": "primary",
+          "displayName": "Primary"
+        },
+        {
+          "name": "outline",
+          "displayName": "Outline"
+        },
+        {
+          "name": "subtle",
+          "displayName": "Subtle"
+        },
+        {
+          "name": "transparent",
+          "displayName": "Transparent"
+        }
+      ]
+    },
+    {
+      "name": "HeaderText",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Small header text above the title (e.g. 'Tips')."
+    },
+    {
+      "name": "Title",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Popover title (single-step mode)."
+    },
+    {
+      "name": "Body",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Popover body text (single-step mode)."
+    },
+    {
+      "name": "PrimaryLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Primary footer button label (single-step mode). Empty = no footer."
+    },
+    {
+      "name": "SecondaryLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Secondary footer button label (single-step mode)."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "default",
+      "description": "Surface appearance.",
+      "enumValues": [
+        {
+          "name": "default",
+          "displayName": "Default"
+        },
+        {
+          "name": "brand",
+          "displayName": "Brand"
+        }
+      ]
+    },
+    {
+      "name": "WithArrow",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows an arrow pointing at the trigger."
+    },
+    {
+      "name": "TrapFocus",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Keeps keyboard focus inside the surface while open."
+    },
+    {
+      "name": "Position",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "below",
+      "description": "Side of the trigger the surface opens on.",
+      "enumValues": [
+        {
+          "name": "above",
+          "displayName": "Above"
+        },
+        {
+          "name": "below",
+          "displayName": "Below"
+        },
+        {
+          "name": "before",
+          "displayName": "Before"
+        },
+        {
+          "name": "after",
+          "displayName": "After"
+        }
+      ]
+    },
+    {
+      "name": "Align",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "center",
+      "description": "Alignment along the chosen side (before/after: start = top, end = bottom).",
+      "enumValues": [
+        {
+          "name": "start",
+          "displayName": "Start"
+        },
+        {
+          "name": "center",
+          "displayName": "Center"
+        },
+        {
+          "name": "end",
+          "displayName": "End"
+        }
+      ]
+    },
+    {
+      "name": "Inline",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Renders the surface in the control's DOM instead of a portal on document.body."
+    },
+    {
+      "name": "PreviousLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Carousel previous button label (default 'Previous')."
+    },
+    {
+      "name": "NextLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Carousel next button label (default 'Next')."
+    },
+    {
+      "name": "InitialStepText",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Carousel previous-button text on the first step (default 'Close')."
+    },
+    {
+      "name": "FinalStepText",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Carousel next-button text on the last step (default 'Finish')."
+    },
+    {
+      "name": "IsOpen",
+      "ofType": "TwoOptions",
+      "usage": "output",
+      "required": false,
+      "description": "True while the popover is open."
+    },
+    {
+      "name": "CurrentStep",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Key of the carousel step currently shown (empty in single-step mode)."
+    },
+    {
+      "name": "EventName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Name of the most recently raised event."
+    },
+    {
+      "name": "EventKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Item key involved in the most recent event."
+    },
+    {
+      "name": "EventValue",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Value involved in the most recent event."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnOpenChange",
+      "description": "Raised when the user opens/closes the popover (trigger, outside click, Esc, header dismiss, carousel finish); EventValue = 'true'|'false'."
+    },
+    {
+      "name": "OnPrimary",
+      "description": "Raised when the primary footer button is pressed (popover closes); EventKey = 'primary'."
+    },
+    {
+      "name": "OnSecondary",
+      "description": "Raised when the secondary footer button is pressed (popover closes); EventKey = 'secondary'."
+    },
+    {
+      "name": "OnStepChange",
+      "description": "Raised when the carousel step changes; CurrentStep/EventKey hold the new step key."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Steps",
+      "description": "Carousel steps in order. Any row switches the control to carousel mode.",
+      "propertySet": [
+        {
+          "name": "ItemKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemTitle",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        }
+      ]
+    }
+  ],
+  "inputEvents": [
+    {
+      "name": "Open",
+      "description": "Opens the popover (carousel restarts at the first step)."
+    },
+    {
+      "name": "Close",
+      "description": "Closes the popover."
+    },
+    {
+      "name": "Toggle",
+      "description": "Toggles the popover."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "positioning.target / positioningRef (anchor to an external element)",
+      "reason": "A PCF control cannot reference another canvas control's DOM; anchors to its own trigger Button."
+    },
+    {
+      "prop": "TeachingPopoverTrigger custom child",
+      "reason": "Arbitrary trigger elements are not expressible; trigger is a Button."
+    },
+    {
+      "prop": "TeachingPopoverBody media slot / mediaLength",
+      "reason": "Image/media children are not mapped in this version (a per-step ItemImageUrl could be added)."
+    },
+    {
+      "prop": "TeachingPopoverHeader icon/dismissButton slots",
+      "reason": "Fluent defaults are kept (Lightbulb icon, dismiss button); not customizable."
+    },
+    {
+      "prop": "TeachingPopoverFooter footerLayout",
+      "reason": "Not exposed; Fluent default (horizontal)."
+    },
+    {
+      "prop": "TeachingPopoverCarouselFooter layout",
+      "reason": "Not exposed; Fluent default (centered)."
+    },
+    {
+      "prop": "TeachingPopoverCarouselNav/NavButton/PageCount custom rendering",
+      "reason": "Render-function children are not expressible; default dot navigation with generated aria-labels."
+    },
+    {
+      "prop": "TeachingPopoverCarousel announcement",
+      "reason": "Function prop; the control supplies an English 'Step N of M' announcement (not localizable). Without one the package announces nothing (UseCarouselOptions doc)."
+    },
+    {
+      "prop": "Popover size / openOnHover / closeOnScroll / mouseLeaveDelay / openOnContext / defaultOpen / mountNode",
+      "reason": "Not exposed in this version; TeachingPopover is a click-to-open coachmark. Use Inline instead of mountNode."
+    },
+    {
+      "prop": "positioning advanced options (offset, fallbackPositions, autoSize, flipBoundary...)",
+      "reason": "Only position + align are exposed."
+    },
+    {
+      "prop": "children slots of TeachingPopoverBody",
+      "reason": "Rich content (links, lists) is not expressible; text only."
+    }
+  ]
+}

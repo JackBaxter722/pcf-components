@@ -1,0 +1,340 @@
+{
+  "name": "PeoplePicker",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-tagpicker--default",
+    "components-tagpicker--filtering",
+    "components-tagpicker--single-select",
+    "components-tagpicker--size",
+    "components-tagpicker--appearance",
+    "components-tagpicker--disabled",
+    "components-tagpicker--grouped"
+  ],
+  "template": "dataset",
+  "fluentDelivery": "bundled",
+  "usesIcons": true,
+  "sizeTier": "bundled-fluent",
+  "description": "A configuration of the generic Fluent UI v9 TagPicker (there is no PeoplePicker/Persona picker component in Fluent v9): search a People dataset by typed text and keep the chosen people as dismissible Tags with Avatar initials. Not a separate Fluent component.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.68.0 (nested in this package)",
+    "@fluentui/react-tag-picker@9.11.0 (nested under that react-components)",
+    "@fluentui/react-tags@9.9.10 (hoisted root copy resolved by react-tag-picker)",
+    "@fluentui/react-avatar@9.11.11 (hoisted root copy)"
+  ],
+  "parityNotes": "THIS IS A CONFIGURATION OF THE GENERIC TagPicker, NOT A SEPARATE FLUENT COMPONENT: Fluent v9 has no PeoplePicker. Composition (names verified in the nested react-tag-picker .d.ts): TagPicker > TagPickerControl > [TagPickerGroup > Tag (media=Avatar, secondaryText, dismissible)] + TagPickerInput, and TagPickerList > TagPickerOption (media=Avatar, secondaryContent). TagPicker is absent from @fluentui/react-components 9.46.2 (grep of the root index.d.ts finds no TagPicker export), hence delivery bundled with its own FluentProvider (webLightTheme; host theme changes do not propagate, ADR-0004). The live Storybook inventory lists TagPicker under Components (components-tagpicker--*), not Preview. Behaviour decisions: selection is constrained to the People dataset (TagPicker never creates tags from free text; the input text is only a search query, reset after each pick); the query matches ItemText or ItemSecondaryText case-insensitively; already-selected people are removed from the list; a 'No matches' row (not an option) shows when nothing matches. Multiselect=false keeps only the last picked person (TagPicker has no single-select prop; the story does the same by trimming selectedOptions). Avatar initials are derived by Fluent from `name` (react-avatar getInitials) and ItemImageUrl, when present, becomes the Avatar image. Event mapping: the user's 'OnOptionSelect' maps to the reserved common event OnSelect (Fluent's onOptionSelect, fired on every add, remove or dismiss; EventName is Select or Remove, EventKey the person's key, EventValue the person's text); OnChange is not used; OnOpenChange is a custom event with IsOpen output. selectedOptions are controlled by the control (SelectedKeys output, DefaultSelectedKeys input, InputEvent commands). Fluent 2 guidance site was unreachable from this environment (DNS-blocked), so divergence from guidance was not assessed; see docs/adr/0007.",
+  "properties": [
+    {
+      "name": "InputEvent",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Imperative command channel: Open, Close, Clear, SetSelection:<comma-joined keys>."
+    },
+    {
+      "name": "DefaultSelectedKeys",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Selected people keys (comma-joined). Applied initially and every time the value changes; unknown keys are ignored when rendering but kept in SelectedKeys; keys containing commas are not supported."
+    },
+    {
+      "name": "Placeholder",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Placeholder of the search input."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "outline",
+      "description": "TagPicker appearance.",
+      "enumValues": [
+        {
+          "name": "outline",
+          "displayName": "Outline"
+        },
+        {
+          "name": "filled-darker",
+          "displayName": "Filled Darker"
+        },
+        {
+          "name": "filled-lighter",
+          "displayName": "Filled Lighter"
+        },
+        {
+          "name": "underline",
+          "displayName": "Underline"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "TagPicker size (its own scale, not small/medium/large).",
+      "enumValues": [
+        {
+          "name": "medium",
+          "displayName": "Medium"
+        },
+        {
+          "name": "large",
+          "displayName": "Large"
+        },
+        {
+          "name": "extra-large",
+          "displayName": "Extra Large"
+        }
+      ]
+    },
+    {
+      "name": "Multiselect",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Allow several people to be selected."
+    },
+    {
+      "name": "Inline",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Render the suggestion list in DOM order instead of a portal on document.body."
+    },
+    {
+      "name": "Label",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field label."
+    },
+    {
+      "name": "Hint",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field hint text shown under the control."
+    },
+    {
+      "name": "Required",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Field required indicator."
+    },
+    {
+      "name": "ValidationState",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "none",
+      "description": "Field validation state.",
+      "enumValues": [
+        {
+          "name": "none",
+          "displayName": "None"
+        },
+        {
+          "name": "error",
+          "displayName": "Error"
+        },
+        {
+          "name": "warning",
+          "displayName": "Warning"
+        },
+        {
+          "name": "success",
+          "displayName": "Success"
+        }
+      ]
+    },
+    {
+      "name": "ValidationMessage",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field validation message."
+    },
+    {
+      "name": "Orientation",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "vertical",
+      "description": "Label placement relative to the control.",
+      "enumValues": [
+        {
+          "name": "vertical",
+          "displayName": "Vertical"
+        },
+        {
+          "name": "horizontal",
+          "displayName": "Horizontal"
+        }
+      ]
+    },
+    {
+      "name": "SelectedKeys",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Comma-joined keys of the selected people."
+    },
+    {
+      "name": "SelectedKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Key of the first selected person."
+    },
+    {
+      "name": "SelectedText",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Names of the selected people, comma-joined."
+    },
+    {
+      "name": "IsOpen",
+      "ofType": "TwoOptions",
+      "usage": "output",
+      "required": false,
+      "description": "Whether the suggestion list is open."
+    },
+    {
+      "name": "EventName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Name of the most recently raised event."
+    },
+    {
+      "name": "EventKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Item key involved in the most recent event."
+    },
+    {
+      "name": "EventValue",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Value involved in the most recent event."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnSelect",
+      "isCommonEvent": true,
+      "description": "Raised when a person is added or removed (Fluent onOptionSelect / tag dismiss). EventName is Select or Remove; SelectedKeys is updated first."
+    },
+    {
+      "name": "OnOpenChange",
+      "description": "Raised when the suggestion list opens or closes; IsOpen holds the new state."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "People",
+      "description": "People to choose from. ItemText is the display name (also used for Avatar initials), ItemSecondaryText a role/email, ItemImageUrl an optional avatar image.",
+      "propertySet": [
+        {
+          "name": "ItemKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemSecondaryText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemDisabled",
+          "ofType": "TwoOptions",
+          "usage": "input"
+        },
+        {
+          "name": "ItemImageUrl",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        }
+      ]
+    }
+  ],
+  "inputEvents": [
+    {
+      "name": "Open",
+      "description": "Opens the suggestion list."
+    },
+    {
+      "name": "Close",
+      "description": "Closes the suggestion list."
+    },
+    {
+      "name": "Clear",
+      "description": "Removes all selected people and clears the search text."
+    },
+    {
+      "name": "SetSelection",
+      "arg": "keys",
+      "description": "Sets the selection to the comma-joined keys (unknown keys are dropped; single select keeps the first)."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "selectedOptions / defaultSelectedOptions / open / defaultOpen / onOptionSelect / onOpenChange",
+      "reason": "Wired internally to SelectedKeys/IsOpen outputs, OnSelect and OnOpenChange; uncontrolled mode is meaningless in PCF."
+    },
+    {
+      "prop": "TagPickerButton / noPopover",
+      "reason": "Button trigger and popover-less variants are not a people-search UX."
+    },
+    {
+      "prop": "TagPickerOptionGroup / group headers",
+      "reason": "Not needed for a flat people list."
+    },
+    {
+      "prop": "Tag secondaryAction / TagPickerControl secondaryAction/expandIcon",
+      "reason": "Arbitrary slot content is not expressible in PCF."
+    },
+    {
+      "prop": "Tag appearance/shape/size, InteractionTag",
+      "reason": "Tags are use Fluent defaults except shape=rounded; not exposed."
+    },
+    {
+      "prop": "positioning",
+      "reason": "Positioning objects are not expressible in PCF; Fluent default (below) is used."
+    },
+    {
+      "prop": "TagPickerInput clearable / disableAutoFocus / mountNode",
+      "reason": "Not exposed; clearing is via the Clear command."
+    },
+    {
+      "prop": "useTagPickerFilter",
+      "reason": "The control filters the dataset itself (case-insensitive substring over name and secondary text)."
+    },
+    {
+      "prop": "Persona / Avatar badge, presence, color",
+      "reason": "Out of scope; only name-derived initials and an optional image are wired."
+    }
+  ],
+  "npmDependencies": {
+    "@fluentui/react-components": "9.68.0"
+  }
+}

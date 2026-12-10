@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AvatarGroup_Display_Key" xml:space="preserve">
+    <value>AvatarGroup</value>
+  </data>
+  <data name="AvatarGroup_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 AvatarGroup/AvatarGroupItem/AvatarGroupPopover over a People dataset (e.g. inspectors on a job); overflow people open the AvatarGroupPopover.</value>
+  </data>
+  <data name="Layout_Display_Key" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Layout_Desc_Key" xml:space="preserve">
+    <value>How the avatars are arranged.</value>
+  </data>
+  <data name="Layout_spread_Display_Key" xml:space="preserve">
+    <value>Spread</value>
+  </data>
+  <data name="Layout_stack_Display_Key" xml:space="preserve">
+    <value>Stack</value>
+  </data>
+  <data name="Layout_pie_Display_Key" xml:space="preserve">
+    <value>Pie</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Avatar size in px: 16, 20, 24, 28, 32, 36, 40, 48, 56, 64, 72, 96, 120 or 128.</value>
+  </data>
+  <data name="MaxInlineItems_Display_Key" xml:space="preserve">
+    <value>MaxInlineItems</value>
+  </data>
+  <data name="MaxInlineItems_Desc_Key" xml:space="preserve">
+    <value>Maximum avatars shown inline (including the overflow button when needed); the rest go to the popover. Ignored for pie.</value>
+  </data>
+  <data name="OverflowIndicator_Display_Key" xml:space="preserve">
+    <value>OverflowIndicator</value>
+  </data>
+  <data name="OverflowIndicator_Desc_Key" xml:space="preserve">
+    <value>Overflow button content: the number of hidden people or a &apos;…&apos; icon (auto = count, icon below size 24).</value>
+  </data>
+  <data name="OverflowIndicator_auto_Display_Key" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="OverflowIndicator_count_Display_Key" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="OverflowIndicator_icon_Display_Key" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="Color_Display_Key" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Color_Desc_Key" xml:space="preserve">
+    <value>Default avatar color when a row has no valid ItemColor.</value>
+  </data>
+  <data name="Color_neutral_Display_Key" xml:space="preserve">
+    <value>Neutral</value>
+  </data>
+  <data name="Color_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="Color_colorful_Display_Key" xml:space="preserve">
+    <value>Colorful</value>
+  </data>
+  <data name="Color_dark-red_Display_Key" xml:space="preserve">
+    <value>Dark Red</value>
+  </data>
+  <data name="Color_cranberry_Display_Key" xml:space="preserve">
+    <value>Cranberry</value>
+  </data>
+  <data name="Color_red_Display_Key" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Color_pumpkin_Display_Key" xml:space="preserve">
+    <value>Pumpkin</value>
+  </data>
+  <data name="Color_peach_Display_Key" xml:space="preserve">
+    <value>Peach</value>
+  </data>
+  <data name="Color_marigold_Display_Key" xml:space="preserve">
+    <value>Marigold</value>
+  </data>
+  <data name="Color_gold_Display_Key" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="Color_brass_Display_Key" xml:space="preserve">
+    <value>Brass</value>
+  </data>
+  <data name="Color_brown_Display_Key" xml:space="preserve">
+    <value>Brown</value>
+  </data>
+  <data name="Color_forest_Display_Key" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="Color_seafoam_Display_Key" xml:space="preserve">
+    <value>Seafoam</value>
+  </data>
+  <data name="Color_dark-green_Display_Key" xml:space="preserve">
+    <value>Dark Green</value>
+  </data>
+  <data name="Color_light-teal_Display_Key" xml:space="preserve">
+    <value>Light Teal</value>
+  </data>
+  <data name="Color_teal_Display_Key" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="Color_steel_Display_Key" xml:space="preserve">
+    <value>Steel</value>
+  </data>
+  <data name="Color_blue_Display_Key" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Color_royal-blue_Display_Key" xml:space="preserve">
+    <value>Royal Blue</value>
+  </data>
+  <data name="Color_cornflower_Display_Key" xml:space="preserve">
+    <value>Cornflower</value>
+  </data>
+  <data name="Color_navy_Display_Key" xml:space="preserve">
+    <value>Navy</value>
+  </data>
+  <data name="Color_lavender_Display_Key" xml:space="preserve">
+    <value>Lavender</value>
+  </data>
+  <data name="Color_purple_Display_Key" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Color_grape_Display_Key" xml:space="preserve">
+    <value>Grape</value>
+  </data>
+  <data name="Color_lilac_Display_Key" xml:space="preserve">
+    <value>Lilac</value>
+  </data>
+  <data name="Color_pink_Display_Key" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="Color_magenta_Display_Key" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="Color_plum_Display_Key" xml:space="preserve">
+    <value>Plum</value>
+  </data>
+  <data name="Color_beige_Display_Key" xml:space="preserve">
+    <value>Beige</value>
+  </data>
+  <data name="Color_mink_Display_Key" xml:space="preserve">
+    <value>Mink</value>
+  </data>
+  <data name="Color_platinum_Display_Key" xml:space="preserve">
+    <value>Platinum</value>
+  </data>
+  <data name="Color_anchor_Display_Key" xml:space="preserve">
+    <value>Anchor</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="People_Display_Key" xml:space="preserve">
+    <value>People</value>
+  </data>
+  <data name="People_Desc_Key" xml:space="preserve">
+    <value>One row per person, in display order.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemSecondaryText_Display_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="ItemSecondaryText_Desc_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="ItemImageUrl_Display_Key" xml:space="preserve">
+    <value>ItemImageUrl</value>
+  </data>
+  <data name="ItemImageUrl_Desc_Key" xml:space="preserve">
+    <value>ItemImageUrl</value>
+  </data>
+  <data name="ItemColor_Display_Key" xml:space="preserve">
+    <value>ItemColor</value>
+  </data>
+  <data name="ItemColor_Desc_Key" xml:space="preserve">
+    <value>ItemColor</value>
+  </data>
+</root>

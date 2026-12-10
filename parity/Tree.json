@@ -1,0 +1,83 @@
+{
+  "component": "Tree",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "icons",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-tree@9.17.2 (dist/index.d.ts)"
+  ],
+  "stories": [
+    {
+      "id": "components-tree--default",
+      "status": "verified"
+    },
+    {
+      "id": "components-tree--flat-tree",
+      "status": "verified"
+    },
+    {
+      "id": "components-tree--use-headless-flat-tree",
+      "status": "verified"
+    },
+    {
+      "id": "components-tree--open-items-controlled",
+      "status": "verified"
+    },
+    {
+      "id": "components-tree--size",
+      "status": "verified"
+    },
+    {
+      "id": "components-tree--appearance",
+      "status": "verified"
+    },
+    {
+      "id": "components-tree--icon-before-and-after",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "InputEvent",
+    "SelectedKey",
+    "DefaultExpandAll",
+    "Size",
+    "Appearance",
+    "ExpandedKeys",
+    "EventName",
+    "EventKey",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "TREE vs FLATTREE DECISION (from the 9.46.2 react-tree 9.17.2 d.ts): Tree/TreeItem need a nested JSX structure (a TreeItem contains a Tree of children), which can only be produced from a flat ItemParentKey dataset by recursion. FlatTree/FlatTreeItem take a flat list where every item carries value, aria-level, aria-setsize and aria-posinset, and useHeadlessFlatTree_unstable(items[{value,parentValue,itemType?}], {openItems,onOpenChange,defaultOpenItems,selectionMode,checkedItems,onCheckedChange}) computes level/position/visibility from parentValue and returns getTreeProps() plus items() (each with getTreeItemProps(), level, index, position, childrenValues). That matches a flat dataset with ItemParentKey directly, so FlatTree + useHeadlessFlatTree_unstable was chosen. The d.ts documents FlatTree as an 'unofficial spec' and the hook carries the _unstable suffix: its API may change in a later Fluent release; the control pins the platform version (9.46.2) so this is a maintenance risk, not a runtime one. Verified usable through React.createElement (the hook runs inside a function component, tested in jest). ORDER: items are re-ordered depth-first with core buildItemTree (orphans with an unknown ItemParentKey and cycle members become roots), as FlatTree expects parents before their children. OPEN STATE: controlled through openItems/onOpenChange (TreeOpenChangeData {open, openItems, value, type}); held in the control instance so ExpandedKeys and the InputEvent commands work. SELECTION: Fluent selectionMode is checkbox/radio selection, not 'current item'; the control instead tracks one SelectedKey, highlights it with colorSubtleBackgroundSelected + aria-current and raises OnSelect when an enabled item is clicked. appearance (subtle|subtle-alpha|transparent), size (small|medium) are mapped.",
+  "unmappedProps": [
+    {
+      "prop": "selectionMode / checkedItems / onCheckedChange",
+      "reason": "Checkbox/radio selection of FlatTree is not exposed; the control offers one SelectedKey instead."
+    },
+    {
+      "prop": "navigationMode (tree|treegrid)",
+      "reason": "Tree navigation only; treegrid needs actions/aside cells that are not expressible."
+    },
+    {
+      "prop": "TreeItemLayout actions / aside / expandIcon / iconAfter",
+      "reason": "Arbitrary slots and children are not expressible in PCF."
+    },
+    {
+      "prop": "ItemIconName",
+      "reason": "Only names in the curated icon registry (core/icons.ts, ADR-0003) render as iconBefore; unknown names render no icon."
+    },
+    {
+      "prop": "Tree/TreeItem (nested form)",
+      "reason": "FlatTree was chosen instead; see parityNotes."
+    },
+    {
+      "prop": "ItemDisabled",
+      "reason": "TreeItem has no disabled prop in react-tree 9.17.2: a disabled item is dimmed, gets aria-disabled and cannot be selected, but can still be expanded and focused."
+    },
+    {
+      "prop": "itemType (leaf|branch) per item",
+      "reason": "Derived: an item with children is a branch, otherwise a leaf."
+    }
+  ]
+}

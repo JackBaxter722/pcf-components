@@ -12,6 +12,7 @@
   },
   "scripts": {
     "build": "node tools/run-workspaces.mjs build",
+    "build:prod": "node tools/run-workspaces.mjs build --buildMode production",
     "lint": "node tools/run-workspaces.mjs lint",
     "typecheck": "node tools/run-workspaces.mjs typecheck",
     "test": "node tools/run-workspaces.mjs test",

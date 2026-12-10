@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PeoplePicker_Display_Key" xml:space="preserve">
+    <value>PeoplePicker</value>
+  </data>
+  <data name="PeoplePicker_Desc_Key" xml:space="preserve">
+    <value>A configuration of the generic Fluent UI v9 TagPicker (there is no PeoplePicker/Persona picker component in Fluent v9): search a People dataset by typed text and keep the chosen people as dismissible Tags with Avatar initials. Not a separate Fluent component.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: Open, Close, Clear, SetSelection:&lt;comma-joined keys&gt;.</value>
+  </data>
+  <data name="DefaultSelectedKeys_Display_Key" xml:space="preserve">
+    <value>DefaultSelectedKeys</value>
+  </data>
+  <data name="DefaultSelectedKeys_Desc_Key" xml:space="preserve">
+    <value>Selected people keys (comma-joined). Applied initially and every time the value changes; unknown keys are ignored when rendering but kept in SelectedKeys; keys containing commas are not supported.</value>
+  </data>
+  <data name="Placeholder_Display_Key" xml:space="preserve">
+    <value>Placeholder</value>
+  </data>
+  <data name="Placeholder_Desc_Key" xml:space="preserve">
+    <value>Placeholder of the search input.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>TagPicker appearance.</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_filled-darker_Display_Key" xml:space="preserve">
+    <value>Filled Darker</value>
+  </data>
+  <data name="Appearance_filled-lighter_Display_Key" xml:space="preserve">
+    <value>Filled Lighter</value>
+  </data>
+  <data name="Appearance_underline_Display_Key" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>TagPicker size (its own scale, not small/medium/large).</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Size_extra-large_Display_Key" xml:space="preserve">
+    <value>Extra Large</value>
+  </data>
+  <data name="Multiselect_Display_Key" xml:space="preserve">
+    <value>Multiselect</value>
+  </data>
+  <data name="Multiselect_Desc_Key" xml:space="preserve">
+    <value>Allow several people to be selected.</value>
+  </data>
+  <data name="Inline_Display_Key" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="Inline_Desc_Key" xml:space="preserve">
+    <value>Render the suggestion list in DOM order instead of a portal on document.body.</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Field label.</value>
+  </data>
+  <data name="Hint_Display_Key" xml:space="preserve">
+    <value>Hint</value>
+  </data>
+  <data name="Hint_Desc_Key" xml:space="preserve">
+    <value>Field hint text shown under the control.</value>
+  </data>
+  <data name="Required_Display_Key" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="Required_Desc_Key" xml:space="preserve">
+    <value>Field required indicator.</value>
+  </data>
+  <data name="ValidationState_Display_Key" xml:space="preserve">
+    <value>ValidationState</value>
+  </data>
+  <data name="ValidationState_Desc_Key" xml:space="preserve">
+    <value>Field validation state.</value>
+  </data>
+  <data name="ValidationState_none_Display_Key" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="ValidationState_error_Display_Key" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ValidationState_warning_Display_Key" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ValidationState_success_Display_Key" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ValidationMessage_Display_Key" xml:space="preserve">
+    <value>ValidationMessage</value>
+  </data>
+  <data name="ValidationMessage_Desc_Key" xml:space="preserve">
+    <value>Field validation message.</value>
+  </data>
+  <data name="Orientation_Display_Key" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="Orientation_Desc_Key" xml:space="preserve">
+    <value>Label placement relative to the control.</value>
+  </data>
+  <data name="Orientation_vertical_Display_Key" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Orientation_horizontal_Display_Key" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="SelectedKeys_Display_Key" xml:space="preserve">
+    <value>SelectedKeys</value>
+  </data>
+  <data name="SelectedKeys_Desc_Key" xml:space="preserve">
+    <value>Comma-joined keys of the selected people.</value>
+  </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>Key of the first selected person.</value>
+  </data>
+  <data name="SelectedText_Display_Key" xml:space="preserve">
+    <value>SelectedText</value>
+  </data>
+  <data name="SelectedText_Desc_Key" xml:space="preserve">
+    <value>Names of the selected people, comma-joined.</value>
+  </data>
+  <data name="IsOpen_Display_Key" xml:space="preserve">
+    <value>IsOpen</value>
+  </data>
+  <data name="IsOpen_Desc_Key" xml:space="preserve">
+    <value>Whether the suggestion list is open.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="People_Display_Key" xml:space="preserve">
+    <value>People</value>
+  </data>
+  <data name="People_Desc_Key" xml:space="preserve">
+    <value>People to choose from. ItemText is the display name (also used for Avatar initials), ItemSecondaryText a role/email, ItemImageUrl an optional avatar image.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemSecondaryText_Display_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="ItemSecondaryText_Desc_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemImageUrl_Display_Key" xml:space="preserve">
+    <value>ItemImageUrl</value>
+  </data>
+  <data name="ItemImageUrl_Desc_Key" xml:space="preserve">
+    <value>ItemImageUrl</value>
+  </data>
+  <data name="OnOpenChange_Display_Key" xml:space="preserve">
+    <value>OnOpenChange</value>
+  </data>
+  <data name="OnOpenChange_Desc_Key" xml:space="preserve">
+    <value>Raised when the suggestion list opens or closes; IsOpen holds the new state.</value>
+  </data>
+</root>

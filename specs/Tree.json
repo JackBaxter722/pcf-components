@@ -1,0 +1,81 @@
+{
+  "name": "Tree",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-tree--default",
+    "components-tree--flat-tree",
+    "components-tree--use-headless-flat-tree",
+    "components-tree--open-items-controlled",
+    "components-tree--size",
+    "components-tree--appearance",
+    "components-tree--icon-before-and-after"
+  ],
+  "template": "dataset",
+  "fluentDelivery": "platform",
+  "usesIcons": true,
+  "sizeTier": "icons",
+  "description": "Wraps Fluent UI v9 FlatTree/FlatTreeItem/TreeItemLayout (driven by useHeadlessFlatTree_unstable) as a hierarchy built from a flat dataset with ItemParentKey, with expand/collapse and single selection.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-tree@9.17.2 (dist/index.d.ts)"
+  ],
+  "parityNotes": "TREE vs FLATTREE DECISION (from the 9.46.2 react-tree 9.17.2 d.ts): Tree/TreeItem need a nested JSX structure (a TreeItem contains a Tree of children), which can only be produced from a flat ItemParentKey dataset by recursion. FlatTree/FlatTreeItem take a flat list where every item carries value, aria-level, aria-setsize and aria-posinset, and useHeadlessFlatTree_unstable(items[{value,parentValue,itemType?}], {openItems,onOpenChange,defaultOpenItems,selectionMode,checkedItems,onCheckedChange}) computes level/position/visibility from parentValue and returns getTreeProps() plus items() (each with getTreeItemProps(), level, index, position, childrenValues). That matches a flat dataset with ItemParentKey directly, so FlatTree + useHeadlessFlatTree_unstable was chosen. The d.ts documents FlatTree as an 'unofficial spec' and the hook carries the _unstable suffix: its API may change in a later Fluent release; the control pins the platform version (9.46.2) so this is a maintenance risk, not a runtime one. Verified usable through React.createElement (the hook runs inside a function component, tested in jest). ORDER: items are re-ordered depth-first with core buildItemTree (orphans with an unknown ItemParentKey and cycle members become roots), as FlatTree expects parents before their children. OPEN STATE: controlled through openItems/onOpenChange (TreeOpenChangeData {open, openItems, value, type}); held in the control instance so ExpandedKeys and the InputEvent commands work. SELECTION: Fluent selectionMode is checkbox/radio selection, not 'current item'; the control instead tracks one SelectedKey, highlights it with colorSubtleBackgroundSelected + aria-current and raises OnSelect when an enabled item is clicked. appearance (subtle|subtle-alpha|transparent), size (small|medium) are mapped.",
+  "properties": [
+    { "name": "InputEvent", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Imperative commands: ExpandAll, CollapseAll, Expand:<key>, Collapse:<key>, Select:<key>." },
+    { "name": "SelectedKey", "ofType": "SingleLine.Text", "usage": "bound", "required": false, "description": "Key of the selected item; set from Power Fx or updated when the user selects an item." },
+    { "name": "DefaultExpandAll", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Expand every branch when the control first loads." },
+    {
+      "name": "Size", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Item size.",
+      "enumValues": [
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "small", "displayName": "Small" }
+      ]
+    },
+    {
+      "name": "Appearance", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "subtle", "description": "Item appearance.",
+      "enumValues": [
+        { "name": "subtle", "displayName": "Subtle" },
+        { "name": "subtle-alpha", "displayName": "Subtle alpha" },
+        { "name": "transparent", "displayName": "Transparent" }
+      ]
+    },
+    { "name": "ExpandedKeys", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Comma-joined keys of the expanded items." },
+    { "name": "EventName", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Name of the most recently raised event (Select, Expand, Collapse)." },
+    { "name": "EventKey", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Item key involved in the most recent event." }
+  ],
+  "events": [
+    { "name": "OnSelect", "isCommonEvent": true, "description": "Raised when the user selects an item; SelectedKey/EventKey hold its key." },
+    { "name": "OnOpenChange", "description": "Raised when the user expands or collapses an item; EventName is Expand or Collapse and EventKey the item." }
+  ],
+  "datasets": [
+    {
+      "name": "Items",
+      "description": "Flat list of nodes; ItemParentKey places a node under its parent.",
+      "propertySet": [
+        { "name": "ItemKey", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemText", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemParentKey", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemDisabled", "ofType": "TwoOptions", "usage": "input" },
+        { "name": "ItemIconName", "ofType": "SingleLine.Text", "usage": "input" }
+      ]
+    }
+  ],
+  "inputEvents": [
+    { "name": "ExpandAll", "description": "Expands every branch." },
+    { "name": "CollapseAll", "description": "Collapses every branch." },
+    { "name": "Expand", "description": "Expand:<key> expands one item." },
+    { "name": "Collapse", "description": "Collapse:<key> collapses one item." },
+    { "name": "Select", "description": "Select:<key> selects an item (sets SelectedKey; raises no event)." }
+  ],
+  "unmappedProps": [
+    { "prop": "selectionMode / checkedItems / onCheckedChange", "reason": "Checkbox/radio selection of FlatTree is not exposed; the control offers one SelectedKey instead." },
+    { "prop": "navigationMode (tree|treegrid)", "reason": "Tree navigation only; treegrid needs actions/aside cells that are not expressible." },
+    { "prop": "TreeItemLayout actions / aside / expandIcon / iconAfter", "reason": "Arbitrary slots and children are not expressible in PCF." },
+    { "prop": "ItemIconName", "reason": "Only names in the curated icon registry (core/icons.ts, ADR-0003) render as iconBefore; unknown names render no icon." },
+    { "prop": "Tree/TreeItem (nested form)", "reason": "FlatTree was chosen instead; see parityNotes." },
+    { "prop": "ItemDisabled", "reason": "TreeItem has no disabled prop in react-tree 9.17.2: a disabled item is dimmed, gets aria-disabled and cannot be selected, but can still be expanded and focused." },
+    { "prop": "itemType (leaf|branch) per item", "reason": "Derived: an item with children is a branch, otherwise a leaf." }
+  ]
+}
