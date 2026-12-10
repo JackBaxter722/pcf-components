@@ -29,8 +29,8 @@ dataset, Card's common-event usage, the real `ModernThemeGenerator`, `version-st
   is a 2-value props enum on `HorizontalBarChart` (not a separate "multi-stacked" chart — that
   resolves to the already-listed `VerticalStackedBarChart`/`GroupedVerticalBarChart`), and the
   real per-chart docs/story-parity source is `microsoft.github.io/fluentui-charting-contrib`
-  (not the main Storybook, which has none) — that host isn't on this environment's network
-  allowlist yet, so chart inventory stays npm-exports-only for now.
+  (not the main Storybook, which has none) — that host is now on this environment's network
+  allowlist and confirmed reachable, ready for Phase 4 to walk for per-chart usage content.
 
 **Six ADRs**, each backed by a real, executed empirical spike:
 
@@ -84,9 +84,10 @@ against real Storybook `argTypes`, not this spike's stub data.
    session cannot do.
 2. **`RangeSlider`** — no matching npm package or export found anywhere; left `UNVERIFIED`
    (ADR-0002). Needs a fresh look once more of the Fluent ecosystem is mapped.
-3. **Charts story-parity source is network-blocked** — `microsoft.github.io/fluentui-charting-contrib`
-   is real and located, but not on this environment's allowlist. Add it before Phase 4 needs
-   per-chart usage examples.
+3. ~~**Charts story-parity source is network-blocked**~~ — **Resolved**:
+   `microsoft.github.io/fluentui-charting-contrib` is real, located, and now on this
+   environment's network allowlist (confirmed reachable, HTTP 200). Available for Phase 4's
+   per-chart usage-example research.
 4. **Copilot packages are explicitly marked internal-only by Microsoft, with `flair` additionally
    "not production-ready."** No Copilot control should be built — even experimentally — without
    this notice being re-read and the user explicitly saying go, per brief section 4.3.

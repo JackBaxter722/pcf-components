@@ -56,12 +56,12 @@ SPA route, not separately crawlable the way `index.json` is. The real, substanti
 docs/story-equivalent content lives on a **separate dedicated site**:
 `https://microsoft.github.io/fluentui-charting-contrib` (repo `microsoft/fluentui-charting-contrib`),
 with per-concept pages such as `.../docs/Charting-Concepts/HorizontalBarChart` and
-`.../docs/Charting-Concepts/StackedBarChart`. That host is **not yet on this environment's
-network allowlist** (confirmed via a direct `curl` returning a proxy 403, after confirming via
-search that the URLs themselves are real) — add `microsoft.github.io` to the allowlist before
-Phase 4 if per-chart story-parity content from that site is needed; until then, treat the chart
-inventory below as **npm-exports-only for API shape**, with that site as the known, real
-source for story-equivalent parity content once reachable.
+`.../docs/Charting-Concepts/StackedBarChart`. That host was initially blocked by this
+environment's network allowlist (confirmed via a direct `curl` returning a proxy 403) but has
+since been added and confirmed reachable (`curl` returns HTTP 200 on the Overview page) — it is
+now the real, available source for per-chart story-equivalent parity content; the chart
+inventory below is still npm-exports-only for API shape as of this writing, but walking that
+site for per-chart usage content is now unblocked for Phase 4.
 
 25 component-level exports verified directly in the real `.d.ts` (not guessed):
 
@@ -111,8 +111,7 @@ limits (section 4, "per component record the minimum Fluent version").
 - Story-level `argTypes` / parity extraction (`parity/*.json`) — out of scope for this inventory
   pass; needs the `microsoft/fluentui` source checkout, not just the Storybook index.
 - No fetch failed or was blocked during this pass (`react.fluentui.dev` and `unpkg.com` were
-  both reachable after the network allowlist was updated); the Charts-Storybook gap above was
-  (as of this writing) a real finding about the data, not a network failure — it is now resolved
-  to a specific, real URL (`microsoft.github.io/fluentui-charting-contrib`) that this
-  environment's network allowlist does not yet cover; add that host before relying on it for
-  per-chart story-parity content in Phase 4.
+  both reachable after the network allowlist was updated); the Charts-Storybook gap above is now
+  resolved to a specific, real, and reachable URL (`microsoft.github.io/fluentui-charting-contrib`,
+  added to this environment's allowlist and confirmed with HTTP 200) for per-chart story-parity
+  content in Phase 4.
