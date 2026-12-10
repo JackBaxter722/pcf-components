@@ -166,4 +166,40 @@
   <data name="OnPageChange_Desc_Key" xml:space="preserve">
     <value>Raised when the page changes (paged layout).</value>
   </data>
+  <data name="Attachments_Display_Key" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="Attachments_Desc_Key" xml:space="preserve">
+    <value>JSON object of image URLs or data URLs keyed by question key. Questions with an image show a thumbnail that cannot be removed.</value>
+  </data>
+  <data name="UploadKey_Display_Key" xml:space="preserve">
+    <value>UploadKey</value>
+  </data>
+  <data name="UploadKey_Desc_Key" xml:space="preserve">
+    <value>Key (item id) of the question that raised the last OnFileUpload.</value>
+  </data>
+  <data name="UploadFileName_Display_Key" xml:space="preserve">
+    <value>UploadFileName</value>
+  </data>
+  <data name="UploadFileName_Desc_Key" xml:space="preserve">
+    <value>File name of the last uploaded file.</value>
+  </data>
+  <data name="UploadFileType_Display_Key" xml:space="preserve">
+    <value>UploadFileType</value>
+  </data>
+  <data name="UploadFileType_Desc_Key" xml:space="preserve">
+    <value>MIME type of the last uploaded file.</value>
+  </data>
+  <data name="UploadFileData_Display_Key" xml:space="preserve">
+    <value>UploadFileData</value>
+  </data>
+  <data name="UploadFileData_Desc_Key" xml:space="preserve">
+    <value>Contents of the last uploaded file as a base64 data URL.</value>
+  </data>
+  <data name="OnFileUpload_Display_Key" xml:space="preserve">
+    <value>OnFileUpload</value>
+  </data>
+  <data name="OnFileUpload_Desc_Key" xml:space="preserve">
+    <value>Raised when a file is chosen for a question; read UploadKey, UploadFileName, UploadFileType and UploadFileData to perform the upload.</value>
+  </data>
 </root>

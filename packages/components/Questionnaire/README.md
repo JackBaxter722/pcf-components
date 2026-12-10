@@ -27,6 +27,11 @@ Storybook parity: components-field--default — see `parity/Questionnaire.json`.
 | Progress | Whole.None | output | no | Percentage (0-100) of visible questions answered. |
 | CurrentPage | Whole.None | output | no | Zero-based page index (paged layout). |
 | Errors | Multiple | output | no | JSON object of validation messages keyed by question key. |
+| Attachments | Multiple | input | no | JSON object of image URLs/data URLs keyed by question key; shown as a non-removable thumbnail. |
+| UploadKey | SingleLine.Text | output | no | Key (item id) of the question that raised the last OnFileUpload. |
+| UploadFileName | SingleLine.Text | output | no | Name of the last uploaded file. |
+| UploadFileType | SingleLine.Text | output | no | MIME type of the last uploaded file. |
+| UploadFileData | Multiple | output | no | Last uploaded file as a base64 data URL. |
 | Steps | Multiple | output | no | JSON object of step status keyed by section key: notStarted | inProgress | complete | error. |
 | AutoWidth | Whole.None | output | no | Rendered width of the control in pixels (responsive: follows the allocated width). |
 | AutoHeight | Whole.None | output | no | Rendered content height of the control in pixels. |
@@ -37,6 +42,7 @@ Storybook parity: components-field--default — see `parity/Questionnaire.json`.
 |---|---|---|
 | OnChange | common-event | Raised when any answer changes. |
 | OnSubmit | event | Raised when Submit is pressed and every visible question is valid. |
+| OnFileUpload | event | Raised when a file is chosen for a question; read the `Upload*` outputs to perform the upload. |
 | OnPageChange | event | Raised when the page changes (paged layout). |
 
 

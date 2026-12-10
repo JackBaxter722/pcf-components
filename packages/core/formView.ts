@@ -40,6 +40,46 @@ export interface FieldRenderOptions {
     errors: FormErrors;
     onChange: (key: string, value: FormValue) => void;
     onBlur?: (key: string) => void;
+    // Image URL (or data URL) per field key; an existing image is shown as a thumbnail with no remove action.
+    attachments?: Record<string, string>;
+    onAttach?: (key: string, file: File) => void;
+}
+
+const THUMB_SIZE = 64;
+
+function attachmentView(f: FieldDef, disabled: boolean, o: FieldRenderOptions): React.ReactElement | null {
+    if (!f.attachment) return null;
+    const def = typeof f.attachment === "object" ? f.attachment : {};
+    const label = def.label ?? "Add image";
+    const src = o.attachments?.[f.key];
+    return React.createElement(
+        "div",
+        { "data-attachment": f.key, style: { marginTop: 8, display: "flex", alignItems: "center", gap: 8 } },
+        src
+            ? React.createElement("img", {
+                  src,
+                  alt: `${f.label ?? f.key} attachment`,
+                  style: { width: THUMB_SIZE, height: THUMB_SIZE, objectFit: "cover", borderRadius: 4, border: "1px solid rgba(128,128,128,0.4)" },
+              })
+            : o.readOnly
+              ? null
+              : React.createElement(
+                    "label",
+                    { style: { display: "inline-flex" } },
+                    React.createElement("input", {
+                        type: "file",
+                        accept: def.accept ?? "image/*",
+                        disabled,
+                        "aria-label": `${label}: ${f.label ?? f.key}`,
+                        style: { fontSize: 12 },
+                        onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                            const file = e.target.files?.[0];
+                            if (file) o.onAttach?.(f.key, file);
+                            e.target.value = "";
+                        },
+                    }),
+                ),
+    );
 }
 
 const INPUT_TYPES: Partial<Record<string, InputProps["type"]>> = {
@@ -224,7 +264,7 @@ export function renderField(f: FieldDef, o: FieldRenderOptions): React.ReactElem
     const type = fieldType(f);
     const error = o.errors[f.key];
     const inline = type === "checkbox" || type === "switch";
-    return React.createElement<FieldProps>(
+    const field = React.createElement<FieldProps>(
         Field,
         {
             key: f.key,
@@ -237,6 +277,9 @@ export function renderField(f: FieldDef, o: FieldRenderOptions): React.ReactElem
         },
         control(f, o.values[f.key], o),
     );
+    // Rendered beside the Field, which only accepts a single control child.
+    const attachment = attachmentView(f, o.disabled || isFieldDisabled(f, o.values), o);
+    return attachment ? React.createElement(React.Fragment, { key: f.key }, field, attachment) : field;
 }
 
 export function gridStyle(columns: 1 | 2 | 3, minColumnWidth: number, gap = 16): React.CSSProperties {

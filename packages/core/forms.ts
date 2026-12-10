@@ -59,6 +59,12 @@ export type Condition =
     | { any: Condition[] }
     | { not: Condition };
 
+// Per-question image attachment: shows a non-removable thumbnail once an image exists.
+export interface AttachmentDef {
+    label?: string;
+    accept?: string;
+}
+
 export interface FieldDef {
     key: string;
     type?: FieldType;
@@ -83,6 +89,7 @@ export interface FieldDef {
     visibleWhen?: Condition;
     requiredWhen?: Condition;
     disabledWhen?: Condition;
+    attachment?: boolean | AttachmentDef;
 }
 
 export interface SectionDef {
