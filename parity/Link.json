@@ -1,0 +1,20 @@
+{
+  "component": "Link",
+  "stories": [
+    {
+      "id": "components-link-link--default",
+      "status": "verified",
+      "mapsTo": [
+        "Content",
+        "Href",
+        "Target",
+        "Appearance",
+        "Inline",
+        "Disabled",
+        "DisabledFocusable"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-link 9.x LinkProps/LinkSlots type declarations (node_modules/@fluentui/react-link/dist/index.d.ts)."
+    }
+  ],
+  "unmappedProps": []
+}

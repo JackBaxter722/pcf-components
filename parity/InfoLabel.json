@@ -1,0 +1,22 @@
+{
+  "component": "InfoLabel",
+  "stories": [
+    {
+      "id": "components-infolabel-infolabel--default",
+      "status": "verified",
+      "mapsTo": [
+        "Content",
+        "Info",
+        "Size",
+        "Required"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-infolabel 9.x InfoLabelProps/InfoButtonProps type declarations (node_modules/@fluentui/react-infolabel/dist/index.d.ts). InfoLabel is a static display component — no events."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "info (rich JSX content)",
+      "reason": "InfoLabelProps.info/InfoButtonProps.info render arbitrary JSX inside a PopoverSurface; only a plain-text paragraph is exposed as the Info property, since arbitrary canvas content can't be hosted inside the popover."
+    }
+  ]
+}

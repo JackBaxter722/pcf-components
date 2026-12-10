@@ -1,0 +1,58 @@
+{
+  "name": "InfoLabel",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-infolabel-infolabel--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 InfoLabel: a Label paired with an InfoButton that discloses extra information in a popover.",
+  "properties": [
+    {
+      "name": "Content",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": true,
+      "description": "The label text (children) — InfoLabelProps's primary slot per the real ComponentProps<Partial<InfoLabelSlots>,'label'> type."
+    },
+    {
+      "name": "Info",
+      "ofType": "Multiple",
+      "usage": "input",
+      "required": false,
+      "description": "Plain-text content of the InfoButton's popover. Real InfoLabelProps.info accepts arbitrary JSX (Slot<typeof PopoverSurface>); only plain text is supported here (see unmappedProps)."
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Real InfoLabelProps.size, passed through to the inner Label and InfoButton.",
+      "enumValues": [
+        { "name": "small", "displayName": "Small" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "large", "displayName": "Large" }
+      ]
+    },
+    {
+      "name": "Required",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Passed through to the inner Label's required indicator."
+    }
+  ],
+  "events": [],
+  "unmappedProps": [
+    {
+      "prop": "info (rich JSX content)",
+      "reason": "InfoLabelProps.info/InfoButtonProps.info render arbitrary JSX inside a PopoverSurface; only a plain-text paragraph is exposed as the Info property, since arbitrary canvas content can't be hosted inside the popover."
+    }
+  ],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-infolabel 9.x InfoLabelProps/InfoButtonProps type declarations (node_modules/@fluentui/react-infolabel/dist/index.d.ts). InfoLabel is a static display component — no events."
+}

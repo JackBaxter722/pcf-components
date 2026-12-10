@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Link_Display_Key" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="Link_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Link: a reference to data a user can follow by clicking or tapping.</value>
+  </data>
+  <data name="Content_Display_Key" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Content_Desc_Key" xml:space="preserve">
+    <value>Link text (children).</value>
+  </data>
+  <data name="Href_Display_Key" xml:space="preserve">
+    <value>Href</value>
+  </data>
+  <data name="Href_Desc_Key" xml:space="preserve">
+    <value>Native anchor href attribute. LinkSlots.root renders as &apos;a&apos; by default (Slot&lt;&apos;a&apos;,&apos;button&apos;|&apos;span&apos;&gt;), so native anchor attributes including href pass through ComponentProps&lt;LinkSlots&gt; — verified in the installed @fluentui/react-link type declarations.</value>
+  </data>
+  <data name="Target_Display_Key" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="Target_Desc_Key" xml:space="preserve">
+    <value>Native anchor target attribute (e.g. _blank), passed through the same way as Href.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Real LinkProps.appearance.</value>
+  </data>
+  <data name="Appearance_default_Display_Key" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Appearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Inline_Display_Key" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="Inline_Desc_Key" xml:space="preserve">
+    <value>Real LinkProps.inline: styling for use alongside other text content.</value>
+  </data>
+  <data name="Disabled_Display_Key" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Disabled_Desc_Key" xml:space="preserve">
+    <value>Real LinkProps.disabled.</value>
+  </data>
+  <data name="DisabledFocusable_Display_Key" xml:space="preserve">
+    <value>DisabledFocusable</value>
+  </data>
+  <data name="DisabledFocusable_Desc_Key" xml:space="preserve">
+    <value>Real LinkProps.disabledFocusable.</value>
+  </data>
+</root>

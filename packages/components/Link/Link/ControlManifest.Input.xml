@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Link" version="0.0.1" display-name-key="Link_Display_Key" description-key="Link_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Content" display-name-key="Content_Display_Key" description-key="Content_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Href" display-name-key="Href_Display_Key" description-key="Href_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Target" display-name-key="Target_Display_Key" description-key="Target_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="default">
+      <value name="default" display-name-key="Appearance_default_Display_Key">default</value>
+      <value name="subtle" display-name-key="Appearance_subtle_Display_Key">subtle</value>
+    </property>
+    <property name="Inline" display-name-key="Inline_Display_Key" description-key="Inline_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Disabled" display-name-key="Disabled_Display_Key" description-key="Disabled_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="DisabledFocusable" display-name-key="DisabledFocusable_Display_Key" description-key="DisabledFocusable_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <common-event name="OnSelect" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Link.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

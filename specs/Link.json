@@ -1,0 +1,81 @@
+{
+  "name": "Link",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-link-link--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 Link: a reference to data a user can follow by clicking or tapping.",
+  "properties": [
+    {
+      "name": "Content",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": true,
+      "description": "Link text (children)."
+    },
+    {
+      "name": "Href",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Native anchor href attribute. LinkSlots.root renders as 'a' by default (Slot<'a','button'|'span'>), so native anchor attributes including href pass through ComponentProps<LinkSlots> — verified in the installed @fluentui/react-link type declarations."
+    },
+    {
+      "name": "Target",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Native anchor target attribute (e.g. _blank), passed through the same way as Href."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "default",
+      "description": "Real LinkProps.appearance.",
+      "enumValues": [
+        { "name": "default", "displayName": "Default" },
+        { "name": "subtle", "displayName": "Subtle" }
+      ]
+    },
+    {
+      "name": "Inline",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real LinkProps.inline: styling for use alongside other text content."
+    },
+    {
+      "name": "Disabled",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real LinkProps.disabled."
+    },
+    {
+      "name": "DisabledFocusable",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real LinkProps.disabledFocusable."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnSelect",
+      "isCommonEvent": true,
+      "description": "Raised when the link is activated (click). Raised in addition to native navigation when Href is set."
+    }
+  ],
+  "unmappedProps": [],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-link 9.x LinkProps/LinkSlots type declarations (node_modules/@fluentui/react-link/dist/index.d.ts)."
+}
