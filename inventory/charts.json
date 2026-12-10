@@ -95,7 +95,8 @@
     "verifiedInDts": true,
     "minimumFluentVersion": "UNVERIFIED",
     "inBriefList": true,
-    "sourcePackageVersion": "9.3.30"
+    "sourcePackageVersion": "9.3.30",
+    "notes": "HorizontalBarChartVariant is a props enum on this component ({PartToWhole, AbsoluteScale}), confirmed directly from the real @fluentui/react-charts@9.3.30 dist/index.d.ts via unpkg -- NOT a separate 'multi-stacked' chart component. No MultiStackedBarChart export exists anywhere in the package (grep of the real .d.ts returns zero matches). The brief's 'multi-stacked' reference resolves to the real, separate exports VerticalStackedBarChart (single-series stacked) and GroupedVerticalBarChart (grouped/multi-series) -- both vertical-axis only; there is no horizontal-axis stacked/multi-series chart in this package."
   },
   {
     "export": "HorizontalBarChartWithAxis",

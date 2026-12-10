@@ -6,7 +6,7 @@
     <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventColumn" display-name-key="EventColumn_Display_Key" description-key="EventColumn_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventRowKey" display-name-key="EventRowKey_Display_Key" description-key="EventRowKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
-    <common-event name="OnSort" />
+    <event name="OnSort" display-name-key="OnSort_Display_Key" description-key="OnSort_Desc_Key" />
     <data-set name="Records" display-name-key="Records_Display_Key" description-key="Records_Desc_Key">
 
     </data-set>

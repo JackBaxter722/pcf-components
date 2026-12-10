@@ -16,18 +16,15 @@ const ROOT = path.resolve(__dirname, "..");
 const SPECS_DIR = path.join(ROOT, "specs");
 const CHECK = process.argv.includes("--check");
 
-// PCF reserved common-event names (verified against ADR-0005: pcf-scripts rejects a custom
-// <event> with these names and requires <common-event> instead). Extend this list as more are
-// confirmed against the live build validator before Phase 2 ships controls using them.
+// PCF reserved common-event names. Only these two are verified against the live pcf-scripts
+// manifest validator (see ADR-0006): it rejects `<common-event name="OnSort">` outright with
+// "is not one of enum values: OnSelect,OnChange" — so the validator's reserved set is just
+// {OnSelect, OnChange}, not the full brief section-5 "standard events" list ADR-0005 assumed.
+// A name outside this set (OnSort, OnDismiss, OnOpenChange, etc.) must be a custom <event>.
+// Extend this list only after confirming a new name against a real `pcf-scripts build` run.
 const RESERVED_COMMON_EVENTS = new Set([
   "OnSelect",
   "OnChange",
-  "OnOpenChange",
-  "OnDismiss",
-  "OnSort",
-  "OnPageChange",
-  "OnFocus",
-  "OnBlur",
 ]);
 
 function familySlug(family) {
@@ -275,10 +272,22 @@ function controlPackageJson(spec) {
           test: "jest",
         },
         dependencies: deps,
+        // Verified against a real `pcf-scripts build` (ADR-0006): the lint/type-check step needs
+        // the full eslint toolchain below, not just pcf-scripts/typescript — Button's first build
+        // failed with "Cannot find eslint config" until these were added.
         devDependencies: {
+          "@eslint/js": "^9.25.1",
+          "@microsoft/eslint-plugin-power-apps": "^0.2.51",
+          "@types/powerapps-component-framework": "^1.3.16",
+          "@types/react": "^16.14.60",
+          "@types/react-dom": "^16.9.24",
+          "eslint-plugin-promise": "^7.1.0",
+          "eslint-plugin-react": "^7.37.2",
+          globals: "^15.15.0",
           "pcf-scripts": "^1",
           "pcf-start": "^1",
           typescript: "^5.8.3",
+          "typescript-eslint": "8.44.0",
         },
       },
       null,
@@ -309,9 +318,13 @@ function generateOne(specPath, outRoot) {
   };
 
   // package.json: generated once; if it already exists, leave it (a human may have added real
-  // deps beyond the generator's starter set) — only write when missing.
+  // deps beyond the generator's starter set) — only write, or check for drift, when missing from
+  // the real committed tree (always ROOT, even when outRoot is --check's scratch dir: checking
+  // existsSync against outRoot would always be false for a fresh scratch dir and force a false
+  // "drift" on every already-generated package.json).
   const pkgJsonPath = path.join(pkgDir, "package.json");
-  if (!existsSync(pkgJsonPath) || CHECK) {
+  const committedPkgJsonPath = path.join(ROOT, "packages", family, spec.name, "package.json");
+  if (!existsSync(committedPkgJsonPath)) {
     files[pkgJsonPath] = controlPackageJson(spec);
   }
 

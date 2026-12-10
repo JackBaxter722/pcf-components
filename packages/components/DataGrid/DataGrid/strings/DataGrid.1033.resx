@@ -34,4 +34,10 @@
   <data name="EventRowKey_Desc_Key" xml:space="preserve">
     <value>Row key involved in the most recent event.</value>
   </data>
+  <data name="OnSort_Display_Key" xml:space="preserve">
+    <value>OnSort</value>
+  </data>
+  <data name="OnSort_Desc_Key" xml:space="preserve">
+    <value>Raised when a column sort is applied.</value>
+  </data>
 </root>
