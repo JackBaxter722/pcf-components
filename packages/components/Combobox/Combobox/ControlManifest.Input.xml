@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Combobox" version="0.0.1" display-name-key="Combobox_Display_Key" description-key="Combobox_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Value" display-name-key="Value_Display_Key" description-key="Value_Desc_Key" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="Freeform" display-name-key="Freeform_Display_Key" description-key="Freeform_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="DefaultSelectedKeys" display-name-key="DefaultSelectedKeys_Display_Key" description-key="DefaultSelectedKeys_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Placeholder" display-name-key="Placeholder_Display_Key" description-key="Placeholder_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="outline">
+      <value name="outline" display-name-key="Appearance_outline_Display_Key">outline</value>
+      <value name="filled-darker" display-name-key="Appearance_filled-darker_Display_Key">filled-darker</value>
+      <value name="filled-lighter" display-name-key="Appearance_filled-lighter_Display_Key">filled-lighter</value>
+      <value name="underline" display-name-key="Appearance_underline_Display_Key">underline</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+    </property>
+    <property name="Multiselect" display-name-key="Multiselect_Display_Key" description-key="Multiselect_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Clearable" display-name-key="Clearable_Display_Key" description-key="Clearable_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="InlinePopup" display-name-key="InlinePopup_Display_Key" description-key="InlinePopup_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Positioning" display-name-key="Positioning_Display_Key" description-key="Positioning_Desc_Key" of-type="Enum" usage="input" required="false" default-value="below">
+      <value name="below" display-name-key="Positioning_below_Display_Key">below</value>
+      <value name="below-start" display-name-key="Positioning_below-start_Display_Key">below-start</value>
+      <value name="below-end" display-name-key="Positioning_below-end_Display_Key">below-end</value>
+      <value name="above" display-name-key="Positioning_above_Display_Key">above</value>
+      <value name="above-start" display-name-key="Positioning_above-start_Display_Key">above-start</value>
+      <value name="above-end" display-name-key="Positioning_above-end_Display_Key">above-end</value>
+      <value name="before" display-name-key="Positioning_before_Display_Key">before</value>
+      <value name="after" display-name-key="Positioning_after_Display_Key">after</value>
+    </property>
+    <property name="Label" display-name-key="Label_Display_Key" description-key="Label_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Hint" display-name-key="Hint_Display_Key" description-key="Hint_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Required" display-name-key="Required_Display_Key" description-key="Required_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ValidationState" display-name-key="ValidationState_Display_Key" description-key="ValidationState_Desc_Key" of-type="Enum" usage="input" required="false" default-value="none">
+      <value name="none" display-name-key="ValidationState_none_Display_Key">none</value>
+      <value name="error" display-name-key="ValidationState_error_Display_Key">error</value>
+      <value name="warning" display-name-key="ValidationState_warning_Display_Key">warning</value>
+      <value name="success" display-name-key="ValidationState_success_Display_Key">success</value>
+    </property>
+    <property name="ValidationMessage" display-name-key="ValidationMessage_Display_Key" description-key="ValidationMessage_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Orientation" display-name-key="Orientation_Display_Key" description-key="Orientation_Desc_Key" of-type="Enum" usage="input" required="false" default-value="vertical">
+      <value name="vertical" display-name-key="Orientation_vertical_Display_Key">vertical</value>
+      <value name="horizontal" display-name-key="Orientation_horizontal_Display_Key">horizontal</value>
+    </property>
+    <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedKeys" display-name-key="SelectedKeys_Display_Key" description-key="SelectedKeys_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedText" display-name-key="SelectedText_Display_Key" description-key="SelectedText_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="IsOpen" display-name-key="IsOpen_Display_Key" description-key="IsOpen_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnChange" />
+    <common-event name="OnSelect" />
+    <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
+    <data-set name="Options" display-name-key="Options_Display_Key" description-key="Options_Desc_Key">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemDisabled" display-name-key="ItemDisabled_Display_Key" description-key="ItemDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
+      <property-set name="ItemSecondaryText" display-name-key="ItemSecondaryText_Display_Key" description-key="ItemSecondaryText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemType" display-name-key="ItemType_Display_Key" description-key="ItemType_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Combobox.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

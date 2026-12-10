@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="DatePicker" version="0.0.1" display-name-key="DatePicker_Display_Key" description-key="DatePicker_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="SelectedDate" display-name-key="SelectedDate_Display_Key" description-key="SelectedDate_Desc_Key" of-type="DateAndTime.DateOnly" usage="bound" required="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Label" display-name-key="Label_Display_Key" description-key="Label_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Hint" display-name-key="Hint_Display_Key" description-key="Hint_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Required" display-name-key="Required_Display_Key" description-key="Required_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ValidationState" display-name-key="ValidationState_Display_Key" description-key="ValidationState_Desc_Key" of-type="Enum" usage="input" required="false" default-value="none">
+      <value name="none" display-name-key="ValidationState_none_Display_Key">none</value>
+      <value name="error" display-name-key="ValidationState_error_Display_Key">error</value>
+      <value name="warning" display-name-key="ValidationState_warning_Display_Key">warning</value>
+      <value name="success" display-name-key="ValidationState_success_Display_Key">success</value>
+    </property>
+    <property name="ValidationMessage" display-name-key="ValidationMessage_Display_Key" description-key="ValidationMessage_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Orientation" display-name-key="Orientation_Display_Key" description-key="Orientation_Desc_Key" of-type="Enum" usage="input" required="false" default-value="vertical">
+      <value name="vertical" display-name-key="Orientation_vertical_Display_Key">vertical</value>
+      <value name="horizontal" display-name-key="Orientation_horizontal_Display_Key">horizontal</value>
+    </property>
+    <property name="Placeholder" display-name-key="Placeholder_Display_Key" description-key="Placeholder_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="MinDate" display-name-key="MinDate_Display_Key" description-key="MinDate_Desc_Key" of-type="DateAndTime.DateOnly" usage="input" required="false" />
+    <property name="MaxDate" display-name-key="MaxDate_Display_Key" description-key="MaxDate_Desc_Key" of-type="DateAndTime.DateOnly" usage="input" required="false" />
+    <property name="DateFormat" display-name-key="DateFormat_Display_Key" description-key="DateFormat_Desc_Key" of-type="Enum" usage="input" required="false" default-value="iso">
+      <value name="iso" display-name-key="DateFormat_iso_Display_Key">iso</value>
+      <value name="day-month-year" display-name-key="DateFormat_day-month-year_Display_Key">day-month-year</value>
+      <value name="month-day-year" display-name-key="DateFormat_month-day-year_Display_Key">month-day-year</value>
+      <value name="locale" display-name-key="DateFormat_locale_Display_Key">locale</value>
+    </property>
+    <property name="FirstDayOfWeek" display-name-key="FirstDayOfWeek_Display_Key" description-key="FirstDayOfWeek_Desc_Key" of-type="Enum" usage="input" required="false" default-value="sunday">
+      <value name="sunday" display-name-key="FirstDayOfWeek_sunday_Display_Key">sunday</value>
+      <value name="monday" display-name-key="FirstDayOfWeek_monday_Display_Key">monday</value>
+      <value name="tuesday" display-name-key="FirstDayOfWeek_tuesday_Display_Key">tuesday</value>
+      <value name="wednesday" display-name-key="FirstDayOfWeek_wednesday_Display_Key">wednesday</value>
+      <value name="thursday" display-name-key="FirstDayOfWeek_thursday_Display_Key">thursday</value>
+      <value name="friday" display-name-key="FirstDayOfWeek_friday_Display_Key">friday</value>
+      <value name="saturday" display-name-key="FirstDayOfWeek_saturday_Display_Key">saturday</value>
+    </property>
+    <property name="ShowWeekNumbers" display-name-key="ShowWeekNumbers_Display_Key" description-key="ShowWeekNumbers_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="AllowTextInput" display-name-key="AllowTextInput_Display_Key" description-key="AllowTextInput_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowGoToToday" display-name-key="ShowGoToToday_Display_Key" description-key="ShowGoToToday_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="IsMonthPickerVisible" display-name-key="IsMonthPickerVisible_Display_Key" description-key="IsMonthPickerVisible_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="HighlightCurrentMonth" display-name-key="HighlightCurrentMonth_Display_Key" description-key="HighlightCurrentMonth_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="HighlightSelectedMonth" display-name-key="HighlightSelectedMonth_Display_Key" description-key="HighlightSelectedMonth_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="InlinePopup" display-name-key="InlinePopup_Display_Key" description-key="InlinePopup_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="outline">
+      <value name="outline" display-name-key="Appearance_outline_Display_Key">outline</value>
+      <value name="filled-darker" display-name-key="Appearance_filled-darker_Display_Key">filled-darker</value>
+      <value name="filled-lighter" display-name-key="Appearance_filled-lighter_Display_Key">filled-lighter</value>
+      <value name="underline" display-name-key="Appearance_underline_Display_Key">underline</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+    </property>
+    <property name="SelectedDateText" display-name-key="SelectedDateText_Display_Key" description-key="SelectedDateText_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="IsOpen" display-name-key="IsOpen_Display_Key" description-key="IsOpen_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <property name="ValidationError" display-name-key="ValidationError_Display_Key" description-key="ValidationError_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnChange" />
+    <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <resx path="strings/DatePicker.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
