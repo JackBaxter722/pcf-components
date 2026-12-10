@@ -1,0 +1,225 @@
+{
+  "name": "Textarea",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-textarea--default",
+    "components-textarea--appearance",
+    "components-textarea--controlled",
+    "components-textarea--disabled"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "sizeTier": "none",
+  "description": "Wraps Fluent UI v9 Textarea inside Field as a bound multi-line text field (e.g. inspection notes).",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-textarea@9.7.9",
+    "@fluentui/react-field@9.5.7"
+  ],
+  "parityNotes": "Prop surface read from the installed react-textarea/react-field .d.ts (TextareaProps: appearance, resize, size, value; FieldProps: orientation, validationState, required, size). Fluent 2 guidance site was unreachable from this environment (DNS-blocked), so no divergence against it could be checked; see docs/adr/0007. Standalone Field is not a control: its label/hint/validation props are folded into this control (same as Input). Textarea is controlled via the bound Value; OnChange is the PCF common-event.",
+  "properties": [
+    {
+      "name": "Value",
+      "ofType": "SingleLine.Text",
+      "usage": "bound",
+      "required": true,
+      "description": "The field's bound text value."
+    },
+    {
+      "name": "Label",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field label."
+    },
+    {
+      "name": "Hint",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field hint text shown under the control."
+    },
+    {
+      "name": "Required",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Field required indicator."
+    },
+    {
+      "name": "ValidationState",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "none",
+      "description": "Field validation state.",
+      "enumValues": [
+        {
+          "name": "none",
+          "displayName": "None"
+        },
+        {
+          "name": "error",
+          "displayName": "Error"
+        },
+        {
+          "name": "warning",
+          "displayName": "Warning"
+        },
+        {
+          "name": "success",
+          "displayName": "Success"
+        }
+      ]
+    },
+    {
+      "name": "ValidationMessage",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field validation message."
+    },
+    {
+      "name": "Orientation",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "vertical",
+      "description": "Label placement relative to the control.",
+      "enumValues": [
+        {
+          "name": "vertical",
+          "displayName": "Vertical"
+        },
+        {
+          "name": "horizontal",
+          "displayName": "Horizontal"
+        }
+      ]
+    },
+    {
+      "name": "Placeholder",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Placeholder text."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "outline",
+      "description": "Fluent Textarea appearance.",
+      "enumValues": [
+        {
+          "name": "outline",
+          "displayName": "Outline"
+        },
+        {
+          "name": "filled-darker",
+          "displayName": "Filled Darker"
+        },
+        {
+          "name": "filled-lighter",
+          "displayName": "Filled Lighter"
+        },
+        {
+          "name": "filled-darker-shadow",
+          "displayName": "Filled Darker Shadow"
+        },
+        {
+          "name": "filled-lighter-shadow",
+          "displayName": "Filled Lighter Shadow"
+        }
+      ]
+    },
+    {
+      "name": "Resize",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "none",
+      "description": "Which direction the textarea can be resized.",
+      "enumValues": [
+        {
+          "name": "none",
+          "displayName": "None"
+        },
+        {
+          "name": "horizontal",
+          "displayName": "Horizontal"
+        },
+        {
+          "name": "vertical",
+          "displayName": "Vertical"
+        },
+        {
+          "name": "both",
+          "displayName": "Both"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Fluent Textarea size.",
+      "enumValues": [
+        {
+          "name": "small",
+          "displayName": "Small"
+        },
+        {
+          "name": "medium",
+          "displayName": "Medium"
+        },
+        {
+          "name": "large",
+          "displayName": "Large"
+        }
+      ]
+    },
+    {
+      "name": "Rows",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "description": "Visible text rows (native rows attribute)."
+    },
+    {
+      "name": "MaxLength",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "description": "Maximum character count (native maxLength attribute)."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnChange",
+      "isCommonEvent": true,
+      "description": "Raised when the bound Value changes."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "defaultValue",
+      "reason": "Uncontrolled mode is meaningless in PCF; Value is always controlled."
+    },
+    {
+      "prop": "root/textarea slot overrides",
+      "reason": "Arbitrary slot props/render functions are not expressible in PCF."
+    },
+    {
+      "prop": "as/ref",
+      "reason": "Polymorphism and refs are not expressible; focus handled by host."
+    }
+  ]
+}

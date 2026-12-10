@@ -34,6 +34,48 @@
   <data name="EventRowKey_Desc_Key" xml:space="preserve">
     <value>Row key involved in the most recent event.</value>
   </data>
+  <data name="Records_Display_Key" xml:space="preserve">
+    <value>Records</value>
+  </data>
+  <data name="Records_Desc_Key" xml:space="preserve">
+    <value>Records</value>
+  </data>
+  <data name="Columns_Display_Key" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Columns_Desc_Key" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="ColDisplayName_Display_Key" xml:space="preserve">
+    <value>ColDisplayName</value>
+  </data>
+  <data name="ColDisplayName_Desc_Key" xml:space="preserve">
+    <value>ColDisplayName</value>
+  </data>
+  <data name="ColWidth_Display_Key" xml:space="preserve">
+    <value>ColWidth</value>
+  </data>
+  <data name="ColWidth_Desc_Key" xml:space="preserve">
+    <value>ColWidth</value>
+  </data>
+  <data name="ColCellType_Display_Key" xml:space="preserve">
+    <value>ColCellType</value>
+  </data>
+  <data name="ColCellType_Desc_Key" xml:space="preserve">
+    <value>ColCellType</value>
+  </data>
+  <data name="ColSortable_Display_Key" xml:space="preserve">
+    <value>ColSortable</value>
+  </data>
+  <data name="ColSortable_Desc_Key" xml:space="preserve">
+    <value>ColSortable</value>
+  </data>
+  <data name="ColResizable_Display_Key" xml:space="preserve">
+    <value>ColResizable</value>
+  </data>
+  <data name="ColResizable_Desc_Key" xml:space="preserve">
+    <value>ColResizable</value>
+  </data>
   <data name="OnSort_Display_Key" xml:space="preserve">
     <value>OnSort</value>
   </data>

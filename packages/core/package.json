@@ -2,12 +2,19 @@
   "name": "@fluentpcf/core",
   "version": "0.0.0",
   "private": true,
-  "description": "Shared plumbing for fluent-pcf controls: theme bridge, event channel, dataset mapping, icon registry, i18n, a11y helpers, test mocks (brief section 3.3). Not a .pcfproj — a plain TS library consumed as source by each control's webpack build.",
+  "description": "Shared plumbing for fluent-pcf controls: dataset-item mapping, InputEvent channel, Jest test helpers. Not a .pcfproj \u2014 a plain TS library consumed as source by each control's webpack build.",
   "main": "index.ts",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
   },
   "devDependencies": {
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "@types/react": "^16.14.60",
+    "react-dom": "16.14.0"
+  },
+  "dependencies": {
+    "@fluentui/react-icons": "2.0.348",
+    "react": "16.14.0"
   }
 }

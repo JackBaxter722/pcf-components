@@ -22,6 +22,12 @@ Storybook parity: components-button-button--default — see `parity/Button.json`
 | OnSelect | common-event | Raised when the button is activated. |
 
 
+## Parity
+
+Status: unverified · Bundle tier: none
+
+_no notes recorded_
+
 ## Unmapped Fluent props
 
 - `as`: Polymorphism (rendering as a different element/component) is not expressible in PCF.

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Textarea" version="0.0.1" display-name-key="Textarea_Display_Key" description-key="Textarea_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Value" display-name-key="Value_Display_Key" description-key="Value_Desc_Key" of-type="SingleLine.Text" usage="bound" required="true" />
+    <property name="Label" display-name-key="Label_Display_Key" description-key="Label_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Hint" display-name-key="Hint_Display_Key" description-key="Hint_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Required" display-name-key="Required_Display_Key" description-key="Required_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ValidationState" display-name-key="ValidationState_Display_Key" description-key="ValidationState_Desc_Key" of-type="Enum" usage="input" required="false" default-value="none">
+      <value name="none" display-name-key="ValidationState_none_Display_Key">none</value>
+      <value name="error" display-name-key="ValidationState_error_Display_Key">error</value>
+      <value name="warning" display-name-key="ValidationState_warning_Display_Key">warning</value>
+      <value name="success" display-name-key="ValidationState_success_Display_Key">success</value>
+    </property>
+    <property name="ValidationMessage" display-name-key="ValidationMessage_Display_Key" description-key="ValidationMessage_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Orientation" display-name-key="Orientation_Display_Key" description-key="Orientation_Desc_Key" of-type="Enum" usage="input" required="false" default-value="vertical">
+      <value name="vertical" display-name-key="Orientation_vertical_Display_Key">vertical</value>
+      <value name="horizontal" display-name-key="Orientation_horizontal_Display_Key">horizontal</value>
+    </property>
+    <property name="Placeholder" display-name-key="Placeholder_Display_Key" description-key="Placeholder_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="outline">
+      <value name="outline" display-name-key="Appearance_outline_Display_Key">outline</value>
+      <value name="filled-darker" display-name-key="Appearance_filled-darker_Display_Key">filled-darker</value>
+      <value name="filled-lighter" display-name-key="Appearance_filled-lighter_Display_Key">filled-lighter</value>
+      <value name="filled-darker-shadow" display-name-key="Appearance_filled-darker-shadow_Display_Key">filled-darker-shadow</value>
+      <value name="filled-lighter-shadow" display-name-key="Appearance_filled-lighter-shadow_Display_Key">filled-lighter-shadow</value>
+    </property>
+    <property name="Resize" display-name-key="Resize_Display_Key" description-key="Resize_Desc_Key" of-type="Enum" usage="input" required="false" default-value="none">
+      <value name="none" display-name-key="Resize_none_Display_Key">none</value>
+      <value name="horizontal" display-name-key="Resize_horizontal_Display_Key">horizontal</value>
+      <value name="vertical" display-name-key="Resize_vertical_Display_Key">vertical</value>
+      <value name="both" display-name-key="Resize_both_Display_Key">both</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+    </property>
+    <property name="Rows" display-name-key="Rows_Display_Key" description-key="Rows_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="MaxLength" display-name-key="MaxLength_Display_Key" description-key="MaxLength_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <common-event name="OnChange" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Textarea.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

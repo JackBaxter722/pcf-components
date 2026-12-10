@@ -24,6 +24,12 @@ Storybook parity: components-input-input--default — see `parity/Input.json`.
 | OnChange | common-event | Raised when the bound Value changes (also drives notifyOutputChanged for the Value output). |
 
 
+## Parity
+
+Status: unverified · Bundle tier: none
+
+_no notes recorded_
+
 ## Unmapped Fluent props
 
 - `contentBefore/contentAfter`: Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass.

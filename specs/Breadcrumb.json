@@ -1,0 +1,165 @@
+{
+  "name": "Breadcrumb",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-breadcrumb--default",
+    "components-breadcrumb--breadcrumb-size",
+    "components-breadcrumb--breadcrumb-with-overflow"
+  ],
+  "template": "dataset",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "sizeTier": "none",
+  "description": "Wraps Fluent UI v9 Breadcrumb/BreadcrumbItem/BreadcrumbButton/BreadcrumbDivider as a dataset of path segments (e.g. Plant > Area > Line > Asset).",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-breadcrumb@9.4.9",
+    "@fluentui/react-menu (overflow)"
+  ],
+  "parityNotes": "Verified against installed react-breadcrumb .d.ts: BreadcrumbProps {size, focusMode}, BreadcrumbButtonProps {current, disabled, disabledFocusable}, partitionBreadcrumbItems {items, maxDisplayedItems, overflowIndex}. Dividers are emitted by the control between items (BreadcrumbDivider takes no props). The last segment is marked current. Overflow (MaxDisplayedItems) collapses middle segments into a Menu with a text '…' trigger instead of the story's MoreHorizontal icon, to stay in the zero-bundled-dependency size tier (ADR-0003). Fluent 2 guidance site was unreachable (DNS-blocked) — divergence vs. guidance not assessed; see docs/adr/0007.",
+  "properties": [
+    {
+      "name": "InputEvent",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Imperative command channel: SetFocus."
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Breadcrumb size.",
+      "enumValues": [
+        {
+          "name": "small",
+          "displayName": "Small"
+        },
+        {
+          "name": "medium",
+          "displayName": "Medium"
+        },
+        {
+          "name": "large",
+          "displayName": "Large"
+        }
+      ]
+    },
+    {
+      "name": "FocusMode",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "tab",
+      "description": "Keyboard focus mode between items.",
+      "enumValues": [
+        {
+          "name": "tab",
+          "displayName": "Tab"
+        },
+        {
+          "name": "arrow",
+          "displayName": "Arrow"
+        }
+      ]
+    },
+    {
+      "name": "MaxDisplayedItems",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "description": "Maximum segments shown before the middle collapses into an overflow menu. 0 = show all."
+    },
+    {
+      "name": "SelectedKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Key of the most recently activated segment."
+    },
+    {
+      "name": "EventName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Name of the most recently raised event."
+    },
+    {
+      "name": "EventKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Item key involved in the most recent event."
+    },
+    {
+      "name": "EventValue",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Value involved in the most recent event."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnSelect",
+      "isCommonEvent": true,
+      "description": "Raised when a (non-current, enabled) segment is activated; SelectedKey/EventKey hold its key."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Items",
+      "description": "Path segments in order, root first.",
+      "propertySet": [
+        {
+          "name": "ItemKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemDisabled",
+          "ofType": "TwoOptions",
+          "usage": "input"
+        },
+        {
+          "name": "ItemHref",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        }
+      ]
+    }
+  ],
+  "inputEvents": [
+    {
+      "name": "SetFocus",
+      "description": "Moves focus to the first segment."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "BreadcrumbButton icon slot",
+      "reason": "ItemIconName omitted: importing any icon costs ~457 KiB (ADR-0003); not needed for path segments."
+    },
+    {
+      "prop": "BreadcrumbButton as=a (href navigation)",
+      "reason": "ItemHref is exposed to Power Fx via EventValue on select instead; the control never navigates the host page itself."
+    },
+    {
+      "prop": "BreadcrumbItem/BreadcrumbDivider slot overrides",
+      "reason": "Arbitrary slot/render props are not expressible in PCF."
+    },
+    {
+      "prop": "truncateBreadcrumbLongName/Tooltip",
+      "reason": "Utility helpers; long names are CSS-truncated by Fluent."
+    }
+  ]
+}

@@ -35,6 +35,12 @@ Storybook parity: components-datagrid-datagrid--default — see `parity/DataGrid
 - `ColSortable` (TwoOptions)
 - `ColResizable` (TwoOptions)
 
+## Parity
+
+Status: unverified · Bundle tier: none
+
+_no notes recorded_
+
 ## Unmapped Fluent props
 
 - `selectionMode render props`: Deferred: full selection-mode parity needs the InputEvent command list finalized in Phase 1 review.

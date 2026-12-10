@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Textarea_Display_Key" xml:space="preserve">
+    <value>Textarea</value>
+  </data>
+  <data name="Textarea_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Textarea inside Field as a bound multi-line text field (e.g. inspection notes).</value>
+  </data>
+  <data name="Value_Display_Key" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Value_Desc_Key" xml:space="preserve">
+    <value>The field&apos;s bound text value.</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Field label.</value>
+  </data>
+  <data name="Hint_Display_Key" xml:space="preserve">
+    <value>Hint</value>
+  </data>
+  <data name="Hint_Desc_Key" xml:space="preserve">
+    <value>Field hint text shown under the control.</value>
+  </data>
+  <data name="Required_Display_Key" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="Required_Desc_Key" xml:space="preserve">
+    <value>Field required indicator.</value>
+  </data>
+  <data name="ValidationState_Display_Key" xml:space="preserve">
+    <value>ValidationState</value>
+  </data>
+  <data name="ValidationState_Desc_Key" xml:space="preserve">
+    <value>Field validation state.</value>
+  </data>
+  <data name="ValidationState_none_Display_Key" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="ValidationState_error_Display_Key" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ValidationState_warning_Display_Key" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ValidationState_success_Display_Key" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ValidationMessage_Display_Key" xml:space="preserve">
+    <value>ValidationMessage</value>
+  </data>
+  <data name="ValidationMessage_Desc_Key" xml:space="preserve">
+    <value>Field validation message.</value>
+  </data>
+  <data name="Orientation_Display_Key" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="Orientation_Desc_Key" xml:space="preserve">
+    <value>Label placement relative to the control.</value>
+  </data>
+  <data name="Orientation_vertical_Display_Key" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Orientation_horizontal_Display_Key" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Placeholder_Display_Key" xml:space="preserve">
+    <value>Placeholder</value>
+  </data>
+  <data name="Placeholder_Desc_Key" xml:space="preserve">
+    <value>Placeholder text.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Fluent Textarea appearance.</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_filled-darker_Display_Key" xml:space="preserve">
+    <value>Filled Darker</value>
+  </data>
+  <data name="Appearance_filled-lighter_Display_Key" xml:space="preserve">
+    <value>Filled Lighter</value>
+  </data>
+  <data name="Appearance_filled-darker-shadow_Display_Key" xml:space="preserve">
+    <value>Filled Darker Shadow</value>
+  </data>
+  <data name="Appearance_filled-lighter-shadow_Display_Key" xml:space="preserve">
+    <value>Filled Lighter Shadow</value>
+  </data>
+  <data name="Resize_Display_Key" xml:space="preserve">
+    <value>Resize</value>
+  </data>
+  <data name="Resize_Desc_Key" xml:space="preserve">
+    <value>Which direction the textarea can be resized.</value>
+  </data>
+  <data name="Resize_none_Display_Key" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Resize_horizontal_Display_Key" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Resize_vertical_Display_Key" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Resize_both_Display_Key" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Fluent Textarea size.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Rows_Display_Key" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="Rows_Desc_Key" xml:space="preserve">
+    <value>Visible text rows (native rows attribute).</value>
+  </data>
+  <data name="MaxLength_Display_Key" xml:space="preserve">
+    <value>MaxLength</value>
+  </data>
+  <data name="MaxLength_Desc_Key" xml:space="preserve">
+    <value>Maximum character count (native maxLength attribute).</value>
+  </data>
+</root>
