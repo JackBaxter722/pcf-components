@@ -23,6 +23,8 @@ Storybook parity: components-textarea--default, components-textarea--appearance,
 | Size | Enum | input | no | Fluent Textarea size. |
 | Rows | Whole.None | input | no | Visible text rows (native rows attribute). |
 | MaxLength | Whole.None | input | no | Maximum character count (native maxLength attribute). |
+| AutoWidth | Whole.None | output | no | Rendered width of the control in pixels (responsive: follows the allocated width). |
+| AutoHeight | Whole.None | output | no | Rendered content height of the control in pixels. |
 
 ## Events
 

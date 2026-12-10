@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Runs `npm run <script>` in every workspace that defines it. Usage: node tools/run-workspaces.mjs <script>
+// Runs `npm run <script>` in every workspace that defines it. Usage: node tools/run-workspaces.mjs <script> [args passed through to the script]
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const script = process.argv[2];
+const extra = process.argv.slice(3);
 if (!script) {
   console.error("usage: run-workspaces.mjs <script>");
   process.exit(2);
@@ -26,7 +27,7 @@ for (const dir of dirs) {
   const pkg = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8"));
   if (!pkg.scripts?.[script]) continue;
   console.log(`\n=== ${pkg.name}: npm run ${script}`);
-  const r = spawnSync("npm", ["run", script], { cwd: dir, stdio: "inherit" });
+  const r = spawnSync("npm", ["run", script, ...(extra.length ? ["--", ...extra] : [])], { cwd: dir, stdio: "inherit" });
   if (r.status !== 0) failed.push(pkg.name);
 }
 if (failed.length) {

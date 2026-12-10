@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Toast_Display_Key" xml:space="preserve">
+    <value>Toast</value>
+  </data>
+  <data name="Toast_Desc_Key" xml:space="preserve">
+    <value>Renders a Fluent UI v9 Toaster and shows toasts (Toast/ToastTitle/ToastBody/ToastTrigger) from InputEvent commands: Show:&lt;intent&gt;|&lt;title&gt;|&lt;body&gt;, Dismiss:&lt;id&gt;, DismissAll.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative commands: Show:&lt;intent&gt;|&lt;title&gt;|&lt;body&gt;[|&lt;timeoutMs&gt;[|&lt;toastId&gt;]] (escape a literal | as \| and \ as \\), Dismiss:&lt;toastId&gt;, DismissAll. Send a different string each time (the control ignores a repeat of the previous string).</value>
+  </data>
+  <data name="Position_Display_Key" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Position_Desc_Key" xml:space="preserve">
+    <value>Where toasts stack.</value>
+  </data>
+  <data name="Position_top-end_Display_Key" xml:space="preserve">
+    <value>Top End</value>
+  </data>
+  <data name="Position_top-start_Display_Key" xml:space="preserve">
+    <value>Top Start</value>
+  </data>
+  <data name="Position_bottom-end_Display_Key" xml:space="preserve">
+    <value>Bottom End</value>
+  </data>
+  <data name="Position_bottom-start_Display_Key" xml:space="preserve">
+    <value>Bottom Start</value>
+  </data>
+  <data name="Position_top_Display_Key" xml:space="preserve">
+    <value>Top</value>
+  </data>
+  <data name="Position_bottom_Display_Key" xml:space="preserve">
+    <value>Bottom</value>
+  </data>
+  <data name="OffsetHorizontal_Display_Key" xml:space="preserve">
+    <value>OffsetHorizontal</value>
+  </data>
+  <data name="OffsetHorizontal_Desc_Key" xml:space="preserve">
+    <value>Horizontal offset in px from the position edge.</value>
+  </data>
+  <data name="OffsetVertical_Display_Key" xml:space="preserve">
+    <value>OffsetVertical</value>
+  </data>
+  <data name="OffsetVertical_Desc_Key" xml:space="preserve">
+    <value>Vertical offset in px from the position edge.</value>
+  </data>
+  <data name="Limit_Display_Key" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="Limit_Desc_Key" xml:space="preserve">
+    <value>Maximum visible toasts (extra ones queue). 0 = no limit.</value>
+  </data>
+  <data name="DefaultTimeout_Display_Key" xml:space="preserve">
+    <value>DefaultTimeout</value>
+  </data>
+  <data name="DefaultTimeout_Desc_Key" xml:space="preserve">
+    <value>Auto-dismiss timeout in ms used when a Show command gives none. Negative = never auto-dismiss.</value>
+  </data>
+  <data name="PauseOnHover_Display_Key" xml:space="preserve">
+    <value>PauseOnHover</value>
+  </data>
+  <data name="PauseOnHover_Desc_Key" xml:space="preserve">
+    <value>Pause the auto-dismiss timer while the pointer is over a toast.</value>
+  </data>
+  <data name="PauseOnWindowBlur_Display_Key" xml:space="preserve">
+    <value>PauseOnWindowBlur</value>
+  </data>
+  <data name="PauseOnWindowBlur_Desc_Key" xml:space="preserve">
+    <value>Pause the auto-dismiss timer while the browser window is blurred.</value>
+  </data>
+  <data name="Politeness_Display_Key" xml:space="preserve">
+    <value>Politeness</value>
+  </data>
+  <data name="Politeness_Desc_Key" xml:space="preserve">
+    <value>Screen-reader narration; auto = derived from the toast intent.</value>
+  </data>
+  <data name="Politeness_auto_Display_Key" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Politeness_polite_Display_Key" xml:space="preserve">
+    <value>Polite</value>
+  </data>
+  <data name="Politeness_assertive_Display_Key" xml:space="preserve">
+    <value>Assertive</value>
+  </data>
+  <data name="Inline_Display_Key" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="Inline_Desc_Key" xml:space="preserve">
+    <value>Render toasts inside the control instead of a portal on document.body.</value>
+  </data>
+  <data name="ShowDismiss_Display_Key" xml:space="preserve">
+    <value>ShowDismiss</value>
+  </data>
+  <data name="ShowDismiss_Desc_Key" xml:space="preserve">
+    <value>Adds a dismiss link to each toast.</value>
+  </data>
+  <data name="DismissLabel_Display_Key" xml:space="preserve">
+    <value>DismissLabel</value>
+  </data>
+  <data name="DismissLabel_Desc_Key" xml:space="preserve">
+    <value>Label of the dismiss link (default &apos;Dismiss&apos;).</value>
+  </data>
+  <data name="LastToastId_Display_Key" xml:space="preserve">
+    <value>LastToastId</value>
+  </data>
+  <data name="LastToastId_Desc_Key" xml:space="preserve">
+    <value>Id of the most recently shown toast.</value>
+  </data>
+  <data name="ToastCount_Display_Key" xml:space="preserve">
+    <value>ToastCount</value>
+  </data>
+  <data name="ToastCount_Desc_Key" xml:space="preserve">
+    <value>Number of toasts shown or queued and not yet dismissed.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="OnDismiss_Display_Key" xml:space="preserve">
+    <value>OnDismiss</value>
+  </data>
+  <data name="OnDismiss_Desc_Key" xml:space="preserve">
+    <value>Raised once when a toast is dismissed (user, timeout or command); EventKey = toast id.</value>
+  </data>
+</root>

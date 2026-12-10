@@ -14,6 +14,8 @@ Storybook parity: components-button-button--default — see `parity/Button.json`
 | Appearance | Enum | input | no | Fluent Button appearance. |
 | Shape | Enum | input | no | Fluent Button shape. |
 | Disabled | TwoOptions | input | no | Maps to isControlDisabled when not otherwise bound. |
+| AutoWidth | Whole.None | output | no | Rendered width of the control in pixels (responsive: follows the allocated width). |
+| AutoHeight | Whole.None | output | no | Rendered content height of the control in pixels. |
 
 ## Events
 

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Tree_Display_Key" xml:space="preserve">
+    <value>Tree</value>
+  </data>
+  <data name="Tree_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 FlatTree/FlatTreeItem/TreeItemLayout (driven by useHeadlessFlatTree_unstable) as a hierarchy built from a flat dataset with ItemParentKey, with expand/collapse and single selection.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative commands: ExpandAll, CollapseAll, Expand:&lt;key&gt;, Collapse:&lt;key&gt;, Select:&lt;key&gt;.</value>
+  </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>Key of the selected item; set from Power Fx or updated when the user selects an item.</value>
+  </data>
+  <data name="DefaultExpandAll_Display_Key" xml:space="preserve">
+    <value>DefaultExpandAll</value>
+  </data>
+  <data name="DefaultExpandAll_Desc_Key" xml:space="preserve">
+    <value>Expand every branch when the control first loads.</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Item size.</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Item appearance.</value>
+  </data>
+  <data name="Appearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Appearance_subtle-alpha_Display_Key" xml:space="preserve">
+    <value>Subtle alpha</value>
+  </data>
+  <data name="Appearance_transparent_Display_Key" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="ExpandedKeys_Display_Key" xml:space="preserve">
+    <value>ExpandedKeys</value>
+  </data>
+  <data name="ExpandedKeys_Desc_Key" xml:space="preserve">
+    <value>Comma-joined keys of the expanded items.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event (Select, Expand, Collapse).</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Items_Display_Key" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Items_Desc_Key" xml:space="preserve">
+    <value>Flat list of nodes; ItemParentKey places a node under its parent.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemParentKey_Display_Key" xml:space="preserve">
+    <value>ItemParentKey</value>
+  </data>
+  <data name="ItemParentKey_Desc_Key" xml:space="preserve">
+    <value>ItemParentKey</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemIconName_Display_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemIconName_Desc_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="OnOpenChange_Display_Key" xml:space="preserve">
+    <value>OnOpenChange</value>
+  </data>
+  <data name="OnOpenChange_Desc_Key" xml:space="preserve">
+    <value>Raised when the user expands or collapses an item; EventName is Expand or Collapse and EventKey the item.</value>
+  </data>
+</root>

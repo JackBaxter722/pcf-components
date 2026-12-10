@@ -1,0 +1,432 @@
+{
+  "name": "DatePicker",
+  "namespace": "FluentCAT",
+  "family": "Compat Components",
+  "storyIds": [
+    "compat-components-datepicker--default",
+    "compat-components-datepicker--controlled",
+    "compat-components-datepicker--custom-date-formatting",
+    "compat-components-datepicker--date-boundaries",
+    "compat-components-datepicker--date-range",
+    "compat-components-datepicker--disabled",
+    "compat-components-datepicker--error-handling",
+    "compat-components-datepicker--first-day-of-the-week",
+    "compat-components-datepicker--localized",
+    "compat-components-datepicker--required",
+    "compat-components-datepicker--text-input",
+    "compat-components-datepicker--week-numbers"
+  ],
+  "template": "field",
+  "fluentDelivery": "bundled",
+  "usesIcons": true,
+  "sizeTier": "bundled-fluent",
+  "description": "Wraps the Fluent UI v9 DatePicker from the pre-1.0 @fluentui/react-datepicker-compat package inside Field as a date-only picker (e.g. inspection due date) with time-zone-safe SelectedDate/SelectedDateText outputs.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-datepicker-compat@0.6.42",
+    "@fluentui/react-calendar-compat@0.4.x (DayOfWeek/FirstWeekOfYear enums, from the installed copy)",
+    "@fluentui/react-components@9.68.0 (nested; FluentProvider, Field, theme)",
+    "@fluentui/react-field@9.5.7"
+  ],
+  "parityNotes": "DatePicker is NOT exported by @fluentui/react-components at 9.46.2 or 9.68.0 (docs/adr/0002); it lives in the separate pre-1.0 @fluentui/react-datepicker-compat (0.6.42, hoisted in the repo root node_modules), so it is bundled (own FluentProvider with webLightTheme; host theme changes do not propagate, ADR-0004), sizeTier bundled-fluent. DatePickerProps read from its .d.ts: value (Date|null), onSelectDate, minDate/maxDate, formatDate/parseDateFromString, firstDayOfWeek, showWeekNumbers, allowTextInput, showGoToToday, highlightCurrentMonth/SelectedMonth, isMonthPickerVisible, showMonthPickerAsOverlay, inlinePopup, open/onOpenChange, onValidationResult, disabled, required, placeholder. appearance/size are top-level DatePicker props (inherited from the Input primary slot); they are not passed through root, whose type is the span slot. Date handling: the value is a date-only calendar day. The control reads the bound SelectedDate with its LOCAL y/m/d and emits local-midnight Dates, never UTC math (toISOString would shift the day for users west of UTC). SelectedDateText is the ISO yyyy-MM-dd built from local components (\"\" when cleared) for Power Fx/Patch to Date columns. How the Power Apps host materialises DateAndTime.DateOnly (time-zone-independent vs user-local) was NOT verified against a live host (UNVERIFIED). null/clear: onSelectDate(null|undefined) (cleared text with allowTextInput, or Clear command) yields SelectedDate null and an empty SelectedDateText, still raising OnChange. Text entry: DateFormat selects the display format (iso, day-month-year, month-day-year, locale); parseDateFromString is strict for iso, day-month-year and month-day-year (rejects 31/02 and malformed text so DatePicker reports 'invalid-input' through the ValidationError output); the locale format relies on Date.parse and is lenient. Dates outside MinDate/MaxDate are reported as 'out-of-bounds'. The package is pre-1.0: its API can break between 0.x releases. Fluent 2 guidance site was unreachable from this environment (DNS-blocked), so divergence from guidance was not assessed; see docs/adr/0007.",
+  "properties": [
+    {
+      "name": "SelectedDate",
+      "ofType": "DateAndTime.DateOnly",
+      "usage": "bound",
+      "required": false,
+      "description": "The selected day (date only). Null when empty."
+    },
+    {
+      "name": "InputEvent",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Imperative command channel: Open, Close, Clear, SetDate:<yyyy-mm-dd>."
+    },
+    {
+      "name": "Label",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field label."
+    },
+    {
+      "name": "Hint",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field hint text shown under the control."
+    },
+    {
+      "name": "Required",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Field required indicator."
+    },
+    {
+      "name": "ValidationState",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "none",
+      "description": "Field validation state.",
+      "enumValues": [
+        {
+          "name": "none",
+          "displayName": "None"
+        },
+        {
+          "name": "error",
+          "displayName": "Error"
+        },
+        {
+          "name": "warning",
+          "displayName": "Warning"
+        },
+        {
+          "name": "success",
+          "displayName": "Success"
+        }
+      ]
+    },
+    {
+      "name": "ValidationMessage",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field validation message."
+    },
+    {
+      "name": "Orientation",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "vertical",
+      "description": "Label placement relative to the control.",
+      "enumValues": [
+        {
+          "name": "vertical",
+          "displayName": "Vertical"
+        },
+        {
+          "name": "horizontal",
+          "displayName": "Horizontal"
+        }
+      ]
+    },
+    {
+      "name": "Placeholder",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Text shown while no date is selected."
+    },
+    {
+      "name": "MinDate",
+      "ofType": "DateAndTime.DateOnly",
+      "usage": "input",
+      "required": false,
+      "description": "Earliest selectable day."
+    },
+    {
+      "name": "MaxDate",
+      "ofType": "DateAndTime.DateOnly",
+      "usage": "input",
+      "required": false,
+      "description": "Latest selectable day."
+    },
+    {
+      "name": "DateFormat",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "iso",
+      "description": "How the date is displayed in the input and parsed from typed text.",
+      "enumValues": [
+        {
+          "name": "iso",
+          "displayName": "Iso"
+        },
+        {
+          "name": "day-month-year",
+          "displayName": "Day Month Year"
+        },
+        {
+          "name": "month-day-year",
+          "displayName": "Month Day Year"
+        },
+        {
+          "name": "locale",
+          "displayName": "Locale"
+        }
+      ]
+    },
+    {
+      "name": "FirstDayOfWeek",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "sunday",
+      "description": "First day of the week in the calendar.",
+      "enumValues": [
+        {
+          "name": "sunday",
+          "displayName": "Sunday"
+        },
+        {
+          "name": "monday",
+          "displayName": "Monday"
+        },
+        {
+          "name": "tuesday",
+          "displayName": "Tuesday"
+        },
+        {
+          "name": "wednesday",
+          "displayName": "Wednesday"
+        },
+        {
+          "name": "thursday",
+          "displayName": "Thursday"
+        },
+        {
+          "name": "friday",
+          "displayName": "Friday"
+        },
+        {
+          "name": "saturday",
+          "displayName": "Saturday"
+        }
+      ]
+    },
+    {
+      "name": "ShowWeekNumbers",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Show week numbers in the calendar."
+    },
+    {
+      "name": "AllowTextInput",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Allow typing a date instead of only picking it."
+    },
+    {
+      "name": "ShowGoToToday",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Show the 'Go to today' link."
+    },
+    {
+      "name": "IsMonthPickerVisible",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Show the month picker beside the day picker."
+    },
+    {
+      "name": "HighlightCurrentMonth",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Highlight the current month in the month picker."
+    },
+    {
+      "name": "HighlightSelectedMonth",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Highlight the selected month in the month picker."
+    },
+    {
+      "name": "InlinePopup",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Render the calendar inline in the DOM instead of a portal."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "outline",
+      "description": "Appearance of the input (top-level DatePicker prop).",
+      "enumValues": [
+        {
+          "name": "outline",
+          "displayName": "Outline"
+        },
+        {
+          "name": "filled-darker",
+          "displayName": "Filled Darker"
+        },
+        {
+          "name": "filled-lighter",
+          "displayName": "Filled Lighter"
+        },
+        {
+          "name": "underline",
+          "displayName": "Underline"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Size of the input (top-level DatePicker prop).",
+      "enumValues": [
+        {
+          "name": "small",
+          "displayName": "Small"
+        },
+        {
+          "name": "medium",
+          "displayName": "Medium"
+        },
+        {
+          "name": "large",
+          "displayName": "Large"
+        }
+      ]
+    },
+    {
+      "name": "SelectedDateText",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Selected day as ISO yyyy-MM-dd built from local date parts; empty when cleared."
+    },
+    {
+      "name": "IsOpen",
+      "ofType": "TwoOptions",
+      "usage": "output",
+      "required": false,
+      "description": "Whether the calendar popup is open."
+    },
+    {
+      "name": "ValidationError",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Last validation result: empty, invalid-input, out-of-bounds or required-input."
+    },
+    {
+      "name": "EventName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Name of the most recently raised event."
+    },
+    {
+      "name": "EventKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Item key involved in the most recent event."
+    },
+    {
+      "name": "EventValue",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Value involved in the most recent event."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnChange",
+      "isCommonEvent": true,
+      "description": "Raised when the selected date changes or is cleared. SelectedDate/SelectedDateText are updated first."
+    },
+    {
+      "name": "OnOpenChange",
+      "description": "Raised when the calendar opens or closes; IsOpen holds the new state."
+    }
+  ],
+  "inputEvents": [
+    {
+      "name": "Open",
+      "description": "Opens the calendar."
+    },
+    {
+      "name": "Close",
+      "description": "Closes the calendar."
+    },
+    {
+      "name": "Clear",
+      "description": "Clears the selected date."
+    },
+    {
+      "name": "SetDate",
+      "arg": "yyyy-mm-dd",
+      "description": "Sets the selected date from an ISO date (invalid text is ignored)."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "value / onSelectDate / open / onOpenChange / onValidationResult",
+      "reason": "Wired internally to SelectedDate, OnChange, IsOpen/OnOpenChange and ValidationError."
+    },
+    {
+      "prop": "defaultValue / defaultOpen",
+      "reason": "Uncontrolled mode is meaningless in PCF."
+    },
+    {
+      "prop": "formatDate / parseDateFromString",
+      "reason": "Functions are not expressible; DateFormat selects a built-in pair."
+    },
+    {
+      "prop": "strings (CalendarStrings) / dateTimeFormatter",
+      "reason": "Localisation objects/functions are not expressible; Fluent's English defaultDatePickerStrings are used (UNVERIFIED whether the host locale should drive them)."
+    },
+    {
+      "prop": "firstWeekOfYear",
+      "reason": "Rarely needed; Fluent default (FirstFullWeek) is used."
+    },
+    {
+      "prop": "today / initialPickerDate",
+      "reason": "Not exposed; the client's current date is used."
+    },
+    {
+      "prop": "underlined / borderless",
+      "reason": "Legacy props; the Appearance enum (underline) covers them via the Input root slot."
+    },
+    {
+      "prop": "openOnClick / disableAutoFocus / allFocusable / showCloseButton",
+      "reason": "Not exposed; Fluent defaults are kept (disableAutoFocus=true would be an accessibility violation per its own doc comment)."
+    },
+    {
+      "prop": "positioning / mountNode",
+      "reason": "Positioning objects and DOM mount nodes are not expressible in PCF."
+    },
+    {
+      "prop": "calendar / popupSurface / root slot overrides",
+      "reason": "Arbitrary slot props/render functions are not expressible in PCF."
+    },
+    {
+      "prop": "as/ref",
+      "reason": "Polymorphism and refs are not expressible."
+    }
+  ],
+  "npmDependencies": {
+    "@fluentui/react-components": "9.68.0",
+    "@fluentui/react-datepicker-compat": "0.6.42"
+  }
+}

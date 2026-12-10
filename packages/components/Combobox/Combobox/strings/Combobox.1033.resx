@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Combobox_Display_Key" xml:space="preserve">
+    <value>Combobox</value>
+  </data>
+  <data name="Combobox_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Combobox (a typeable input with an option list) inside Field; type to filter the dataset options or, with Freeform, enter text that is not in the list. Distinct from Dropdown (no typing) and Select (native &lt;select&gt;).</value>
+  </data>
+  <data name="Value_Display_Key" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Value_Desc_Key" xml:space="preserve">
+    <value>The text in the input (typed text, or the selected option text). Power Fx can set it.</value>
+  </data>
+  <data name="Freeform_Display_Key" xml:space="preserve">
+    <value>Freeform</value>
+  </data>
+  <data name="Freeform_Desc_Key" xml:space="preserve">
+    <value>Allow text that does not match any option to stay in the input.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: Open, Close, Clear, SetSelection:&lt;comma-joined keys&gt;.</value>
+  </data>
+  <data name="DefaultSelectedKeys_Display_Key" xml:space="preserve">
+    <value>DefaultSelectedKeys</value>
+  </data>
+  <data name="DefaultSelectedKeys_Desc_Key" xml:space="preserve">
+    <value>Selected option keys (comma-joined). Applied initially and every time the value changes, so Power Fx can also drive the selection; keys containing commas are not supported.</value>
+  </data>
+  <data name="Placeholder_Display_Key" xml:space="preserve">
+    <value>Placeholder</value>
+  </data>
+  <data name="Placeholder_Desc_Key" xml:space="preserve">
+    <value>Text shown while nothing is selected.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Fluent appearance.</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_filled-darker_Display_Key" xml:space="preserve">
+    <value>Filled Darker</value>
+  </data>
+  <data name="Appearance_filled-lighter_Display_Key" xml:space="preserve">
+    <value>Filled Lighter</value>
+  </data>
+  <data name="Appearance_underline_Display_Key" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Fluent size.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Multiselect_Display_Key" xml:space="preserve">
+    <value>Multiselect</value>
+  </data>
+  <data name="Multiselect_Desc_Key" xml:space="preserve">
+    <value>Allow selecting several options.</value>
+  </data>
+  <data name="Clearable_Display_Key" xml:space="preserve">
+    <value>Clearable</value>
+  </data>
+  <data name="Clearable_Desc_Key" xml:space="preserve">
+    <value>Show a clear button when something is selected.</value>
+  </data>
+  <data name="InlinePopup_Display_Key" xml:space="preserve">
+    <value>InlinePopup</value>
+  </data>
+  <data name="InlinePopup_Desc_Key" xml:space="preserve">
+    <value>Render the option list inline in the DOM instead of a portal (better for touch screen readers).</value>
+  </data>
+  <data name="Positioning_Display_Key" xml:space="preserve">
+    <value>Positioning</value>
+  </data>
+  <data name="Positioning_Desc_Key" xml:space="preserve">
+    <value>Where the option list opens relative to the control (PositioningShorthand subset).</value>
+  </data>
+  <data name="Positioning_below_Display_Key" xml:space="preserve">
+    <value>Below</value>
+  </data>
+  <data name="Positioning_below-start_Display_Key" xml:space="preserve">
+    <value>Below Start</value>
+  </data>
+  <data name="Positioning_below-end_Display_Key" xml:space="preserve">
+    <value>Below End</value>
+  </data>
+  <data name="Positioning_above_Display_Key" xml:space="preserve">
+    <value>Above</value>
+  </data>
+  <data name="Positioning_above-start_Display_Key" xml:space="preserve">
+    <value>Above Start</value>
+  </data>
+  <data name="Positioning_above-end_Display_Key" xml:space="preserve">
+    <value>Above End</value>
+  </data>
+  <data name="Positioning_before_Display_Key" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="Positioning_after_Display_Key" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Field label.</value>
+  </data>
+  <data name="Hint_Display_Key" xml:space="preserve">
+    <value>Hint</value>
+  </data>
+  <data name="Hint_Desc_Key" xml:space="preserve">
+    <value>Field hint text shown under the control.</value>
+  </data>
+  <data name="Required_Display_Key" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="Required_Desc_Key" xml:space="preserve">
+    <value>Field required indicator.</value>
+  </data>
+  <data name="ValidationState_Display_Key" xml:space="preserve">
+    <value>ValidationState</value>
+  </data>
+  <data name="ValidationState_Desc_Key" xml:space="preserve">
+    <value>Field validation state.</value>
+  </data>
+  <data name="ValidationState_none_Display_Key" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="ValidationState_error_Display_Key" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ValidationState_warning_Display_Key" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ValidationState_success_Display_Key" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ValidationMessage_Display_Key" xml:space="preserve">
+    <value>ValidationMessage</value>
+  </data>
+  <data name="ValidationMessage_Desc_Key" xml:space="preserve">
+    <value>Field validation message.</value>
+  </data>
+  <data name="Orientation_Display_Key" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="Orientation_Desc_Key" xml:space="preserve">
+    <value>Label placement relative to the control.</value>
+  </data>
+  <data name="Orientation_vertical_Display_Key" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Orientation_horizontal_Display_Key" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>Key of the selected option (first key when Multiselect).</value>
+  </data>
+  <data name="SelectedKeys_Display_Key" xml:space="preserve">
+    <value>SelectedKeys</value>
+  </data>
+  <data name="SelectedKeys_Desc_Key" xml:space="preserve">
+    <value>Comma-joined keys of all selected options.</value>
+  </data>
+  <data name="SelectedText_Display_Key" xml:space="preserve">
+    <value>SelectedText</value>
+  </data>
+  <data name="SelectedText_Desc_Key" xml:space="preserve">
+    <value>Display text of the selected option(s), comma-joined.</value>
+  </data>
+  <data name="IsOpen_Display_Key" xml:space="preserve">
+    <value>IsOpen</value>
+  </data>
+  <data name="IsOpen_Desc_Key" xml:space="preserve">
+    <value>Whether the option list is open.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Options_Display_Key" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Options_Desc_Key" xml:space="preserve">
+    <value>Options in display order. ItemType &apos;header&apos; starts an OptionGroup labelled with ItemText (grouping the following items); &apos;divider&apos; renders a Divider; anything else is an option.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemSecondaryText_Display_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="ItemSecondaryText_Desc_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="ItemType_Display_Key" xml:space="preserve">
+    <value>ItemType</value>
+  </data>
+  <data name="ItemType_Desc_Key" xml:space="preserve">
+    <value>ItemType</value>
+  </data>
+  <data name="OnOpenChange_Display_Key" xml:space="preserve">
+    <value>OnOpenChange</value>
+  </data>
+  <data name="OnOpenChange_Desc_Key" xml:space="preserve">
+    <value>Raised when the option list opens or closes; IsOpen holds the new state.</value>
+  </data>
+</root>

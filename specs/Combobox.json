@@ -1,0 +1,419 @@
+{
+  "name": "Combobox",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-combobox--default",
+    "components-combobox--appearance",
+    "components-combobox--size",
+    "components-combobox--multiselect",
+    "components-combobox--clearable",
+    "components-combobox--controlled",
+    "components-combobox--controlling-open-and-close",
+    "components-combobox--freeform",
+    "components-combobox--filtering",
+    "components-combobox--grouped",
+    "components-combobox--complex-options",
+    "components-combobox--disabled"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "sizeTier": "none",
+  "description": "Wraps Fluent UI v9 Combobox (a typeable input with an option list) inside Field; type to filter the dataset options or, with Freeform, enter text that is not in the list. Distinct from Dropdown (no typing) and Select (native <select>).",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-combobox@9.17.10",
+    "@fluentui/react-field@9.5.7"
+  ],
+  "parityNotes": "Prop surface read from the installed react-combobox .d.ts: ComboboxProps = <input> props + ComboboxBaseProps + freeform. Typed text arrives through the input's native onChange; selection through onOptionSelect (verified in lib/utils/useSelection.js and useInputTriggerSlot.js). Event decision: OnChange is raised for ANY change of what the user sees/commits (typed text -> EventName 'Change'; selection or clear -> EventName 'Select'/'Clear'), while the reserved common event OnSelect is raised only when an option is picked/unpicked/cleared (the equivalent of Fluent's onOptionSelect), so a selection raises both OnSelect then OnChange; handlers that only care about picks use OnSelect, handlers that track the text use OnChange. OnOpenChange is a custom event with IsOpen output. The bound Value is the text in the input: typed text, or the selected option text(s) (multiselect shows the texts comma-joined) when nothing is being typed. Fluent's own typed-text reset (setValue(undefined) on blur/select) is a no-op for a controlled value, so the control resets the typed text itself on select and on blur when Freeform is off. Freeform keeps typed text that matches no option and does not change the selection; SelectedKey(s) then stay as they were. Combobox does not filter by itself (useComboboxFilter is an @internal helper), so the control filters options by case-insensitive substring of text/secondary text while text is being typed and shows a 'No results' row when none match. Option has no secondary-text prop in 9.46.2, so ItemSecondaryText renders inside the Option children (text prop keeps the plain label). Fluent 2 guidance site was unreachable from this environment (DNS-blocked), so divergence from guidance was not assessed; see docs/adr/0007.",
+  "properties": [
+    {
+      "name": "Value",
+      "ofType": "SingleLine.Text",
+      "usage": "bound",
+      "required": false,
+      "description": "The text in the input (typed text, or the selected option text). Power Fx can set it."
+    },
+    {
+      "name": "Freeform",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Allow text that does not match any option to stay in the input."
+    },
+    {
+      "name": "InputEvent",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Imperative command channel: Open, Close, Clear, SetSelection:<comma-joined keys>."
+    },
+    {
+      "name": "DefaultSelectedKeys",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Selected option keys (comma-joined). Applied initially and every time the value changes, so Power Fx can also drive the selection; keys containing commas are not supported."
+    },
+    {
+      "name": "Placeholder",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Text shown while nothing is selected."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "outline",
+      "description": "Fluent appearance.",
+      "enumValues": [
+        {
+          "name": "outline",
+          "displayName": "Outline"
+        },
+        {
+          "name": "filled-darker",
+          "displayName": "Filled Darker"
+        },
+        {
+          "name": "filled-lighter",
+          "displayName": "Filled Lighter"
+        },
+        {
+          "name": "underline",
+          "displayName": "Underline"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Fluent size.",
+      "enumValues": [
+        {
+          "name": "small",
+          "displayName": "Small"
+        },
+        {
+          "name": "medium",
+          "displayName": "Medium"
+        },
+        {
+          "name": "large",
+          "displayName": "Large"
+        }
+      ]
+    },
+    {
+      "name": "Multiselect",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Allow selecting several options."
+    },
+    {
+      "name": "Clearable",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Show a clear button when something is selected."
+    },
+    {
+      "name": "InlinePopup",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Render the option list inline in the DOM instead of a portal (better for touch screen readers)."
+    },
+    {
+      "name": "Positioning",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "below",
+      "description": "Where the option list opens relative to the control (PositioningShorthand subset).",
+      "enumValues": [
+        {
+          "name": "below",
+          "displayName": "Below"
+        },
+        {
+          "name": "below-start",
+          "displayName": "Below Start"
+        },
+        {
+          "name": "below-end",
+          "displayName": "Below End"
+        },
+        {
+          "name": "above",
+          "displayName": "Above"
+        },
+        {
+          "name": "above-start",
+          "displayName": "Above Start"
+        },
+        {
+          "name": "above-end",
+          "displayName": "Above End"
+        },
+        {
+          "name": "before",
+          "displayName": "Before"
+        },
+        {
+          "name": "after",
+          "displayName": "After"
+        }
+      ]
+    },
+    {
+      "name": "Label",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field label."
+    },
+    {
+      "name": "Hint",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field hint text shown under the control."
+    },
+    {
+      "name": "Required",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Field required indicator."
+    },
+    {
+      "name": "ValidationState",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "none",
+      "description": "Field validation state.",
+      "enumValues": [
+        {
+          "name": "none",
+          "displayName": "None"
+        },
+        {
+          "name": "error",
+          "displayName": "Error"
+        },
+        {
+          "name": "warning",
+          "displayName": "Warning"
+        },
+        {
+          "name": "success",
+          "displayName": "Success"
+        }
+      ]
+    },
+    {
+      "name": "ValidationMessage",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field validation message."
+    },
+    {
+      "name": "Orientation",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "vertical",
+      "description": "Label placement relative to the control.",
+      "enumValues": [
+        {
+          "name": "vertical",
+          "displayName": "Vertical"
+        },
+        {
+          "name": "horizontal",
+          "displayName": "Horizontal"
+        }
+      ]
+    },
+    {
+      "name": "SelectedKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Key of the selected option (first key when Multiselect)."
+    },
+    {
+      "name": "SelectedKeys",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Comma-joined keys of all selected options."
+    },
+    {
+      "name": "SelectedText",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Display text of the selected option(s), comma-joined."
+    },
+    {
+      "name": "IsOpen",
+      "ofType": "TwoOptions",
+      "usage": "output",
+      "required": false,
+      "description": "Whether the option list is open."
+    },
+    {
+      "name": "EventName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Name of the most recently raised event."
+    },
+    {
+      "name": "EventKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Item key involved in the most recent event."
+    },
+    {
+      "name": "EventValue",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Value involved in the most recent event."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnChange",
+      "isCommonEvent": true,
+      "description": "Raised when the input text changes by typing, or when the selection changes/clears. Value is updated first."
+    },
+    {
+      "name": "OnSelect",
+      "isCommonEvent": true,
+      "description": "Raised when an option is picked, unpicked or the selection is cleared (Fluent onOptionSelect). Raised before OnChange for the same action."
+    },
+    {
+      "name": "OnOpenChange",
+      "description": "Raised when the option list opens or closes; IsOpen holds the new state."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Options",
+      "description": "Options in display order. ItemType 'header' starts an OptionGroup labelled with ItemText (grouping the following items); 'divider' renders a Divider; anything else is an option.",
+      "propertySet": [
+        {
+          "name": "ItemKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemDisabled",
+          "ofType": "TwoOptions",
+          "usage": "input"
+        },
+        {
+          "name": "ItemSecondaryText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemType",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        }
+      ]
+    }
+  ],
+  "inputEvents": [
+    {
+      "name": "Open",
+      "description": "Opens the option list."
+    },
+    {
+      "name": "Close",
+      "description": "Closes the option list."
+    },
+    {
+      "name": "Clear",
+      "description": "Clears the selection and the text."
+    },
+    {
+      "name": "SetSelection",
+      "arg": "keys",
+      "description": "Sets the selection to the comma-joined keys (single select keeps the first); the text follows the selection."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "defaultSelectedOptions / defaultValue / defaultOpen",
+      "reason": "Uncontrolled mode is meaningless in PCF; selection and open state are controlled by the control and exposed as outputs (DefaultSelectedKeys seeds them)."
+    },
+    {
+      "prop": "selectedOptions / value / open / onOptionSelect / onOpenChange",
+      "reason": "Wired internally to the SelectedKey(s)/IsOpen outputs, OnChange and OnOpenChange rather than exposed as props."
+    },
+    {
+      "prop": "onActiveOptionChange",
+      "reason": "Highlight changes are transient UI state; not surfaced to Power Fx."
+    },
+    {
+      "prop": "disableAutoFocus",
+      "reason": "Accessibility-hostile default override; not exposed."
+    },
+    {
+      "prop": "mountNode",
+      "reason": "Portal mount nodes are DOM references and not expressible in PCF."
+    },
+    {
+      "prop": "positioning (object form)",
+      "reason": "Only the string shorthand values below/above/before/after (+ -start/-end) are exposed; offset/overflow/fallback objects are not expressible."
+    },
+    {
+      "prop": "root/button/input/expandIcon/clearButton/clearIcon/listbox slot overrides",
+      "reason": "Arbitrary slot props/render functions are not expressible in PCF."
+    },
+    {
+      "prop": "Option children (rich content), OptionGroup custom content",
+      "reason": "Only text + optional ItemSecondaryText is rendered; arbitrary children are not expressible."
+    },
+    {
+      "prop": "as/ref",
+      "reason": "Polymorphism and refs are not expressible."
+    },
+    {
+      "prop": "defaultValue",
+      "reason": "Bound Value replaces it."
+    },
+    {
+      "prop": "input-level props (onChange/onBlur/maxLength/...)",
+      "reason": "Native input props other than the handled ones are not exposed."
+    }
+  ]
+}

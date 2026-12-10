@@ -1,0 +1,238 @@
+{
+  "name": "Drawer",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-drawer--inline",
+    "components-drawer--with-title",
+    "components-drawer--position",
+    "components-drawer--size",
+    "components-drawer--custom-size",
+    "components-drawer--separator"
+  ],
+  "template": "dataset",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "sizeTier": "none",
+  "description": "Wraps Fluent UI v9 Drawer (inline variant) with DrawerHeader/DrawerHeaderTitle/DrawerBody. Open state is exposed as IsOpen and driven by Open/InputEvent; content is Body text and/or an Items list.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-drawer@9.13.6"
+  ],
+  "parityNotes": "Verified against installed react-drawer .d.ts. Real exports: Drawer (type 'inline'|'overlay'), InlineDrawer, OverlayDrawer, DrawerHeader, DrawerHeaderTitle (slots root/heading, plus an `action` slot used for the close button), DrawerHeaderNavigation, DrawerBody, DrawerFooter. The control renders InlineDrawer only (equivalent to Drawer type=\"inline\"). OVERLAY EXCLUDED: OverlayDrawer is built on Dialog and portals to document.body (mountNode) with a modal backdrop and focus trap, which would escape the canvas-app control bounds and cannot be sized/positioned by the PCF container; an inline drawer stays inside the control rectangle, which is what a canvas control can control. Size map from the package styles: small=320px, medium=592px, large=940px, full=100vw (defaults to 'small'). CustomSize (Whole, px) overrides the size by setting the package's own --fui-Drawer--size CSS variable on the root, the same mechanism the 'custom-size' story uses (UNVERIFIED that story text matches; verified only that the variable drives width in useInlineDrawerStyles). 'full' is 100vw, i.e. viewport width, not control width, so it can overflow a canvas control. Position 'bottom' exists in the d.ts but is not offered: the d.ts notes it does not support size, and the task scoped start|end. Open state lives in the control (IsOpen output); the Open input is applied only when it changes, so after a user close Power Fx should set its bound variable false in OnDismiss. The close button is a text '✕' Button (no icon import, ADR-0003 size tier none). Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed.",
+  "properties": [
+    {
+      "name": "InputEvent",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Imperative command channel: Open, Close, Toggle."
+    },
+    {
+      "name": "Open",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Controlled open state. Applied when the value changes; IsOpen reflects the live state."
+    },
+    {
+      "name": "Position",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "start",
+      "description": "Edge the drawer is docked to.",
+      "enumValues": [
+        {
+          "name": "start",
+          "displayName": "Start"
+        },
+        {
+          "name": "end",
+          "displayName": "End"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "small",
+      "description": "Drawer width: small 320px, medium 592px, large 940px, full 100vw.",
+      "enumValues": [
+        {
+          "name": "small",
+          "displayName": "Small"
+        },
+        {
+          "name": "medium",
+          "displayName": "Medium"
+        },
+        {
+          "name": "large",
+          "displayName": "Large"
+        },
+        {
+          "name": "full",
+          "displayName": "Full"
+        }
+      ]
+    },
+    {
+      "name": "CustomSize",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "description": "Custom drawer width in px. 0 = use Size."
+    },
+    {
+      "name": "Separator",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Draws a separator line on the inner edge."
+    },
+    {
+      "name": "ShowCloseButton",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows the dismiss button in the header."
+    },
+    {
+      "name": "CloseLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Accessible label of the close button (default 'Close')."
+    },
+    {
+      "name": "Title",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Drawer header title."
+    },
+    {
+      "name": "Body",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Static body text shown above the Items list."
+    },
+    {
+      "name": "UnmountOnClose",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Removes the drawer content from the DOM when closed (default keeps it, hidden)."
+    },
+    {
+      "name": "IsOpen",
+      "ofType": "TwoOptions",
+      "usage": "output",
+      "required": false,
+      "description": "True while the drawer is open."
+    },
+    {
+      "name": "EventName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Name of the most recently raised event."
+    },
+    {
+      "name": "EventKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Item key involved in the most recent event."
+    },
+    {
+      "name": "EventValue",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Value involved in the most recent event."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnDismiss",
+      "description": "Raised when the header close button is pressed. IsOpen is already false; EventName = Dismiss."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Items",
+      "description": "Optional list rendered in the drawer body, after Body.",
+      "propertySet": [
+        {
+          "name": "ItemKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemSecondaryText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        }
+      ]
+    }
+  ],
+  "inputEvents": [
+    {
+      "name": "Open",
+      "description": "Opens the drawer."
+    },
+    {
+      "name": "Close",
+      "description": "Closes the drawer (does not raise OnDismiss)."
+    },
+    {
+      "name": "Toggle",
+      "description": "Toggles the drawer."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "type='overlay' / OverlayDrawer",
+      "reason": "Excluded: portals to document.body with a modal backdrop/focus trap (Dialog based); cannot be bounded by the canvas control (see parityNotes)."
+    },
+    {
+      "prop": "position='bottom'",
+      "reason": "Not offered; scoped to start|end. d.ts: bottom ignores size and uses a custom height."
+    },
+    {
+      "prop": "DrawerBody/DrawerHeader/DrawerFooter children",
+      "reason": "Arbitrary child slots are not expressible in PCF; content is Body text plus the Items dataset."
+    },
+    {
+      "prop": "DrawerHeaderNavigation",
+      "reason": "Navigation slot needs arbitrary children; not mapped."
+    },
+    {
+      "prop": "DrawerFooter",
+      "reason": "Needs arbitrary child buttons; not mapped (use Items/Body or Power Fx controls outside the drawer)."
+    },
+    {
+      "prop": "surfaceMotion",
+      "reason": "Motion slot props are not expressible in PCF."
+    },
+    {
+      "prop": "onOpenChange (overlay only)",
+      "reason": "Only exists on OverlayDrawer (Dialog props); inline has no such callback. OnDismiss covers the close button."
+    }
+  ]
+}

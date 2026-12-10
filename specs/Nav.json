@@ -1,0 +1,76 @@
+{
+  "name": "Nav",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-nav--basic",
+    "components-nav--controlled",
+    "components-nav--variable-density-items"
+  ],
+  "template": "dataset",
+  "fluentDelivery": "bundled",
+  "usesIcons": true,
+  "sizeTier": "bundled-fluent",
+  "description": "Wraps Fluent UI v9 NavDrawer/NavDrawerHeader/NavDrawerBody/Hamburger/NavItem/NavCategory/NavCategoryItem/NavSubItemGroup/NavSubItem/NavSectionHeader/NavDivider as a dataset-driven inline navigation drawer with a hamburger toggle (bundled Fluent 9.68.0: Nav is absent from the 9.46.2 platform library).",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.68.0 (nested in packages/components/Nav/node_modules)",
+    "@fluentui/react-nav@9.4.11 (nested, dist/index.d.ts + lib/*.styles.raw.js)",
+    "@fluentui/react-drawer@9.13.6 (root node_modules, resolved by react-nav)",
+    "@fluentui/react-button@9.11.4 (root node_modules; Hamburger = Button)",
+    "microsoft/fluentui master react-nav stories (Basic, Controlled) via raw.githubusercontent.com"
+  ],
+  "parityNotes": "AVAILABILITY: NavDrawer, Nav*, Hamburger and AppItem are NOT exported by the 9.46.2 platform react-components (and there is no root @fluentui/react-nav); they exist only in the nested 9.68.0 copy (react-nav 9.4.11), hence bundled delivery (ADR-0002/0004: own FluentProvider with webLightTheme, so host theme changes do NOT propagate; the control does not read the host theme). REAL NAMES (verified): Nav, NavDrawer, NavDrawerHeader, NavDrawerBody, NavDrawerFooter, Hamburger, NavItem, NavCategory, NavCategoryItem, NavSubItemGroup, NavSubItem, NavSectionHeader, NavDivider, AppItem, AppItemStatic, SplitNavItem. Nav is limited to two levels (category > sub-item). Controlled API: NavProps {selectedValue, selectedCategoryValue, openCategories, multiple, density, onNavItemSelect(e,{value,categoryValue}), onNavCategoryItemToggle}; NavDrawerProps adds Drawer props (open, type, size, ...). The control keeps the selected key and drawer open flag in the instance (SelectedKey / IsOpen outputs) and drives selectedValue/open from them. ItemType: item | category | subitem | header | divider, nested through ItemParentKey (one level; deeper descendants are flattened into the category). An 'item' that has children is promoted to a category. HAMBURGER LAYOUT (derived from the installed styles + the Basic/Controlled stories, NOT from Fluent 2 guidance, which was DNS-blocked and not consulted): in both stories the Hamburger sits inside NavDrawerHeader above NavDrawerBody. NavDrawerHeader has paddingInlineStart 14px, paddingBlock 5px; Hamburger is a Button (appearance transparent, border none, Navigation20Filled icon, icon-only medium = min/max width 32px, padding 5px, so the 20px icon starts ~20px from the drawer edge). NavDrawerBody has padding 0 4px 0 10px and NavItem has padding-inline-start 10px (spacingHorizontalMNudge) with a 20px icon slot, so item icons also start 20px from the drawer edge: by arithmetic the hamburger icon and the item icons share the same left inset when the drawer is open. This was derived from CSS values only and NOT confirmed in a browser (jsdom has no layout). COLLAPSED STATE — REAL GAP vs the task's assumption: the package has NO icons-only collapsed rail. NavDrawer is a Drawer; with open=false the inline drawer animates to width 0 and (default unmountOnClose) unmounts its content, so nothing of the Nav, including the header Hamburger, remains visible. The Basic/Controlled stories therefore render a SECOND Hamburger outside the drawer (in the page content) to reopen it (Basic also sets aria-expanded on it). This control does the same: when closed it shows the Hamburger in a 14px-inset / 5px-block wrapper that mirrors NavDrawerHeader's padding so the button does not jump, and the item icons are not shown. Because a Fluent icon rail is not part of v9, an icons-only collapsed mode (as in Fluent 2 design guidance, which could not be consulted) is NOT provided. The drawer is always type=inline: the overlay type is a fixed-position portal over the whole host app and cannot be contained in a PCF frame. Default drawer width is 260px (navItemTokens.defaultDrawerWidth) unless size is set; size is not mapped.",
+  "properties": [
+    { "name": "InputEvent", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Imperative command channel: Open, Close, Toggle (the hamburger drawer state)." },
+    { "name": "DefaultOpen", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "true", "description": "Initial drawer state (open = expanded) at control load." },
+    { "name": "SelectedKey", "ofType": "SingleLine.Text", "usage": "bound", "required": false, "description": "Key of the selected item. Set from Power Fx to select an item; updated when the user selects one." },
+    {
+      "name": "Density", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Vertical density of the items.",
+      "enumValues": [
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "small", "displayName": "Small" }
+      ]
+    },
+    { "name": "Multiple", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "true", "description": "Allow several categories to be expanded at the same time." },
+    { "name": "HamburgerLabel", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Accessible label of the hamburger button (default 'Navigation')." },
+    { "name": "IsOpen", "ofType": "TwoOptions", "usage": "output", "required": false, "description": "True while the drawer is open (expanded); false when collapsed." },
+    { "name": "EventName", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Name of the most recently raised event." },
+    { "name": "EventKey", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Item key involved in the most recent event." },
+    { "name": "EventValue", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Value involved in the most recent event (item text, or open state)." }
+  ],
+  "events": [
+    { "name": "OnSelect", "isCommonEvent": true, "description": "Raised when a nav item or sub-item is selected; SelectedKey/EventKey hold its key." },
+    { "name": "OnOpenChange", "description": "Raised when the user toggles the hamburger (not for InputEvent commands); IsOpen and EventValue ('true'/'false') hold the new state." }
+  ],
+  "datasets": [
+    {
+      "name": "Items",
+      "description": "Navigation entries in display order; ItemParentKey nests sub-items under a category.",
+      "propertySet": [
+        { "name": "ItemKey", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemText", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemIconName", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemDisabled", "ofType": "TwoOptions", "usage": "input" },
+        { "name": "ItemParentKey", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemType", "ofType": "SingleLine.Text", "usage": "input" }
+      ]
+    }
+  ],
+  "inputEvents": [
+    { "name": "Open", "description": "Opens (expands) the drawer." },
+    { "name": "Close", "description": "Closes (collapses) the drawer; only the hamburger stays visible." },
+    { "name": "Toggle", "description": "Toggles the drawer." }
+  ],
+  "unmappedProps": [
+    { "prop": "NavDrawer type='overlay'", "reason": "The overlay drawer is a fixed-position portal with a backdrop over the whole host app; it cannot be contained in a PCF control frame. Always inline." },
+    { "prop": "Icons-only collapsed rail", "reason": "Not provided by Fluent v9 Nav/NavDrawer: a closed NavDrawer has width 0 and unmounts its content. Only the Hamburger remains (rendered outside the drawer)." },
+    { "prop": "NavDrawer size / position / separator / unmountOnClose / surfaceMotion", "reason": "Drawer layout props not needed; default 260px width, start position. Motion slot objects are not expressible in PCF." },
+    { "prop": "NavItem/NavSubItem href", "reason": "The control never navigates the host page; handle navigation in Power Fx from OnSelect. ItemHref is not read." },
+    { "prop": "Nav openCategories / defaultOpenCategories / onNavCategoryItemToggle", "reason": "Category expansion is kept inside the view (selected sub-items auto-expand their category); no ExpandedKeys output or event is exposed." },
+    { "prop": "AppItem / AppItemStatic, NavDrawerFooter, SplitNavItem", "reason": "Not mapped: no shared dataset ItemType or footer slot; could be added as new ItemType values." },
+    { "prop": "Nesting deeper than category > sub-item", "reason": "Fluent Nav supports two levels only; descendants deeper than a category's children are flattened into that category's sub-item list." },
+    { "prop": "Hamburger / NavDrawerHeader children, Tooltip wrapper, custom slots", "reason": "Arbitrary children/slots are not expressible in PCF." },
+    { "prop": "ItemIconName", "reason": "Only names in the curated icon registry (core/icons.ts, ADR-0003) render; unknown names render no icon. Regular 20px icons only (no filled/regular bundleIcon swap on selection)." }
+  ]
+}

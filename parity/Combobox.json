@@ -1,0 +1,136 @@
+{
+  "component": "Combobox",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-combobox@9.17.10",
+    "@fluentui/react-field@9.5.7"
+  ],
+  "stories": [
+    {
+      "id": "components-combobox--default",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--appearance",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--size",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--multiselect",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--clearable",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--controlled",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--controlling-open-and-close",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--freeform",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--filtering",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--grouped",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--complex-options",
+      "status": "verified"
+    },
+    {
+      "id": "components-combobox--disabled",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "Value",
+    "Freeform",
+    "InputEvent",
+    "DefaultSelectedKeys",
+    "Placeholder",
+    "Appearance",
+    "Size",
+    "Multiselect",
+    "Clearable",
+    "InlinePopup",
+    "Positioning",
+    "Label",
+    "Hint",
+    "Required",
+    "ValidationState",
+    "ValidationMessage",
+    "Orientation",
+    "SelectedKey",
+    "SelectedKeys",
+    "SelectedText",
+    "IsOpen",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Prop surface read from the installed react-combobox .d.ts: ComboboxProps = <input> props + ComboboxBaseProps + freeform. Typed text arrives through the input's native onChange; selection through onOptionSelect (verified in lib/utils/useSelection.js and useInputTriggerSlot.js). Event decision: OnChange is raised for ANY change of what the user sees/commits (typed text -> EventName 'Change'; selection or clear -> EventName 'Select'/'Clear'), while the reserved common event OnSelect is raised only when an option is picked/unpicked/cleared (the equivalent of Fluent's onOptionSelect), so a selection raises both OnSelect then OnChange; handlers that only care about picks use OnSelect, handlers that track the text use OnChange. OnOpenChange is a custom event with IsOpen output. The bound Value is the text in the input: typed text, or the selected option text(s) (multiselect shows the texts comma-joined) when nothing is being typed. Fluent's own typed-text reset (setValue(undefined) on blur/select) is a no-op for a controlled value, so the control resets the typed text itself on select and on blur when Freeform is off. Freeform keeps typed text that matches no option and does not change the selection; SelectedKey(s) then stay as they were. Combobox does not filter by itself (useComboboxFilter is an @internal helper), so the control filters options by case-insensitive substring of text/secondary text while text is being typed and shows a 'No results' row when none match. Option has no secondary-text prop in 9.46.2, so ItemSecondaryText renders inside the Option children (text prop keeps the plain label). Fluent 2 guidance site was unreachable from this environment (DNS-blocked), so divergence from guidance was not assessed; see docs/adr/0007.",
+  "unmappedProps": [
+    {
+      "prop": "defaultSelectedOptions / defaultValue / defaultOpen",
+      "reason": "Uncontrolled mode is meaningless in PCF; selection and open state are controlled by the control and exposed as outputs (DefaultSelectedKeys seeds them)."
+    },
+    {
+      "prop": "selectedOptions / value / open / onOptionSelect / onOpenChange",
+      "reason": "Wired internally to the SelectedKey(s)/IsOpen outputs, OnChange and OnOpenChange rather than exposed as props."
+    },
+    {
+      "prop": "onActiveOptionChange",
+      "reason": "Highlight changes are transient UI state; not surfaced to Power Fx."
+    },
+    {
+      "prop": "disableAutoFocus",
+      "reason": "Accessibility-hostile default override; not exposed."
+    },
+    {
+      "prop": "mountNode",
+      "reason": "Portal mount nodes are DOM references and not expressible in PCF."
+    },
+    {
+      "prop": "positioning (object form)",
+      "reason": "Only the string shorthand values below/above/before/after (+ -start/-end) are exposed; offset/overflow/fallback objects are not expressible."
+    },
+    {
+      "prop": "root/button/input/expandIcon/clearButton/clearIcon/listbox slot overrides",
+      "reason": "Arbitrary slot props/render functions are not expressible in PCF."
+    },
+    {
+      "prop": "Option children (rich content), OptionGroup custom content",
+      "reason": "Only text + optional ItemSecondaryText is rendered; arbitrary children are not expressible."
+    },
+    {
+      "prop": "as/ref",
+      "reason": "Polymorphism and refs are not expressible."
+    },
+    {
+      "prop": "defaultValue",
+      "reason": "Bound Value replaces it."
+    },
+    {
+      "prop": "input-level props (onChange/onBlur/maxLength/...)",
+      "reason": "Native input props other than the handled ones are not exposed."
+    }
+  ]
+}

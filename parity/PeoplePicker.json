@@ -1,0 +1,105 @@
+{
+  "component": "PeoplePicker",
+  "status": "verified",
+  "fluentDelivery": "bundled",
+  "sizeTier": "bundled-fluent",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.68.0 (nested in this package)",
+    "@fluentui/react-tag-picker@9.11.0 (nested under that react-components)",
+    "@fluentui/react-tags@9.9.10 (hoisted root copy resolved by react-tag-picker)",
+    "@fluentui/react-avatar@9.11.11 (hoisted root copy)"
+  ],
+  "stories": [
+    {
+      "id": "components-tagpicker--default",
+      "status": "verified"
+    },
+    {
+      "id": "components-tagpicker--filtering",
+      "status": "verified"
+    },
+    {
+      "id": "components-tagpicker--single-select",
+      "status": "verified"
+    },
+    {
+      "id": "components-tagpicker--size",
+      "status": "verified"
+    },
+    {
+      "id": "components-tagpicker--appearance",
+      "status": "verified"
+    },
+    {
+      "id": "components-tagpicker--disabled",
+      "status": "verified"
+    },
+    {
+      "id": "components-tagpicker--grouped",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "InputEvent",
+    "DefaultSelectedKeys",
+    "Placeholder",
+    "Appearance",
+    "Size",
+    "Multiselect",
+    "Inline",
+    "Label",
+    "Hint",
+    "Required",
+    "ValidationState",
+    "ValidationMessage",
+    "Orientation",
+    "SelectedKeys",
+    "SelectedKey",
+    "SelectedText",
+    "IsOpen",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "THIS IS A CONFIGURATION OF THE GENERIC TagPicker, NOT A SEPARATE FLUENT COMPONENT: Fluent v9 has no PeoplePicker. Composition (names verified in the nested react-tag-picker .d.ts): TagPicker > TagPickerControl > [TagPickerGroup > Tag (media=Avatar, secondaryText, dismissible)] + TagPickerInput, and TagPickerList > TagPickerOption (media=Avatar, secondaryContent). TagPicker is absent from @fluentui/react-components 9.46.2 (grep of the root index.d.ts finds no TagPicker export), hence delivery bundled with its own FluentProvider (webLightTheme; host theme changes do not propagate, ADR-0004). The live Storybook inventory lists TagPicker under Components (components-tagpicker--*), not Preview. Behaviour decisions: selection is constrained to the People dataset (TagPicker never creates tags from free text; the input text is only a search query, reset after each pick); the query matches ItemText or ItemSecondaryText case-insensitively; already-selected people are removed from the list; a 'No matches' row (not an option) shows when nothing matches. Multiselect=false keeps only the last picked person (TagPicker has no single-select prop; the story does the same by trimming selectedOptions). Avatar initials are derived by Fluent from `name` (react-avatar getInitials) and ItemImageUrl, when present, becomes the Avatar image. Event mapping: the user's 'OnOptionSelect' maps to the reserved common event OnSelect (Fluent's onOptionSelect, fired on every add, remove or dismiss; EventName is Select or Remove, EventKey the person's key, EventValue the person's text); OnChange is not used; OnOpenChange is a custom event with IsOpen output. selectedOptions are controlled by the control (SelectedKeys output, DefaultSelectedKeys input, InputEvent commands). Fluent 2 guidance site was unreachable from this environment (DNS-blocked), so divergence from guidance was not assessed; see docs/adr/0007.",
+  "unmappedProps": [
+    {
+      "prop": "selectedOptions / defaultSelectedOptions / open / defaultOpen / onOptionSelect / onOpenChange",
+      "reason": "Wired internally to SelectedKeys/IsOpen outputs, OnSelect and OnOpenChange; uncontrolled mode is meaningless in PCF."
+    },
+    {
+      "prop": "TagPickerButton / noPopover",
+      "reason": "Button trigger and popover-less variants are not a people-search UX."
+    },
+    {
+      "prop": "TagPickerOptionGroup / group headers",
+      "reason": "Not needed for a flat people list."
+    },
+    {
+      "prop": "Tag secondaryAction / TagPickerControl secondaryAction/expandIcon",
+      "reason": "Arbitrary slot content is not expressible in PCF."
+    },
+    {
+      "prop": "Tag appearance/shape/size, InteractionTag",
+      "reason": "Tags are use Fluent defaults except shape=rounded; not exposed."
+    },
+    {
+      "prop": "positioning",
+      "reason": "Positioning objects are not expressible in PCF; Fluent default (below) is used."
+    },
+    {
+      "prop": "TagPickerInput clearable / disableAutoFocus / mountNode",
+      "reason": "Not exposed; clearing is via the Clear command."
+    },
+    {
+      "prop": "useTagPickerFilter",
+      "reason": "The control filters the dataset itself (case-insensitive substring over name and secondary text)."
+    },
+    {
+      "prop": "Persona / Avatar badge, presence, color",
+      "reason": "Out of scope; only name-derived initials and an optional image are wired."
+    }
+  ]
+}

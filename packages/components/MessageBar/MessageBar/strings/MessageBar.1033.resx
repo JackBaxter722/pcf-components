@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="MessageBar_Display_Key" xml:space="preserve">
+    <value>MessageBar</value>
+  </data>
+  <data name="MessageBar_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 MessageBar/MessageBarBody/MessageBarTitle/MessageBarActions inside a MessageBarGroup, driven by a Messages dataset (intent, title, body, optional action and dismiss).</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: ResetDismissed.</value>
+  </data>
+  <data name="Layout_Display_Key" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Layout_Desc_Key" xml:space="preserve">
+    <value>Message layout (auto reflows between single and multi line).</value>
+  </data>
+  <data name="Layout_auto_Display_Key" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Layout_multiline_Display_Key" xml:space="preserve">
+    <value>Multiline</value>
+  </data>
+  <data name="Layout_singleline_Display_Key" xml:space="preserve">
+    <value>Singleline</value>
+  </data>
+  <data name="Shape_Display_Key" xml:space="preserve">
+    <value>Shape</value>
+  </data>
+  <data name="Shape_Desc_Key" xml:space="preserve">
+    <value>Corner shape of each message.</value>
+  </data>
+  <data name="Shape_rounded_Display_Key" xml:space="preserve">
+    <value>Rounded</value>
+  </data>
+  <data name="Shape_square_Display_Key" xml:space="preserve">
+    <value>Square</value>
+  </data>
+  <data name="Politeness_Display_Key" xml:space="preserve">
+    <value>Politeness</value>
+  </data>
+  <data name="Politeness_Desc_Key" xml:space="preserve">
+    <value>ARIA live politeness; auto = polite for info, assertive for other intents.</value>
+  </data>
+  <data name="Politeness_auto_Display_Key" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Politeness_polite_Display_Key" xml:space="preserve">
+    <value>Polite</value>
+  </data>
+  <data name="Politeness_assertive_Display_Key" xml:space="preserve">
+    <value>Assertive</value>
+  </data>
+  <data name="Animate_Display_Key" xml:space="preserve">
+    <value>Animate</value>
+  </data>
+  <data name="Animate_Desc_Key" xml:space="preserve">
+    <value>Which transitions MessageBarGroup animates.</value>
+  </data>
+  <data name="Animate_exit-only_Display_Key" xml:space="preserve">
+    <value>Exit Only</value>
+  </data>
+  <data name="Animate_both_Display_Key" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="DismissLabel_Display_Key" xml:space="preserve">
+    <value>DismissLabel</value>
+  </data>
+  <data name="DismissLabel_Desc_Key" xml:space="preserve">
+    <value>Accessible label of the dismiss button (default &apos;Dismiss&apos;).</value>
+  </data>
+  <data name="DismissedKeys_Display_Key" xml:space="preserve">
+    <value>DismissedKeys</value>
+  </data>
+  <data name="DismissedKeys_Desc_Key" xml:space="preserve">
+    <value>Comma-joined keys dismissed by the user since load or the last ResetDismissed.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Messages_Display_Key" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Messages_Desc_Key" xml:space="preserve">
+    <value>One row per message, shown stacked in order.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemType_Display_Key" xml:space="preserve">
+    <value>ItemType</value>
+  </data>
+  <data name="ItemType_Desc_Key" xml:space="preserve">
+    <value>ItemType</value>
+  </data>
+  <data name="ItemHref_Display_Key" xml:space="preserve">
+    <value>ItemHref</value>
+  </data>
+  <data name="ItemHref_Desc_Key" xml:space="preserve">
+    <value>ItemHref</value>
+  </data>
+  <data name="ItemTitle_Display_Key" xml:space="preserve">
+    <value>ItemTitle</value>
+  </data>
+  <data name="ItemTitle_Desc_Key" xml:space="preserve">
+    <value>ItemTitle</value>
+  </data>
+  <data name="ItemActionLabel_Display_Key" xml:space="preserve">
+    <value>ItemActionLabel</value>
+  </data>
+  <data name="ItemActionLabel_Desc_Key" xml:space="preserve">
+    <value>ItemActionLabel</value>
+  </data>
+  <data name="ItemDismissible_Display_Key" xml:space="preserve">
+    <value>ItemDismissible</value>
+  </data>
+  <data name="ItemDismissible_Desc_Key" xml:space="preserve">
+    <value>ItemDismissible</value>
+  </data>
+  <data name="OnDismiss_Display_Key" xml:space="preserve">
+    <value>OnDismiss</value>
+  </data>
+  <data name="OnDismiss_Desc_Key" xml:space="preserve">
+    <value>Raised when a message is dismissed; DismissedKeys already includes EventKey.</value>
+  </data>
+</root>

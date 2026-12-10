@@ -1,0 +1,399 @@
+{
+  "name": "LineChart",
+  "namespace": "FluentCAT",
+  "family": "Charts",
+  "template": "dataset",
+  "fluentDelivery": "bundled-private",
+  "usesIcons": false,
+  "sizeTier": "charts",
+  "description": "Wraps Fluent UI v9 Charts LineChart as a dataset of (series, x, y, colour) points, e.g. plant sensor readings over time.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-charts@9.3.30",
+    "@fluentui/react-components@9.68.0"
+  ],
+  "parityNotes": "Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts and lib sources (LineChartProps extends CartesianChartProps; ChartProps.lineChartData: LineChartPoints[] {legend,color,data,lineOptions{curve,mode},onLegendClick}; LineChartDataPoint {x:number|Date,y,xAxisCalloutData,onDataPointClick}). Cross-checked with inventory/charts-index.d.ts. Delivery: bundled-private (ADR-0004). The manifest declares no Fluent platform-library (react-charts is not a platform library); the control bundles its own @fluentui/react-components 9.68.0 + @fluentui/react-charts 9.3.30 and wraps the chart in its own FluentProvider(webLightTheme), so host theme changes do NOT propagate (a second, disconnected Fluent context). It belongs in a separate Charts solution; solutions/charts packaging is NOT set up in this repo yet (there is no solutions/ directory). Measured bundle.js (real pcf-scripts build): LineChart 4,193,759 B (4095.5 KiB, dev default build) / 715,142 B (698.4 KiB, --buildMode production); AreaChart 4,130,912 B (4034.1 KiB dev) / 696,476 B (680.2 KiB production). The ADR-0004 3.69 MiB figure is a development-mode build; production is ~6x smaller. Fluent 2 guidance (fluent2.microsoft.design) was not consultable (DNS-blocked); no guidance divergences are asserted. X axis: the chart's x axis supports both number and Date (LineChartDataPoint.x: number | Date, verified in the installed d.ts). ItemX is a text property-set: numeric text becomes a numeric axis, ISO 8601 / parsable date text or a bound date column becomes a time axis (UTC by default, UseUTC=false for local); the first valid point decides, and points of the other kind or with invalid y are dropped. Points are sorted by x inside each series. Ready-made colour/token values are passed through as-is (ItemColor is text, not TwoOptions as in the original DonutChart). Curve maps to lineOptions.curve (linear|natural|step|stepAfter|stepBefore); LineMode maps to lineOptions.mode (lines, lines+markers, markers). Legend selection uses LineChartPoints.onLegendClick; point selection uses onDataPointClick; line selection uses onLineClick (EventName LineSelect). Verified in lib/LineChart.js: any lineOptions.curve switches the chart to its path renderer whose markers have no click handler, so the control only sets curve for non-linear curves and per-point OnSelect is NOT available for natural/step curves (line click still works). Events: OnSelect (common event) fires on legend select/deselect (EventName LegendSelect; EventKey/SelectedSeries = series, empty when deselected) and on point click (EventName PointSelect; EventKey = ItemKey or record id, EventValue = y, SelectedX/SelectedY set). Outputs are set before notifyOutputChanged() and the event. ClearSelection remounts the chart to reset its internal legend selection. Size is taken from context.mode.allocatedWidth/Height (trackContainerResize) unless Height/Width are set.",
+  "properties": [
+    {
+      "name": "InputEvent",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Imperative command channel: ClearSelection."
+    },
+    {
+      "name": "Title",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Chart title. In 9.3.30 the chart only uses it for its accessible name (aria-label); it is not drawn visually."
+    },
+    {
+      "name": "Height",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "description": "Chart height in px. 0 = use the height allocated to the control by the host."
+    },
+    {
+      "name": "Width",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "description": "Chart width in px. 0 = use the width allocated to the control by the host."
+    },
+    {
+      "name": "XAxisTitle",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "X axis title. The chart needs >= 55 px bottom margin for it (installed d.ts)."
+    },
+    {
+      "name": "YAxisTitle",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Y axis title. The chart needs >= 60 px left margin for it (installed d.ts)."
+    },
+    {
+      "name": "HideLegend",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Hides the legend."
+    },
+    {
+      "name": "HideTooltip",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Hides the hover callout."
+    },
+    {
+      "name": "EnabledLegendsWrapLines",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Wraps legends onto several lines instead of an overflow menu."
+    },
+    {
+      "name": "LegendsOverflowText",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Text of the legend overflow button."
+    },
+    {
+      "name": "Culture",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Culture (e.g. en-GB) used to localize numbers and dates."
+    },
+    {
+      "name": "UseUTC",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Treat date x values as UTC for axis scale, ticks and callouts (chart default true)."
+    },
+    {
+      "name": "YMinValue",
+      "ofType": "Decimal",
+      "usage": "input",
+      "required": false,
+      "description": "Minimum y axis value. Empty = automatic."
+    },
+    {
+      "name": "YMaxValue",
+      "ofType": "Decimal",
+      "usage": "input",
+      "required": false,
+      "description": "Maximum y axis value. Empty = automatic."
+    },
+    {
+      "name": "XAxisTickCount",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "description": "Approximate number of x axis ticks. 0 = chart default (6)."
+    },
+    {
+      "name": "YAxisTickCount",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "description": "Number of y axis ticks. 0 = chart default (4)."
+    },
+    {
+      "name": "TickFormat",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "d3-format (numeric axis) or d3-time-format (date axis, e.g. %d/%m %H:%M) specifier for x tick labels."
+    },
+    {
+      "name": "YAxisTickFormat",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "d3-format specifier for y tick labels (e.g. .1f). Invalid specifiers are ignored."
+    },
+    {
+      "name": "StrokeWidth",
+      "ofType": "Whole.None",
+      "usage": "input",
+      "required": false,
+      "description": "Line stroke width in px. 0 = chart default."
+    },
+    {
+      "name": "RotateXAxisLabels",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Rotates x axis labels by 45 degrees."
+    },
+    {
+      "name": "ShowXAxisLabelsTooltip",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Ellipsizes x axis labels and shows the full label in a tooltip."
+    },
+    {
+      "name": "Curve",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "linear",
+      "description": "Line interpolation. Non-linear curves disable per-point click selection (chart limitation).",
+      "enumValues": [
+        {
+          "name": "linear",
+          "displayName": "Linear"
+        },
+        {
+          "name": "natural",
+          "displayName": "Natural"
+        },
+        {
+          "name": "step",
+          "displayName": "Step"
+        },
+        {
+          "name": "stepafter",
+          "displayName": "Stepafter"
+        },
+        {
+          "name": "stepbefore",
+          "displayName": "Stepbefore"
+        }
+      ]
+    },
+    {
+      "name": "LineMode",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "lines",
+      "description": "Whether lines, markers or both are drawn.",
+      "enumValues": [
+        {
+          "name": "lines",
+          "displayName": "Lines"
+        },
+        {
+          "name": "linesandmarkers",
+          "displayName": "Linesandmarkers"
+        },
+        {
+          "name": "markers",
+          "displayName": "Markers"
+        }
+      ]
+    },
+    {
+      "name": "AllowMultipleShapes",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Uses a distinct marker shape per series (up to 8) for colour-blind friendliness."
+    },
+    {
+      "name": "EnablePerfOptimization",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Enables the chart's performance optimization for large series."
+    },
+    {
+      "name": "SelectedSeries",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Series (legend) of the most recently selected point or legend; empty after a legend is deselected."
+    },
+    {
+      "name": "SelectedKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "ItemKey (or record id) of the most recently clicked point; empty for legend selections."
+    },
+    {
+      "name": "SelectedX",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "X value of the most recently clicked point (ISO 8601 for date axes)."
+    },
+    {
+      "name": "SelectedY",
+      "ofType": "Decimal",
+      "usage": "output",
+      "required": false,
+      "description": "Y value of the most recently clicked point."
+    },
+    {
+      "name": "EventName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Name of the most recently raised event."
+    },
+    {
+      "name": "EventKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Item key involved in the most recent event."
+    },
+    {
+      "name": "EventValue",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Value involved in the most recent event."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnSelect",
+      "isCommonEvent": true,
+      "description": "Raised when a legend is selected/deselected, a point is clicked (linear curve) or a line is clicked."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Points",
+      "description": "Points to plot; one line per ItemSeries.",
+      "propertySet": [
+        {
+          "name": "ItemSeries",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Series name; one line/area per distinct value (also the legend text)."
+        },
+        {
+          "name": "ItemX",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "X value: number, or date/time (ISO 8601 text or a date column). The first valid point decides the axis type."
+        },
+        {
+          "name": "ItemXLabel",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Optional text shown as the x value in the callout."
+        },
+        {
+          "name": "ItemY",
+          "ofType": "Decimal",
+          "usage": "input",
+          "description": "Y value."
+        },
+        {
+          "name": "ItemColor",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Series colour (hex / CSS colour); first non-empty value in the series wins. Text, not TwoOptions."
+        },
+        {
+          "name": "ItemKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Optional point key returned in SelectedKey/EventKey (default: record id)."
+        }
+      ]
+    }
+  ],
+  "inputEvents": [
+    {
+      "name": "ClearSelection",
+      "description": "Resets the chart's legend selection and the Selected* outputs."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "styles / className / titleStyles",
+      "reason": "Griffel class overrides are not expressible in PCF; the control themes through the bundled FluentProvider."
+    },
+    {
+      "prop": "onRenderCalloutPerDataPoint / onRenderCalloutPerStack / calloutProps / calloutPropsPerDataPoint / getCalloutDescriptionMessage",
+      "reason": "Render props are not expressible in PCF."
+    },
+    {
+      "prop": "annotations / xAxisAnnotation / yAxisAnnotation / eventAnnotationProps / colorFillBars",
+      "reason": "Structured overlay objects have no flat dataset shape; not mapped in this version."
+    },
+    {
+      "prop": "secondaryYScaleOptions / secondaryYAxistitle / data.lineChartData[].useSecondaryYScale",
+      "reason": "Would need a per-series flag and extra axis props; not mapped."
+    },
+    {
+      "prop": "tickValues / yAxisTickValues / xAxis / yAxis / xScaleType / yScaleType / *CategoryOrder / xMinValue / xMaxValue",
+      "reason": "Advanced axis configuration (arrays/objects); only tick counts, y bounds and tick formats are mapped."
+    },
+    {
+      "prop": "margins / xAxisTickPadding / xAxistickSize / tickPadding / noOfCharsToTruncate / wrapXAxisLables / hideTickOverlap / roundedTicks / showYAxisLables(Tooltip)",
+      "reason": "Fine layout tuning left at chart defaults."
+    },
+    {
+      "prop": "legendProps (canSelectMultipleLegends, selectedLegends, ...)",
+      "reason": "Legend selection is chart-internal; the control reports it through OnSelect and resets it with the ClearSelection InputEvent. Multi-select/controlled selection not mapped."
+    },
+    {
+      "prop": "svgProps / componentRef / parentRef / href / dateLocalizeOptions / timeFormatLocale / customDateTimeFormatter / enableReflow / reflowProps",
+      "reason": "Imperative refs, functions or hosting concerns; not expressible or not needed (size comes from the host allocation)."
+    },
+    {
+      "prop": "data.lineChartData[].legendShape / opacity / gaps / hideNonActiveDots / lineOptions.strokeDasharray etc.",
+      "reason": "Per-series styling beyond colour has no dataset column; not mapped."
+    },
+    {
+      "prop": "data.scatterChartData / chartData / SankeyChartData / pointOptions / pointLineOptions",
+      "reason": "Belong to other chart types."
+    },
+    {
+      "prop": "optimizeLargeData",
+      "reason": "Not verified to change rendering for these charts; omitted."
+    },
+    {
+      "prop": "isCalloutForStack",
+      "reason": "Left at chart default (true)."
+    }
+  ],
+  "npmDependencies": {
+    "@fluentui/react-components": "9.68.0",
+    "@fluentui/react-charts": "9.3.30"
+  }
+}

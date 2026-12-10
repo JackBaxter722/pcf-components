@@ -3,19 +3,51 @@
   <control namespace="FluentCAT" constructor="DataGrid" version="0.0.1" display-name-key="DataGrid_Display_Key" description-key="DataGrid_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
     <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="extra-small" display-name-key="Size_extra-small_Display_Key">extra-small</value>
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+    </property>
+    <property name="SelectionMode" display-name-key="SelectionMode_Display_Key" description-key="SelectionMode_Desc_Key" of-type="Enum" usage="input" required="false" default-value="none">
+      <value name="none" display-name-key="SelectionMode_none_Display_Key">none</value>
+      <value name="single" display-name-key="SelectionMode_single_Display_Key">single</value>
+      <value name="multiselect" display-name-key="SelectionMode_multiselect_Display_Key">multiselect</value>
+    </property>
+    <property name="SubtleSelection" display-name-key="SubtleSelection_Display_Key" description-key="SubtleSelection_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="InlineRowActions" display-name-key="InlineRowActions_Display_Key" description-key="InlineRowActions_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ClientSideSort" display-name-key="ClientSideSort_Display_Key" description-key="ClientSideSort_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="SelectedKeys" display-name-key="SelectedKeys_Display_Key" description-key="SelectedKeys_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventColumn" display-name-key="EventColumn_Display_Key" description-key="EventColumn_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventRowKey" display-name-key="EventRowKey_Display_Key" description-key="EventRowKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnSelect" />
+    <common-event name="OnChange" />
     <event name="OnSort" display-name-key="OnSort_Display_Key" description-key="OnSort_Desc_Key" />
+    <event name="OnCellAction" display-name-key="OnCellAction_Display_Key" description-key="OnCellAction_Desc_Key" />
     <data-set name="Records" display-name-key="Records_Display_Key" description-key="Records_Desc_Key">
 
     </data-set>
     <data-set name="Columns" display-name-key="Columns_Display_Key" description-key="Columns_Desc_Key">
       <property-set name="ColDisplayName" display-name-key="ColDisplayName_Display_Key" description-key="ColDisplayName_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ColWidth" display-name-key="ColWidth_Display_Key" description-key="ColWidth_Desc_Key" of-type="Whole.None" usage="input" />
+      <property-set name="ColMinWidth" display-name-key="ColMinWidth_Display_Key" description-key="ColMinWidth_Desc_Key" of-type="Whole.None" usage="input" />
       <property-set name="ColCellType" display-name-key="ColCellType_Display_Key" description-key="ColCellType_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ColSortable" display-name-key="ColSortable_Display_Key" description-key="ColSortable_Desc_Key" of-type="TwoOptions" usage="input" />
       <property-set name="ColResizable" display-name-key="ColResizable_Display_Key" description-key="ColResizable_Desc_Key" of-type="TwoOptions" usage="input" />
+      <property-set name="ColSecondaryField" display-name-key="ColSecondaryField_Display_Key" description-key="ColSecondaryField_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ColHrefField" display-name-key="ColHrefField_Display_Key" description-key="ColHrefField_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ColBadgeColorField" display-name-key="ColBadgeColorField_Display_Key" description-key="ColBadgeColorField_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ColBadgeColor" display-name-key="ColBadgeColor_Display_Key" description-key="ColBadgeColor_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ColBadgeAppearance" display-name-key="ColBadgeAppearance_Display_Key" description-key="ColBadgeAppearance_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <data-set name="RowActions" display-name-key="RowActions_Display_Key" description-key="RowActions_Desc_Key">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemIconName" display-name-key="ItemIconName_Display_Key" description-key="ItemIconName_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemDisabled" display-name-key="ItemDisabled_Display_Key" description-key="ItemDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
     </data-set>
     <resources>
       <code path="index.ts" order="1"/>

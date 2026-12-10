@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Popover_Display_Key" xml:space="preserve">
+    <value>Popover</value>
+  </data>
+  <data name="Popover_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Popover/PopoverTrigger/PopoverSurface. The control renders its own trigger Button; the surface shows Title/Body text and an optional list of action buttons (Items).</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: Open, Close, Toggle.</value>
+  </data>
+  <data name="Open_Display_Key" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Open_Desc_Key" xml:space="preserve">
+    <value>Controlled open state. Applied when the value changes; IsOpen reflects the live state.</value>
+  </data>
+  <data name="TriggerLabel_Display_Key" xml:space="preserve">
+    <value>TriggerLabel</value>
+  </data>
+  <data name="TriggerLabel_Desc_Key" xml:space="preserve">
+    <value>Text of the trigger button.</value>
+  </data>
+  <data name="TriggerAppearance_Display_Key" xml:space="preserve">
+    <value>TriggerAppearance</value>
+  </data>
+  <data name="TriggerAppearance_Desc_Key" xml:space="preserve">
+    <value>Appearance of the trigger button.</value>
+  </data>
+  <data name="TriggerAppearance_secondary_Display_Key" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="TriggerAppearance_primary_Display_Key" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="TriggerAppearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="TriggerAppearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="TriggerAppearance_transparent_Display_Key" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Bold heading inside the popover surface.</value>
+  </data>
+  <data name="Body_Display_Key" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="Body_Desc_Key" xml:space="preserve">
+    <value>Body text inside the popover surface.</value>
+  </data>
+  <data name="Position_Display_Key" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Position_Desc_Key" xml:space="preserve">
+    <value>Side of the trigger the surface opens on.</value>
+  </data>
+  <data name="Position_above_Display_Key" xml:space="preserve">
+    <value>Above</value>
+  </data>
+  <data name="Position_below_Display_Key" xml:space="preserve">
+    <value>Below</value>
+  </data>
+  <data name="Position_before_Display_Key" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="Position_after_Display_Key" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="Align_Display_Key" xml:space="preserve">
+    <value>Align</value>
+  </data>
+  <data name="Align_Desc_Key" xml:space="preserve">
+    <value>Alignment along the chosen side (before/after: start = top, end = bottom).</value>
+  </data>
+  <data name="Align_start_Display_Key" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Align_center_Display_Key" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Align_end_Display_Key" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Surface appearance.</value>
+  </data>
+  <data name="Appearance_default_Display_Key" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Appearance_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="Appearance_inverted_Display_Key" xml:space="preserve">
+    <value>Inverted</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Surface padding and arrow size.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="WithArrow_Display_Key" xml:space="preserve">
+    <value>WithArrow</value>
+  </data>
+  <data name="WithArrow_Desc_Key" xml:space="preserve">
+    <value>Shows an arrow pointing at the trigger.</value>
+  </data>
+  <data name="TrapFocus_Display_Key" xml:space="preserve">
+    <value>TrapFocus</value>
+  </data>
+  <data name="TrapFocus_Desc_Key" xml:space="preserve">
+    <value>Keeps keyboard focus inside the surface while open.</value>
+  </data>
+  <data name="Inline_Display_Key" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="Inline_Desc_Key" xml:space="preserve">
+    <value>Renders the surface in the control&apos;s DOM instead of a portal on document.body.</value>
+  </data>
+  <data name="OpenOnHover_Display_Key" xml:space="preserve">
+    <value>OpenOnHover</value>
+  </data>
+  <data name="OpenOnHover_Desc_Key" xml:space="preserve">
+    <value>Opens on pointer hover as well as click.</value>
+  </data>
+  <data name="CloseOnScroll_Display_Key" xml:space="preserve">
+    <value>CloseOnScroll</value>
+  </data>
+  <data name="CloseOnScroll_Desc_Key" xml:space="preserve">
+    <value>Closes when the page scrolls outside the surface.</value>
+  </data>
+  <data name="IsOpen_Display_Key" xml:space="preserve">
+    <value>IsOpen</value>
+  </data>
+  <data name="IsOpen_Desc_Key" xml:space="preserve">
+    <value>True while the popover is open.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Items_Display_Key" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Items_Desc_Key" xml:space="preserve">
+    <value>Optional action buttons listed under the body text.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="OnOpenChange_Display_Key" xml:space="preserve">
+    <value>OnOpenChange</value>
+  </data>
+  <data name="OnOpenChange_Desc_Key" xml:space="preserve">
+    <value>Raised when the user opens/closes the popover; IsOpen already holds the new value, EventValue = &apos;true&apos;|&apos;false&apos;.</value>
+  </data>
+</root>

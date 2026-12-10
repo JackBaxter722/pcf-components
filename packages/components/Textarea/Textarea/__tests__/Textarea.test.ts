@@ -44,7 +44,7 @@ describe("Textarea", () => {
             setter.call(ta, "hello");
             ta.dispatchEvent(new Event("input", { bubbles: true }));
         });
-        expect(control.getOutputs()).toEqual({ Value: "hello" });
+        expect(control.getOutputs()).toMatchObject({ Value: "hello", AutoWidth: 0, AutoHeight: 0 });
         expect(notify).toHaveBeenCalledTimes(1);
         expect(ctx.events.OnChange).toHaveBeenCalledTimes(1);
         view.unmount();

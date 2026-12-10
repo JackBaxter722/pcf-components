@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Toast" version="0.0.1" display-name-key="Toast_Display_Key" description-key="Toast_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Position" display-name-key="Position_Display_Key" description-key="Position_Desc_Key" of-type="Enum" usage="input" required="false" default-value="bottom-end">
+      <value name="top-end" display-name-key="Position_top-end_Display_Key">top-end</value>
+      <value name="top-start" display-name-key="Position_top-start_Display_Key">top-start</value>
+      <value name="bottom-end" display-name-key="Position_bottom-end_Display_Key">bottom-end</value>
+      <value name="bottom-start" display-name-key="Position_bottom-start_Display_Key">bottom-start</value>
+      <value name="top" display-name-key="Position_top_Display_Key">top</value>
+      <value name="bottom" display-name-key="Position_bottom_Display_Key">bottom</value>
+    </property>
+    <property name="OffsetHorizontal" display-name-key="OffsetHorizontal_Display_Key" description-key="OffsetHorizontal_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="OffsetVertical" display-name-key="OffsetVertical_Display_Key" description-key="OffsetVertical_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="Limit" display-name-key="Limit_Display_Key" description-key="Limit_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="DefaultTimeout" display-name-key="DefaultTimeout_Display_Key" description-key="DefaultTimeout_Desc_Key" of-type="Whole.None" usage="input" required="false" default-value="3000" />
+    <property name="PauseOnHover" display-name-key="PauseOnHover_Display_Key" description-key="PauseOnHover_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="PauseOnWindowBlur" display-name-key="PauseOnWindowBlur_Display_Key" description-key="PauseOnWindowBlur_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Politeness" display-name-key="Politeness_Display_Key" description-key="Politeness_Desc_Key" of-type="Enum" usage="input" required="false" default-value="auto">
+      <value name="auto" display-name-key="Politeness_auto_Display_Key">auto</value>
+      <value name="polite" display-name-key="Politeness_polite_Display_Key">polite</value>
+      <value name="assertive" display-name-key="Politeness_assertive_Display_Key">assertive</value>
+    </property>
+    <property name="Inline" display-name-key="Inline_Display_Key" description-key="Inline_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowDismiss" display-name-key="ShowDismiss_Display_Key" description-key="ShowDismiss_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="DismissLabel" display-name-key="DismissLabel_Display_Key" description-key="DismissLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="LastToastId" display-name-key="LastToastId_Display_Key" description-key="LastToastId_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="ToastCount" display-name-key="ToastCount_Display_Key" description-key="ToastCount_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <event name="OnDismiss" display-name-key="OnDismiss_Display_Key" description-key="OnDismiss_Desc_Key" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Toast.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

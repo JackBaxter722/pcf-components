@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="MessageBar" version="0.0.1" display-name-key="MessageBar_Display_Key" description-key="MessageBar_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Layout" display-name-key="Layout_Display_Key" description-key="Layout_Desc_Key" of-type="Enum" usage="input" required="false" default-value="auto">
+      <value name="auto" display-name-key="Layout_auto_Display_Key">auto</value>
+      <value name="multiline" display-name-key="Layout_multiline_Display_Key">multiline</value>
+      <value name="singleline" display-name-key="Layout_singleline_Display_Key">singleline</value>
+    </property>
+    <property name="Shape" display-name-key="Shape_Display_Key" description-key="Shape_Desc_Key" of-type="Enum" usage="input" required="false" default-value="rounded">
+      <value name="rounded" display-name-key="Shape_rounded_Display_Key">rounded</value>
+      <value name="square" display-name-key="Shape_square_Display_Key">square</value>
+    </property>
+    <property name="Politeness" display-name-key="Politeness_Display_Key" description-key="Politeness_Desc_Key" of-type="Enum" usage="input" required="false" default-value="auto">
+      <value name="auto" display-name-key="Politeness_auto_Display_Key">auto</value>
+      <value name="polite" display-name-key="Politeness_polite_Display_Key">polite</value>
+      <value name="assertive" display-name-key="Politeness_assertive_Display_Key">assertive</value>
+    </property>
+    <property name="Animate" display-name-key="Animate_Display_Key" description-key="Animate_Desc_Key" of-type="Enum" usage="input" required="false" default-value="exit-only">
+      <value name="exit-only" display-name-key="Animate_exit-only_Display_Key">exit-only</value>
+      <value name="both" display-name-key="Animate_both_Display_Key">both</value>
+    </property>
+    <property name="DismissLabel" display-name-key="DismissLabel_Display_Key" description-key="DismissLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="DismissedKeys" display-name-key="DismissedKeys_Display_Key" description-key="DismissedKeys_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnSelect" />
+    <event name="OnDismiss" display-name-key="OnDismiss_Display_Key" description-key="OnDismiss_Desc_Key" />
+    <data-set name="Messages" display-name-key="Messages_Display_Key" description-key="Messages_Desc_Key">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemType" display-name-key="ItemType_Display_Key" description-key="ItemType_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemHref" display-name-key="ItemHref_Display_Key" description-key="ItemHref_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemTitle" display-name-key="ItemTitle_Display_Key" description-key="ItemTitle_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemActionLabel" display-name-key="ItemActionLabel_Display_Key" description-key="ItemActionLabel_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemDismissible" display-name-key="ItemDismissible_Display_Key" description-key="ItemDismissible_Desc_Key" of-type="TwoOptions" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/MessageBar.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

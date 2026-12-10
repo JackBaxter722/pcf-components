@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Drawer" version="0.0.1" display-name-key="Drawer_Display_Key" description-key="Drawer_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Open" display-name-key="Open_Display_Key" description-key="Open_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Position" display-name-key="Position_Display_Key" description-key="Position_Desc_Key" of-type="Enum" usage="input" required="false" default-value="start">
+      <value name="start" display-name-key="Position_start_Display_Key">start</value>
+      <value name="end" display-name-key="Position_end_Display_Key">end</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="small">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+      <value name="full" display-name-key="Size_full_Display_Key">full</value>
+    </property>
+    <property name="CustomSize" display-name-key="CustomSize_Display_Key" description-key="CustomSize_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="Separator" display-name-key="Separator_Display_Key" description-key="Separator_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowCloseButton" display-name-key="ShowCloseButton_Display_Key" description-key="ShowCloseButton_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="CloseLabel" display-name-key="CloseLabel_Display_Key" description-key="CloseLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Body" display-name-key="Body_Display_Key" description-key="Body_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="UnmountOnClose" display-name-key="UnmountOnClose_Display_Key" description-key="UnmountOnClose_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="IsOpen" display-name-key="IsOpen_Display_Key" description-key="IsOpen_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <event name="OnDismiss" display-name-key="OnDismiss_Display_Key" description-key="OnDismiss_Desc_Key" />
+    <data-set name="Items" display-name-key="Items_Display_Key" description-key="Items_Desc_Key">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemSecondaryText" display-name-key="ItemSecondaryText_Display_Key" description-key="ItemSecondaryText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Drawer.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

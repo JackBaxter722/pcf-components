@@ -10,4 +10,6 @@ export interface IInputs {
     Disabled: ComponentFramework.PropertyTypes.TwoOptionsProperty;
 }
 export interface IOutputs {
+    AutoWidth?: number;
+    AutoHeight?: number;
 }

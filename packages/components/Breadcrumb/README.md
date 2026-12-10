@@ -18,6 +18,8 @@ Storybook parity: components-breadcrumb--default, components-breadcrumb--breadcr
 | EventName | SingleLine.Text | output | no | Name of the most recently raised event. |
 | EventKey | SingleLine.Text | output | no | Item key involved in the most recent event. |
 | EventValue | SingleLine.Text | output | no | Value involved in the most recent event. |
+| AutoWidth | Whole.None | output | no | Rendered width of the control in pixels (responsive: follows the allocated width). |
+| AutoHeight | Whole.None | output | no | Rendered content height of the control in pixels. |
 
 ## Events
 

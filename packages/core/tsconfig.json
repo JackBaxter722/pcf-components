@@ -8,7 +8,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["jest", "powerapps-component-framework"]
+    "types": ["jest", "node", "powerapps-component-framework"]
   },
   "include": ["*.ts", "__tests__"]
 }

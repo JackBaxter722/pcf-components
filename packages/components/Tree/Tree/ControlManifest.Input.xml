@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Tree" version="0.0.1" display-name-key="Tree_Display_Key" description-key="Tree_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="DefaultExpandAll" display-name-key="DefaultExpandAll_Display_Key" description-key="DefaultExpandAll_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+    </property>
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="subtle">
+      <value name="subtle" display-name-key="Appearance_subtle_Display_Key">subtle</value>
+      <value name="subtle-alpha" display-name-key="Appearance_subtle-alpha_Display_Key">subtle-alpha</value>
+      <value name="transparent" display-name-key="Appearance_transparent_Display_Key">transparent</value>
+    </property>
+    <property name="ExpandedKeys" display-name-key="ExpandedKeys_Display_Key" description-key="ExpandedKeys_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnSelect" />
+    <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
+    <data-set name="Items" display-name-key="Items_Display_Key" description-key="Items_Desc_Key">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemParentKey" display-name-key="ItemParentKey_Display_Key" description-key="ItemParentKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemDisabled" display-name-key="ItemDisabled_Display_Key" description-key="ItemDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
+      <property-set name="ItemIconName" display-name-key="ItemIconName_Display_Key" description-key="ItemIconName_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Tree.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

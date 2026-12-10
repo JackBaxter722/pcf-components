@@ -1,0 +1,78 @@
+{
+  "component": "Toolbar",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "icons",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-toolbar@9.8.8 (dist/index.d.ts)"
+  ],
+  "stories": [
+    {
+      "id": "components-toolbar--default",
+      "status": "verified"
+    },
+    {
+      "id": "components-toolbar--small",
+      "status": "verified"
+    },
+    {
+      "id": "components-toolbar--medium",
+      "status": "verified"
+    },
+    {
+      "id": "components-toolbar--large",
+      "status": "verified"
+    },
+    {
+      "id": "components-toolbar--vertical",
+      "status": "verified"
+    },
+    {
+      "id": "components-toolbar--controlled-toggle-button",
+      "status": "verified"
+    },
+    {
+      "id": "components-toolbar--controlled-radio",
+      "status": "verified"
+    },
+    {
+      "id": "components-toolbar--subtle",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "Size",
+    "Vertical",
+    "Appearance",
+    "CheckedKeys",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against the installed react-toolbar 9.8.8 .d.ts. Exports: Toolbar, ToolbarButton, ToolbarDivider, ToolbarToggleButton, ToolbarRadioButton, ToolbarRadioGroup, ToolbarGroup. ToolbarProps {size: 'small'|'medium'|'large', vertical, checkedValues: Record<string,string[]>, defaultCheckedValues, onCheckedValueChange(e, {name, checkedItems})} (the doc comment says small|medium but the type includes large; all three are mapped). ToolbarButton accepts appearance (primary|subtle|transparent), disabled, disabledFocusable; ToolbarToggleButton and ToolbarRadioButton require name and value; ToolbarRadioGroup is a layout wrapper (consecutive radio items of the same group are wrapped in one). ItemType: button | toggle | radio | divider; ItemValue is the toggle/radio group name (default 'default'), the item key is the checked value. Checked state is controlled (checkedValues) and held in the control instance: it is re-seeded from ItemChecked only when keys/types/groups/checked flags change, so a user change is not overwritten by an unchanged dataset. A radio group keeps at most one checked item (the first ItemChecked wins).",
+  "unmappedProps": [
+    {
+      "prop": "ToolbarGroup / custom children (menus, dropdowns, inputs in a toolbar)",
+      "reason": "Arbitrary children are not expressible in PCF; ToolbarGroup is only a layout wrapper."
+    },
+    {
+      "prop": "defaultCheckedValues",
+      "reason": "Replaced by ItemChecked in the dataset."
+    },
+    {
+      "prop": "ToolbarButton appearance per item",
+      "reason": "Appearance is one control-level property, not per item."
+    },
+    {
+      "prop": "ToolbarButton disabledFocusable / iconPosition / tooltip",
+      "reason": "Not exposed; disabled items are removed from the tab order."
+    },
+    {
+      "prop": "ItemIconName",
+      "reason": "Only names in the curated icon registry (core/icons.ts, ADR-0003) render; unknown names render no icon."
+    }
+  ]
+}
