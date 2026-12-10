@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Nav" version="0.0.1" display-name-key="Nav_Display_Key" description-key="Nav_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="DefaultOpen" display-name-key="DefaultOpen_Display_Key" description-key="DefaultOpen_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="Density" display-name-key="Density_Display_Key" description-key="Density_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="medium" display-name-key="Density_medium_Display_Key">medium</value>
+      <value name="small" display-name-key="Density_small_Display_Key">small</value>
+    </property>
+    <property name="Multiple" display-name-key="Multiple_Display_Key" description-key="Multiple_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="HamburgerLabel" display-name-key="HamburgerLabel_Display_Key" description-key="HamburgerLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="IsOpen" display-name-key="IsOpen_Display_Key" description-key="IsOpen_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnSelect" />
+    <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
+    <data-set name="Items" display-name-key="Items_Display_Key" description-key="Items_Desc_Key">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemIconName" display-name-key="ItemIconName_Display_Key" description-key="ItemIconName_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemDisabled" display-name-key="ItemDisabled_Display_Key" description-key="ItemDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
+      <property-set name="ItemParentKey" display-name-key="ItemParentKey_Display_Key" description-key="ItemParentKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemType" display-name-key="ItemType_Display_Key" description-key="ItemType_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <resx path="strings/Nav.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

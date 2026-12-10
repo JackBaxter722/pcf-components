@@ -1,0 +1,75 @@
+{
+  "name": "Toolbar",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-toolbar--default",
+    "components-toolbar--small",
+    "components-toolbar--medium",
+    "components-toolbar--large",
+    "components-toolbar--vertical",
+    "components-toolbar--controlled-toggle-button",
+    "components-toolbar--controlled-radio",
+    "components-toolbar--subtle"
+  ],
+  "template": "dataset",
+  "fluentDelivery": "platform",
+  "usesIcons": true,
+  "sizeTier": "icons",
+  "description": "Wraps Fluent UI v9 Toolbar/ToolbarButton/ToolbarToggleButton/ToolbarRadioGroup/ToolbarRadioButton/ToolbarDivider: a dataset-driven command bar with buttons, toggle buttons, radio buttons and dividers.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-toolbar@9.8.8 (dist/index.d.ts)"
+  ],
+  "parityNotes": "Verified against the installed react-toolbar 9.8.8 .d.ts. Exports: Toolbar, ToolbarButton, ToolbarDivider, ToolbarToggleButton, ToolbarRadioButton, ToolbarRadioGroup, ToolbarGroup. ToolbarProps {size: 'small'|'medium'|'large', vertical, checkedValues: Record<string,string[]>, defaultCheckedValues, onCheckedValueChange(e, {name, checkedItems})} (the doc comment says small|medium but the type includes large; all three are mapped). ToolbarButton accepts appearance (primary|subtle|transparent), disabled, disabledFocusable; ToolbarToggleButton and ToolbarRadioButton require name and value; ToolbarRadioGroup is a layout wrapper (consecutive radio items of the same group are wrapped in one). ItemType: button | toggle | radio | divider; ItemValue is the toggle/radio group name (default 'default'), the item key is the checked value. Checked state is controlled (checkedValues) and held in the control instance: it is re-seeded from ItemChecked only when keys/types/groups/checked flags change, so a user change is not overwritten by an unchanged dataset. A radio group keeps at most one checked item (the first ItemChecked wins).",
+  "properties": [
+    {
+      "name": "Size", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Toolbar size.",
+      "enumValues": [
+        { "name": "small", "displayName": "Small" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "large", "displayName": "Large" }
+      ]
+    },
+    { "name": "Vertical", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Stack the items vertically." },
+    {
+      "name": "Appearance", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "subtle", "description": "Appearance of the buttons.",
+      "enumValues": [
+        { "name": "subtle", "displayName": "Subtle" },
+        { "name": "transparent", "displayName": "Transparent" },
+        { "name": "primary", "displayName": "Primary" }
+      ]
+    },
+    { "name": "CheckedKeys", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Comma-joined keys of the checked toggle/radio items." },
+    { "name": "EventName", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Name of the most recently raised event (Select or Change)." },
+    { "name": "EventKey", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Item key involved in the most recent event." },
+    { "name": "EventValue", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Item text for a click; 'true'/'false' (new checked state) for a change." }
+  ],
+  "events": [
+    { "name": "OnSelect", "isCommonEvent": true, "description": "Raised when a button item is clicked; EventKey holds its key." },
+    { "name": "OnChange", "isCommonEvent": true, "description": "Raised when a toggle or radio item changes; EventKey is the item, EventValue its new state, CheckedKeys the full set." }
+  ],
+  "datasets": [
+    {
+      "name": "Items",
+      "description": "Toolbar entries in display order.",
+      "propertySet": [
+        { "name": "ItemKey", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemText", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemIconName", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemDisabled", "ofType": "TwoOptions", "usage": "input" },
+        { "name": "ItemType", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemChecked", "ofType": "TwoOptions", "usage": "input" },
+        { "name": "ItemValue", "ofType": "SingleLine.Text", "usage": "input" }
+      ]
+    }
+  ],
+  "unmappedProps": [
+    { "prop": "ToolbarGroup / custom children (menus, dropdowns, inputs in a toolbar)", "reason": "Arbitrary children are not expressible in PCF; ToolbarGroup is only a layout wrapper." },
+    { "prop": "defaultCheckedValues", "reason": "Replaced by ItemChecked in the dataset." },
+    { "prop": "ToolbarButton appearance per item", "reason": "Appearance is one control-level property, not per item." },
+    { "prop": "ToolbarButton disabledFocusable / iconPosition / tooltip", "reason": "Not exposed; disabled items are removed from the tab order." },
+    { "prop": "ItemIconName", "reason": "Only names in the curated icon registry (core/icons.ts, ADR-0003) render; unknown names render no icon." }
+  ]
+}

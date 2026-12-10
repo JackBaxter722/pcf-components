@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Menu_Display_Key" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Menu_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Menu/MenuTrigger/MenuPopover/MenuList/MenuItem/MenuItemCheckbox/MenuItemRadio/MenuGroup/MenuDivider: a trigger button that opens a dataset-driven menu with items, checkbox/radio groups, headers, dividers and one level of submenu.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: Open, Close, Toggle.</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Text of the trigger button.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Trigger button appearance.</value>
+  </data>
+  <data name="Appearance_secondary_Display_Key" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="Appearance_primary_Display_Key" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Appearance_transparent_Display_Key" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Trigger button size.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="OpenOnHover_Display_Key" xml:space="preserve">
+    <value>OpenOnHover</value>
+  </data>
+  <data name="OpenOnHover_Desc_Key" xml:space="preserve">
+    <value>Open the menu when the pointer hovers the trigger.</value>
+  </data>
+  <data name="PersistOnItemClick_Display_Key" xml:space="preserve">
+    <value>PersistOnItemClick</value>
+  </data>
+  <data name="PersistOnItemClick_Desc_Key" xml:space="preserve">
+    <value>Keep the menu open after an item is activated.</value>
+  </data>
+  <data name="IsOpen_Display_Key" xml:space="preserve">
+    <value>IsOpen</value>
+  </data>
+  <data name="IsOpen_Desc_Key" xml:space="preserve">
+    <value>True while the menu popover is open.</value>
+  </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>Key of the most recently activated item.</value>
+  </data>
+  <data name="CheckedKeys_Display_Key" xml:space="preserve">
+    <value>CheckedKeys</value>
+  </data>
+  <data name="CheckedKeys_Desc_Key" xml:space="preserve">
+    <value>Comma-joined keys of all checked checkbox/radio items.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event (item text, checked state, or open state).</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Items_Display_Key" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Items_Desc_Key" xml:space="preserve">
+    <value>Menu entries in display order.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemIconName_Display_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemIconName_Desc_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemParentKey_Display_Key" xml:space="preserve">
+    <value>ItemParentKey</value>
+  </data>
+  <data name="ItemParentKey_Desc_Key" xml:space="preserve">
+    <value>ItemParentKey</value>
+  </data>
+  <data name="ItemType_Display_Key" xml:space="preserve">
+    <value>ItemType</value>
+  </data>
+  <data name="ItemType_Desc_Key" xml:space="preserve">
+    <value>ItemType</value>
+  </data>
+  <data name="ItemChecked_Display_Key" xml:space="preserve">
+    <value>ItemChecked</value>
+  </data>
+  <data name="ItemChecked_Desc_Key" xml:space="preserve">
+    <value>ItemChecked</value>
+  </data>
+  <data name="ItemValue_Display_Key" xml:space="preserve">
+    <value>ItemValue</value>
+  </data>
+  <data name="ItemValue_Desc_Key" xml:space="preserve">
+    <value>ItemValue</value>
+  </data>
+  <data name="ItemSecondaryText_Display_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="ItemSecondaryText_Desc_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="OnOpenChange_Display_Key" xml:space="preserve">
+    <value>OnOpenChange</value>
+  </data>
+  <data name="OnOpenChange_Desc_Key" xml:space="preserve">
+    <value>Raised when the user opens or closes the menu (not for InputEvent commands); IsOpen and EventValue (&apos;true&apos;/&apos;false&apos;) hold the new state.</value>
+  </data>
+</root>
