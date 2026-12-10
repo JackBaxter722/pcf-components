@@ -19,7 +19,7 @@ Storybook parity: components-datagrid-datagrid--default — see `parity/DataGrid
 
 | Name | Manifest element | Description |
 |---|---|---|
-| OnSort | common-event | Raised when a column sort is applied. |
+| OnSort | event | Raised when a column sort is applied. |
 
 ## Datasets
 

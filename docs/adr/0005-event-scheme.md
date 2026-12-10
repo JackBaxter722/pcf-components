@@ -78,5 +78,8 @@ Apps."
 - The generator needs the PCF reserved-common-event-name list as static data; get it from the
   current Microsoft Learn docs at generation time, not hand-maintained from memory (flag for
   Phase 1: verify the full reserved list, not just `OnSelect`, before the generator ships).
+  **Resolved in ADR-0006**: verified against a real build — the list is just `{OnSelect,
+  OnChange}`, not the brief's full section-5 "standard events" list this ADR assumed; `OnSort`
+  and similar names are custom `<event>`s, not `<common-event>`s.
 - README generation (section 7/8) must state, for every control that uses `context.events`, that
   the underlying platform feature is in preview.
