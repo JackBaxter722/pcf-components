@@ -1,0 +1,103 @@
+{
+  "component": "Popover",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-popover@9.14.11",
+    "@fluentui/react-positioning (position/align types)"
+  ],
+  "stories": [
+    {
+      "id": "components-popover--default",
+      "status": "verified"
+    },
+    {
+      "id": "components-popover--appearance",
+      "status": "verified"
+    },
+    {
+      "id": "components-popover--with-arrow",
+      "status": "verified"
+    },
+    {
+      "id": "components-popover--trapping-focus",
+      "status": "verified"
+    },
+    {
+      "id": "components-popover--controlling-open-and-close",
+      "status": "verified"
+    },
+    {
+      "id": "components-popover--anchor-to-custom-target",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "InputEvent",
+    "Open",
+    "TriggerLabel",
+    "TriggerAppearance",
+    "Title",
+    "Body",
+    "Position",
+    "Align",
+    "Appearance",
+    "Size",
+    "WithArrow",
+    "TrapFocus",
+    "Inline",
+    "OpenOnHover",
+    "CloseOnScroll",
+    "IsOpen",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against installed react-popover .d.ts. PopoverProps: appearance (brand|inverted, default undefined = standard), size small|medium|large (default medium), withArrow, trapFocus, inline (portal on document.body unless true), open/defaultOpen/onOpenChange(e, {open}), openOnHover, openOnContext, mouseLeaveDelay, closeOnScroll, closeOnIframeFocus, positioning, mountNode. PopoverTrigger takes a single child (a Button here) and PopoverSurface a div. positioning uses react-positioning: Position = above|below|before|after, Alignment = top|bottom|start|end|center. Position/Align are separate properties: for above/below, Align start|center|end maps directly; for before/after (a vertical side) start is mapped to 'top' and end to 'bottom'. Open state lives in the control (IsOpen); Open input is applied only when it changes (OpenState.syncInput) so a user close is not undone by an unchanged bound variable; set it back in OnOpenChange. Every user-driven open/close (trigger click, outside click, Esc, hover) goes through onOpenChange -> IsOpen + OnOpenChange (EventName 'OpenChange', EventValue 'true'|'false'). InputEvent Open/Close/Toggle update IsOpen without raising OnOpenChange. Choosing an Items action closes the popover, sets EventKey/EventValue (item text) and raises OnSelect. ANCHORING LIMITATION: PopoverTrigger wraps a child element, and the alternative (positioning.target / positioningRef) needs a DOM element or virtual element; a PCF control only controls its own DOM, so the popover always anchors to the control's own trigger Button. Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed.",
+  "unmappedProps": [
+    {
+      "prop": "positioning.target / positioningRef (anchor to an external element)",
+      "reason": "Needs a DOM element or virtual element; a PCF control cannot reference other canvas controls' DOM. The popover anchors to its own trigger Button only."
+    },
+    {
+      "prop": "PopoverTrigger custom child",
+      "reason": "Arbitrary trigger elements are not expressible; trigger is a Button (TriggerLabel/TriggerAppearance)."
+    },
+    {
+      "prop": "PopoverSurface children",
+      "reason": "Free-form child content is not expressible; surface shows Title/Body/Items only."
+    },
+    {
+      "prop": "positioning offset/fallbackPositions/autoSize/flipBoundary/overflowBoundary/pinned/strategy/coverTarget/matchTargetSize etc.",
+      "reason": "Advanced positioning options not exposed; only position + align."
+    },
+    {
+      "prop": "positioning shorthand with arrowPadding",
+      "reason": "Not exposed."
+    },
+    {
+      "prop": "defaultOpen",
+      "reason": "Superseded by controlled Open input."
+    },
+    {
+      "prop": "openOnContext",
+      "reason": "Needs a right-click target element; not meaningful for a self-contained trigger button."
+    },
+    {
+      "prop": "mouseLeaveDelay / closeOnIframeFocus",
+      "reason": "Not exposed; Fluent defaults apply."
+    },
+    {
+      "prop": "mountNode",
+      "reason": "A DOM node cannot be passed from Power Apps; use Inline instead."
+    },
+    {
+      "prop": "onOpenChange event object",
+      "reason": "Only the open flag is surfaced (EventValue)."
+    }
+  ]
+}

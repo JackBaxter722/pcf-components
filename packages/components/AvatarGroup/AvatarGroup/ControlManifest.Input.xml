@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="AvatarGroup" version="0.0.1" display-name-key="AvatarGroup_Display_Key" description-key="AvatarGroup_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Layout" display-name-key="Layout_Display_Key" description-key="Layout_Desc_Key" of-type="Enum" usage="input" required="false" default-value="spread">
+      <value name="spread" display-name-key="Layout_spread_Display_Key">spread</value>
+      <value name="stack" display-name-key="Layout_stack_Display_Key">stack</value>
+      <value name="pie" display-name-key="Layout_pie_Display_Key">pie</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Whole.None" usage="input" required="false" default-value="32" />
+    <property name="MaxInlineItems" display-name-key="MaxInlineItems_Display_Key" description-key="MaxInlineItems_Desc_Key" of-type="Whole.None" usage="input" required="false" default-value="5" />
+    <property name="OverflowIndicator" display-name-key="OverflowIndicator_Display_Key" description-key="OverflowIndicator_Desc_Key" of-type="Enum" usage="input" required="false" default-value="auto">
+      <value name="auto" display-name-key="OverflowIndicator_auto_Display_Key">auto</value>
+      <value name="count" display-name-key="OverflowIndicator_count_Display_Key">count</value>
+      <value name="icon" display-name-key="OverflowIndicator_icon_Display_Key">icon</value>
+    </property>
+    <property name="Color" display-name-key="Color_Display_Key" description-key="Color_Desc_Key" of-type="Enum" usage="input" required="false" default-value="colorful">
+      <value name="neutral" display-name-key="Color_neutral_Display_Key">neutral</value>
+      <value name="brand" display-name-key="Color_brand_Display_Key">brand</value>
+      <value name="colorful" display-name-key="Color_colorful_Display_Key">colorful</value>
+      <value name="dark-red" display-name-key="Color_dark-red_Display_Key">dark-red</value>
+      <value name="cranberry" display-name-key="Color_cranberry_Display_Key">cranberry</value>
+      <value name="red" display-name-key="Color_red_Display_Key">red</value>
+      <value name="pumpkin" display-name-key="Color_pumpkin_Display_Key">pumpkin</value>
+      <value name="peach" display-name-key="Color_peach_Display_Key">peach</value>
+      <value name="marigold" display-name-key="Color_marigold_Display_Key">marigold</value>
+      <value name="gold" display-name-key="Color_gold_Display_Key">gold</value>
+      <value name="brass" display-name-key="Color_brass_Display_Key">brass</value>
+      <value name="brown" display-name-key="Color_brown_Display_Key">brown</value>
+      <value name="forest" display-name-key="Color_forest_Display_Key">forest</value>
+      <value name="seafoam" display-name-key="Color_seafoam_Display_Key">seafoam</value>
+      <value name="dark-green" display-name-key="Color_dark-green_Display_Key">dark-green</value>
+      <value name="light-teal" display-name-key="Color_light-teal_Display_Key">light-teal</value>
+      <value name="teal" display-name-key="Color_teal_Display_Key">teal</value>
+      <value name="steel" display-name-key="Color_steel_Display_Key">steel</value>
+      <value name="blue" display-name-key="Color_blue_Display_Key">blue</value>
+      <value name="royal-blue" display-name-key="Color_royal-blue_Display_Key">royal-blue</value>
+      <value name="cornflower" display-name-key="Color_cornflower_Display_Key">cornflower</value>
+      <value name="navy" display-name-key="Color_navy_Display_Key">navy</value>
+      <value name="lavender" display-name-key="Color_lavender_Display_Key">lavender</value>
+      <value name="purple" display-name-key="Color_purple_Display_Key">purple</value>
+      <value name="grape" display-name-key="Color_grape_Display_Key">grape</value>
+      <value name="lilac" display-name-key="Color_lilac_Display_Key">lilac</value>
+      <value name="pink" display-name-key="Color_pink_Display_Key">pink</value>
+      <value name="magenta" display-name-key="Color_magenta_Display_Key">magenta</value>
+      <value name="plum" display-name-key="Color_plum_Display_Key">plum</value>
+      <value name="beige" display-name-key="Color_beige_Display_Key">beige</value>
+      <value name="mink" display-name-key="Color_mink_Display_Key">mink</value>
+      <value name="platinum" display-name-key="Color_platinum_Display_Key">platinum</value>
+      <value name="anchor" display-name-key="Color_anchor_Display_Key">anchor</value>
+    </property>
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnSelect" />
+    <data-set name="People" display-name-key="People_Display_Key" description-key="People_Desc_Key">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemSecondaryText" display-name-key="ItemSecondaryText_Display_Key" description-key="ItemSecondaryText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemImageUrl" display-name-key="ItemImageUrl_Display_Key" description-key="ItemImageUrl_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemColor" display-name-key="ItemColor_Display_Key" description-key="ItemColor_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/AvatarGroup.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

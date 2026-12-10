@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Drawer_Display_Key" xml:space="preserve">
+    <value>Drawer</value>
+  </data>
+  <data name="Drawer_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Drawer (inline variant) with DrawerHeader/DrawerHeaderTitle/DrawerBody. Open state is exposed as IsOpen and driven by Open/InputEvent; content is Body text and/or an Items list.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: Open, Close, Toggle.</value>
+  </data>
+  <data name="Open_Display_Key" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Open_Desc_Key" xml:space="preserve">
+    <value>Controlled open state. Applied when the value changes; IsOpen reflects the live state.</value>
+  </data>
+  <data name="Position_Display_Key" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Position_Desc_Key" xml:space="preserve">
+    <value>Edge the drawer is docked to.</value>
+  </data>
+  <data name="Position_start_Display_Key" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Position_end_Display_Key" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Drawer width: small 320px, medium 592px, large 940px, full 100vw.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Size_full_Display_Key" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="CustomSize_Display_Key" xml:space="preserve">
+    <value>CustomSize</value>
+  </data>
+  <data name="CustomSize_Desc_Key" xml:space="preserve">
+    <value>Custom drawer width in px. 0 = use Size.</value>
+  </data>
+  <data name="Separator_Display_Key" xml:space="preserve">
+    <value>Separator</value>
+  </data>
+  <data name="Separator_Desc_Key" xml:space="preserve">
+    <value>Draws a separator line on the inner edge.</value>
+  </data>
+  <data name="ShowCloseButton_Display_Key" xml:space="preserve">
+    <value>ShowCloseButton</value>
+  </data>
+  <data name="ShowCloseButton_Desc_Key" xml:space="preserve">
+    <value>Shows the dismiss button in the header.</value>
+  </data>
+  <data name="CloseLabel_Display_Key" xml:space="preserve">
+    <value>CloseLabel</value>
+  </data>
+  <data name="CloseLabel_Desc_Key" xml:space="preserve">
+    <value>Accessible label of the close button (default &apos;Close&apos;).</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Drawer header title.</value>
+  </data>
+  <data name="Body_Display_Key" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="Body_Desc_Key" xml:space="preserve">
+    <value>Static body text shown above the Items list.</value>
+  </data>
+  <data name="UnmountOnClose_Display_Key" xml:space="preserve">
+    <value>UnmountOnClose</value>
+  </data>
+  <data name="UnmountOnClose_Desc_Key" xml:space="preserve">
+    <value>Removes the drawer content from the DOM when closed (default keeps it, hidden).</value>
+  </data>
+  <data name="IsOpen_Display_Key" xml:space="preserve">
+    <value>IsOpen</value>
+  </data>
+  <data name="IsOpen_Desc_Key" xml:space="preserve">
+    <value>True while the drawer is open.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Items_Display_Key" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Items_Desc_Key" xml:space="preserve">
+    <value>Optional list rendered in the drawer body, after Body.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemSecondaryText_Display_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="ItemSecondaryText_Desc_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="OnDismiss_Display_Key" xml:space="preserve">
+    <value>OnDismiss</value>
+  </data>
+  <data name="OnDismiss_Desc_Key" xml:space="preserve">
+    <value>Raised when the header close button is pressed. IsOpen is already false; EventName = Dismiss.</value>
+  </data>
+</root>
