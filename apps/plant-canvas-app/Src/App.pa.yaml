@@ -1,0 +1,133 @@
+App:
+  Properties:
+    StartScreen: =scrInspections
+    OnStart: |-
+      =Set(varFormDefinition, JSON(Blank())); // replace with contents of form.definition.json
+      ClearCollect(colNav,
+        {Key: "inspections", Text: "Inspections", Icon: "ClipboardTaskListLtr", Parent: "", Type: ""},
+        {Key: "assets", Text: "Assets", Icon: "Wrench", Parent: "", Type: ""},
+        {Key: "reports", Text: "Reports", Icon: "DocumentBulletList", Parent: "", Type: ""});
+      ClearCollect(colInspections,
+        {Id: "42", Asset: "Pump 3", Plant: "North", Inspector: "J. Baxter", Status: "Open", StatusColor: "informative"},
+        {Id: "43", Asset: "Boiler 1", Plant: "North", Inspector: "A. Lee", Status: "Defect", StatusColor: "danger"},
+        {Id: "44", Asset: "Compressor A", Plant: "South", Inspector: "M. Cruz", Status: "Closed", StatusColor: "success"});
+      ClearCollect(colColumns,
+        {ColDisplayName: "Inspection", ColWidth: 90, ColSortable: true, ColCellType: "text"},
+        {ColDisplayName: "Asset", ColWidth: 180, ColSortable: true, ColCellType: "text"},
+        {ColDisplayName: "Plant", ColWidth: 120, ColSortable: true, ColCellType: "text"},
+        {ColDisplayName: "Inspector", ColWidth: 150, ColSortable: true, ColCellType: "text"},
+        {ColDisplayName: "Status", ColWidth: 120, ColSortable: true, ColCellType: "badge", ColBadgeColorField: "StatusColor"});
+      ClearCollect(colMessages,
+        {Key: "m1", Text: "Boiler 1 has an open defect awaiting review.", Type: "warning", Title: "Attention", Dismissible: true})
+
+Screens:
+  scrInspections:
+    Properties:
+      Fill: =RGBA(250, 250, 250, 1)
+    Children:
+      - navMain:
+          Control: PCFControl@1.0.0
+          Variant: FluentCAT.Nav
+          Properties:
+            Items: =colNav
+            ItemKey: =Key
+            ItemText: =Text
+            ItemIconName: =Icon
+            ItemParentKey: =Parent
+            ItemType: =Type
+            SelectedKey: ="inspections"
+            X: =0
+            Y: =0
+            Width: =240
+            Height: =Parent.Height
+      - hdrPage:
+          Control: PCFControl@1.0.0
+          Variant: FluentCAT.PageHeader
+          Properties:
+            Title: ="Plant inspections"
+            Subtitle: ="North Plant"
+            BadgeText: ="Live"
+            BadgeColor: ="success"
+            Actions: =JSON([{key: "new", label: "New inspection", appearance: "primary"}])
+            X: =navMain.Width
+            Y: =0
+            Width: =Parent.Width - navMain.Width
+            Height: =Max(hdrPage.AutoHeight, 72)
+            OnChange: |-
+              =If(hdrPage.ActionKey = "new", Navigate(scrNewInspection, ScreenTransition.None))
+      - msgBanner:
+          Control: PCFControl@1.0.0
+          Variant: FluentCAT.MessageBar
+          Properties:
+            Messages: =colMessages
+            ItemKey: =Key
+            ItemText: =Text
+            ItemType: =Type
+            ItemTitle: =Title
+            ItemDismissible: =Dismissible
+            X: =hdrPage.X + 16
+            Y: =hdrPage.Y + hdrPage.Height + 8
+            Width: =hdrPage.Width - 32
+            Height: =Max(msgBanner.AutoHeight, 48)
+      - gridInspections:
+          Control: PCFControl@1.0.0
+          Variant: FluentCAT.DataGrid
+          Properties:
+            Records: =colInspections
+            Columns: =colColumns
+            SelectionMode: ="single"
+            X: =hdrPage.X + 16
+            Y: =msgBanner.Y + msgBanner.Height + 8
+            Width: =hdrPage.Width - 32
+            Height: =Parent.Height - Self.Y - 16
+            OnChange: |-
+              =If(!IsBlank(gridInspections.SelectedKeys),
+                Set(varSelectedId, gridInspections.SelectedKeys);
+                Navigate(scrNewInspection, ScreenTransition.None))
+      - toastHost:
+          Control: PCFControl@1.0.0
+          Variant: FluentCAT.Toast
+          Properties:
+            InputEvent: =varToastCommand
+            Position: ="bottom-end"
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+
+  scrNewInspection:
+    Properties:
+      Fill: =RGBA(250, 250, 250, 1)
+    Children:
+      - hdrForm:
+          Control: PCFControl@1.0.0
+          Variant: FluentCAT.PageHeader
+          Properties:
+            Title: =If(IsBlank(varSelectedId), "New inspection", "Inspection #" & varSelectedId)
+            ShowBack: =true
+            ShowDivider: =true
+            Actions: =JSON([{key: "cancel", label: "Cancel"}])
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Max(hdrForm.AutoHeight, 72)
+            OnChange: |-
+              =If(hdrForm.ActionKey = "cancel" || hdrForm.ActionKey = "back",
+                Set(varSelectedId, Blank());
+                Navigate(scrInspections, ScreenTransition.None))
+      - frmInspection:
+          Control: PCFControl@1.0.0
+          Variant: FluentCAT.Form
+          Properties:
+            Definition: =varFormDefinition
+            Columns: ="2"
+            SubmitLabel: ="Submit inspection"
+            ShowReset: =true
+            X: =16
+            Y: =hdrForm.Height + 8
+            Width: =Parent.Width - 32
+            Height: =Parent.Height - Self.Y - 16
+            OnChange: |-
+              =If(frmInspection.IsValid && frmInspection.ChangedField = "__submit",
+                Set(varToastCommand, "success|Saved|Inspection submitted|4000|" & Text(Now(), "hhmmss"));
+                Navigate(scrInspections, ScreenTransition.None))

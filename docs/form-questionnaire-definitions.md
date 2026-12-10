@@ -13,6 +13,15 @@ Field props: `key` (required, unique), `type`, `label`, `hint`, `placeholder`, `
 `defaultValue`, `options` (strings or `{ value, label, disabled }`), `min`, `max`, `step`, `rows`, `minLength`,
 `maxLength`, `pattern`/`patternMessage`, `span` (`1`-`3` or `"full"`), `visibleWhen`, `requiredWhen`, `disabledWhen`.
 
+## Question attachments (Questionnaire)
+
+Add `"attachment": true` (or `{ "label": "Add photo", "accept": "image/*" }`) to any question to show a file picker.
+Choosing a file raises `OnFileUpload` with `UploadKey` (the question key), `UploadFileName`, `UploadFileType` and
+`UploadFileData` (base64 data URL) set, so Power Fx can perform the upload, e.g.
+`If(qn.UploadKey = "photo", Patch(Photos, Defaults(Photos), {Item: qn.UploadKey, Image: qn.UploadFileData}))`.
+The image then shows as a 64px thumbnail that cannot be removed or replaced. Supply stored images back through
+`Attachments` (`{ "photo": "<url or data URL>" }`), which takes precedence over the local preview.
+
 ## Conditions
 
 `{ "field": "status", "op": "eq", "value": "defect" }` (`op` defaults to `eq`; also `neq in notIn gt gte lt lte

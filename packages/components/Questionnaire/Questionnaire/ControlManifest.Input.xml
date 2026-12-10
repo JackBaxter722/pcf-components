@@ -26,15 +26,21 @@
     <property name="SubmitLabel" display-name-key="SubmitLabel_Display_Key" description-key="SubmitLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Submit" />
     <property name="NextLabel" display-name-key="NextLabel_Display_Key" description-key="NextLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Next" />
     <property name="BackLabel" display-name-key="BackLabel_Display_Key" description-key="BackLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Back" />
+    <property name="Attachments" display-name-key="Attachments_Display_Key" description-key="Attachments_Desc_Key" of-type="Multiple" usage="input" required="false" />
     <property name="IsComplete" display-name-key="IsComplete_Display_Key" description-key="IsComplete_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
     <property name="Progress" display-name-key="Progress_Display_Key" description-key="Progress_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="CurrentPage" display-name-key="CurrentPage_Display_Key" description-key="CurrentPage_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="Errors" display-name-key="Errors_Display_Key" description-key="Errors_Desc_Key" of-type="Multiple" usage="output" required="false" />
     <property name="Steps" display-name-key="Steps_Display_Key" description-key="Steps_Desc_Key" of-type="Multiple" usage="output" required="false" />
+    <property name="UploadKey" display-name-key="UploadKey_Display_Key" description-key="UploadKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="UploadFileName" display-name-key="UploadFileName_Display_Key" description-key="UploadFileName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="UploadFileType" display-name-key="UploadFileType_Display_Key" description-key="UploadFileType_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="UploadFileData" display-name-key="UploadFileData_Display_Key" description-key="UploadFileData_Desc_Key" of-type="Multiple" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-event name="OnChange" />
     <event name="OnSubmit" display-name-key="OnSubmit_Display_Key" description-key="OnSubmit_Desc_Key" />
+    <event name="OnFileUpload" display-name-key="OnFileUpload_Display_Key" description-key="OnFileUpload_Desc_Key" />
     <event name="OnPageChange" display-name-key="OnPageChange_Display_Key" description-key="OnPageChange_Desc_Key" />
 
     <resources>

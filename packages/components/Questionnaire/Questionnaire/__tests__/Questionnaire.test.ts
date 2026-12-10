@@ -73,4 +73,24 @@ describe("Questionnaire", () => {
         expect(JSON.parse(control.getOutputs().Steps as string)).toMatchObject({ "section-1": "error" });
         view.unmount();
     });
+
+    it("raises OnFileUpload with the question key and shows a thumbnail with no remove action", async () => {
+        const def = JSON.stringify({ sections: [{ questions: [{ key: "photo", type: "text", label: "Photo", attachment: true }] }] });
+        const { control, ctx, view } = setup({ Definition: def });
+        const input = view.container.querySelector('input[type="file"]') as HTMLInputElement;
+        const file = new File(["abc"], "pump.png", { type: "image/png" });
+        Object.defineProperty(input, "files", { value: [file] });
+        await act(async () => {
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+            await new Promise((r) => setTimeout(r, 20));
+        });
+        expect(ctx.events.OnFileUpload).toHaveBeenCalledTimes(1);
+        const out = control.getOutputs();
+        expect([out.UploadKey, out.UploadFileName, out.UploadFileType]).toEqual(["photo", "pump.png", "image/png"]);
+        expect(out.UploadFileData).toMatch(/^data:image\/png;base64,/);
+        expect(view.container.querySelector("img")).not.toBeNull();
+        expect(view.container.querySelector('input[type="file"]')).toBeNull();
+        expect(buttons(view.container).some((b) => /remove|delete/i.test(b.textContent ?? ""))).toBe(false);
+        view.unmount();
+    });
 });

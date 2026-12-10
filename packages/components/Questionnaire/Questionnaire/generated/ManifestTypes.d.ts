@@ -17,6 +17,7 @@ export interface IInputs {
     SubmitLabel: ComponentFramework.PropertyTypes.StringProperty;
     NextLabel: ComponentFramework.PropertyTypes.StringProperty;
     BackLabel: ComponentFramework.PropertyTypes.StringProperty;
+    Attachments: ComponentFramework.PropertyTypes.StringProperty;
 }
 export interface IOutputs {
     Answers?: string;
@@ -25,6 +26,10 @@ export interface IOutputs {
     CurrentPage?: number;
     Errors?: string;
     Steps?: string;
+    UploadKey?: string;
+    UploadFileName?: string;
+    UploadFileType?: string;
+    UploadFileData?: string;
     AutoWidth?: number;
     AutoHeight?: number;
 }

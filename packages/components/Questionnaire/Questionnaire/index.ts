@@ -1,7 +1,7 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
 import { Button, ProgressBar } from "@fluentui/react-components";
-import { FormDef, FormValues, answeredProgress, parseFormDef, sectionStatus, validateForm, visibleSections } from "../../../core/forms";
+import { FormDef, FormValues, parseJson, answeredProgress, parseFormDef, sectionStatus, validateForm, visibleSections } from "../../../core/forms";
 import { renderStepNav } from "../../../core/stepNav";
 import { renderSection } from "../../../core/formView";
 import { mergeValues, useFormState } from "../../../core/useFormState";
@@ -22,6 +22,8 @@ interface QuestionnaireViewProps {
     submitLabel: string;
     nextLabel: string;
     backLabel: string;
+    attachmentsJson: string | null;
+    onFileUpload: (key: string, file: { name: string; type: string; data: string }) => void;
     onChange: (values: FormValues, changedKey: string | undefined, page: number) => void;
     onPageChange: (page: number) => void;
     onSteps: (stepsJson: string) => void;
@@ -46,7 +48,21 @@ function QuestionnaireView(p: QuestionnaireViewProps): React.ReactElement {
     }));
     const numberedShown = p.paged ? numbered.slice(current, current + 1) : numbered;
 
+    const [localThumbs, setLocalThumbs] = React.useState<Record<string, string>>({});
+    const hostThumbs = parseJson<Record<string, string>>(p.attachmentsJson, {});
+    const attach = (key: string, file: File): void => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const data = String(reader.result ?? "");
+            setLocalThumbs((t) => ({ ...t, [key]: data }));
+            p.onFileUpload(key, { name: file.name, type: file.type, data });
+        };
+        reader.readAsDataURL(file);
+    };
+
     const options = {
+        attachments: { ...localThumbs, ...hostThumbs },
+        onAttach: attach,
         size: p.size,
         orientation: "vertical" as const,
         readOnly: p.readOnly,
@@ -172,6 +188,10 @@ export class Questionnaire implements ComponentFramework.ReactControl<IInputs, I
             CurrentPage: this.page,
             Errors: JSON.stringify(errors),
             Steps: this.outputs.Steps,
+            UploadKey: this.outputs.UploadKey,
+            UploadFileName: this.outputs.UploadFileName,
+            UploadFileType: this.outputs.UploadFileType,
+            UploadFileData: this.outputs.UploadFileData,
         };
     }
 
@@ -207,6 +227,12 @@ export class Questionnaire implements ComponentFramework.ReactControl<IInputs, I
             submitLabel: p.SubmitLabel.raw ?? "Submit",
             nextLabel: p.NextLabel.raw ?? "Next",
             backLabel: p.BackLabel.raw ?? "Back",
+            attachmentsJson: p.Attachments.raw ?? null,
+            onFileUpload: (key, file) => {
+                this.outputs = { ...this.outputs, UploadKey: key, UploadFileName: file.name, UploadFileType: file.type, UploadFileData: file.data };
+                this.notifyOutputChanged();
+                this.context.events.OnFileUpload();
+            },
             onChange: (values, _key, page) => {
                 this.page = page;
                 this.refreshOutputs(values);
