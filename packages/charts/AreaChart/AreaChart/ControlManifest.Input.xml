@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="AreaChart" version="0.0.1" display-name-key="AreaChart_Display_Key" description-key="AreaChart_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Height" display-name-key="Height_Display_Key" description-key="Height_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="Width" display-name-key="Width_Display_Key" description-key="Width_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="XAxisTitle" display-name-key="XAxisTitle_Display_Key" description-key="XAxisTitle_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="YAxisTitle" display-name-key="YAxisTitle_Display_Key" description-key="YAxisTitle_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="HideLegend" display-name-key="HideLegend_Display_Key" description-key="HideLegend_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="HideTooltip" display-name-key="HideTooltip_Display_Key" description-key="HideTooltip_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="EnabledLegendsWrapLines" display-name-key="EnabledLegendsWrapLines_Display_Key" description-key="EnabledLegendsWrapLines_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="LegendsOverflowText" display-name-key="LegendsOverflowText_Display_Key" description-key="LegendsOverflowText_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Culture" display-name-key="Culture_Display_Key" description-key="Culture_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="UseUTC" display-name-key="UseUTC_Display_Key" description-key="UseUTC_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="YMinValue" display-name-key="YMinValue_Display_Key" description-key="YMinValue_Desc_Key" of-type="Decimal" usage="input" required="false" />
+    <property name="YMaxValue" display-name-key="YMaxValue_Display_Key" description-key="YMaxValue_Desc_Key" of-type="Decimal" usage="input" required="false" />
+    <property name="XAxisTickCount" display-name-key="XAxisTickCount_Display_Key" description-key="XAxisTickCount_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="YAxisTickCount" display-name-key="YAxisTickCount_Display_Key" description-key="YAxisTickCount_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="TickFormat" display-name-key="TickFormat_Display_Key" description-key="TickFormat_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="YAxisTickFormat" display-name-key="YAxisTickFormat_Display_Key" description-key="YAxisTickFormat_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="StrokeWidth" display-name-key="StrokeWidth_Display_Key" description-key="StrokeWidth_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="RotateXAxisLabels" display-name-key="RotateXAxisLabels_Display_Key" description-key="RotateXAxisLabels_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowXAxisLabelsTooltip" display-name-key="ShowXAxisLabelsTooltip_Display_Key" description-key="ShowXAxisLabelsTooltip_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Mode" display-name-key="Mode_Display_Key" description-key="Mode_Desc_Key" of-type="Enum" usage="input" required="false" default-value="tonexty">
+      <value name="tonexty" display-name-key="Mode_tonexty_Display_Key">tonexty</value>
+      <value name="tozeroy" display-name-key="Mode_tozeroy_Display_Key">tozeroy</value>
+    </property>
+    <property name="EnableGradient" display-name-key="EnableGradient_Display_Key" description-key="EnableGradient_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="EnablePerfOptimization" display-name-key="EnablePerfOptimization_Display_Key" description-key="EnablePerfOptimization_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="SelectedSeries" display-name-key="SelectedSeries_Display_Key" description-key="SelectedSeries_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedX" display-name-key="SelectedX_Display_Key" description-key="SelectedX_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedY" display-name-key="SelectedY_Display_Key" description-key="SelectedY_Desc_Key" of-type="Decimal" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnSelect" />
+    <data-set name="Points" display-name-key="Points_Display_Key" description-key="Points_Desc_Key">
+      <property-set name="ItemSeries" display-name-key="ItemSeries_Display_Key" description-key="ItemSeries_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemX" display-name-key="ItemX_Display_Key" description-key="ItemX_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemXLabel" display-name-key="ItemXLabel_Display_Key" description-key="ItemXLabel_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemY" display-name-key="ItemY_Display_Key" description-key="ItemY_Desc_Key" of-type="Decimal" usage="input" />
+      <property-set name="ItemColor" display-name-key="ItemColor_Display_Key" description-key="ItemColor_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <resx path="strings/AreaChart.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
