@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Breadcrumb_Display_Key" xml:space="preserve">
+    <value>Breadcrumb</value>
+  </data>
+  <data name="Breadcrumb_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Breadcrumb/BreadcrumbItem/BreadcrumbButton/BreadcrumbDivider as a dataset of path segments (e.g. Plant &gt; Area &gt; Line &gt; Asset).</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: SetFocus.</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Breadcrumb size.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="FocusMode_Display_Key" xml:space="preserve">
+    <value>FocusMode</value>
+  </data>
+  <data name="FocusMode_Desc_Key" xml:space="preserve">
+    <value>Keyboard focus mode between items.</value>
+  </data>
+  <data name="FocusMode_tab_Display_Key" xml:space="preserve">
+    <value>Tab</value>
+  </data>
+  <data name="FocusMode_arrow_Display_Key" xml:space="preserve">
+    <value>Arrow</value>
+  </data>
+  <data name="MaxDisplayedItems_Display_Key" xml:space="preserve">
+    <value>MaxDisplayedItems</value>
+  </data>
+  <data name="MaxDisplayedItems_Desc_Key" xml:space="preserve">
+    <value>Maximum segments shown before the middle collapses into an overflow menu. 0 = show all.</value>
+  </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>Key of the most recently activated segment.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="Items_Display_Key" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Items_Desc_Key" xml:space="preserve">
+    <value>Path segments in order, root first.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemHref_Display_Key" xml:space="preserve">
+    <value>ItemHref</value>
+  </data>
+  <data name="ItemHref_Desc_Key" xml:space="preserve">
+    <value>ItemHref</value>
+  </data>
+</root>

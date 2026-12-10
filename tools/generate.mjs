@@ -9,12 +9,14 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SPECS_DIR = path.join(ROOT, "specs");
 const CHECK = process.argv.includes("--check");
+const TMP = path.join(ROOT, ".generate-check-tmp");
 
 // PCF reserved common-event names. Only these two are verified against the live pcf-scripts
 // manifest validator (see ADR-0006): it rejects `<common-event name="OnSort">` outright with
@@ -58,6 +60,14 @@ function collectResxEntries(spec) {
     add(keyFor(p.name, "Desc"), p.description || p.name);
     for (const ev of p.enumValues ?? []) {
       add(`${p.name}_${ev.name}_Display_Key`, ev.displayName);
+    }
+  }
+  for (const ds of spec.datasets ?? []) {
+    add(`${ds.name}_Display_Key`, ds.name);
+    add(`${ds.name}_Desc_Key`, ds.description || ds.name);
+    for (const p of ds.propertySet ?? []) {
+      add(`${p.name}_Display_Key`, p.name);
+      add(`${p.name}_Desc_Key`, p.description || p.name);
     }
   }
   for (const ev of spec.events ?? []) {
@@ -172,7 +182,11 @@ ${data}
 function buildManifestConstants(spec) {
   const lines = [];
   lines.push("// GENERATED FILE — do not hand-edit. Source: specs/" + spec.name + ".json");
-  if ((spec.properties ?? []).some((p) => p.name === "InputEvent")) {
+  if (spec.inputEvents?.length) {
+    lines.push("export const InputEvents = {");
+    for (const c of spec.inputEvents) lines.push(`  ${c.name}: "${c.name}",`);
+    lines.push("} as const;");
+  } else if ((spec.properties ?? []).some((p) => p.name === "InputEvent")) {
     lines.push("export const InputEvents = {");
     lines.push('  // Populate with the control\'s real command prefixes once defined (ADR-0005).');
     lines.push("};");
@@ -223,6 +237,12 @@ ${propRows}
 ${eventRows || "_none declared_"}
 
 ${spec.datasets?.length ? "## Datasets\n\n" + spec.datasets.map((d) => `### ${d.name}\n\n${(d.propertySet ?? []).map((p) => `- \`${p.name}\` (${p.ofType})`).join("\n")}`).join("\n\n") + "\n" : ""}
+${spec.inputEvents?.length ? "## InputEvent commands\n\n" + spec.inputEvents.map((c) => `- \`${c.name}${c.arg ? ":" + c.arg : ""}\`: ${c.description ?? ""}`).join("\n") + "\n\n" : ""}## Parity
+
+Status: ${spec.parityStatus ?? "unverified"} · Bundle tier: ${spec.sizeTier ?? "none"}
+
+${spec.parityNotes ?? "_no notes recorded_"}
+
 ## Unmapped Fluent props
 
 ${unmapped || "_none recorded yet_"}
@@ -234,6 +254,25 @@ above — edit the spec and regenerate.
 }
 
 function buildParityStub(spec) {
+  if (spec.parityStatus) {
+    return (
+      JSON.stringify(
+        {
+          component: spec.name,
+          status: spec.parityStatus,
+          fluentDelivery: spec.fluentDelivery,
+          sizeTier: spec.sizeTier ?? "none",
+          verifiedAgainst: spec.verifiedAgainst ?? [],
+          stories: (spec.storyIds ?? []).map((id) => ({ id, status: spec.parityStatus })),
+          mapsTo: (spec.properties ?? []).map((p) => p.name),
+          notes: spec.parityNotes ?? "",
+          unmappedProps: spec.unmappedProps ?? [],
+        },
+        null,
+        2,
+      ) + "\n"
+    );
+  }
   return (
     JSON.stringify(
       {
@@ -257,6 +296,8 @@ function controlPackageJson(spec) {
   if (spec.fluentDelivery === "platform") {
     deps["@fluentui/react-components"] = "9.46.2";
   }
+  if (spec.usesIcons) deps["@fluentui/react-icons"] = "2.0.348";
+  Object.assign(deps, spec.npmDependencies ?? {});
   return (
     JSON.stringify(
       {
@@ -278,6 +319,7 @@ function controlPackageJson(spec) {
         devDependencies: {
           "@eslint/js": "^9.25.1",
           "@microsoft/eslint-plugin-power-apps": "^0.2.51",
+          "@types/jest": "^29.5.14",
           "@types/powerapps-component-framework": "^1.3.16",
           "@types/react": "^16.14.60",
           "@types/react-dom": "^16.9.24",
@@ -294,6 +336,38 @@ function controlPackageJson(spec) {
       2,
     ) + "\n"
   );
+}
+
+// Static project files (brief section 3.1): written once if missing, never diffed — they are
+// identical boilerplate across controls (copied from the Button reference control).
+function guid(name) {
+  const h = createHash("sha1").update("fluent-pcf:" + name).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`;
+}
+
+function scaffoldStatic(spec, pkgDir) {
+  const buttonDir = path.join(ROOT, "packages", "components", "Button");
+  const out = {};
+  for (const f of ["tsconfig.json", "pcfconfig.json", "eslint.config.mjs"]) {
+    out[f] = readFileSync(path.join(buttonDir, f), "utf8");
+  }
+  out[`${spec.name}.pcfproj`] = readFileSync(path.join(buttonDir, "Button.pcfproj"), "utf8")
+    .replace("<Name>Button</Name>", `<Name>${spec.name}</Name>`)
+    .replace(/<ProjectGuid>.*<\/ProjectGuid>/, `<ProjectGuid>${guid(spec.name)}</ProjectGuid>`);
+  out["jest.config.js"] = `module.exports = { ...require("../../../jest.base.config.js"), rootDir: __dirname };\n`;
+  // ADR-0003: any control that bundles @griffel/react (icons, bundled Fluent, charts) needs the
+  // custom-webpack feature + fullySpecified:false rule.
+  if (spec.usesIcons || spec.fluentDelivery !== "platform") {
+    out["featureconfig.json"] = JSON.stringify({ pcfAllowCustomWebpack: "on" }, null, 2) + "\n";
+    out["webpack.config.js"] = `module.exports = {\n  module: { rules: [{ test: /\\.m?js$/, resolve: { fullySpecified: false } }] },\n};\n`;
+  }
+  const written = [];
+  for (const [name, content] of Object.entries(out)) {
+    const target = path.join(pkgDir, name);
+    if (existsSync(path.join(ROOT, path.relative(CHECK ? TMP : ROOT, target))) ) continue;
+    written.push([target, content]);
+  }
+  return written;
 }
 
 function ensureDir(p) {
@@ -328,6 +402,11 @@ function generateOne(specPath, outRoot) {
     files[pkgJsonPath] = controlPackageJson(spec);
   }
 
+  // Scaffold files are only written for a real run (not into the --check scratch dir).
+  if (!CHECK) {
+    for (const [target, content] of scaffoldStatic(spec, pkgDir)) files[target] = content;
+  }
+
   for (const [filePath, content] of Object.entries(files)) {
     ensureDir(path.dirname(filePath));
     writeFileSync(filePath, content, "utf8");
@@ -351,7 +430,7 @@ function main() {
   }
 
   // --check mode: generate into a temp dir and diff against committed output.
-  const tmp = path.join(ROOT, ".generate-check-tmp");
+  const tmp = TMP;
   rmSync(tmp, { recursive: true, force: true });
   let drift = false;
   for (const f of specFiles) {

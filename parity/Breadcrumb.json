@@ -1,0 +1,54 @@
+{
+  "component": "Breadcrumb",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-breadcrumb@9.4.9",
+    "@fluentui/react-menu (overflow)"
+  ],
+  "stories": [
+    {
+      "id": "components-breadcrumb--default",
+      "status": "verified"
+    },
+    {
+      "id": "components-breadcrumb--breadcrumb-size",
+      "status": "verified"
+    },
+    {
+      "id": "components-breadcrumb--breadcrumb-with-overflow",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "InputEvent",
+    "Size",
+    "FocusMode",
+    "MaxDisplayedItems",
+    "SelectedKey",
+    "EventName",
+    "EventKey",
+    "EventValue"
+  ],
+  "notes": "Verified against installed react-breadcrumb .d.ts: BreadcrumbProps {size, focusMode}, BreadcrumbButtonProps {current, disabled, disabledFocusable}, partitionBreadcrumbItems {items, maxDisplayedItems, overflowIndex}. Dividers are emitted by the control between items (BreadcrumbDivider takes no props). The last segment is marked current. Overflow (MaxDisplayedItems) collapses middle segments into a Menu with a text '…' trigger instead of the story's MoreHorizontal icon, to stay in the zero-bundled-dependency size tier (ADR-0003). Fluent 2 guidance site was unreachable (DNS-blocked) — divergence vs. guidance not assessed; see docs/adr/0007.",
+  "unmappedProps": [
+    {
+      "prop": "BreadcrumbButton icon slot",
+      "reason": "ItemIconName omitted: importing any icon costs ~457 KiB (ADR-0003); not needed for path segments."
+    },
+    {
+      "prop": "BreadcrumbButton as=a (href navigation)",
+      "reason": "ItemHref is exposed to Power Fx via EventValue on select instead; the control never navigates the host page itself."
+    },
+    {
+      "prop": "BreadcrumbItem/BreadcrumbDivider slot overrides",
+      "reason": "Arbitrary slot/render props are not expressible in PCF."
+    },
+    {
+      "prop": "truncateBreadcrumbLongName/Tooltip",
+      "reason": "Utility helpers; long names are CSS-truncated by Fluent."
+    }
+  ]
+}

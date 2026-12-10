@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+// Brief section 8 gate 5: bundle.js size per built control vs. the budget for the tier its spec
+// declares (ADR-0003 / ADR-0004 / ADR-0007). Run after `npm run build`.
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const KIB = 1024;
+export const BUDGETS = {
+  none: 15 * KIB,
+  icons: 500 * KIB,
+  "bundled-fluent": 2048 * KIB,
+  charts: 4096 * KIB,
+};
+
+const specs = readdirSync(path.join(ROOT, "specs")).filter((f) => f.endsWith(".json") && f !== "schema.json");
+let over = 0;
+const rows = [];
+for (const f of specs) {
+  const spec = JSON.parse(readFileSync(path.join(ROOT, "specs", f), "utf8"));
+  const fam = spec.family.toLowerCase().replace(/\s+/g, "-");
+  const bundle = path.join(ROOT, "packages", fam, spec.name, "out", "controls", spec.name, "bundle.js");
+  if (!existsSync(bundle)) {
+    rows.push(`| ${spec.name} | not built | | | |`);
+    continue;
+  }
+  const size = statSync(bundle).size;
+  const tier = spec.sizeTier ?? "none";
+  const budget = BUDGETS[tier];
+  const ok = size <= budget;
+  if (!ok) over++;
+  rows.push(`| ${spec.name} | ${tier} | ${(size / KIB).toFixed(1)} KiB | ${(budget / KIB).toFixed(0)} KiB | ${ok ? "ok" : "OVER"} |`);
+}
+console.log("| Control | Tier | bundle.js | Budget | Result |\n|---|---|---|---|---|\n" + rows.join("\n"));
+if (over) process.exit(1);
