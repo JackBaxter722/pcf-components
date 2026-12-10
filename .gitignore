@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+obj/
+bin/
+*.log
+.DS_Store
+coverage/
+*.generated.tmp
+.pac/

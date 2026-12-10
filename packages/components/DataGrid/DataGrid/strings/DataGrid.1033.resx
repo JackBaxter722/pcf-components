@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DataGrid_Display_Key" xml:space="preserve">
+    <value>DataGrid</value>
+  </data>
+  <data name="DataGrid_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 DataGrid, dataset-driven per the DetailsList pattern (brief section 5/6).</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel (ADR-0005): SetFocus, ClearSelection, SetSelection:&lt;keys&gt;.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventColumn_Display_Key" xml:space="preserve">
+    <value>EventColumn</value>
+  </data>
+  <data name="EventColumn_Desc_Key" xml:space="preserve">
+    <value>Column key involved in the most recent event.</value>
+  </data>
+  <data name="EventRowKey_Display_Key" xml:space="preserve">
+    <value>EventRowKey</value>
+  </data>
+  <data name="EventRowKey_Desc_Key" xml:space="preserve">
+    <value>Row key involved in the most recent event.</value>
+  </data>
+</root>

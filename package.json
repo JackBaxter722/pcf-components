@@ -1,0 +1,30 @@
+{
+  "name": "fluent-pcf",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Power Apps Component Framework (PCF) controls wrapping Fluent UI React v9, Fluent Charts, and Fluent Copilot.",
+  "workspaces": [
+    "packages/core",
+    "packages/*/*"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node tools/run-workspaces.mjs build",
+    "lint": "node tools/run-workspaces.mjs lint",
+    "typecheck": "node tools/run-workspaces.mjs typecheck",
+    "test": "node tools/run-workspaces.mjs test",
+    "generate": "node tools/generate.mjs",
+    "generate:check": "node tools/generate.mjs --check",
+    "validate:manifests": "node tools/validate-manifests.mjs",
+    "check:parity": "node tools/parity-check.mjs",
+    "report:size": "node tools/size-report.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.0"
+  }
+}

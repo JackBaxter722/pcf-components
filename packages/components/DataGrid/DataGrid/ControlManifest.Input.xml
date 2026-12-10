@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="DataGrid" version="0.0.1" display-name-key="DataGrid_Display_Key" description-key="DataGrid_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventColumn" display-name-key="EventColumn_Display_Key" description-key="EventColumn_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventRowKey" display-name-key="EventRowKey_Display_Key" description-key="EventRowKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <common-event name="OnSort" />
+    <data-set name="Records" display-name-key="Records_Display_Key" description-key="Records_Desc_Key">
+
+    </data-set>
+    <data-set name="Columns" display-name-key="Columns_Display_Key" description-key="Columns_Desc_Key">
+      <property-set name="ColDisplayName" display-name-key="ColDisplayName_Display_Key" description-key="ColDisplayName_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ColWidth" display-name-key="ColWidth_Display_Key" description-key="ColWidth_Desc_Key" of-type="Whole.None" usage="input" />
+      <property-set name="ColCellType" display-name-key="ColCellType_Display_Key" description-key="ColCellType_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ColSortable" display-name-key="ColSortable_Display_Key" description-key="ColSortable_Desc_Key" of-type="TwoOptions" usage="input" />
+      <property-set name="ColResizable" display-name-key="ColResizable_Display_Key" description-key="ColResizable_Desc_Key" of-type="TwoOptions" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/DataGrid.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

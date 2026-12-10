@@ -1,0 +1,193 @@
+[
+  {
+    "export": "AnnotationOnlyChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": false,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "AreaChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "CartesianChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": false,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "ChartAnnotationLayer",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": false,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "ChartPopover",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": false,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "ChartTable",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": false,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "DeclarativeChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "DonutChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "FunnelChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": false,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "GanttChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "GaugeChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "GroupedVerticalBarChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "HeatMapChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "HorizontalBarChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "HorizontalBarChartWithAxis",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "Legends",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "LineChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "PolarChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": false,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "ResponsiveContainer",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": false,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "SankeyChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "ScatterChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "Sparkline",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "VegaDeclarativeChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": false,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "VerticalBarChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "VerticalStackedBarChart",
+    "verifiedInDts": true,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30"
+  },
+  {
+    "export": "PieChart",
+    "verifiedInDts": false,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30",
+    "notes": "Not exported from @fluentui/react-charts 9.3.30 \u2014 confirms brief's claim this is unavailable/superseded."
+  },
+  {
+    "export": "TreeChart",
+    "verifiedInDts": false,
+    "minimumFluentVersion": "UNVERIFIED",
+    "inBriefList": true,
+    "sourcePackageVersion": "9.3.30",
+    "notes": "Not exported from @fluentui/react-charts 9.3.30 \u2014 confirms brief's claim this is unavailable/superseded."
+  }
+]

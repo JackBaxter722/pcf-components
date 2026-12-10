@@ -1,0 +1,33 @@
+{
+  "name": "Input",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": ["components-input-input--default"],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 Input as a bound text field.",
+  "properties": [
+    { "name": "Value", "ofType": "SingleLine.Text", "usage": "bound", "required": true, "description": "The field's bound text value." },
+    { "name": "Placeholder", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Placeholder text." },
+    { "name": "Size", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Fluent Input size.", "enumValues": [
+      { "name": "small", "displayName": "Small" },
+      { "name": "medium", "displayName": "Medium" },
+      { "name": "large", "displayName": "Large" }
+    ] },
+    { "name": "Required", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Field wrapper's required indicator." },
+    { "name": "ValidationMessage", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Field wrapper's validation message." },
+    { "name": "ValidationState", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "none", "description": "Field wrapper's validation state.", "enumValues": [
+      { "name": "none", "displayName": "None" },
+      { "name": "error", "displayName": "Error" },
+      { "name": "warning", "displayName": "Warning" },
+      { "name": "success", "displayName": "Success" }
+    ] }
+  ],
+  "events": [
+    { "name": "OnChange", "isCommonEvent": true, "description": "Raised when the bound Value changes (also drives notifyOutputChanged for the Value output)." }
+  ],
+  "unmappedProps": [
+    { "prop": "contentBefore/contentAfter", "reason": "Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass." }
+  ]
+}

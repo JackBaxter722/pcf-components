@@ -1,0 +1,38 @@
+{
+  "name": "DataGrid",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": ["components-datagrid-datagrid--default"],
+  "template": "dataset",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 DataGrid, dataset-driven per the DetailsList pattern (brief section 5/6).",
+  "properties": [
+    { "name": "InputEvent", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Imperative command channel (ADR-0005): SetFocus, ClearSelection, SetSelection:<keys>." },
+    { "name": "EventName", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Name of the most recently raised event." },
+    { "name": "EventColumn", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Column key involved in the most recent event." },
+    { "name": "EventRowKey", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Row key involved in the most recent event." }
+  ],
+  "events": [
+    { "name": "OnSort", "isCommonEvent": false, "description": "Raised when a column sort is applied." }
+  ],
+  "datasets": [
+    {
+      "name": "Records",
+      "propertySet": []
+    },
+    {
+      "name": "Columns",
+      "propertySet": [
+        { "name": "ColDisplayName", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ColWidth", "ofType": "Whole.None", "usage": "input" },
+        { "name": "ColCellType", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ColSortable", "ofType": "TwoOptions", "usage": "input" },
+        { "name": "ColResizable", "ofType": "TwoOptions", "usage": "input" }
+      ]
+    }
+  ],
+  "unmappedProps": [
+    { "prop": "selectionMode render props", "reason": "Deferred: full selection-mode parity needs the InputEvent command list finalized in Phase 1 review." }
+  ]
+}

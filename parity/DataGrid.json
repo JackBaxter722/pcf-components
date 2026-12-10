@@ -1,0 +1,22 @@
+{
+  "component": "DataGrid",
+  "stories": [
+    {
+      "id": "components-datagrid-datagrid--default",
+      "status": "partial",
+      "mapsTo": [
+        "InputEvent",
+        "EventName",
+        "EventColumn",
+        "EventRowKey"
+      ],
+      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "selectionMode render props",
+      "reason": "Deferred: full selection-mode parity needs the InputEvent command list finalized in Phase 1 review."
+    }
+  ]
+}

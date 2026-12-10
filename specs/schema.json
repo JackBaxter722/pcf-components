@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ComponentSpec",
+  "description": "Single source of truth for one PCF control. The generator (tools/generate.mjs) reads this and emits ControlManifest.Input.xml, strings/<Name>.1033.resx, ManifestConstants.ts, and the README property/event tables. index.ts and the React view are hand-written, not generated.",
+  "type": "object",
+  "required": ["name", "namespace", "family", "template", "fluentDelivery", "properties"],
+  "properties": {
+    "name": { "type": "string", "description": "Control constructor name, e.g. Button" },
+    "namespace": { "type": "string", "default": "FluentCAT" },
+    "family": {
+      "type": "string",
+      "enum": ["Components", "Preview Components", "Compat Components", "Charts", "Copilot", "Utilities"]
+    },
+    "storyIds": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Fluent Storybook story ids this control maps to (inventory/storybook-components.json)."
+    },
+    "template": { "type": "string", "enum": ["field", "dataset"] },
+    "fluentDelivery": {
+      "type": "string",
+      "enum": ["platform", "bundled", "bundled-private"],
+      "description": "platform = <platform-library name=Fluent>, pinned 9.46.2. bundled = regular npm dependency, newer Fluent (ADR-0002). bundled-private = charts/Copilot, own isolated Fluent context (ADR-0004)."
+    },
+    "usesIcons": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, the generator also emits featureconfig.json + webpack.config.js with the fullySpecified:false rule (ADR-0003)."
+    },
+    "description": { "type": "string" },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "ofType", "usage"],
+        "properties": {
+          "name": { "type": "string" },
+          "ofType": { "type": "string", "description": "PCF of-type, e.g. SingleLine.Text, TwoOptions, Enum, Whole.None" },
+          "usage": { "type": "string", "enum": ["input", "output", "bound"] },
+          "required": { "type": "boolean", "default": false },
+          "enumValues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "displayName"],
+              "properties": { "name": { "type": "string" }, "displayName": { "type": "string" } }
+            }
+          },
+          "defaultValue": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "isCommonEvent": {
+            "type": "boolean",
+            "default": false,
+            "description": "true for PCF-reserved names (OnSelect, OnChange, ...) which must use <common-event>, not <event> (ADR-0005)."
+          },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "datasets": {
+      "type": "array",
+      "description": "Only for template=dataset. Each entry is one dataset element (e.g. Records, Columns).",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "propertySet": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "ofType"],
+              "properties": {
+                "name": { "type": "string" },
+                "ofType": { "type": "string" },
+                "usage": { "type": "string", "default": "input" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unmappedProps": {
+      "type": "array",
+      "description": "Fluent props with no PCF representation (brief section 5 mapping table) — feeds parity.json and the gap report.",
+      "items": {
+        "type": "object",
+        "required": ["prop", "reason"],
+        "properties": { "prop": { "type": "string" }, "reason": { "type": "string" } }
+      }
+    }
+  }
+}

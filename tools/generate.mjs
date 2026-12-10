@@ -1,0 +1,370 @@
+#!/usr/bin/env node
+// Generator: specs/<Control>.json -> packages/<family>/<Control>/{ControlManifest.Input.xml,
+// strings/<Control>.1033.resx, ManifestConstants.ts, README.md} and parity/<Control>.json.
+// index.ts and the React view are NOT generated (brief section 3.1) — hand-written once per
+// control and left alone on regeneration.
+//
+// Usage: node tools/generate.mjs [--check]
+//   --check: write to a temp dir and diff against the committed files; exit 1 on drift (CI gate).
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const SPECS_DIR = path.join(ROOT, "specs");
+const CHECK = process.argv.includes("--check");
+
+// PCF reserved common-event names (verified against ADR-0005: pcf-scripts rejects a custom
+// <event> with these names and requires <common-event> instead). Extend this list as more are
+// confirmed against the live build validator before Phase 2 ships controls using them.
+const RESERVED_COMMON_EVENTS = new Set([
+  "OnSelect",
+  "OnChange",
+  "OnOpenChange",
+  "OnDismiss",
+  "OnSort",
+  "OnPageChange",
+  "OnFocus",
+  "OnBlur",
+]);
+
+function familySlug(family) {
+  return family.toLowerCase().replace(/\s+/g, "-");
+}
+
+function xmlEscape(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function keyFor(name, kind) {
+  return `${name}_${kind}_Key`;
+}
+
+// Collect every display-name-key/description-key the manifest will reference, so the .resx
+// stays exactly in sync (brief section 8 gate 1: "every property has display-name-key").
+function collectResxEntries(spec) {
+  const entries = [];
+  const add = (key, value) => entries.push({ key, value });
+
+  add(keyFor(spec.name, "Display"), spec.name);
+  add(keyFor(spec.name, "Desc"), spec.description || `${spec.name} description`);
+
+  for (const p of spec.properties ?? []) {
+    add(keyFor(p.name, "Display"), p.name);
+    add(keyFor(p.name, "Desc"), p.description || p.name);
+    for (const ev of p.enumValues ?? []) {
+      add(`${p.name}_${ev.name}_Display_Key`, ev.displayName);
+    }
+  }
+  for (const ev of spec.events ?? []) {
+    // <common-event> doesn't accept display-name-key/description-key (ADR-0005); only a real
+    // <event> references these resx keys.
+    if (ev.isCommonEvent || RESERVED_COMMON_EVENTS.has(ev.name)) continue;
+    add(keyFor(ev.name, "Display"), ev.name);
+    add(keyFor(ev.name, "Desc"), ev.description || ev.name);
+  }
+  return entries;
+}
+
+function propertyXml(p) {
+  const displayKey = keyFor(p.name, "Display");
+  const descKey = keyFor(p.name, "Desc");
+  const attrs = [
+    `name="${xmlEscape(p.name)}"`,
+    `display-name-key="${displayKey}"`,
+    `description-key="${descKey}"`,
+  ];
+  if (p.ofType === "Enum") {
+    attrs.push(`of-type="Enum"`);
+  } else {
+    attrs.push(`of-type="${xmlEscape(p.ofType)}"`);
+  }
+  attrs.push(`usage="${p.usage}"`);
+  attrs.push(`required="${p.required ? "true" : "false"}"`);
+  if (p.defaultValue !== undefined) attrs.push(`default-value="${xmlEscape(p.defaultValue)}"`);
+
+  if (p.ofType === "Enum" && p.enumValues?.length) {
+    const values = p.enumValues
+      .map(
+        (ev) =>
+          `      <value name="${xmlEscape(ev.name)}" display-name-key="${p.name}_${ev.name}_Display_Key">${xmlEscape(
+            ev.name,
+          )}</value>`,
+      )
+      .join("\n");
+    return `    <property ${attrs.join(" ")}>\n${values}\n    </property>`;
+  }
+  return `    <property ${attrs.join(" ")} />`;
+}
+
+function eventXml(ev) {
+  const isCommon = ev.isCommonEvent || RESERVED_COMMON_EVENTS.has(ev.name);
+  if (isCommon) {
+    // Verified against the live pcf-scripts manifest validator (ADR-0005): <common-event> only
+    // accepts `name` (and optionally pfx-default-value) — display-name-key/description-key are
+    // rejected outright ("not allowed to have the additional property").
+    return `    <common-event name="${xmlEscape(ev.name)}" />`;
+  }
+  const displayKey = keyFor(ev.name, "Display");
+  const descKey = keyFor(ev.name, "Desc");
+  return `    <event name="${xmlEscape(ev.name)}" display-name-key="${displayKey}" description-key="${descKey}" />`;
+}
+
+function datasetXml(ds) {
+  const propsXml = (ds.propertySet ?? [])
+    .map(
+      (p) =>
+        `      <property-set name="${xmlEscape(p.name)}" display-name-key="${p.name}_Display_Key" description-key="${p.name}_Desc_Key" of-type="${xmlEscape(p.ofType)}" usage="${p.usage ?? "input"}" />`,
+    )
+    .join("\n");
+  return `    <data-set name="${xmlEscape(ds.name)}" display-name-key="${ds.name}_Display_Key" description-key="${ds.name}_Desc_Key">\n${propsXml}\n    </data-set>`;
+}
+
+function buildManifest(spec) {
+  const platformLibs =
+    spec.fluentDelivery === "platform"
+      ? `      <platform-library name="React" version="16.14.0" />\n      <platform-library name="Fluent" version="9.46.2" />`
+      : `      <platform-library name="React" version="16.14.0" />`;
+
+  const propsXml = (spec.properties ?? []).map(propertyXml).join("\n");
+  const eventsXml = (spec.events ?? []).map(eventXml).join("\n");
+  const datasetsXml = (spec.datasets ?? []).map(datasetXml).join("\n");
+
+  return `<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="${xmlEscape(spec.namespace)}" constructor="${xmlEscape(spec.name)}" version="0.0.1" display-name-key="${keyFor(spec.name, "Display")}" description-key="${keyFor(spec.name, "Desc")}" control-type="virtual">
+    <external-service-usage enabled="false" />
+${propsXml}
+${eventsXml}
+${datasetsXml}
+    <resources>
+      <code path="index.ts" order="1"/>
+${platformLibs}
+      <resx path="strings/${spec.name}.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
+`;
+}
+
+function buildResx(entries) {
+  const data = entries
+    .map(
+      (e) =>
+        `  <data name="${xmlEscape(e.key)}" xml:space="preserve">\n    <value>${xmlEscape(e.value)}</value>\n  </data>`,
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+${data}
+</root>
+`;
+}
+
+function buildManifestConstants(spec) {
+  const lines = [];
+  lines.push("// GENERATED FILE — do not hand-edit. Source: specs/" + spec.name + ".json");
+  if ((spec.properties ?? []).some((p) => p.name === "InputEvent")) {
+    lines.push("export const InputEvents = {");
+    lines.push('  // Populate with the control\'s real command prefixes once defined (ADR-0005).');
+    lines.push("};");
+  }
+  const outputs = (spec.properties ?? []).filter((p) => p.usage === "output").map((p) => p.name);
+  if (outputs.length) {
+    lines.push("export const OutputProperties = [" + outputs.map((o) => `"${o}"`).join(", ") + "] as const;");
+  }
+  const eventNames = (spec.events ?? []).map((e) => e.name);
+  if (eventNames.length) {
+    lines.push("export const Events = [" + eventNames.map((e) => `"${e}"`).join(", ") + "] as const;");
+  }
+  return lines.join("\n") + "\n";
+}
+
+function buildReadme(spec) {
+  const propRows = (spec.properties ?? [])
+    .map((p) => `| ${p.name} | ${p.ofType} | ${p.usage} | ${p.required ? "yes" : "no"} | ${p.description ?? ""} |`)
+    .join("\n");
+  const eventRows = (spec.events ?? [])
+    .map(
+      (e) =>
+        `| ${e.name} | ${e.isCommonEvent || RESERVED_COMMON_EVENTS.has(e.name) ? "common-event" : "event"} | ${e.description ?? ""} |`,
+    )
+    .join("\n");
+  const unmapped = (spec.unmappedProps ?? [])
+    .map((u) => `- \`${u.prop}\`: ${u.reason}`)
+    .join("\n");
+
+  return `# ${spec.name}
+
+${spec.description ?? ""}
+
+Family: ${spec.family} · Template: ${spec.template} · Fluent delivery: ${spec.fluentDelivery}
+
+Storybook parity: ${(spec.storyIds ?? []).join(", ") || "not yet mapped"} — see \`parity/${spec.name}.json\`.
+
+## Properties
+
+| Name | Type | Usage | Required | Description |
+|---|---|---|---|---|
+${propRows}
+
+## Events
+
+| Name | Manifest element | Description |
+|---|---|---|
+${eventRows || "_none declared_"}
+
+${spec.datasets?.length ? "## Datasets\n\n" + spec.datasets.map((d) => `### ${d.name}\n\n${(d.propertySet ?? []).map((p) => `- \`${p.name}\` (${p.ofType})`).join("\n")}`).join("\n\n") + "\n" : ""}
+## Unmapped Fluent props
+
+${unmapped || "_none recorded yet_"}
+
+---
+Generated from \`specs/${spec.name}.json\` by \`tools/generate.mjs\`. Do not hand-edit the tables
+above — edit the spec and regenerate.
+`;
+}
+
+function buildParityStub(spec) {
+  return (
+    JSON.stringify(
+      {
+        component: spec.name,
+        stories: (spec.storyIds ?? []).map((id) => ({
+          id,
+          status: "partial",
+          mapsTo: (spec.properties ?? []).map((p) => p.name),
+          notes: "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes.",
+        })),
+        unmappedProps: spec.unmappedProps ?? [],
+      },
+      null,
+      2,
+    ) + "\n"
+  );
+}
+
+function controlPackageJson(spec) {
+  const deps = { react: "16.14.0", "react-dom": "16.14.0" };
+  if (spec.fluentDelivery === "platform") {
+    deps["@fluentui/react-components"] = "9.46.2";
+  }
+  return (
+    JSON.stringify(
+      {
+        name: `@fluentpcf/${spec.name.toLowerCase()}`,
+        version: "1.0.0",
+        private: true,
+        scripts: {
+          build: "pcf-scripts build",
+          clean: "pcf-scripts clean",
+          lint: "pcf-scripts lint",
+          rebuild: "pcf-scripts rebuild",
+          start: "pcf-scripts start",
+          test: "jest",
+        },
+        dependencies: deps,
+        devDependencies: {
+          "pcf-scripts": "^1",
+          "pcf-start": "^1",
+          typescript: "^5.8.3",
+        },
+      },
+      null,
+      2,
+    ) + "\n"
+  );
+}
+
+function ensureDir(p) {
+  mkdirSync(p, { recursive: true });
+}
+
+function generateOne(specPath, outRoot) {
+  const spec = JSON.parse(readFileSync(specPath, "utf8"));
+  const family = familySlug(spec.family);
+  const pkgDir = path.join(outRoot, "packages", family, spec.name);
+  const controlDir = path.join(pkgDir, spec.name);
+  const stringsDir = path.join(controlDir, "strings");
+
+  ensureDir(stringsDir);
+
+  const files = {
+    [path.join(controlDir, "ControlManifest.Input.xml")]: buildManifest(spec),
+    [path.join(stringsDir, `${spec.name}.1033.resx`)]: buildResx(collectResxEntries(spec)),
+    [path.join(controlDir, "ManifestConstants.ts")]: buildManifestConstants(spec),
+    [path.join(pkgDir, "README.md")]: buildReadme(spec),
+    [path.join(outRoot, "parity", `${spec.name}.json`)]: buildParityStub(spec),
+  };
+
+  // package.json: generated once; if it already exists, leave it (a human may have added real
+  // deps beyond the generator's starter set) — only write when missing.
+  const pkgJsonPath = path.join(pkgDir, "package.json");
+  if (!existsSync(pkgJsonPath) || CHECK) {
+    files[pkgJsonPath] = controlPackageJson(spec);
+  }
+
+  for (const [filePath, content] of Object.entries(files)) {
+    ensureDir(path.dirname(filePath));
+    writeFileSync(filePath, content, "utf8");
+  }
+  return { spec, files: Object.keys(files) };
+}
+
+function main() {
+  const specFiles = readdirSync(SPECS_DIR).filter((f) => f.endsWith(".json") && f !== "schema.json");
+  if (specFiles.length === 0) {
+    console.log("No specs found in specs/.");
+    return;
+  }
+
+  if (!CHECK) {
+    for (const f of specFiles) {
+      const { spec, files } = generateOne(path.join(SPECS_DIR, f), ROOT);
+      console.log(`Generated ${spec.name}: ${files.length} files`);
+    }
+    return;
+  }
+
+  // --check mode: generate into a temp dir and diff against committed output.
+  const tmp = path.join(ROOT, ".generate-check-tmp");
+  rmSync(tmp, { recursive: true, force: true });
+  let drift = false;
+  for (const f of specFiles) {
+    const { files } = generateOne(path.join(SPECS_DIR, f), tmp);
+    for (const tmpFile of files) {
+      const rel = path.relative(tmp, tmpFile);
+      const committedFile = path.join(ROOT, rel);
+      if (!existsSync(committedFile)) {
+        console.error(`DRIFT: missing committed file ${rel}`);
+        drift = true;
+        continue;
+      }
+      const a = readFileSync(tmpFile, "utf8");
+      const b = readFileSync(committedFile, "utf8");
+      if (a !== b) {
+        console.error(`DRIFT: ${rel} does not match generator output`);
+        drift = true;
+      }
+    }
+  }
+  rmSync(tmp, { recursive: true, force: true });
+  if (drift) {
+    console.error("\nGenerated files are out of date. Run `npm run generate` and commit the result.");
+    process.exit(1);
+  }
+  console.log("Generated files are up to date.");
+}
+
+main();

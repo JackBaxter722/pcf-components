@@ -1,0 +1,24 @@
+{
+  "component": "Input",
+  "stories": [
+    {
+      "id": "components-input-input--default",
+      "status": "partial",
+      "mapsTo": [
+        "Value",
+        "Placeholder",
+        "Size",
+        "Required",
+        "ValidationMessage",
+        "ValidationState"
+      ],
+      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "contentBefore/contentAfter",
+      "reason": "Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass."
+    }
+  ]
+}

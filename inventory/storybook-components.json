@@ -1,0 +1,1378 @@
+[
+  {
+    "component": "Calendar",
+    "family": "Compat Components",
+    "group": null,
+    "storyIds": [
+      "compat-components-calendar--calendar-contiguous-work-week-days",
+      "compat-components-calendar--calendar-custom-day-cell-ref",
+      "compat-components-calendar--calendar-date-boundaries",
+      "compat-components-calendar--calendar-marked-days",
+      "compat-components-calendar--calendar-month-only",
+      "compat-components-calendar--calendar-month-selection",
+      "compat-components-calendar--calendar-multiday-day-view",
+      "compat-components-calendar--calendar-non-contiguous-work-week-days",
+      "compat-components-calendar--calendar-overlaid-month",
+      "compat-components-calendar--calendar-six-weeks",
+      "compat-components-calendar--calendar-week-numbers",
+      "compat-components-calendar--calendar-week-selection",
+      "compat-components-calendar--default",
+      "compat-components-calendar--docs"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "DatePicker",
+    "family": "Compat Components",
+    "group": null,
+    "storyIds": [
+      "compat-components-datepicker--controlled",
+      "compat-components-datepicker--custom-date-formatting",
+      "compat-components-datepicker--date-boundaries",
+      "compat-components-datepicker--date-range",
+      "compat-components-datepicker--default",
+      "compat-components-datepicker--disabled",
+      "compat-components-datepicker--docs",
+      "compat-components-datepicker--error-handling",
+      "compat-components-datepicker--first-day-of-the-week",
+      "compat-components-datepicker--localized",
+      "compat-components-datepicker--required",
+      "compat-components-datepicker--text-input",
+      "compat-components-datepicker--week-numbers"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "TimePicker",
+    "family": "Compat Components",
+    "group": null,
+    "storyIds": [
+      "compat-components-timepicker--clearable",
+      "compat-components-timepicker--controlled",
+      "compat-components-timepicker--default",
+      "compat-components-timepicker--docs",
+      "compat-components-timepicker--freeform-custom-parsing",
+      "compat-components-timepicker--freeform-with-error-handling",
+      "compat-components-timepicker--time-picker-with-date-picker"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Accordion",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-accordion--collapsible",
+      "components-accordion--controlled",
+      "components-accordion--default",
+      "components-accordion--disabled",
+      "components-accordion--docs",
+      "components-accordion--expand-icon",
+      "components-accordion--expand-icon-position",
+      "components-accordion--heading-levels",
+      "components-accordion--inline",
+      "components-accordion--motion-custom",
+      "components-accordion--multiple",
+      "components-accordion--open-items",
+      "components-accordion--sizes",
+      "components-accordion--with-icon"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Avatar",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-avatar--active",
+      "components-avatar--active-appearance",
+      "components-avatar--badge",
+      "components-avatar--badge-icon",
+      "components-avatar--color-brand",
+      "components-avatar--color-colorful",
+      "components-avatar--color-palette",
+      "components-avatar--default",
+      "components-avatar--docs",
+      "components-avatar--icon",
+      "components-avatar--image",
+      "components-avatar--initials",
+      "components-avatar--name",
+      "components-avatar--size",
+      "components-avatar--square"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "AvatarGroup",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-avatargroup--default",
+      "components-avatargroup--docs",
+      "components-avatargroup--indicator",
+      "components-avatargroup--layout",
+      "components-avatargroup--size-pie",
+      "components-avatargroup--size-spread",
+      "components-avatargroup--size-stack",
+      "components-avatargroup--tooltip"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Badge",
+    "family": "Components",
+    "group": "Badge",
+    "storyIds": [
+      "components-badge-badge--appearance",
+      "components-badge-badge--color",
+      "components-badge-badge--color-and-appearance",
+      "components-badge-badge--default",
+      "components-badge-badge--docs",
+      "components-badge-badge--icon",
+      "components-badge-badge--shapes",
+      "components-badge-badge--sizes"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Breadcrumb",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-breadcrumb--breadcrumb-size",
+      "components-breadcrumb--breadcrumb-with-overflow",
+      "components-breadcrumb--breadcrumb-with-tooltip",
+      "components-breadcrumb--default",
+      "components-breadcrumb--docs"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Button",
+    "family": "Components",
+    "group": "Button",
+    "storyIds": [
+      "components-button-button--appearance",
+      "components-button-button--default",
+      "components-button-button--disabled",
+      "components-button-button--docs",
+      "components-button-button--icon",
+      "components-button-button--loading",
+      "components-button-button--shape",
+      "components-button-button--size",
+      "components-button-button--with-long-text"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Card",
+    "family": "Components",
+    "group": "Card",
+    "storyIds": [
+      "components-card-card--appearance",
+      "components-card-card--default",
+      "components-card-card--disabled",
+      "components-card-card--docs",
+      "components-card-card--focus-mode",
+      "components-card-card--orientation",
+      "components-card-card--selectable",
+      "components-card-card--selectable-indicator",
+      "components-card-card--size",
+      "components-card-card--templates",
+      "components-card-card--with-action"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "CardFooter",
+    "family": "Components",
+    "group": "Card",
+    "storyIds": [
+      "components-card-cardfooter--default",
+      "components-card-cardfooter--docs"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "CardHeader",
+    "family": "Components",
+    "group": "Card",
+    "storyIds": [
+      "components-card-cardheader--default",
+      "components-card-cardheader--docs"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "CardPreview",
+    "family": "Components",
+    "group": "Card",
+    "storyIds": [
+      "components-card-cardpreview--default",
+      "components-card-cardpreview--docs"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Carousel",
+    "family": "Components",
+    "group": "Carousel",
+    "storyIds": [
+      "components-carousel-carousel--alignment-and-whitespace",
+      "components-carousel-carousel--appearance",
+      "components-carousel-carousel--autoplay",
+      "components-carousel-carousel--controlled",
+      "components-carousel-carousel--default",
+      "components-carousel-carousel--docs",
+      "components-carousel-carousel--eventing",
+      "components-carousel-carousel--first-run-experience",
+      "components-carousel-carousel--image-slideshow",
+      "components-carousel-carousel--responsive",
+      "components-carousel-carousel--top-navigation"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "CarouselNav",
+    "family": "Components",
+    "group": "Carousel",
+    "storyIds": [
+      "components-carousel-carouselnav--default",
+      "components-carousel-carouselnav--docs"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Checkbox",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-checkbox--checked",
+      "components-checkbox--circular",
+      "components-checkbox--default",
+      "components-checkbox--disabled",
+      "components-checkbox--docs",
+      "components-checkbox--label-before",
+      "components-checkbox--label-wrapping",
+      "components-checkbox--large",
+      "components-checkbox--mixed",
+      "components-checkbox--required"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "ColorPicker",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-colorpicker--alpha-slider-default",
+      "components-colorpicker--color-and-swatch-picker",
+      "components-colorpicker--color-area-default",
+      "components-colorpicker--color-picker-popup",
+      "components-colorpicker--color-picker-shape",
+      "components-colorpicker--color-slider-channels",
+      "components-colorpicker--color-slider-default",
+      "components-colorpicker--default",
+      "components-colorpicker--docs"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Combobox",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-combobox--active-option-change",
+      "components-combobox--appearance",
+      "components-combobox--clearable",
+      "components-combobox--complex-options",
+      "components-combobox--controlled",
+      "components-combobox--controlling-open-and-close",
+      "components-combobox--custom-options",
+      "components-combobox--default",
+      "components-combobox--disabled",
+      "components-combobox--docs",
+      "components-combobox--filtering",
+      "components-combobox--freeform",
+      "components-combobox--grouped",
+      "components-combobox--multiselect",
+      "components-combobox--multiselect-with-tags",
+      "components-combobox--multiselect-with-value-string",
+      "components-combobox--size",
+      "components-combobox--virtualizer"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "CompoundButton",
+    "family": "Components",
+    "group": "Button",
+    "storyIds": [
+      "components-button-compoundbutton--appearance",
+      "components-button-compoundbutton--default",
+      "components-button-compoundbutton--disabled",
+      "components-button-compoundbutton--docs",
+      "components-button-compoundbutton--icon",
+      "components-button-compoundbutton--shape",
+      "components-button-compoundbutton--size",
+      "components-button-compoundbutton--with-long-text"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Counter Badge",
+    "family": "Components",
+    "group": "Badge",
+    "storyIds": [
+      "components-badge-counter-badge--appearance",
+      "components-badge-counter-badge--color",
+      "components-badge-counter-badge--default",
+      "components-badge-counter-badge--docs",
+      "components-badge-counter-badge--dot",
+      "components-badge-counter-badge--shapes",
+      "components-badge-counter-badge--sizes"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "DataGrid",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-datagrid--composite-navigation",
+      "components-datagrid--custom-row-id",
+      "components-datagrid--default",
+      "components-datagrid--docs",
+      "components-datagrid--focusable-elements-in-cells",
+      "components-datagrid--multiple-select",
+      "components-datagrid--multiple-select-controlled",
+      "components-datagrid--resizable-columns",
+      "components-datagrid--resizable-columns-disable-auto-fit",
+      "components-datagrid--selection-appearance",
+      "components-datagrid--single-select",
+      "components-datagrid--single-select-controlled",
+      "components-datagrid--size-extra-small",
+      "components-datagrid--size-small",
+      "components-datagrid--sort",
+      "components-datagrid--sort-controlled",
+      "components-datagrid--subtle-selection",
+      "components-datagrid--virtualization"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Dialog",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-dialog--actions",
+      "components-dialog--alert",
+      "components-dialog--backdrop-appearance",
+      "components-dialog--change-focus",
+      "components-dialog--confirmation",
+      "components-dialog--controlling-open-and-close",
+      "components-dialog--custom-trigger",
+      "components-dialog--default",
+      "components-dialog--docs",
+      "components-dialog--fluid-actions",
+      "components-dialog--keep-rendered-in-the-dom",
+      "components-dialog--motion-custom",
+      "components-dialog--no-focusable-element",
+      "components-dialog--non-modal",
+      "components-dialog--scrolling-long-content",
+      "components-dialog--title-custom-action",
+      "components-dialog--title-no-action",
+      "components-dialog--trigger-outside-dialog",
+      "components-dialog--with-form"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Divider",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-divider--align-content",
+      "components-divider--appearance",
+      "components-divider--custom-styles",
+      "components-divider--default",
+      "components-divider--docs",
+      "components-divider--inset",
+      "components-divider--vertical"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Drawer",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-drawer--always-open",
+      "components-drawer--custom-size",
+      "components-drawer--default",
+      "components-drawer--docs",
+      "components-drawer--inline",
+      "components-drawer--keep-rendered-in-the-dom",
+      "components-drawer--motion-custom",
+      "components-drawer--motion-disabled",
+      "components-drawer--multiple-levels",
+      "components-drawer--overlay",
+      "components-drawer--overlay-inside-container",
+      "components-drawer--overlay-no-modal",
+      "components-drawer--position",
+      "components-drawer--prevent-close",
+      "components-drawer--resizable",
+      "components-drawer--responsive",
+      "components-drawer--separator",
+      "components-drawer--size",
+      "components-drawer--with-navigation",
+      "components-drawer--with-scroll",
+      "components-drawer--with-title"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Dropdown",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-dropdown--active-option-change",
+      "components-dropdown--appearance",
+      "components-dropdown--clearable",
+      "components-dropdown--complex-options",
+      "components-dropdown--controlled",
+      "components-dropdown--controlling-open-and-close",
+      "components-dropdown--custom-options",
+      "components-dropdown--default",
+      "components-dropdown--disabled",
+      "components-dropdown--docs",
+      "components-dropdown--grouped",
+      "components-dropdown--multiselect",
+      "components-dropdown--size",
+      "components-dropdown--truncated-value",
+      "components-dropdown--with-field"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Field",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-field--component-examples",
+      "components-field--default",
+      "components-field--disabled",
+      "components-field--docs",
+      "components-field--hint",
+      "components-field--horizontal",
+      "components-field--info",
+      "components-field--render-function",
+      "components-field--required",
+      "components-field--size",
+      "components-field--validation-message"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "FluentProvider",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-fluentprovider--apply-styles-to-portals",
+      "components-fluentprovider--default",
+      "components-fluentprovider--dir",
+      "components-fluentprovider--docs",
+      "components-fluentprovider--frame",
+      "components-fluentprovider--nested"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Image",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-image--block",
+      "components-image--bordered",
+      "components-image--default",
+      "components-image--docs",
+      "components-image--fallback",
+      "components-image--fit",
+      "components-image--shadow",
+      "components-image--shape"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "InfoLabel",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-infolabel--default",
+      "components-infolabel--docs",
+      "components-infolabel--in-field",
+      "components-infolabel--required",
+      "components-infolabel--size"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Input",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-input--appearance",
+      "components-input--content-before-after",
+      "components-input--controlled",
+      "components-input--default",
+      "components-input--disabled",
+      "components-input--docs",
+      "components-input--inline",
+      "components-input--placeholder",
+      "components-input--size",
+      "components-input--type",
+      "components-input--uncontrolled"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "InteractionTag",
+    "family": "Components",
+    "group": "Tag",
+    "storyIds": [
+      "components-tag-interactiontag--appearance",
+      "components-tag-interactiontag--default",
+      "components-tag-interactiontag--disabled",
+      "components-tag-interactiontag--dismiss",
+      "components-tag-interactiontag--docs",
+      "components-tag-interactiontag--has-primary-action",
+      "components-tag-interactiontag--icon",
+      "components-tag-interactiontag--media",
+      "components-tag-interactiontag--secondary-text",
+      "components-tag-interactiontag--selected",
+      "components-tag-interactiontag--shape",
+      "components-tag-interactiontag--size"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Label",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-label--default",
+      "components-label--disabled",
+      "components-label--docs",
+      "components-label--required",
+      "components-label--size",
+      "components-label--weight"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Link",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-link--appearance",
+      "components-link--as-button",
+      "components-link--as-span",
+      "components-link--default",
+      "components-link--disabled",
+      "components-link--disabled-focusable",
+      "components-link--docs",
+      "components-link--inline"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "List",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-list--default",
+      "components-list--docs",
+      "components-list--list-active-element",
+      "components-list--multiple-actions-different-primary",
+      "components-list--multiple-actions-selection",
+      "components-list--multiple-actions-with-primary",
+      "components-list--single-action",
+      "components-list--single-action-selection",
+      "components-list--single-action-selection-controlled",
+      "components-list--single-action-selection-different-primary",
+      "components-list--virtualized-list",
+      "components-list--virtualized-list-with-actionable-items"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Menu",
+    "family": "Components",
+    "group": "Menu",
+    "storyIds": [
+      "components-menu-menu--aligning-with-icons",
+      "components-menu-menu--aligning-with-selectable-items",
+      "components-menu-menu--anchor-to-custom-target",
+      "components-menu-menu--checkbox-items",
+      "components-menu-menu--context-menu-custom-target",
+      "components-menu-menu--controlled-checkbox-items",
+      "components-menu-menu--controlled-radio-items",
+      "components-menu-menu--controlling-open-and-close",
+      "components-menu-menu--custom-trigger",
+      "components-menu-menu--default",
+      "components-menu-menu--docs",
+      "components-menu-menu--grouping-items",
+      "components-menu-menu--interaction",
+      "components-menu-menu--memoized-menu-items",
+      "components-menu-menu--menu-item-link-navigation",
+      "components-menu-menu--menu-items-with-icons",
+      "components-menu-menu--menu-trigger-with-tooltip",
+      "components-menu-menu--motion-custom",
+      "components-menu-menu--motion-disabled",
+      "components-menu-menu--multiline-items",
+      "components-menu-menu--nested-submenus",
+      "components-menu-menu--nested-submenus-controlled",
+      "components-menu-menu--nested-submenus-responsiveness",
+      "components-menu-menu--radio-items",
+      "components-menu-menu--render-function-trigger",
+      "components-menu-menu--secondary-content-for-menu-items",
+      "components-menu-menu--selection-group",
+      "components-menu-menu--split-menu-item",
+      "components-menu-menu--switch-item",
+      "components-menu-menu--visual-divider-only"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "MenuButton",
+    "family": "Components",
+    "group": "Button",
+    "storyIds": [
+      "components-button-menubutton--appearance",
+      "components-button-menubutton--default",
+      "components-button-menubutton--disabled",
+      "components-button-menubutton--docs",
+      "components-button-menubutton--icon",
+      "components-button-menubutton--shape",
+      "components-button-menubutton--size",
+      "components-button-menubutton--size-large",
+      "components-button-menubutton--size-medium",
+      "components-button-menubutton--size-small",
+      "components-button-menubutton--with-long-text"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "MenuList",
+    "family": "Components",
+    "group": "Menu",
+    "storyIds": [
+      "components-menu-menulist--checkbox-items",
+      "components-menu-menulist--controlled-checkbox-items",
+      "components-menu-menulist--controlled-radio-items",
+      "components-menu-menulist--default",
+      "components-menu-menulist--docs",
+      "components-menu-menulist--menu-list-with-nested-submenus",
+      "components-menu-menulist--radio-items"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "MessageBar",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-messagebar--actions",
+      "components-messagebar--animation",
+      "components-messagebar--default",
+      "components-messagebar--dismiss",
+      "components-messagebar--docs",
+      "components-messagebar--intent",
+      "components-messagebar--manual-layout",
+      "components-messagebar--reflow",
+      "components-messagebar--shape"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Nav",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-nav--basic",
+      "components-nav--controlled",
+      "components-nav--custom-motion",
+      "components-nav--docs",
+      "components-nav--split-nav-items",
+      "components-nav--variable-density-items"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Overflow",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-overflow--custom-component",
+      "components-overflow--default",
+      "components-overflow--dividers",
+      "components-overflow--docs",
+      "components-overflow--larger-dividers",
+      "components-overflow--listen-to-changes",
+      "components-overflow--margin-and-gap-support",
+      "components-overflow--minimum-visible",
+      "components-overflow--overflow-by-priority",
+      "components-overflow--pinned",
+      "components-overflow--priority-with-dividers",
+      "components-overflow--reorder-observer",
+      "components-overflow--reverse-dom-order",
+      "components-overflow--vertical",
+      "components-overflow--wrapped"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Persona",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-persona--avatar-size",
+      "components-persona--default",
+      "components-persona--docs",
+      "components-persona--presence-previous-behavior",
+      "components-persona--presence-size",
+      "components-persona--text-alignment",
+      "components-persona--text-position"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Popover",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-popover--anchor-to-custom-target",
+      "components-popover--appearance",
+      "components-popover--controlling-open-and-close",
+      "components-popover--custom-trigger",
+      "components-popover--default",
+      "components-popover--docs",
+      "components-popover--internal-update-content",
+      "components-popover--motion-custom",
+      "components-popover--motion-disabled",
+      "components-popover--nested-popovers",
+      "components-popover--non-interactive-content",
+      "components-popover--trapping-focus",
+      "components-popover--with-arrow",
+      "components-popover--with-arrow-autosize",
+      "components-popover--without-trigger"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Portal",
+    "family": "Components",
+    "group": "Portal",
+    "storyIds": [
+      "components-portal-portal--default",
+      "components-portal-portal--docs"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "PresenceBadge",
+    "family": "Components",
+    "group": "Badge",
+    "storyIds": [
+      "components-badge-presencebadge--default",
+      "components-badge-presencebadge--docs",
+      "components-badge-presencebadge--out-of-office",
+      "components-badge-presencebadge--sizes",
+      "components-badge-presencebadge--status"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "ProgressBar",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-progressbar--color",
+      "components-progressbar--default",
+      "components-progressbar--docs",
+      "components-progressbar--indeterminate",
+      "components-progressbar--max",
+      "components-progressbar--motion-custom",
+      "components-progressbar--shape",
+      "components-progressbar--thickness"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "RadioGroup",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-radiogroup--controlled-value",
+      "components-radiogroup--default",
+      "components-radiogroup--default-value",
+      "components-radiogroup--disabled",
+      "components-radiogroup--disabled-item",
+      "components-radiogroup--docs",
+      "components-radiogroup--horizontal",
+      "components-radiogroup--horizontal-stacked",
+      "components-radiogroup--label-subtext",
+      "components-radiogroup--required"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Rating",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-rating--color",
+      "components-rating--controlled-value",
+      "components-rating--default",
+      "components-rating--docs",
+      "components-rating--max",
+      "components-rating--shape",
+      "components-rating--size",
+      "components-rating--step"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "RatingDisplay",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-ratingdisplay--color",
+      "components-ratingdisplay--compact",
+      "components-ratingdisplay--count",
+      "components-ratingdisplay--default",
+      "components-ratingdisplay--docs",
+      "components-ratingdisplay--max",
+      "components-ratingdisplay--shape",
+      "components-ratingdisplay--size",
+      "components-ratingdisplay--value"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "SearchBox",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-searchbox--appearance",
+      "components-searchbox--content-before-after",
+      "components-searchbox--controlled",
+      "components-searchbox--default",
+      "components-searchbox--disabled",
+      "components-searchbox--docs",
+      "components-searchbox--placeholder",
+      "components-searchbox--size",
+      "components-searchbox--typeahead"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Select",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-select--appearance",
+      "components-select--controlled",
+      "components-select--default",
+      "components-select--disabled",
+      "components-select--docs",
+      "components-select--initial-value",
+      "components-select--size"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Skeleton",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-skeleton--animation",
+      "components-skeleton--appearance",
+      "components-skeleton--default",
+      "components-skeleton--docs",
+      "components-skeleton--row",
+      "components-skeleton--shape",
+      "components-skeleton--size"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Slider",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-slider--controlled",
+      "components-slider--default",
+      "components-slider--disabled",
+      "components-slider--docs",
+      "components-slider--min-max",
+      "components-slider--size",
+      "components-slider--step",
+      "components-slider--vertical"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "SpinButton",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-spinbutton--appearance",
+      "components-spinbutton--bounds",
+      "components-spinbutton--controlled",
+      "components-spinbutton--default",
+      "components-spinbutton--disabled",
+      "components-spinbutton--display-value",
+      "components-spinbutton--docs",
+      "components-spinbutton--read-only",
+      "components-spinbutton--size",
+      "components-spinbutton--step",
+      "components-spinbutton--uncontrolled"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Spinner",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-spinner--appearance",
+      "components-spinner--default",
+      "components-spinner--docs",
+      "components-spinner--labels",
+      "components-spinner--size"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "SplitButton",
+    "family": "Components",
+    "group": "Button",
+    "storyIds": [
+      "components-button-splitbutton--appearance",
+      "components-button-splitbutton--default",
+      "components-button-splitbutton--disabled",
+      "components-button-splitbutton--docs",
+      "components-button-splitbutton--icon",
+      "components-button-splitbutton--shape",
+      "components-button-splitbutton--size",
+      "components-button-splitbutton--size-large",
+      "components-button-splitbutton--size-medium",
+      "components-button-splitbutton--size-small",
+      "components-button-splitbutton--with-long-text"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "SwatchPicker",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-swatchpicker--color-swatch-variants",
+      "components-swatchpicker--default",
+      "components-swatchpicker--docs",
+      "components-swatchpicker--empty-swatch-example",
+      "components-swatchpicker--swatch-picker-focus-mode",
+      "components-swatchpicker--swatch-picker-image",
+      "components-swatchpicker--swatch-picker-layout",
+      "components-swatchpicker--swatch-picker-mixed-swatches",
+      "components-swatchpicker--swatch-picker-popup",
+      "components-swatchpicker--swatch-picker-shape",
+      "components-swatchpicker--swatch-picker-size",
+      "components-swatchpicker--swatch-picker-spacing",
+      "components-swatchpicker--swatch-picker-with-tooltip"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Switch",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-switch--checked",
+      "components-switch--default",
+      "components-switch--disabled",
+      "components-switch--docs",
+      "components-switch--label",
+      "components-switch--label-wrapping",
+      "components-switch--required",
+      "components-switch--size"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "TabList",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-tablist--appearance",
+      "components-tablist--default",
+      "components-tablist--disabled",
+      "components-tablist--docs",
+      "components-tablist--horizontal",
+      "components-tablist--icon-only",
+      "components-tablist--select-tab-on-focus",
+      "components-tablist--size-large",
+      "components-tablist--size-medium",
+      "components-tablist--size-small",
+      "components-tablist--vertical",
+      "components-tablist--with-icon",
+      "components-tablist--with-overflow",
+      "components-tablist--with-panels"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Table",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-table--cell-actions",
+      "components-table--cell-navigation",
+      "components-table--composite-navigation",
+      "components-table--data-grid",
+      "components-table--default",
+      "components-table--docs",
+      "components-table--focusable-elements-in-cells",
+      "components-table--memoization",
+      "components-table--multiple-select",
+      "components-table--multiple-select-controlled",
+      "components-table--non-native-elements",
+      "components-table--primary-cell",
+      "components-table--resizable-columns-controlled",
+      "components-table--resizable-columns-disable-auto-fit",
+      "components-table--resizable-columns-uncontrolled",
+      "components-table--selection-with-cell-actions",
+      "components-table--single-select",
+      "components-table--single-select-controlled",
+      "components-table--size-extra-small",
+      "components-table--size-small",
+      "components-table--sort",
+      "components-table--sort-controlled",
+      "components-table--subtle-selection",
+      "components-table--virtualization"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Tag",
+    "family": "Components",
+    "group": "Tag",
+    "storyIds": [
+      "components-tag-tag--appearance",
+      "components-tag-tag--default",
+      "components-tag-tag--disabled",
+      "components-tag-tag--dismiss",
+      "components-tag-tag--docs",
+      "components-tag-tag--icon",
+      "components-tag-tag--media",
+      "components-tag-tag--secondary-text",
+      "components-tag-tag--selected",
+      "components-tag-tag--shape",
+      "components-tag-tag--size"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "TagGroup",
+    "family": "Components",
+    "group": "Tag",
+    "storyIds": [
+      "components-tag-taggroup--default",
+      "components-tag-taggroup--disabled",
+      "components-tag-taggroup--dismiss",
+      "components-tag-taggroup--docs",
+      "components-tag-taggroup--select",
+      "components-tag-taggroup--sizes",
+      "components-tag-taggroup--with-overflow"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "TagPicker",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-tagpicker--appearance",
+      "components-tagpicker--button",
+      "components-tagpicker--default",
+      "components-tagpicker--dialog-with-tag-picker",
+      "components-tagpicker--disabled",
+      "components-tagpicker--docs",
+      "components-tagpicker--expand-icon",
+      "components-tagpicker--filtering",
+      "components-tagpicker--grouped",
+      "components-tagpicker--no-popover",
+      "components-tagpicker--secondary-action",
+      "components-tagpicker--single-line",
+      "components-tagpicker--single-select",
+      "components-tagpicker--size",
+      "components-tagpicker--truncated-text"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "TeachingPopover",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-teachingpopover--appearance-brand",
+      "components-teachingpopover--carousel",
+      "components-teachingpopover--carousel-brand",
+      "components-teachingpopover--carousel-text",
+      "components-teachingpopover--default",
+      "components-teachingpopover--docs"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Text",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-text--alignment",
+      "components-text--default",
+      "components-text--docs",
+      "components-text--font",
+      "components-text--italic",
+      "components-text--presets",
+      "components-text--size",
+      "components-text--strike-through",
+      "components-text--truncate",
+      "components-text--underline",
+      "components-text--weight"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Textarea",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-textarea--appearance",
+      "components-textarea--controlled",
+      "components-textarea--default",
+      "components-textarea--disabled",
+      "components-textarea--docs",
+      "components-textarea--placeholder",
+      "components-textarea--resize",
+      "components-textarea--size",
+      "components-textarea--uncontrolled"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Toast",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-toast--custom-timeout",
+      "components-toast--default",
+      "components-toast--default-toast-options",
+      "components-toast--dismiss-all",
+      "components-toast--dismiss-toast",
+      "components-toast--dismiss-toast-with-action",
+      "components-toast--docs",
+      "components-toast--focus-keyboard-shortcut",
+      "components-toast--inline",
+      "components-toast--intent",
+      "components-toast--inverted-appearance",
+      "components-toast--multiple-toasters",
+      "components-toast--offset",
+      "components-toast--pause-and-play",
+      "components-toast--pause-on-hover",
+      "components-toast--pause-on-window-blur",
+      "components-toast--progress-toast",
+      "components-toast--toast-lifecycle",
+      "components-toast--toast-positions",
+      "components-toast--toaster-limit",
+      "components-toast--update-toast"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "ToggleButton",
+    "family": "Components",
+    "group": "Button",
+    "storyIds": [
+      "components-button-togglebutton--accessible-appearance",
+      "components-button-togglebutton--appearance",
+      "components-button-togglebutton--checked",
+      "components-button-togglebutton--default",
+      "components-button-togglebutton--disabled",
+      "components-button-togglebutton--docs",
+      "components-button-togglebutton--icon",
+      "components-button-togglebutton--shape",
+      "components-button-togglebutton--size",
+      "components-button-togglebutton--with-long-text"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Toolbar",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-toolbar--controlled-radio",
+      "components-toolbar--controlled-toggle-button",
+      "components-toolbar--default",
+      "components-toolbar--docs",
+      "components-toolbar--far-group",
+      "components-toolbar--large",
+      "components-toolbar--medium",
+      "components-toolbar--overflow-items",
+      "components-toolbar--radio",
+      "components-toolbar--small",
+      "components-toolbar--subtle",
+      "components-toolbar--transparent",
+      "components-toolbar--vertical",
+      "components-toolbar--vertical-button",
+      "components-toolbar--with-popover",
+      "components-toolbar--with-tooltip"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Tooltip",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-tooltip--controlled",
+      "components-tooltip--custom-mount",
+      "components-tooltip--default",
+      "components-tooltip--docs",
+      "components-tooltip--icon",
+      "components-tooltip--inverted",
+      "components-tooltip--overflow-hidden",
+      "components-tooltip--positioning",
+      "components-tooltip--relationship-description",
+      "components-tooltip--relationship-label",
+      "components-tooltip--styled",
+      "components-tooltip--target",
+      "components-tooltip--with-arrow"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "Tree",
+    "family": "Components",
+    "group": null,
+    "storyIds": [
+      "components-tree--actions",
+      "components-tree--actions-controlled",
+      "components-tree--appearance",
+      "components-tree--aside",
+      "components-tree--customizing-interaction",
+      "components-tree--default",
+      "components-tree--default-open",
+      "components-tree--docs",
+      "components-tree--drag-and-drop",
+      "components-tree--expand-icon",
+      "components-tree--flat-tree",
+      "components-tree--icon-before-and-after",
+      "components-tree--infinite-scrolling",
+      "components-tree--inline-styling-tree-item-level",
+      "components-tree--layouts",
+      "components-tree--lazy-loading",
+      "components-tree--manipulation",
+      "components-tree--motion-custom",
+      "components-tree--navigation-mode-tree-grid",
+      "components-tree--open-item-controlled",
+      "components-tree--open-items-controlled",
+      "components-tree--selection",
+      "components-tree--size",
+      "components-tree--use-headless-flat-tree",
+      "components-tree--virtualization"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "toMountNodeProps",
+    "family": "Components",
+    "group": "Portal",
+    "storyIds": [
+      "components-portal-tomountnodeprops--default",
+      "components-portal-tomountnodeprops--docs"
+    ],
+    "status": "unverified",
+    "notes": "This is a utility function, not a renderable component \u2014 likely out of scope per the mapping rules (render props/function, not a UI component)."
+  },
+  {
+    "component": "Calendar",
+    "family": "Preview Components",
+    "group": null,
+    "storyIds": [
+      "preview-components-calendar--calendar-contiguous-work-week-days",
+      "preview-components-calendar--calendar-controlled-navigation",
+      "preview-components-calendar--calendar-controlled-selection",
+      "preview-components-calendar--calendar-custom-cells",
+      "preview-components-calendar--calendar-date-boundaries",
+      "preview-components-calendar--calendar-focus-and-dismissal",
+      "preview-components-calendar--calendar-localized-formatting",
+      "preview-components-calendar--calendar-marked-days",
+      "preview-components-calendar--calendar-month-only",
+      "preview-components-calendar--calendar-month-selection",
+      "preview-components-calendar--calendar-multiday-day-view",
+      "preview-components-calendar--calendar-non-contiguous-work-week-days",
+      "preview-components-calendar--calendar-overlaid-month",
+      "preview-components-calendar--calendar-six-weeks",
+      "preview-components-calendar--calendar-standalone-pickers",
+      "preview-components-calendar--calendar-week-numbers",
+      "preview-components-calendar--calendar-week-selection",
+      "preview-components-calendar--default",
+      "preview-components-calendar--docs"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "MenuGrid",
+    "family": "Preview Components",
+    "group": "Menu",
+    "storyIds": [
+      "preview-components-menu-menugrid--asymmetric",
+      "preview-components-menu-menugrid--default",
+      "preview-components-menu-menugrid--docs",
+      "preview-components-menu-menugrid--grouping-items",
+      "preview-components-menu-menugrid--more-complex-menus",
+      "preview-components-menu-menugrid--non-circular-navigation",
+      "preview-components-menu-menugrid--with-submenu"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "RangeSlider",
+    "family": "Preview Components",
+    "group": null,
+    "storyIds": [
+      "preview-components-rangeslider--controlled",
+      "preview-components-rangeslider--default",
+      "preview-components-rangeslider--disabled",
+      "preview-components-rangeslider--docs",
+      "preview-components-rangeslider--min-max",
+      "preview-components-rangeslider--size",
+      "preview-components-rangeslider--step",
+      "preview-components-rangeslider--vertical"
+    ],
+    "status": "unverified"
+  },
+  {
+    "component": "AriaLiveAnnouncer",
+    "family": "Utilities",
+    "group": "ARIA live",
+    "storyIds": [
+      "utilities-aria-live-arialiveannouncer--default",
+      "utilities-aria-live-arialiveannouncer--docs"
+    ],
+    "status": "unverified"
+  }
+]

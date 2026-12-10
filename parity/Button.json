@@ -1,0 +1,26 @@
+{
+  "component": "Button",
+  "stories": [
+    {
+      "id": "components-button-button--default",
+      "status": "partial",
+      "mapsTo": [
+        "Label",
+        "Appearance",
+        "Shape",
+        "Disabled"
+      ],
+      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "as",
+      "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF."
+    },
+    {
+      "prop": "icon",
+      "reason": "Deferred to Phase 2 icon-registry pass; not in this spec's first cut."
+    }
+  ]
+}

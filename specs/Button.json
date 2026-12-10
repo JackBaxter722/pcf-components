@@ -1,0 +1,33 @@
+{
+  "name": "Button",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": ["components-button-button--default"],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 Button.",
+  "properties": [
+    { "name": "Label", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "Button text." },
+    { "name": "Appearance", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "secondary", "description": "Fluent Button appearance.", "enumValues": [
+      { "name": "secondary", "displayName": "Secondary" },
+      { "name": "primary", "displayName": "Primary" },
+      { "name": "outline", "displayName": "Outline" },
+      { "name": "subtle", "displayName": "Subtle" },
+      { "name": "transparent", "displayName": "Transparent" }
+    ] },
+    { "name": "Shape", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "rounded", "description": "Fluent Button shape.", "enumValues": [
+      { "name": "rounded", "displayName": "Rounded" },
+      { "name": "circular", "displayName": "Circular" },
+      { "name": "square", "displayName": "Square" }
+    ] },
+    { "name": "Disabled", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Maps to isControlDisabled when not otherwise bound." }
+  ],
+  "events": [
+    { "name": "OnSelect", "isCommonEvent": true, "description": "Raised when the button is activated." }
+  ],
+  "unmappedProps": [
+    { "prop": "as", "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF." },
+    { "prop": "icon", "reason": "Deferred to Phase 2 icon-registry pass; not in this spec's first cut." }
+  ]
+}

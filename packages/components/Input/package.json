@@ -1,0 +1,23 @@
+{
+  "name": "@fluentpcf/input",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "pcf-scripts build",
+    "clean": "pcf-scripts clean",
+    "lint": "pcf-scripts lint",
+    "rebuild": "pcf-scripts rebuild",
+    "start": "pcf-scripts start",
+    "test": "jest"
+  },
+  "dependencies": {
+    "react": "16.14.0",
+    "react-dom": "16.14.0",
+    "@fluentui/react-components": "9.46.2"
+  },
+  "devDependencies": {
+    "pcf-scripts": "^1",
+    "pcf-start": "^1",
+    "typescript": "^5.8.3"
+  }
+}
