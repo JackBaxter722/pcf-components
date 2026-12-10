@@ -296,6 +296,7 @@ function controlPackageJson(spec) {
   if (spec.fluentDelivery === "platform") {
     deps["@fluentui/react-components"] = "9.46.2";
   }
+  if (spec.usesIcons) deps["@fluentui/react-icons"] = "2.0.348";
   Object.assign(deps, spec.npmDependencies ?? {});
   return (
     JSON.stringify(
