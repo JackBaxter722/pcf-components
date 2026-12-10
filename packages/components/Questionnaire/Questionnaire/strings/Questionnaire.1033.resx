@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Questionnaire_Display_Key" xml:space="preserve">
+    <value>Questionnaire</value>
+  </data>
+  <data name="Questionnaire_Desc_Key" xml:space="preserve">
+    <value>Inspection questionnaire driven by JSON: questions appear or hide based on earlier answers (showIf/visibleWhen), with optional paging, progress and per-section validation. A subway-style step navigator on the left shows each section&apos;s validation/progress state with Fluent icons.</value>
+  </data>
+  <data name="Definition_Display_Key" xml:space="preserve">
+    <value>Definition</value>
+  </data>
+  <data name="Definition_Desc_Key" xml:space="preserve">
+    <value>Questionnaire JSON: { title, sections: [{ title, questions|fields: [{ key, type, label, options, required, visibleWhen, requiredWhen }] }] }.</value>
+  </data>
+  <data name="Answers_Display_Key" xml:space="preserve">
+    <value>Answers</value>
+  </data>
+  <data name="Answers_Desc_Key" xml:space="preserve">
+    <value>Answers as a JSON object keyed by question key.</value>
+  </data>
+  <data name="Layout_Display_Key" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Layout_Desc_Key" xml:space="preserve">
+    <value>All sections on one page, or one section per page with Back/Next.</value>
+  </data>
+  <data name="Layout_all_Display_Key" xml:space="preserve">
+    <value>All on one page</value>
+  </data>
+  <data name="Layout_paged_Display_Key" xml:space="preserve">
+    <value>One section per page</value>
+  </data>
+  <data name="Columns_Display_Key" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Columns_Desc_Key" xml:space="preserve">
+    <value>Number of grid columns.</value>
+  </data>
+  <data name="Columns_1_Display_Key" xml:space="preserve">
+    <value>1 column</value>
+  </data>
+  <data name="Columns_2_Display_Key" xml:space="preserve">
+    <value>2 columns</value>
+  </data>
+  <data name="Columns_3_Display_Key" xml:space="preserve">
+    <value>3 columns</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Size of every input.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="ShowProgress_Display_Key" xml:space="preserve">
+    <value>ShowProgress</value>
+  </data>
+  <data name="ShowProgress_Desc_Key" xml:space="preserve">
+    <value>Shows the answered-questions progress bar.</value>
+  </data>
+  <data name="ShowStepNav_Display_Key" xml:space="preserve">
+    <value>ShowStepNav</value>
+  </data>
+  <data name="ShowStepNav_Desc_Key" xml:space="preserve">
+    <value>Shows the subway-style step navigator (one step per visible section) to the left of the questions.</value>
+  </data>
+  <data name="ShowQuestionNumbers_Display_Key" xml:space="preserve">
+    <value>ShowQuestionNumbers</value>
+  </data>
+  <data name="ShowQuestionNumbers_Desc_Key" xml:space="preserve">
+    <value>Prefixes visible questions with a running number.</value>
+  </data>
+  <data name="ReadOnly_Display_Key" xml:space="preserve">
+    <value>ReadOnly</value>
+  </data>
+  <data name="ReadOnly_Desc_Key" xml:space="preserve">
+    <value>Makes every answer read-only.</value>
+  </data>
+  <data name="ShowSubmit_Display_Key" xml:space="preserve">
+    <value>ShowSubmit</value>
+  </data>
+  <data name="ShowSubmit_Desc_Key" xml:space="preserve">
+    <value>Shows the submit button (last page when paged).</value>
+  </data>
+  <data name="SubmitLabel_Display_Key" xml:space="preserve">
+    <value>SubmitLabel</value>
+  </data>
+  <data name="SubmitLabel_Desc_Key" xml:space="preserve">
+    <value>Submit button text.</value>
+  </data>
+  <data name="NextLabel_Display_Key" xml:space="preserve">
+    <value>NextLabel</value>
+  </data>
+  <data name="NextLabel_Desc_Key" xml:space="preserve">
+    <value>Next button text (paged).</value>
+  </data>
+  <data name="BackLabel_Display_Key" xml:space="preserve">
+    <value>BackLabel</value>
+  </data>
+  <data name="BackLabel_Desc_Key" xml:space="preserve">
+    <value>Back button text (paged).</value>
+  </data>
+  <data name="IsComplete_Display_Key" xml:space="preserve">
+    <value>IsComplete</value>
+  </data>
+  <data name="IsComplete_Desc_Key" xml:space="preserve">
+    <value>True when every visible required question is answered and valid.</value>
+  </data>
+  <data name="Progress_Display_Key" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Progress_Desc_Key" xml:space="preserve">
+    <value>Percentage (0-100) of visible questions answered.</value>
+  </data>
+  <data name="CurrentPage_Display_Key" xml:space="preserve">
+    <value>CurrentPage</value>
+  </data>
+  <data name="CurrentPage_Desc_Key" xml:space="preserve">
+    <value>Zero-based page index (paged layout).</value>
+  </data>
+  <data name="Errors_Display_Key" xml:space="preserve">
+    <value>Errors</value>
+  </data>
+  <data name="Errors_Desc_Key" xml:space="preserve">
+    <value>JSON object of validation messages keyed by question key.</value>
+  </data>
+  <data name="Steps_Display_Key" xml:space="preserve">
+    <value>Steps</value>
+  </data>
+  <data name="Steps_Desc_Key" xml:space="preserve">
+    <value>JSON object of step status keyed by section key: notStarted | inProgress | complete | error.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="OnSubmit_Display_Key" xml:space="preserve">
+    <value>OnSubmit</value>
+  </data>
+  <data name="OnSubmit_Desc_Key" xml:space="preserve">
+    <value>Raised when Submit is pressed and every visible question is valid.</value>
+  </data>
+  <data name="OnPageChange_Display_Key" xml:space="preserve">
+    <value>OnPageChange</value>
+  </data>
+  <data name="OnPageChange_Desc_Key" xml:space="preserve">
+    <value>Raised when the page changes (paged layout).</value>
+  </data>
+</root>

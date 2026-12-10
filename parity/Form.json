@@ -1,0 +1,35 @@
+{
+  "component": "Form",
+  "stories": [
+    {
+      "id": "components-field--default",
+      "status": "partial",
+      "mapsTo": [
+        "Definition",
+        "Values",
+        "Columns",
+        "MinColumnWidth",
+        "Size",
+        "LabelOrientation",
+        "ValidateOn",
+        "ReadOnly",
+        "ShowSubmit",
+        "SubmitLabel",
+        "ShowReset",
+        "ResetLabel",
+        "IsValid",
+        "Errors",
+        "ChangedField",
+        "AutoWidth",
+        "AutoHeight"
+      ],
+      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "DatePicker/TimePicker",
+      "reason": "Separate compat packages; native date/time Input used instead."
+    }
+  ]
+}

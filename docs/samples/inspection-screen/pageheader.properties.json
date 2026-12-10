@@ -1,0 +1,9 @@
+{
+  "Title": "Inspection #42",
+  "Subtitle": "Pump 3 · North Plant",
+  "BadgeText": "Open",
+  "BadgeColor": "informative",
+  "ShowBack": true,
+  "Meta": [{ "label": "Plant", "value": "North" }, { "label": "Inspector", "value": "J. Baxter" }, { "label": "Date", "value": "2026-12-10" }],
+  "Actions": [{ "key": "save", "label": "Save draft" }, { "key": "submit", "label": "Submit", "appearance": "primary" }]
+}

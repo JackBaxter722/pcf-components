@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Form" version="0.0.1" display-name-key="Form_Display_Key" description-key="Form_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Definition" display-name-key="Definition_Display_Key" description-key="Definition_Desc_Key" of-type="Multiple" usage="input" required="true" />
+    <property name="Values" display-name-key="Values_Display_Key" description-key="Values_Desc_Key" of-type="Multiple" usage="bound" required="false" />
+    <property name="Columns" display-name-key="Columns_Display_Key" description-key="Columns_Desc_Key" of-type="Enum" usage="input" required="false" default-value="1">
+      <value name="1" display-name-key="Columns_1_Display_Key">1</value>
+      <value name="2" display-name-key="Columns_2_Display_Key">2</value>
+      <value name="3" display-name-key="Columns_3_Display_Key">3</value>
+    </property>
+    <property name="MinColumnWidth" display-name-key="MinColumnWidth_Display_Key" description-key="MinColumnWidth_Desc_Key" of-type="Whole.None" usage="input" required="false" default-value="220" />
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+    </property>
+    <property name="LabelOrientation" display-name-key="LabelOrientation_Display_Key" description-key="LabelOrientation_Desc_Key" of-type="Enum" usage="input" required="false" default-value="vertical">
+      <value name="vertical" display-name-key="LabelOrientation_vertical_Display_Key">vertical</value>
+      <value name="horizontal" display-name-key="LabelOrientation_horizontal_Display_Key">horizontal</value>
+    </property>
+    <property name="ValidateOn" display-name-key="ValidateOn_Display_Key" description-key="ValidateOn_Desc_Key" of-type="Enum" usage="input" required="false" default-value="blur">
+      <value name="change" display-name-key="ValidateOn_change_Display_Key">change</value>
+      <value name="blur" display-name-key="ValidateOn_blur_Display_Key">blur</value>
+      <value name="submit" display-name-key="ValidateOn_submit_Display_Key">submit</value>
+    </property>
+    <property name="ReadOnly" display-name-key="ReadOnly_Display_Key" description-key="ReadOnly_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowSubmit" display-name-key="ShowSubmit_Display_Key" description-key="ShowSubmit_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="SubmitLabel" display-name-key="SubmitLabel_Display_Key" description-key="SubmitLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Submit" />
+    <property name="ShowReset" display-name-key="ShowReset_Display_Key" description-key="ShowReset_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ResetLabel" display-name-key="ResetLabel_Display_Key" description-key="ResetLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Reset" />
+    <property name="IsValid" display-name-key="IsValid_Display_Key" description-key="IsValid_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <property name="Errors" display-name-key="Errors_Display_Key" description-key="Errors_Desc_Key" of-type="Multiple" usage="output" required="false" />
+    <property name="ChangedField" display-name-key="ChangedField_Display_Key" description-key="ChangedField_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnChange" />
+    <event name="OnSubmit" display-name-key="OnSubmit_Display_Key" description-key="OnSubmit_Desc_Key" />
+    <event name="OnReset" display-name-key="OnReset_Display_Key" description-key="OnReset_Desc_Key" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Form.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

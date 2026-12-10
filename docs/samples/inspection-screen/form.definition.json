@@ -1,0 +1,15 @@
+{
+  "columns": 3,
+  "sections": [
+    {
+      "fields": [
+        { "key": "asset", "type": "combobox", "label": "Asset", "required": true, "options": ["Pump 3", "Boiler 1", "Compressor A"] },
+        { "key": "location", "type": "text", "label": "Location", "placeholder": "e.g. Bay 2" },
+        { "key": "date", "type": "date", "label": "Inspection date", "required": true },
+        { "key": "condition", "type": "radio", "label": "Condition", "required": true, "options": [{ "value": "ok", "label": "OK" }, { "value": "defect", "label": "Defect" }] },
+        { "key": "severity", "type": "dropdown", "label": "Severity", "required": true, "options": ["low", "medium", "high"], "visibleWhen": { "field": "condition", "value": "defect" } },
+        { "key": "defect", "type": "textarea", "label": "Defect details", "span": "full", "required": true, "visibleWhen": { "field": "condition", "value": "defect" } }
+      ]
+    }
+  ]
+}

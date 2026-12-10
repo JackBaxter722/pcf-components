@@ -1,0 +1,26 @@
+{
+  "name": "SectionHeader",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Section heading with description, optional count badge, optional action link and divider.",
+  "properties": [
+    { "name": "Title", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "Section title." },
+    { "name": "Description", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Text under the title." },
+    { "name": "Size", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Heading size.", "enumValues": [
+      { "name": "small", "displayName": "Small" },
+      { "name": "medium", "displayName": "Medium" },
+      { "name": "large", "displayName": "Large" }
+    ] },
+    { "name": "Count", "ofType": "Whole.None", "usage": "input", "required": false, "description": "Count shown in a badge next to the title; hidden when empty." },
+    { "name": "ActionLabel", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Action link text; hidden when empty." },
+    { "name": "ShowDivider", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "true", "description": "Shows a divider under the header." }
+  ],
+  "events": [
+    { "name": "OnAction", "description": "Raised when the action link is pressed." }
+  ],
+  "unmappedProps": []
+}

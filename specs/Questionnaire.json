@@ -1,0 +1,207 @@
+{
+  "name": "Questionnaire",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-field--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": true,
+  "description": "Inspection questionnaire driven by JSON: questions appear or hide based on earlier answers (showIf/visibleWhen), with optional paging, progress and per-section validation. A subway-style step navigator on the left shows each section's validation/progress state with Fluent icons.",
+  "parityNotes": "Shares the Form engine and field renderer (packages/core/forms.ts, formView.ts). Each section is a page in paged layout.",
+  "properties": [
+    {
+      "name": "Definition",
+      "ofType": "Multiple",
+      "usage": "input",
+      "required": true,
+      "description": "Questionnaire JSON: { title, sections: [{ title, questions|fields: [{ key, type, label, options, required, visibleWhen, requiredWhen }] }] }."
+    },
+    {
+      "name": "Answers",
+      "ofType": "Multiple",
+      "usage": "bound",
+      "required": false,
+      "description": "Answers as a JSON object keyed by question key."
+    },
+    {
+      "name": "Layout",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "all",
+      "description": "All sections on one page, or one section per page with Back/Next.",
+      "enumValues": [
+        {
+          "name": "all",
+          "displayName": "All on one page"
+        },
+        {
+          "name": "paged",
+          "displayName": "One section per page"
+        }
+      ]
+    },
+    {
+      "name": "Columns",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Number of grid columns.",
+      "enumValues": [
+        {
+          "name": "1",
+          "displayName": "1 column"
+        },
+        {
+          "name": "2",
+          "displayName": "2 columns"
+        },
+        {
+          "name": "3",
+          "displayName": "3 columns"
+        }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Size of every input.",
+      "enumValues": [
+        {
+          "name": "small",
+          "displayName": "Small"
+        },
+        {
+          "name": "medium",
+          "displayName": "Medium"
+        },
+        {
+          "name": "large",
+          "displayName": "Large"
+        }
+      ]
+    },
+    {
+      "name": "ShowProgress",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows the answered-questions progress bar."
+    },
+    {
+      "name": "ShowStepNav",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows the subway-style step navigator (one step per visible section) to the left of the questions."
+    },
+    {
+      "name": "ShowQuestionNumbers",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Prefixes visible questions with a running number."
+    },
+    {
+      "name": "ReadOnly",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Makes every answer read-only."
+    },
+    {
+      "name": "ShowSubmit",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows the submit button (last page when paged)."
+    },
+    {
+      "name": "SubmitLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "Submit",
+      "description": "Submit button text."
+    },
+    {
+      "name": "NextLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "Next",
+      "description": "Next button text (paged)."
+    },
+    {
+      "name": "BackLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "Back",
+      "description": "Back button text (paged)."
+    },
+    {
+      "name": "IsComplete",
+      "ofType": "TwoOptions",
+      "usage": "output",
+      "required": false,
+      "description": "True when every visible required question is answered and valid."
+    },
+    {
+      "name": "Progress",
+      "ofType": "Whole.None",
+      "usage": "output",
+      "required": false,
+      "description": "Percentage (0-100) of visible questions answered."
+    },
+    {
+      "name": "CurrentPage",
+      "ofType": "Whole.None",
+      "usage": "output",
+      "required": false,
+      "description": "Zero-based page index (paged layout)."
+    },
+    {
+      "name": "Errors",
+      "ofType": "Multiple",
+      "usage": "output",
+      "required": false,
+      "description": "JSON object of validation messages keyed by question key."
+    },
+    {
+      "name": "Steps",
+      "ofType": "Multiple",
+      "usage": "output",
+      "required": false,
+      "description": "JSON object of step status keyed by section key: notStarted | inProgress | complete | error."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnChange",
+      "isCommonEvent": true,
+      "description": "Raised when any answer changes."
+    },
+    {
+      "name": "OnSubmit",
+      "description": "Raised when Submit is pressed and every visible question is valid."
+    },
+    {
+      "name": "OnPageChange",
+      "description": "Raised when the page changes (paged layout)."
+    }
+  ],
+  "unmappedProps": [],
+  "sizeTier": "icons"
+}

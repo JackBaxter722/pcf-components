@@ -1,0 +1,33 @@
+{
+  "component": "Questionnaire",
+  "stories": [
+    {
+      "id": "components-field--default",
+      "status": "partial",
+      "mapsTo": [
+        "Definition",
+        "Answers",
+        "Layout",
+        "Columns",
+        "Size",
+        "ShowProgress",
+        "ShowStepNav",
+        "ShowQuestionNumbers",
+        "ReadOnly",
+        "ShowSubmit",
+        "SubmitLabel",
+        "NextLabel",
+        "BackLabel",
+        "IsComplete",
+        "Progress",
+        "CurrentPage",
+        "Errors",
+        "Steps",
+        "AutoWidth",
+        "AutoHeight"
+      ],
+      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+    }
+  ],
+  "unmappedProps": []
+}

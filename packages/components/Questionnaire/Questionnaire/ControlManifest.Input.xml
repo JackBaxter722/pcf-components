@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Questionnaire" version="0.0.1" display-name-key="Questionnaire_Display_Key" description-key="Questionnaire_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Definition" display-name-key="Definition_Display_Key" description-key="Definition_Desc_Key" of-type="Multiple" usage="input" required="true" />
+    <property name="Answers" display-name-key="Answers_Display_Key" description-key="Answers_Desc_Key" of-type="Multiple" usage="bound" required="false" />
+    <property name="Layout" display-name-key="Layout_Display_Key" description-key="Layout_Desc_Key" of-type="Enum" usage="input" required="false" default-value="all">
+      <value name="all" display-name-key="Layout_all_Display_Key">all</value>
+      <value name="paged" display-name-key="Layout_paged_Display_Key">paged</value>
+    </property>
+    <property name="Columns" display-name-key="Columns_Display_Key" description-key="Columns_Desc_Key" of-type="Enum" usage="input" required="false" default-value="1">
+      <value name="1" display-name-key="Columns_1_Display_Key">1</value>
+      <value name="2" display-name-key="Columns_2_Display_Key">2</value>
+      <value name="3" display-name-key="Columns_3_Display_Key">3</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+    </property>
+    <property name="ShowProgress" display-name-key="ShowProgress_Display_Key" description-key="ShowProgress_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="ShowStepNav" display-name-key="ShowStepNav_Display_Key" description-key="ShowStepNav_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="ShowQuestionNumbers" display-name-key="ShowQuestionNumbers_Display_Key" description-key="ShowQuestionNumbers_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="ReadOnly" display-name-key="ReadOnly_Display_Key" description-key="ReadOnly_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowSubmit" display-name-key="ShowSubmit_Display_Key" description-key="ShowSubmit_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="SubmitLabel" display-name-key="SubmitLabel_Display_Key" description-key="SubmitLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Submit" />
+    <property name="NextLabel" display-name-key="NextLabel_Display_Key" description-key="NextLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Next" />
+    <property name="BackLabel" display-name-key="BackLabel_Display_Key" description-key="BackLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Back" />
+    <property name="IsComplete" display-name-key="IsComplete_Display_Key" description-key="IsComplete_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <property name="Progress" display-name-key="Progress_Display_Key" description-key="Progress_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="CurrentPage" display-name-key="CurrentPage_Display_Key" description-key="CurrentPage_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="Errors" display-name-key="Errors_Display_Key" description-key="Errors_Desc_Key" of-type="Multiple" usage="output" required="false" />
+    <property name="Steps" display-name-key="Steps_Display_Key" description-key="Steps_Desc_Key" of-type="Multiple" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnChange" />
+    <event name="OnSubmit" display-name-key="OnSubmit_Display_Key" description-key="OnSubmit_Desc_Key" />
+    <event name="OnPageChange" display-name-key="OnPageChange_Display_Key" description-key="OnPageChange_Desc_Key" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Questionnaire.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
