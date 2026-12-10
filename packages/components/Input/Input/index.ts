@@ -1,7 +1,7 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-import { Input as FluentInput, InputProps, Field } from "@fluentui/react-components";
+import { InputView } from "./Input";
 
 export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -31,25 +31,20 @@ export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs>
         const validationState = context.parameters.ValidationState.raw ?? "none";
         const validationMessage = context.parameters.ValidationMessage.raw ?? undefined;
 
-        return withSizeReporting(this.size, React.createElement(
-            Field,
-            {
-                required: context.parameters.Required.raw === true,
-                validationState: validationState === "none" ? undefined : validationState,
-                validationMessage,
+        return withSizeReporting(this.size, React.createElement(InputView, {
+            required: context.parameters.Required.raw === true,
+            validationState: validationState === "none" ? undefined : validationState,
+            validationMessage,
+            size,
+            value: this.value,
+            placeholder: context.parameters.Placeholder.raw ?? undefined,
+            disabled: context.mode.isControlDisabled,
+            onChange: (value) => {
+                this.value = value;
+                this.notifyOutputChanged();
+                this.context.events.OnChange();
             },
-            React.createElement<InputProps>(FluentInput, {
-                size,
-                value: this.value,
-                placeholder: context.parameters.Placeholder.raw ?? undefined,
-                disabled: context.mode.isControlDisabled,
-                onChange: (_ev, data) => {
-                    this.value = data.value;
-                    this.notifyOutputChanged();
-                    this.context.events.OnChange();
-                },
-            }),
-        ));
+        }));
     }
 
     public getOutputs(): IOutputs {

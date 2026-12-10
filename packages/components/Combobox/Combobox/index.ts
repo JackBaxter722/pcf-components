@@ -1,86 +1,14 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { Combobox as FluentCombobox, ComboboxProps, Field } from "@fluentui/react-components";
 import { DatasetItem, readDatasetItems } from "../../../core/dataset";
-import { fieldProps } from "../../../core/field";
 import { InputEventChannel } from "../../../core/inputEvent";
-import { Store, useStore } from "../../../core/store";
+import { Store } from "../../../core/store";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-import { joinKeys, normaliseSelection, parseKeys, renderOptions, textsForKeys } from "../../../core/options";
+import { joinKeys, normaliseSelection, parseKeys, textsForKeys } from "../../../core/options";
 import { InputEvents } from "./ManifestConstants";
-
-interface ComboboxState {
-    selected: string[];
-    open: boolean;
-    // Text typed by the user (or set through Value); undefined means "show the selection text".
-    typed: string | undefined;
-}
+import { ComboboxState, ComboboxView } from "./Combobox";
 
 type EventKind = "OnSelect" | "OnChange";
-
-interface ViewProps {
-    store: Store<ComboboxState>;
-    inputs: IInputs;
-    items: DatasetItem[];
-    disabled: boolean;
-    displayText: (state: ComboboxState) => string;
-    onType: (ev: React.ChangeEvent<HTMLInputElement>) => void;
-    onSelect: (keys: string[], key: string, cleared: boolean, ev: Event) => void;
-    onOpen: (open: boolean) => void;
-    onBlur: () => void;
-}
-
-function matchesQuery(item: DatasetItem, query: string): boolean {
-    const q = query.trim().toLowerCase();
-    return item.text.toLowerCase().includes(q) || (item.secondaryText ?? "").toLowerCase().includes(q);
-}
-
-const View = (props: ViewProps): React.ReactElement => {
-    const state = useStore(props.store);
-    const p = props.inputs;
-    const field = fieldProps(p);
-    const multiselect = p.Multiselect.raw === true;
-    const query = state.typed?.trim() ?? "";
-    const visible = query === "" ? props.items : props.items.filter((i) => i.itemType !== "header" && i.itemType !== "divider" && matchesQuery(i, query));
-    const options =
-        visible.length > 0
-            ? renderOptions(visible)
-            : [React.createElement("div", { key: "no-results", role: "presentation", style: { padding: "6px 12px" } }, "No results")];
-
-    return React.createElement(
-        Field,
-        {
-            label: field.label,
-            hint: field.hint,
-            required: field.required,
-            validationState: field.validationState,
-            validationMessage: field.validationMessage,
-            orientation: field.orientation,
-        },
-        React.createElement<ComboboxProps>(
-            FluentCombobox,
-            {
-                appearance: p.Appearance.raw ?? "outline",
-                size: p.Size.raw ?? "medium",
-                multiselect,
-                freeform: p.Freeform.raw === true,
-                clearable: p.Clearable.raw === true,
-                inlinePopup: p.InlinePopup.raw === true,
-                placeholder: p.Placeholder.raw ?? undefined,
-                positioning: p.Positioning.raw ?? "below",
-                disabled: props.disabled,
-                selectedOptions: normaliseSelection(state.selected, multiselect),
-                value: props.displayText(state),
-                open: state.open,
-                onChange: props.onType,
-                onBlur: props.onBlur,
-                onOptionSelect: (ev, data) => props.onSelect(data.selectedOptions, data.optionValue ?? "", data.optionValue === undefined, ev.nativeEvent),
-                onOpenChange: (_ev, data) => props.onOpen(data.open),
-            },
-            options,
-        ),
-    );
-};
 
 export class Combobox implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -215,7 +143,7 @@ export class Combobox implements ComponentFramework.ReactControl<IInputs, IOutpu
         }
         this.channel.process(context.parameters.InputEvent.raw);
 
-        return withSizeReporting(this.size, React.createElement(View, {
+        return withSizeReporting(this.size, React.createElement(ComboboxView, {
             store: this.store,
             inputs: context.parameters,
             items: this.items,

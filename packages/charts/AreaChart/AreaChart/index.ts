@@ -1,7 +1,5 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { FluentProvider, webLightTheme } from "@fluentui/react-components";
-import { AreaChart as FluentAreaChart } from "@fluentui/react-charts";
 import type { AreaChartProps, LineChartPoints } from "@fluentui/react-charts";
 import {
     ChartPoint,
@@ -13,6 +11,7 @@ import {
 import { InputEventChannel } from "../../../core/inputEvent";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { InputEvents } from "./ManifestConstants";
+import { AreaChartView } from "./AreaChart";
 
 export class AreaChart implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -109,14 +108,7 @@ export class AreaChart implements ComponentFramework.ReactControl<IInputs, IOutp
             enablePerfOptimization: params.EnablePerfOptimization.raw === true,
         };
 
-        return withSizeReporting(
-            this.size,
-            React.createElement(
-                FluentProvider,
-                { theme: webLightTheme, style: { background: "transparent", width: "100%", minWidth: 0 } },
-                React.createElement(FluentAreaChart, { key: this.remountKey, ...chartProps }),
-            ),
-        );
+        return withSizeReporting(this.size, React.createElement(AreaChartView, { chartProps, remountKey: this.remountKey }));
     }
 
     public getOutputs(): IOutputs {

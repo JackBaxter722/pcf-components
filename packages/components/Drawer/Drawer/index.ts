@@ -1,80 +1,11 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import {
-    Button,
-    DrawerBody,
-    DrawerHeader,
-    DrawerHeaderTitle,
-    InlineDrawer,
-} from "@fluentui/react-components";
-import { DatasetItem, readDatasetItems } from "../../../core/dataset";
+import { readDatasetItems } from "../../../core/dataset";
 import { InputEventChannel } from "../../../core/inputEvent";
-import { OpenState, useOpenState } from "../../../core/openState";
+import { OpenState } from "../../../core/openState";
 import { InputEvents } from "./ManifestConstants";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-
-interface DrawerViewProps {
-    state: OpenState;
-    position: "start" | "end";
-    size: "small" | "medium" | "large" | "full";
-    customSize: number;
-    separator: boolean;
-    showClose: boolean;
-    closeLabel: string;
-    title: string;
-    body: string;
-    unmountOnClose: boolean;
-    items: DatasetItem[];
-    onDismiss: () => void;
-}
-
-const DrawerView: React.FC<DrawerViewProps> = (props) => {
-    const open = useOpenState(props.state);
-    const closeButton = props.showClose
-        ? React.createElement(
-              Button,
-              { appearance: "subtle", "aria-label": props.closeLabel, onClick: props.onDismiss },
-              "✕",
-          )
-        : undefined;
-    return React.createElement(
-        InlineDrawer,
-        {
-            open,
-            position: props.position,
-            size: props.size,
-            separator: props.separator,
-            unmountOnClose: props.unmountOnClose,
-            style: props.customSize > 0 ? ({ "--fui-Drawer--size": `${props.customSize}px` } as React.CSSProperties) : undefined,
-        },
-        React.createElement(
-            DrawerHeader,
-            null,
-            React.createElement(DrawerHeaderTitle, { action: closeButton }, props.title),
-        ),
-        React.createElement(
-            DrawerBody,
-            null,
-            props.body ? React.createElement("p", { key: "body" }, props.body) : undefined,
-            props.items.length
-                ? React.createElement(
-                      "ul",
-                      { key: "items", style: { listStyle: "none", margin: 0, padding: 0 } },
-                      props.items.map((item) =>
-                          React.createElement(
-                              "li",
-                              { key: item.key, style: { padding: "4px 0" } },
-                              React.createElement("div", null, item.text),
-                              item.secondaryText
-                                  ? React.createElement("div", { style: { opacity: 0.7, fontSize: 12 } }, item.secondaryText)
-                                  : undefined,
-                          ),
-                      ),
-                  )
-                : undefined,
-        ),
-    );
-};
+import { DrawerView, DrawerViewProps } from "./Drawer";
 
 export class Drawer implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;

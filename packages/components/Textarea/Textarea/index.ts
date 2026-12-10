@@ -1,7 +1,7 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-import { Field, Textarea as FluentTextarea, TextareaProps } from "@fluentui/react-components";
+import { TextareaView } from "./Textarea";
 import { fieldProps } from "../../../core/field";
 
 export class Textarea implements ComponentFramework.ReactControl<IInputs, IOutputs> {
@@ -31,32 +31,27 @@ export class Textarea implements ComponentFramework.ReactControl<IInputs, IOutpu
         const p = context.parameters;
         const field = fieldProps(p);
 
-        return withSizeReporting(this.size, React.createElement(
-            Field,
-            {
-                label: field.label,
-                hint: field.hint,
-                required: field.required,
-                validationState: field.validationState,
-                validationMessage: field.validationMessage,
-                orientation: field.orientation,
+        return withSizeReporting(this.size, React.createElement(TextareaView, {
+            label: field.label,
+            hint: field.hint,
+            required: field.required,
+            validationState: field.validationState,
+            validationMessage: field.validationMessage,
+            orientation: field.orientation,
+            appearance: p.Appearance.raw ?? "outline",
+            resize: p.Resize.raw ?? "none",
+            size: p.Size.raw ?? "medium",
+            value: this.value,
+            placeholder: p.Placeholder.raw ?? undefined,
+            rows: p.Rows.raw ?? undefined,
+            maxLength: p.MaxLength.raw ?? undefined,
+            disabled: context.mode.isControlDisabled,
+            onChange: (value) => {
+                this.value = value;
+                this.notifyOutputChanged();
+                this.context.events.OnChange();
             },
-            React.createElement<TextareaProps>(FluentTextarea, {
-                appearance: p.Appearance.raw ?? "outline",
-                resize: p.Resize.raw ?? "none",
-                size: p.Size.raw ?? "medium",
-                value: this.value,
-                placeholder: p.Placeholder.raw ?? undefined,
-                rows: p.Rows.raw ?? undefined,
-                maxLength: p.MaxLength.raw ?? undefined,
-                disabled: context.mode.isControlDisabled,
-                onChange: (_ev, data) => {
-                    this.value = data.value;
-                    this.notifyOutputChanged();
-                    this.context.events.OnChange();
-                },
-            }),
-        ));
+        }));
     }
 
     public getOutputs(): IOutputs {

@@ -1,98 +1,13 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import {
-    Link,
-    Toast as FluentToast,
-    ToastBody,
-    Toaster,
-    ToastTitle,
-    ToastTrigger,
-    useToastController,
-} from "@fluentui/react-components";
-import type { ToastIntent, ToastPosition, ToastPoliteness } from "@fluentui/react-components";
+import type { ToastIntent, ToastPosition } from "@fluentui/react-components";
 import { InputEventChannel } from "../../../core/inputEvent";
 import { InputEvents } from "./ManifestConstants";
 import { parseShow } from "./parseShow";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-
-type StatusHandler = (event: null, data: { status: string }) => void;
-
-interface ToastRequest {
-    id: string;
-    intent: ToastIntent;
-    title: string;
-    body: string;
-    timeout: number;
-    politeness: ToastPoliteness | undefined;
-    onStatusChange: StatusHandler;
-}
-
-interface ToastApi {
-    show: (req: ToastRequest) => void;
-    dismiss: (id: string) => void;
-    dismissAll: () => void;
-}
-
-interface ToastHostProps {
-    toasterId: string;
-    position: ToastPosition;
-    horizontal: number;
-    vertical: number;
-    limit: number;
-    pauseOnHover: boolean;
-    pauseOnWindowBlur: boolean;
-    inline: boolean;
-    showDismiss: boolean;
-    dismissLabel: string;
-    register: (api: ToastApi | undefined) => void;
-}
+import { ToastApi, ToastView } from "./Toast";
 
 const INTENTS: ToastIntent[] = ["info", "success", "warning", "error"];
-
-const ToastHost: React.FC<ToastHostProps> = (props) => {
-    const { dispatchToast, dismissToast, dismissAllToasts } = useToastController(props.toasterId);
-    const latest = React.useRef(props);
-    latest.current = props;
-    React.useEffect(() => {
-        props.register({
-            show: (req) => {
-                const { showDismiss, dismissLabel } = latest.current;
-                const action = showDismiss
-                    ? React.createElement(ToastTrigger, null, React.createElement(Link, null, dismissLabel))
-                    : undefined;
-                dispatchToast(
-                    React.createElement(
-                        FluentToast,
-                        null,
-                        React.createElement(ToastTitle, { action }, req.title),
-                        req.body ? React.createElement(ToastBody, null, req.body) : undefined,
-                    ),
-                    {
-                        toastId: req.id,
-                        intent: req.intent,
-                        timeout: req.timeout,
-                        politeness: req.politeness,
-                        onStatusChange: req.onStatusChange as never,
-                    },
-                );
-            },
-            dismiss: dismissToast,
-            dismissAll: dismissAllToasts,
-        });
-        return () => props.register(undefined);
-        // registers once per controller identity; `latest` carries the current props
-    }, [dispatchToast, dismissToast, dismissAllToasts]);
-
-    return React.createElement(Toaster, {
-        toasterId: props.toasterId,
-        position: props.position,
-        offset: props.horizontal || props.vertical ? { horizontal: props.horizontal, vertical: props.vertical } : undefined,
-        limit: props.limit > 0 ? props.limit : undefined,
-        pauseOnHover: props.pauseOnHover,
-        pauseOnWindowBlur: props.pauseOnWindowBlur,
-        inline: props.inline,
-    });
-};
 
 let instanceCounter = 0;
 
@@ -182,7 +97,7 @@ export class Toast implements ComponentFramework.ReactControl<IInputs, IOutputs>
         const p = context.parameters;
         this.channel.process(p.InputEvent.raw);
 
-        return withSizeReporting(this.size, React.createElement(ToastHost, {
+        return withSizeReporting(this.size, React.createElement(ToastView, {
             toasterId: this.toasterId,
             position: (p.Position.raw as ToastPosition | null) ?? "bottom-end",
             horizontal: p.OffsetHorizontal.raw ?? 0,

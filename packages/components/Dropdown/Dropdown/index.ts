@@ -1,70 +1,13 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { Dropdown as FluentDropdown, Field, DropdownProps } from "@fluentui/react-components";
 import { DatasetItem, readDatasetItems } from "../../../core/dataset";
 import { fieldProps } from "../../../core/field";
 import { InputEventChannel } from "../../../core/inputEvent";
-import { Store, useStore } from "../../../core/store";
+import { Store } from "../../../core/store";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-import { joinKeys, normaliseSelection, parseKeys, renderOptions, textsForKeys } from "../../../core/options";
+import { joinKeys, normaliseSelection, parseKeys, textsForKeys } from "../../../core/options";
 import { InputEvents } from "./ManifestConstants";
-
-interface DropdownState {
-    selected: string[];
-    open: boolean;
-}
-
-interface ViewProps {
-    store: Store<DropdownState>;
-    inputs: IInputs;
-    items: DatasetItem[];
-    disabled: boolean;
-    onSelect: (keys: string[], key: string, name: string) => void;
-    onOpen: (open: boolean) => void;
-}
-
-const View = (props: ViewProps): React.ReactElement => {
-    const state = useStore(props.store);
-    const p = props.inputs;
-    const field = fieldProps(p);
-    const multiselect = p.Multiselect.raw === true;
-    const selected = normaliseSelection(state.selected, multiselect);
-
-    return React.createElement(
-        Field,
-        {
-            label: field.label,
-            hint: field.hint,
-            required: field.required,
-            validationState: field.validationState,
-            validationMessage: field.validationMessage,
-            orientation: field.orientation,
-        },
-        React.createElement<DropdownProps>(
-            FluentDropdown,
-            {
-                appearance: p.Appearance.raw ?? "outline",
-                size: p.Size.raw ?? "medium",
-                multiselect,
-                clearable: p.Clearable.raw === true,
-                inlinePopup: p.InlinePopup.raw === true,
-                placeholder: p.Placeholder.raw ?? undefined,
-                positioning: p.Positioning.raw ?? "below",
-                disabled: props.disabled,
-                selectedOptions: selected,
-                // Options are only mounted while the list is open, so Fluent cannot derive the trigger text itself.
-                value: textsForKeys(selected, props.items).join(", "),
-                open: state.open,
-                onOptionSelect: (_ev, data) => {
-                    const cleared = data.optionValue === undefined;
-                    props.onSelect(data.selectedOptions, data.optionValue ?? "", cleared ? "Clear" : "Select");
-                },
-                onOpenChange: (_ev, data) => props.onOpen(data.open),
-            },
-            renderOptions(props.items),
-        ),
-    );
-};
+import { DropdownState, DropdownView } from "./Dropdown";
 
 export class Dropdown implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -137,10 +80,24 @@ export class Dropdown implements ComponentFramework.ReactControl<IInputs, IOutpu
         }
         this.channel.process(context.parameters.InputEvent.raw);
 
-        return withSizeReporting(this.size, React.createElement(View, {
+        const p = context.parameters;
+        const field = fieldProps(p);
+        return withSizeReporting(this.size, React.createElement(DropdownView, {
             store: this.store,
-            inputs: context.parameters,
             items: this.items,
+            label: field.label,
+            hint: field.hint,
+            required: field.required,
+            validationState: field.validationState,
+            validationMessage: field.validationMessage,
+            orientation: field.orientation,
+            appearance: p.Appearance.raw ?? "outline",
+            size: p.Size.raw ?? "medium",
+            multiselect: p.Multiselect.raw === true,
+            clearable: p.Clearable.raw === true,
+            inlinePopup: p.InlinePopup.raw === true,
+            placeholder: p.Placeholder.raw ?? undefined,
+            positioning: p.Positioning.raw ?? "below",
             disabled: context.mode.isControlDisabled,
             onSelect: (keys, key, name) => this.commitSelection(keys, key, name),
             onOpen: (open) => this.setOpen(open),

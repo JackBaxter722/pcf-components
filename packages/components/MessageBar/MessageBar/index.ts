@@ -1,97 +1,11 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import {
-    Button,
-    MessageBar as FluentMessageBar,
-    MessageBarActions,
-    MessageBarBody,
-    MessageBarGroup,
-    MessageBarTitle,
-} from "@fluentui/react-components";
-import type { MessageBarIntent } from "@fluentui/react-components";
 import { DatasetItem, readDatasetItems } from "../../../core/dataset";
 import { InputEventChannel } from "../../../core/inputEvent";
-import { Store, useStore } from "../../../core/store";
+import { Store } from "../../../core/store";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { InputEvents } from "./ManifestConstants";
-
-interface MessageRow {
-    item: DatasetItem;
-    title?: string;
-    actionLabel?: string;
-    dismissible: boolean;
-}
-
-interface MessageBarViewProps {
-    rows: MessageRow[];
-    dismissed: Store<string[]>;
-    layout: "auto" | "multiline" | "singleline";
-    shape: "rounded" | "square";
-    politeness: "polite" | "assertive" | undefined;
-    animate: "exit-only" | "both";
-    dismissLabel: string;
-    onAction: (item: DatasetItem) => void;
-    onDismiss: (item: DatasetItem) => void;
-}
-
-const INTENTS: MessageBarIntent[] = ["info", "success", "warning", "error"];
-
-function toIntent(raw: string): MessageBarIntent {
-    const value = raw.toLowerCase();
-    return INTENTS.find((i) => i === value) ?? "info";
-}
-
-const MessageBarView: React.FC<MessageBarViewProps> = (props) => {
-    const dismissed = useStore(props.dismissed);
-    const visible = props.rows.filter((r) => !dismissed.includes(r.item.key));
-    return React.createElement(
-        MessageBarGroup,
-        // children are passed as the createElement argument below, which the props type does not model
-        { animate: props.animate } as React.ComponentProps<typeof MessageBarGroup>,
-        visible.map((row) => {
-            const { item } = row;
-            const showActions = !!row.actionLabel || row.dismissible;
-            return React.createElement(
-                FluentMessageBar,
-                {
-                    key: item.key,
-                    intent: toIntent(item.itemType),
-                    layout: props.layout,
-                    shape: props.shape,
-                    politeness: props.politeness,
-                },
-                React.createElement(
-                    MessageBarBody,
-                    null,
-                    row.title ? React.createElement(MessageBarTitle, null, row.title) : undefined,
-                    item.text,
-                ),
-                showActions
-                    ? React.createElement(
-                          MessageBarActions,
-                          {
-                              containerAction: row.dismissible
-                                  ? React.createElement(
-                                        Button,
-                                        {
-                                            appearance: "transparent",
-                                            size: "small",
-                                            "aria-label": props.dismissLabel,
-                                            onClick: () => props.onDismiss(item),
-                                        },
-                                        "✕",
-                                    )
-                                  : undefined,
-                          },
-                          row.actionLabel
-                              ? React.createElement(Button, { onClick: () => props.onAction(item) }, row.actionLabel)
-                              : undefined,
-                      )
-                    : undefined,
-            );
-        }),
-    );
-};
+import { MessageBarView, MessageBarViewProps, MessageRow } from "./MessageBar";
 
 function readRows(dataset: ComponentFramework.PropertyTypes.DataSet | undefined): MessageRow[] {
     const items = readDatasetItems(dataset);
