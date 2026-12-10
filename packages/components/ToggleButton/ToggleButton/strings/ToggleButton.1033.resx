@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ToggleButton_Display_Key" xml:space="preserve">
+    <value>ToggleButton</value>
+  </data>
+  <data name="ToggleButton_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 ToggleButton: a button that toggles between two states when triggered.</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Button text (children).</value>
+  </data>
+  <data name="Checked_Display_Key" xml:space="preserve">
+    <value>Checked</value>
+  </data>
+  <data name="Checked_Desc_Key" xml:space="preserve">
+    <value>The controlled checked state (real ToggleButtonProps.checked, verified in the installed type declarations).</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Fluent ToggleButton appearance (ToggleButtonProps extends ButtonProps).</value>
+  </data>
+  <data name="Appearance_secondary_Display_Key" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="Appearance_primary_Display_Key" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Appearance_transparent_Display_Key" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="Shape_Display_Key" xml:space="preserve">
+    <value>Shape</value>
+  </data>
+  <data name="Shape_Desc_Key" xml:space="preserve">
+    <value>Fluent ToggleButton shape.</value>
+  </data>
+  <data name="Shape_rounded_Display_Key" xml:space="preserve">
+    <value>Rounded</value>
+  </data>
+  <data name="Shape_circular_Display_Key" xml:space="preserve">
+    <value>Circular</value>
+  </data>
+  <data name="Shape_square_Display_Key" xml:space="preserve">
+    <value>Square</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Fluent ToggleButton size.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="IsAccessible_Display_Key" xml:space="preserve">
+    <value>IsAccessible</value>
+  </data>
+  <data name="IsAccessible_Desc_Key" xml:space="preserve">
+    <value>Real ToggleButtonProps.isAccessible: uses alternate selected styles with adequate contrast, verified in the installed type declarations.</value>
+  </data>
+  <data name="Disabled_Display_Key" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Disabled_Desc_Key" xml:space="preserve">
+    <value>Maps to isControlDisabled when not otherwise bound.</value>
+  </data>
+  <data name="DisabledFocusable_Display_Key" xml:space="preserve">
+    <value>DisabledFocusable</value>
+  </data>
+  <data name="DisabledFocusable_Desc_Key" xml:space="preserve">
+    <value>Keeps the button focusable while disabled.</value>
+  </data>
+</root>

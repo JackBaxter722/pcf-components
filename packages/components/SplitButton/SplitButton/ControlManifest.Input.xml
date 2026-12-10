@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="SplitButton" version="0.0.1" display-name-key="SplitButton_Display_Key" description-key="SplitButton_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Label" display-name-key="Label_Display_Key" description-key="Label_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="secondary">
+      <value name="secondary" display-name-key="Appearance_secondary_Display_Key">secondary</value>
+      <value name="primary" display-name-key="Appearance_primary_Display_Key">primary</value>
+      <value name="outline" display-name-key="Appearance_outline_Display_Key">outline</value>
+      <value name="subtle" display-name-key="Appearance_subtle_Display_Key">subtle</value>
+      <value name="transparent" display-name-key="Appearance_transparent_Display_Key">transparent</value>
+    </property>
+    <property name="Shape" display-name-key="Shape_Display_Key" description-key="Shape_Desc_Key" of-type="Enum" usage="input" required="false" default-value="rounded">
+      <value name="rounded" display-name-key="Shape_rounded_Display_Key">rounded</value>
+      <value name="circular" display-name-key="Shape_circular_Display_Key">circular</value>
+      <value name="square" display-name-key="Shape_square_Display_Key">square</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+    </property>
+    <property name="Disabled" display-name-key="Disabled_Display_Key" description-key="Disabled_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="DisabledFocusable" display-name-key="DisabledFocusable_Display_Key" description-key="DisabledFocusable_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Open" display-name-key="Open_Display_Key" description-key="Open_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <common-event name="OnSelect" />
+    <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/SplitButton.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

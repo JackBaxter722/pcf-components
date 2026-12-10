@@ -1,0 +1,37 @@
+{
+  "component": "MenuButton",
+  "stories": [
+    {
+      "id": "components-button-menubutton--default",
+      "status": "verified",
+      "mapsTo": [
+        "Label",
+        "Appearance",
+        "Shape",
+        "Size",
+        "Disabled",
+        "DisabledFocusable",
+        "Open"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-button 9.x MenuButtonProps/MenuButtonSlots type declarations. The chevron-disclosure semantics (no real menu content) are a deliberate, documented gap per the container pattern, not a guess."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "as",
+      "reason": "Polymorphism is not expressible in PCF."
+    },
+    {
+      "prop": "icon",
+      "reason": "Deferred to Phase 2 icon-registry pass (ADR-0003)."
+    },
+    {
+      "prop": "menuIcon",
+      "reason": "The chevron icon itself is always rendered by Fluent's MenuButton default; a custom menuIcon slot is deferred alongside the general icon-registry pass."
+    },
+    {
+      "prop": "actual Menu/MenuList content",
+      "reason": "A real Storybook MenuButton story pairs it with <Menu><MenuTrigger><MenuButton/></MenuTrigger><MenuList>...</MenuList></Menu>. PCF can't host arbitrary canvas children inside a Fluent MenuList, so this control renders only the button chrome and exposes Open/OnOpenChange (brief section 5 container pattern) for the maker to drive their own menu surface."
+    }
+  ]
+}

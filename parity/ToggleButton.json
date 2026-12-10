@@ -1,0 +1,38 @@
+{
+  "component": "ToggleButton",
+  "stories": [
+    {
+      "id": "components-button-togglebutton--default",
+      "status": "verified",
+      "mapsTo": [
+        "Label",
+        "Checked",
+        "Appearance",
+        "Shape",
+        "Size",
+        "IsAccessible",
+        "Disabled",
+        "DisabledFocusable"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-button 9.x ToggleButtonProps type declarations."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "as",
+      "reason": "Polymorphism is not expressible in PCF."
+    },
+    {
+      "prop": "icon",
+      "reason": "Deferred to Phase 2 icon-registry pass (ADR-0003)."
+    },
+    {
+      "prop": "iconPosition",
+      "reason": "Meaningless without the deferred icon prop; deferred alongside it."
+    },
+    {
+      "prop": "defaultChecked",
+      "reason": "PCF has no uncontrolled/default-value concept distinct from the bound property's own default-value; Checked covers this."
+    }
+  ]
+}

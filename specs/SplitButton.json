@@ -1,0 +1,107 @@
+{
+  "name": "SplitButton",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-button-splitbutton--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 SplitButton: a primary-action button and menu-disclosure button grouped together.",
+  "properties": [
+    {
+      "name": "Label",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": true,
+      "description": "Primary action button text."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "secondary",
+      "description": "Fluent SplitButton appearance (Omit<ButtonProps,...>&Omit<MenuButtonProps,...>).",
+      "enumValues": [
+        { "name": "secondary", "displayName": "Secondary" },
+        { "name": "primary", "displayName": "Primary" },
+        { "name": "outline", "displayName": "Outline" },
+        { "name": "subtle", "displayName": "Subtle" },
+        { "name": "transparent", "displayName": "Transparent" }
+      ]
+    },
+    {
+      "name": "Shape",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "rounded",
+      "description": "Fluent SplitButton shape.",
+      "enumValues": [
+        { "name": "rounded", "displayName": "Rounded" },
+        { "name": "circular", "displayName": "Circular" },
+        { "name": "square", "displayName": "Square" }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Fluent SplitButton size.",
+      "enumValues": [
+        { "name": "small", "displayName": "Small" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "large", "displayName": "Large" }
+      ]
+    },
+    {
+      "name": "Disabled",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Maps to isControlDisabled when not otherwise bound."
+    },
+    {
+      "name": "DisabledFocusable",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Keeps both parts focusable while disabled."
+    },
+    {
+      "name": "Open",
+      "ofType": "TwoOptions",
+      "usage": "output",
+      "required": false,
+      "description": "Disclosure state output for the menu-button half (brief container pattern); see MenuButton spec for the same reasoning."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnSelect",
+      "isCommonEvent": true,
+      "description": "Raised when the primary action part is activated."
+    },
+    {
+      "name": "OnOpenChange",
+      "isCommonEvent": false,
+      "description": "Raised when the menu-disclosure part is activated, toggling the Open output."
+    }
+  ],
+  "unmappedProps": [
+    { "prop": "as", "reason": "Polymorphism is not expressible in PCF." },
+    { "prop": "icon / menuIcon", "reason": "Deferred to Phase 2 icon-registry pass (ADR-0003)." },
+    {
+      "prop": "actual Menu/MenuList content",
+      "reason": "Same gap as MenuButton: PCF can't host arbitrary canvas children inside a Fluent MenuList. Open/OnOpenChange let the maker drive their own menu surface."
+    }
+  ],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-button 9.x SplitButtonProps/SplitButtonSlots/SplitButtonBaseSlots type declarations (root/menuButton/primaryActionButton slots)."
+}

@@ -1,0 +1,99 @@
+{
+  "name": "CompoundButton",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-button-compoundbutton--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 CompoundButton (a Button with a secondary line of descriptive text).",
+  "properties": [
+    {
+      "name": "Label",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": true,
+      "description": "Primary button text (children)."
+    },
+    {
+      "name": "SecondaryContent",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Second line of text describing the action this button takes. Real CompoundButtonSlots.secondaryContent slot, verified in the installed @fluentui/react-button 9.x type declarations."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "secondary",
+      "description": "Fluent CompoundButton appearance (Pick<ButtonProps, 'appearance'>).",
+      "enumValues": [
+        { "name": "secondary", "displayName": "Secondary" },
+        { "name": "primary", "displayName": "Primary" },
+        { "name": "outline", "displayName": "Outline" },
+        { "name": "subtle", "displayName": "Subtle" },
+        { "name": "transparent", "displayName": "Transparent" }
+      ]
+    },
+    {
+      "name": "Shape",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "rounded",
+      "description": "Fluent CompoundButton shape.",
+      "enumValues": [
+        { "name": "rounded", "displayName": "Rounded" },
+        { "name": "circular", "displayName": "Circular" },
+        { "name": "square", "displayName": "Square" }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Fluent CompoundButton size.",
+      "enumValues": [
+        { "name": "small", "displayName": "Small" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "large", "displayName": "Large" }
+      ]
+    },
+    {
+      "name": "Disabled",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Maps to isControlDisabled when not otherwise bound."
+    },
+    {
+      "name": "DisabledFocusable",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Keeps the button focusable while disabled."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnSelect",
+      "isCommonEvent": true,
+      "description": "Raised when the button is activated."
+    }
+  ],
+  "unmappedProps": [
+    { "prop": "as", "reason": "Polymorphism is not expressible in PCF." },
+    { "prop": "icon", "reason": "Deferred to Phase 2 icon-registry pass (ADR-0003)." },
+    { "prop": "iconPosition", "reason": "Meaningless without the deferred icon prop; deferred alongside it." }
+  ],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-button 9.x CompoundButtonProps/CompoundButtonSlots type declarations (node_modules/@fluentui/react-button/dist/index.d.ts). secondaryContent is a real slot on CompoundButtonSlots. Deferred: icon/iconPosition (ADR-0003, later icon pass) and 'as' (polymorphism)."
+}

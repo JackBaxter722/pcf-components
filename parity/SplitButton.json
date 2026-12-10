@@ -1,0 +1,33 @@
+{
+  "component": "SplitButton",
+  "stories": [
+    {
+      "id": "components-button-splitbutton--default",
+      "status": "verified",
+      "mapsTo": [
+        "Label",
+        "Appearance",
+        "Shape",
+        "Size",
+        "Disabled",
+        "DisabledFocusable",
+        "Open"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-button 9.x SplitButtonProps/SplitButtonSlots/SplitButtonBaseSlots type declarations (root/menuButton/primaryActionButton slots)."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "as",
+      "reason": "Polymorphism is not expressible in PCF."
+    },
+    {
+      "prop": "icon / menuIcon",
+      "reason": "Deferred to Phase 2 icon-registry pass (ADR-0003)."
+    },
+    {
+      "prop": "actual Menu/MenuList content",
+      "reason": "Same gap as MenuButton: PCF can't host arbitrary canvas children inside a Fluent MenuList. Open/OnOpenChange let the maker drive their own menu surface."
+    }
+  ]
+}

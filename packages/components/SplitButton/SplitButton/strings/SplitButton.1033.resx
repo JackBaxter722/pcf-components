@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="SplitButton_Display_Key" xml:space="preserve">
+    <value>SplitButton</value>
+  </data>
+  <data name="SplitButton_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 SplitButton: a primary-action button and menu-disclosure button grouped together.</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Primary action button text.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Fluent SplitButton appearance (Omit&lt;ButtonProps,...&gt;&amp;Omit&lt;MenuButtonProps,...&gt;).</value>
+  </data>
+  <data name="Appearance_secondary_Display_Key" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="Appearance_primary_Display_Key" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Appearance_transparent_Display_Key" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="Shape_Display_Key" xml:space="preserve">
+    <value>Shape</value>
+  </data>
+  <data name="Shape_Desc_Key" xml:space="preserve">
+    <value>Fluent SplitButton shape.</value>
+  </data>
+  <data name="Shape_rounded_Display_Key" xml:space="preserve">
+    <value>Rounded</value>
+  </data>
+  <data name="Shape_circular_Display_Key" xml:space="preserve">
+    <value>Circular</value>
+  </data>
+  <data name="Shape_square_Display_Key" xml:space="preserve">
+    <value>Square</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Fluent SplitButton size.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Disabled_Display_Key" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Disabled_Desc_Key" xml:space="preserve">
+    <value>Maps to isControlDisabled when not otherwise bound.</value>
+  </data>
+  <data name="DisabledFocusable_Display_Key" xml:space="preserve">
+    <value>DisabledFocusable</value>
+  </data>
+  <data name="DisabledFocusable_Desc_Key" xml:space="preserve">
+    <value>Keeps both parts focusable while disabled.</value>
+  </data>
+  <data name="Open_Display_Key" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Open_Desc_Key" xml:space="preserve">
+    <value>Disclosure state output for the menu-button half (brief container pattern); see MenuButton spec for the same reasoning.</value>
+  </data>
+  <data name="OnOpenChange_Display_Key" xml:space="preserve">
+    <value>OnOpenChange</value>
+  </data>
+  <data name="OnOpenChange_Desc_Key" xml:space="preserve">
+    <value>Raised when the menu-disclosure part is activated, toggling the Open output.</value>
+  </data>
+</root>

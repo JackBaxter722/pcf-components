@@ -1,0 +1,106 @@
+{
+  "name": "MenuButton",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-button-menubutton--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 MenuButton (a button with a trailing chevron, used to disclose a menu).",
+  "properties": [
+    {
+      "name": "Label",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": true,
+      "description": "Button text (children)."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "secondary",
+      "description": "Fluent MenuButton appearance (Pick<ButtonProps, 'appearance'>).",
+      "enumValues": [
+        { "name": "secondary", "displayName": "Secondary" },
+        { "name": "primary", "displayName": "Primary" },
+        { "name": "outline", "displayName": "Outline" },
+        { "name": "subtle", "displayName": "Subtle" },
+        { "name": "transparent", "displayName": "Transparent" }
+      ]
+    },
+    {
+      "name": "Shape",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "rounded",
+      "description": "Fluent MenuButton shape.",
+      "enumValues": [
+        { "name": "rounded", "displayName": "Rounded" },
+        { "name": "circular", "displayName": "Circular" },
+        { "name": "square", "displayName": "Square" }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Fluent MenuButton size.",
+      "enumValues": [
+        { "name": "small", "displayName": "Small" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "large", "displayName": "Large" }
+      ]
+    },
+    {
+      "name": "Disabled",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Maps to isControlDisabled when not otherwise bound."
+    },
+    {
+      "name": "DisabledFocusable",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Keeps the button focusable while disabled."
+    },
+    {
+      "name": "Open",
+      "ofType": "TwoOptions",
+      "usage": "output",
+      "required": false,
+      "description": "Disclosure state output, per the brief's container pattern (docs/container-pattern.md): this control renders only the MenuButton chrome, not an actual Fluent Menu/MenuList (arbitrary canvas children can't be hosted inside one). A maker shows/hides their own canvas-positioned menu content using this output plus OnOpenChange."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnOpenChange",
+      "isCommonEvent": false,
+      "description": "Raised on every click, toggling the Open output. Not a PCF-reserved common-event name (ADR-0006/ADR-0005), so declared as a custom <event>."
+    }
+  ],
+  "unmappedProps": [
+    { "prop": "as", "reason": "Polymorphism is not expressible in PCF." },
+    { "prop": "icon", "reason": "Deferred to Phase 2 icon-registry pass (ADR-0003)." },
+    {
+      "prop": "menuIcon",
+      "reason": "The chevron icon itself is always rendered by Fluent's MenuButton default; a custom menuIcon slot is deferred alongside the general icon-registry pass."
+    },
+    {
+      "prop": "actual Menu/MenuList content",
+      "reason": "A real Storybook MenuButton story pairs it with <Menu><MenuTrigger><MenuButton/></MenuTrigger><MenuList>...</MenuList></Menu>. PCF can't host arbitrary canvas children inside a Fluent MenuList, so this control renders only the button chrome and exposes Open/OnOpenChange (brief section 5 container pattern) for the maker to drive their own menu surface."
+    }
+  ],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-button 9.x MenuButtonProps/MenuButtonSlots type declarations. The chevron-disclosure semantics (no real menu content) are a deliberate, documented gap per the container pattern, not a guess."
+}

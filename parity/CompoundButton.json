@@ -1,0 +1,33 @@
+{
+  "component": "CompoundButton",
+  "stories": [
+    {
+      "id": "components-button-compoundbutton--default",
+      "status": "verified",
+      "mapsTo": [
+        "Label",
+        "SecondaryContent",
+        "Appearance",
+        "Shape",
+        "Size",
+        "Disabled",
+        "DisabledFocusable"
+      ],
+      "notes": "Verified against the real, installed @fluentui/react-button 9.x CompoundButtonProps/CompoundButtonSlots type declarations (node_modules/@fluentui/react-button/dist/index.d.ts). secondaryContent is a real slot on CompoundButtonSlots. Deferred: icon/iconPosition (ADR-0003, later icon pass) and 'as' (polymorphism)."
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "as",
+      "reason": "Polymorphism is not expressible in PCF."
+    },
+    {
+      "prop": "icon",
+      "reason": "Deferred to Phase 2 icon-registry pass (ADR-0003)."
+    },
+    {
+      "prop": "iconPosition",
+      "reason": "Meaningless without the deferred icon prop; deferred alongside it."
+    }
+  ]
+}

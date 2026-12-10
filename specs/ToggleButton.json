@@ -1,0 +1,108 @@
+{
+  "name": "ToggleButton",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-button-togglebutton--default"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Wraps Fluent UI v9 ToggleButton: a button that toggles between two states when triggered.",
+  "properties": [
+    {
+      "name": "Label",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": true,
+      "description": "Button text (children)."
+    },
+    {
+      "name": "Checked",
+      "ofType": "TwoOptions",
+      "usage": "bound",
+      "required": true,
+      "description": "The controlled checked state (real ToggleButtonProps.checked, verified in the installed type declarations)."
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "secondary",
+      "description": "Fluent ToggleButton appearance (ToggleButtonProps extends ButtonProps).",
+      "enumValues": [
+        { "name": "secondary", "displayName": "Secondary" },
+        { "name": "primary", "displayName": "Primary" },
+        { "name": "outline", "displayName": "Outline" },
+        { "name": "subtle", "displayName": "Subtle" },
+        { "name": "transparent", "displayName": "Transparent" }
+      ]
+    },
+    {
+      "name": "Shape",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "rounded",
+      "description": "Fluent ToggleButton shape.",
+      "enumValues": [
+        { "name": "rounded", "displayName": "Rounded" },
+        { "name": "circular", "displayName": "Circular" },
+        { "name": "square", "displayName": "Square" }
+      ]
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Fluent ToggleButton size.",
+      "enumValues": [
+        { "name": "small", "displayName": "Small" },
+        { "name": "medium", "displayName": "Medium" },
+        { "name": "large", "displayName": "Large" }
+      ]
+    },
+    {
+      "name": "IsAccessible",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real ToggleButtonProps.isAccessible: uses alternate selected styles with adequate contrast, verified in the installed type declarations."
+    },
+    {
+      "name": "Disabled",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Maps to isControlDisabled when not otherwise bound."
+    },
+    {
+      "name": "DisabledFocusable",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Keeps the button focusable while disabled."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnChange",
+      "isCommonEvent": true,
+      "description": "Raised when Checked changes (also drives notifyOutputChanged for the Checked output)."
+    }
+  ],
+  "unmappedProps": [
+    { "prop": "as", "reason": "Polymorphism is not expressible in PCF." },
+    { "prop": "icon", "reason": "Deferred to Phase 2 icon-registry pass (ADR-0003)." },
+    { "prop": "iconPosition", "reason": "Meaningless without the deferred icon prop; deferred alongside it." },
+    { "prop": "defaultChecked", "reason": "PCF has no uncontrolled/default-value concept distinct from the bound property's own default-value; Checked covers this." }
+  ],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-button 9.x ToggleButtonProps type declarations."
+}
