@@ -1,7 +1,7 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-import { Button as FluentButton } from "@fluentui/react-components";
+import { ButtonView } from "./Button";
 
 export class Button implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -26,16 +26,13 @@ export class Button implements ComponentFramework.ReactControl<IInputs, IOutputs
         this.context = context;
         const appearance = context.parameters.Appearance.raw ?? "secondary";
         const shape = context.parameters.Shape.raw ?? "rounded";
-        return withSizeReporting(this.size, React.createElement(
-            FluentButton,
-            {
-                appearance,
-                shape,
-                disabled: context.parameters.Disabled.raw === true || context.mode.isControlDisabled,
-                onClick: () => this.context.events.OnSelect(),
-            },
-            context.parameters.Label.raw ?? "",
-        ));
+        return withSizeReporting(this.size, React.createElement(ButtonView, {
+            label: context.parameters.Label.raw ?? "",
+            appearance,
+            shape,
+            disabled: context.parameters.Disabled.raw === true || context.mode.isControlDisabled,
+            onClick: () => this.context.events.OnSelect(),
+        }));
     }
 
     public getOutputs(): IOutputs {

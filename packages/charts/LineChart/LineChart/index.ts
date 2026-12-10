@@ -1,7 +1,5 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { FluentProvider, webLightTheme } from "@fluentui/react-components";
-import { LineChart as FluentLineChart } from "@fluentui/react-charts";
 import type { LineChartPoints, LineChartProps } from "@fluentui/react-charts";
 import {
     ChartPoint,
@@ -13,6 +11,7 @@ import {
 import { InputEventChannel } from "../../../core/inputEvent";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { InputEvents } from "./ManifestConstants";
+import { LineChartView } from "./LineChart";
 
 const CURVES = { natural: "natural", step: "step", stepafter: "stepAfter", stepbefore: "stepBefore" } as const;
 const MODES = { lines: "lines", linesandmarkers: "lines+markers", markers: "markers" } as const;
@@ -127,14 +126,7 @@ export class LineChart implements ComponentFramework.ReactControl<IInputs, IOutp
             enablePerfOptimization: params.EnablePerfOptimization.raw === true,
         };
 
-        return withSizeReporting(
-            this.size,
-            React.createElement(
-                FluentProvider,
-                { theme: webLightTheme, style: { background: "transparent", width: "100%", minWidth: 0 } },
-                React.createElement(FluentLineChart, { key: this.remountKey, ...chartProps }),
-            ),
-        );
+        return withSizeReporting(this.size, React.createElement(LineChartView, { chartProps, remountKey: this.remountKey }));
     }
 
     public getOutputs(): IOutputs {

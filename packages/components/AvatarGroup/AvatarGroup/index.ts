@@ -1,16 +1,9 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import {
-    AvatarGroup as FluentAvatarGroup,
-    AvatarGroupItem,
-    AvatarGroupPopover,
-    partitionAvatarGroupItems,
-} from "@fluentui/react-components";
-import type { AvatarProps, AvatarSize } from "@fluentui/react-components";
+import type { AvatarSize } from "@fluentui/react-components";
 import { readDatasetItems } from "../../../core/dataset";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-
-type AvatarColor = NonNullable<AvatarProps["color"]>;
+import { AvatarColor, AvatarGroupView, Person } from "./AvatarGroup";
 
 // Exhaustive on purpose: adding or removing a color in a Fluent upgrade breaks the compile here.
 const COLORS: Record<AvatarColor, true> = {
@@ -32,14 +25,6 @@ function toColor(raw: unknown, fallback: AvatarColor): AvatarColor {
 
 function toSize(raw: number | null): AvatarSize {
     return raw !== null && Object.prototype.hasOwnProperty.call(SIZES, raw) ? (raw as AvatarSize) : 32;
-}
-
-interface Person {
-    key: string;
-    name: string;
-    secondary?: string;
-    imageUrl?: string;
-    color: AvatarColor;
 }
 
 export class AvatarGroup implements ComponentFramework.ReactControl<IInputs, IOutputs> {
@@ -86,53 +71,22 @@ export class AvatarGroup implements ComponentFramework.ReactControl<IInputs, IOu
         });
     }
 
-    private renderItem(person: Person): React.ReactElement {
-        const activate = (): void => this.select(person);
-        return React.createElement(AvatarGroupItem, {
-            key: person.key,
-            name: person.name,
-            color: person.color,
-            image: person.imageUrl ? { src: person.imageUrl } : undefined,
-            root: {
-                title: person.secondary ? `${person.name} — ${person.secondary}` : person.name,
-                tabIndex: 0,
-                onClick: activate,
-                onKeyDown: (e: React.KeyboardEvent) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        activate();
-                    }
-                },
-            },
-            overflowLabel: person.secondary ? { children: `${person.name}, ${person.secondary}` } : undefined,
-        });
-    }
-
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
         this.context = context;
         const p = context.parameters;
         const layout = (p.Layout.raw as "spread" | "stack" | "pie" | null) ?? "spread";
         const people = this.readPeople(toColor(p.Color.raw, "colorful"));
         const max = p.MaxInlineItems.raw;
-        const parts = partitionAvatarGroupItems({
-            items: people,
-            layout,
-            maxInlineItems: max !== null && max > 0 ? max : undefined,
-        });
         const indicator = p.OverflowIndicator.raw;
 
-        return withSizeReporting(this.size, React.createElement(
-            FluentAvatarGroup as React.ComponentType<React.ComponentProps<typeof FluentAvatarGroup>>,
-            { layout, size: toSize(p.Size.raw) },
-            parts.inlineItems.map((person) => this.renderItem(person)),
-            parts.overflowItems
-                ? React.createElement(
-                      AvatarGroupPopover as React.ComponentType<React.ComponentProps<typeof AvatarGroupPopover>>,
-                      { indicator: indicator === "count" || indicator === "icon" ? indicator : undefined } as React.ComponentProps<typeof AvatarGroupPopover>,
-                      parts.overflowItems.map((person) => this.renderItem(person)),
-                  )
-                : undefined,
-        ));
+        return withSizeReporting(this.size, React.createElement(AvatarGroupView, {
+            people,
+            layout,
+            size: toSize(p.Size.raw),
+            maxInlineItems: max !== null && max > 0 ? max : undefined,
+            indicator: indicator === "count" || indicator === "icon" ? indicator : undefined,
+            onSelect: (person) => this.select(person),
+        }));
     }
 
     public getOutputs(): IOutputs {

@@ -1,41 +1,11 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import {
-    Avatar,
-    Field,
-    FluentProvider,
-    Tag,
-    TagPicker,
-    TagPickerControl,
-    TagPickerGroup,
-    TagPickerInput,
-    TagPickerList,
-    TagPickerOption,
-    webLightTheme,
-} from "@fluentui/react-components";
 import { DatasetItem, readDatasetItems } from "../../../core/dataset";
-import { fieldProps } from "../../../core/field";
 import { InputEventChannel } from "../../../core/inputEvent";
-import { Store, useStore } from "../../../core/store";
+import { Store } from "../../../core/store";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { InputEvents } from "./ManifestConstants";
-
-interface PickerState {
-    selected: string[];
-    open: boolean;
-    query: string;
-}
-
-interface ViewProps {
-    store: Store<PickerState>;
-    inputs: IInputs;
-    people: DatasetItem[];
-    images: Map<string, string>;
-    disabled: boolean;
-    onSelect: (value: string, selectedOptions: string[]) => void;
-    onOpen: (open: boolean) => void;
-    onQuery: (query: string) => void;
-}
+import { PeoplePickerView, PickerState } from "./PeoplePicker";
 
 function parseKeys(raw: string | null | undefined): string[] {
     const keys = (raw ?? "")
@@ -58,114 +28,6 @@ function readImages(dataset: ComponentFramework.PropertyTypes.DataSet | undefine
     });
     return images;
 }
-
-function avatar(person: { text: string; key: string }, images: Map<string, string>): React.ReactElement {
-    const src = images.get(person.key);
-    return React.createElement(Avatar, {
-        shape: "circular",
-        "aria-hidden": true,
-        name: person.text,
-        color: "colorful",
-        image: src ? { src } : undefined,
-    });
-}
-
-const View = (props: ViewProps): React.ReactElement => {
-    const state = useStore(props.store);
-    const p = props.inputs;
-    const field = fieldProps(p);
-    const query = state.query.trim().toLowerCase();
-    const byKey = new Map(props.people.map((person) => [person.key, person]));
-
-    const suggestions = props.people.filter(
-        (person) =>
-            !person.disabled &&
-            !state.selected.includes(person.key) &&
-            (query === "" || person.text.toLowerCase().includes(query) || (person.secondaryText ?? "").toLowerCase().includes(query)),
-    );
-
-    const control = React.createElement(
-        TagPickerControl,
-        { key: "control" },
-        React.createElement(
-            TagPickerGroup,
-            { "aria-label": "Selected people" },
-            state.selected.map((key) => {
-                const person = byKey.get(key);
-                const text = person?.text ?? key;
-                return React.createElement(
-                    Tag,
-                    {
-                        key,
-                        value: key,
-                        shape: "rounded",
-                        dismissible: true,
-                        media: avatar({ text, key }, props.images),
-                        secondaryText: person?.secondaryText,
-                    },
-                    text,
-                );
-            }),
-        ),
-        React.createElement(TagPickerInput, {
-            "aria-label": field.label ?? "Search people",
-            placeholder: p.Placeholder.raw ?? undefined,
-            value: state.query,
-            onChange: (ev: React.ChangeEvent<HTMLInputElement>) => props.onQuery(ev.target.value),
-        }),
-    );
-
-    const list = React.createElement(
-        TagPickerList,
-        { key: "list" },
-        suggestions.length > 0
-            ? suggestions.map((person) =>
-                  React.createElement(
-                      TagPickerOption,
-                      {
-                          key: person.key,
-                          value: person.key,
-                          text: person.text,
-                          media: avatar(person, props.images),
-                          secondaryContent: person.secondaryText,
-                      },
-                      person.text,
-                  ),
-              )
-            : React.createElement("div", { key: "no-matches", role: "presentation", style: { padding: "6px 12px" } }, "No matches"),
-    );
-
-    // TagPicker types children as a [trigger, popover] tuple, which variadic createElement cannot satisfy
-    // eslint-disable-next-line react/no-children-prop
-    const picker = React.createElement(TagPicker, {
-        appearance: p.Appearance.raw ?? "outline",
-        size: p.Size.raw ?? "medium",
-        inline: p.Inline.raw === true,
-        disabled: props.disabled,
-        selectedOptions: state.selected,
-        open: state.open,
-        onOptionSelect: (_ev, data) => props.onSelect(data.value, data.selectedOptions),
-        onOpenChange: (_ev, data) => props.onOpen(data.open),
-        children: [control, list],
-    });
-
-    return React.createElement(
-        FluentProvider,
-        { theme: webLightTheme },
-        React.createElement(
-            Field,
-            {
-                label: field.label,
-                hint: field.hint,
-                required: field.required,
-                validationState: field.validationState,
-                validationMessage: field.validationMessage,
-                orientation: field.orientation,
-            },
-            picker,
-        ),
-    );
-};
 
 export class PeoplePicker implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -251,7 +113,7 @@ export class PeoplePicker implements ComponentFramework.ReactControl<IInputs, IO
         }
         this.channel.process(context.parameters.InputEvent.raw);
 
-        return withSizeReporting(this.size, React.createElement(View, {
+        return withSizeReporting(this.size, React.createElement(PeoplePickerView, {
             store: this.store,
             inputs: context.parameters,
             people: this.people,

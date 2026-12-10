@@ -1,8 +1,6 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { Badge, Divider, Link } from "@fluentui/react-components";
-
-const TITLE_SIZE = { small: 14, medium: 16, large: 20 } as const;
+import { SectionHeaderView } from "./SectionHeader";
 
 export class SectionHeader implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private context: ComponentFramework.Context<IInputs>;
@@ -18,37 +16,17 @@ export class SectionHeader implements ComponentFramework.ReactControl<IInputs, I
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
         this.context = context;
         const p = context.parameters;
-        const count = p.Count.raw;
 
-        return React.createElement(
-            "div",
-            { style: { display: "flex", flexDirection: "column", gap: 6 } },
-            React.createElement(
-                "div",
-                { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 } },
-                React.createElement(
-                    "div",
-                    { style: { display: "flex", alignItems: "center", gap: 8, minWidth: 0 } },
-                    React.createElement(
-                        "div",
-                        { role: "heading", "aria-level": 2, style: { fontWeight: 600, fontSize: TITLE_SIZE[p.Size.raw ?? "medium"] } },
-                        p.Title.raw ?? "",
-                    ),
-                    count !== null && count !== undefined
-                        ? React.createElement(Badge, { appearance: "tint", color: "informative", shape: "rounded" }, String(count))
-                        : null,
-                ),
-                p.ActionLabel.raw
-                    ? React.createElement(
-                          Link,
-                          { as: "button", disabled: context.mode.isControlDisabled, onClick: () => this.context.events.OnAction() },
-                          p.ActionLabel.raw,
-                      )
-                    : null,
-            ),
-            p.Description.raw ? React.createElement("div", { style: { fontSize: 12, opacity: 0.75 } }, p.Description.raw) : null,
-            p.ShowDivider.raw !== false ? React.createElement(Divider, null) : null,
-        );
+        return React.createElement(SectionHeaderView, {
+            title: p.Title.raw ?? "",
+            size: p.Size.raw ?? "medium",
+            count: p.Count.raw,
+            actionLabel: p.ActionLabel.raw,
+            description: p.Description.raw,
+            showDivider: p.ShowDivider.raw !== false,
+            disabled: context.mode.isControlDisabled,
+            onAction: () => this.context.events.OnAction(),
+        });
     }
 
     public getOutputs(): IOutputs {

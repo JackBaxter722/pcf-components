@@ -1,76 +1,11 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { Field, FluentProvider, webLightTheme } from "@fluentui/react-components";
-import { DatePicker as FluentDatePicker, DatePickerProps } from "@fluentui/react-datepicker-compat";
-import { fieldProps } from "../../../core/field";
 import { InputEventChannel } from "../../../core/inputEvent";
-import { Store, useStore } from "../../../core/store";
+import { Store } from "../../../core/store";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-import { DateFormat, formatDate, parseDate, parseIso, toDateOnly, toIso } from "./dateUtils";
+import { DateFormat, formatDate, parseIso, toDateOnly, toIso } from "./dateUtils";
 import { InputEvents } from "./ManifestConstants";
-
-interface DatePickerState {
-    selected: Date | null;
-    open: boolean;
-}
-
-interface ViewProps {
-    store: Store<DatePickerState>;
-    inputs: IInputs;
-    disabled: boolean;
-    format: DateFormat;
-    onSelect: (date: Date | null | undefined) => void;
-    onOpen: (open: boolean) => void;
-    onValidation: (error: string) => void;
-}
-
-const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
-
-const View = (props: ViewProps): React.ReactElement => {
-    const state = useStore(props.store);
-    const p = props.inputs;
-    const field = fieldProps(p);
-    const format = props.format;
-
-    return React.createElement(
-        FluentProvider,
-        { theme: webLightTheme },
-        React.createElement(
-            Field,
-            {
-                label: field.label,
-                hint: field.hint,
-                required: field.required,
-                validationState: field.validationState,
-                validationMessage: field.validationMessage,
-                orientation: field.orientation,
-            },
-            React.createElement<DatePickerProps>(FluentDatePicker, {
-                value: state.selected,
-                open: state.open,
-                disabled: props.disabled,
-                placeholder: p.Placeholder.raw ?? undefined,
-                minDate: toDateOnly(p.MinDate.raw) ?? undefined,
-                maxDate: toDateOnly(p.MaxDate.raw) ?? undefined,
-                formatDate: (date) => formatDate(format, date),
-                parseDateFromString: (text) => parseDate(format, text),
-                firstDayOfWeek: Math.max(0, DAYS.indexOf(p.FirstDayOfWeek.raw ?? "sunday")) as DatePickerProps["firstDayOfWeek"],
-                showWeekNumbers: p.ShowWeekNumbers.raw === true,
-                allowTextInput: p.AllowTextInput.raw === true,
-                showGoToToday: p.ShowGoToToday.raw === true,
-                isMonthPickerVisible: p.IsMonthPickerVisible.raw !== false,
-                highlightCurrentMonth: p.HighlightCurrentMonth.raw === true,
-                highlightSelectedMonth: p.HighlightSelectedMonth.raw === true,
-                inlinePopup: p.InlinePopup.raw === true,
-                appearance: p.Appearance.raw ?? "outline",
-                size: p.Size.raw ?? "medium",
-                onSelectDate: props.onSelect,
-                onOpenChange: props.onOpen,
-                onValidationResult: (data) => props.onValidation(data.error ?? ""),
-            }),
-        ),
-    );
-};
+import { DatePickerState, DatePickerView } from "./DatePicker";
 
 export class DatePicker implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -155,7 +90,7 @@ export class DatePicker implements ComponentFramework.ReactControl<IInputs, IOut
         }
         this.channel.process(context.parameters.InputEvent.raw);
 
-        return withSizeReporting(this.size, React.createElement(View, {
+        return withSizeReporting(this.size, React.createElement(DatePickerView, {
             store: this.store,
             inputs: context.parameters,
             disabled: context.mode.isControlDisabled,

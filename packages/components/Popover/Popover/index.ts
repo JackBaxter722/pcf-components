@@ -1,94 +1,11 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import {
-    Button,
-    Popover as FluentPopover,
-    PopoverSurface,
-    PopoverTrigger,
-} from "@fluentui/react-components";
-import type { PositioningProps } from "@fluentui/react-components";
 import { DatasetItem, readDatasetItems } from "../../../core/dataset";
 import { InputEventChannel } from "../../../core/inputEvent";
-import { OpenState, useOpenState } from "../../../core/openState";
+import { OpenState } from "../../../core/openState";
 import { InputEvents } from "./ManifestConstants";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-
-type Position = NonNullable<PositioningProps["position"]>;
-type Align = NonNullable<PositioningProps["align"]>;
-
-interface PopoverViewProps {
-    state: OpenState;
-    disabled: boolean;
-    triggerLabel: string;
-    triggerAppearance: "secondary" | "primary" | "outline" | "subtle" | "transparent";
-    title: string;
-    body: string;
-    position: Position;
-    align: Align;
-    appearance: "brand" | "inverted" | undefined;
-    size: "small" | "medium" | "large";
-    withArrow: boolean;
-    trapFocus: boolean;
-    inline: boolean;
-    openOnHover: boolean;
-    closeOnScroll: boolean;
-    items: DatasetItem[];
-    onOpenChange: (open: boolean) => void;
-    onSelect: (item: DatasetItem) => void;
-}
-
-const PopoverView: React.FC<PopoverViewProps> = (props) => {
-    const open = useOpenState(props.state);
-    return React.createElement(
-        FluentPopover,
-        {
-            open,
-            onOpenChange: (_e: unknown, data: { open: boolean }) => props.onOpenChange(data.open),
-            positioning: { position: props.position, align: props.align },
-            appearance: props.appearance,
-            size: props.size,
-            withArrow: props.withArrow,
-            trapFocus: props.trapFocus,
-            inline: props.inline,
-            openOnHover: props.openOnHover,
-            closeOnScroll: props.closeOnScroll,
-            // children are passed as createElement arguments, which the props type does not model
-        } as React.ComponentProps<typeof FluentPopover>,
-        React.createElement(
-            PopoverTrigger,
-            { disableButtonEnhancement: true },
-            React.createElement(
-                Button,
-                { appearance: props.triggerAppearance, disabled: props.disabled },
-                props.triggerLabel,
-            ),
-        ),
-        React.createElement(
-            PopoverSurface,
-            null,
-            props.title ? React.createElement("div", { key: "title", style: { fontWeight: 600, marginBottom: 4 } }, props.title) : undefined,
-            props.body ? React.createElement("div", { key: "body" }, props.body) : undefined,
-            props.items.length
-                ? React.createElement(
-                      "div",
-                      { key: "items", style: { display: "flex", flexDirection: "column", alignItems: "stretch", gap: 4, marginTop: 8 } },
-                      props.items.map((item) =>
-                          React.createElement(
-                              Button,
-                              {
-                                  key: item.key,
-                                  appearance: "subtle",
-                                  disabled: item.disabled,
-                                  onClick: () => props.onSelect(item),
-                              },
-                              item.text,
-                          ),
-                      ),
-                  )
-                : undefined,
-        ),
-    );
-};
+import { Align, Position, PopoverView, PopoverViewProps } from "./Popover";
 
 function toAlign(position: Position, align: string | null): Align {
     const vertical = position === "before" || position === "after";
