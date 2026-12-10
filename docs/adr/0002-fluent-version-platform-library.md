@@ -52,7 +52,7 @@ each name the brief flagged as risky:
 | `Drawer` | present | present |
 | `MenuGrid` | missing | missing |
 | `Calendar` / `DatePicker` / `TimePicker` | missing | missing |
-| `RangeSlider` | missing | missing (no export of this name found) |
+| `RangeSlider` | missing | missing — resolved in Phase 1: real, but lives in its own package, `@fluentui/react-range-slider-preview`, not in `@fluentui/react-components` at any version (see Phase 1 follow-up below) |
 
 (`9.46.2` exposes 848 total exports; `9.68.0` exposes 1199.)
 
@@ -93,6 +93,51 @@ Per component, pick one of three strategies (brief section 4, decision (a)/(b)/(
    benefit (ADR-0001's consequences, ADR-0004 covers the context-collision risk this creates) and
    must be tracked against the size budget (ADR-0003).
 3. **Defer** — not needed yet; nothing inspected so far is unavailable outright.
+
+## Phase 1 follow-up: both open items re-verified
+
+**`9.68.0` vs `9.46.2` discrepancy — clarified, not fully closed.** Re-ran `pac pcf init
+--framework react` fresh in Phase 1 (CLI v2.16.1 again, reinstalled from scratch in a new
+container): it still scaffolds `version="9.68.0"`. Re-read the live Microsoft Learn
+"React controls and platform libraries" page in full this time (not just its version table): it
+explicitly documents that the manifest's declared version is a **floor, not an exact pin** —
+*"The application might load a higher compatible version of a platform library at runtime, but
+the version might not be the latest version available."* That is the documented explanation for
+why the "Allowed version range" ceiling (`<=9.46.2`) and "Version loaded" (`9.68.0`) columns
+differ: the platform always loads its own current Fluent build regardless of what you declare
+within the allowed range, so the discrepancy is **by design, not a stale doc or a CLI bug**.
+
+Separately and empirically: building the fresh `pac pcf init` scaffold (which declares
+`version="9.68.0"` verbatim, outside the documented `<=9.46.2` ceiling) with `pcf-scripts build`
+**succeeds without any manifest-validation complaint** — the local build-time validator does not
+enforce the documented ceiling. This still leaves one thing genuinely unverified: whether
+Dataverse's *import-time* manifest validation (at `pac pcf push` / solution import) enforces the
+documented `<=9.46.2` ceiling even though local build doesn't — that still needs a real Dataverse
+environment this unattended session cannot reach. **Decision**: keep this repo's existing three
+reference controls (Button/Input/DataGrid) declared at `9.46.2` — the documented, unambiguously
+safe value — rather than switch to `9.68.0` without a need; this is unchanged. But generator
+specs for Phase 2+ controls that need a `9.68.0`-only component (`TagPicker`, `Rating`, etc.)
+should try declaring `9.68.0` directly (matching what `pac pcf init` itself now scaffolds and
+what's actually loaded) rather than assuming it must be bundled — re-verify against a real
+Dataverse push before relying on it, but it is no longer purely a guess.
+
+**`RangeSlider` — resolved.** It is real, and ships as its own separate, pre-1.0 npm package:
+`@fluentui/react-range-slider-preview` (confirmed at the current published version `0.1.1` via a
+direct fetch of its npm `package.json` and `dist/index.d.ts`, both via unpkg). It is **not**
+re-exported through `@fluentui/react-components` at any version — confirmed by grepping that
+package's real `.d.ts` at both `9.46.2` and the latest published `@fluentui/react-slider@9.6.9`
+(the single-handle `Slider`'s own package): neither contains a `RangeSlider` export. The
+Storybook inventory (`preview-components-rangeslider--default` and six other story variants —
+Size, Controlled, Step, Min-Max, Vertical, Disabled) confirms it is categorized as a genuine
+"Preview Component," i.e. pre-GA, matching its `0.1.1` version. Its `package.json` declares peer
+dependencies only on `react`/`@types/react` — **not** on `@fluentui/react-components` — so unlike
+the Copilot packages (ADR-0004), it carries no hard version conflict with our `9.46.2`
+platform-library pin; it simply isn't reachable *through* that platform library at all (the
+platform's `<platform-library name="Fluent">` only exposes the `@fluentui/react-components`
+umbrella's own exports as a shared global, not arbitrary sub-packages). **Decision**: `RangeSlider`
+is strategy 2, "bundle a separate Fluent package" (joining `Calendar`/`DatePicker`/`TimePicker`/
+`MenuGrid`), not strategy 1 or 3 — update the component table above's `RangeSlider` row from
+`missing (UNVERIFIED)` to `bundled-only, confirmed via @fluentui/react-range-slider-preview@0.1.1`.
 
 ## Consequences
 
