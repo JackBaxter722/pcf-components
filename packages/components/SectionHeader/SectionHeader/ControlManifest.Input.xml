@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="SectionHeader" version="0.0.1" display-name-key="SectionHeader_Display_Key" description-key="SectionHeader_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Description" display-name-key="Description_Display_Key" description-key="Description_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+    </property>
+    <property name="Count" display-name-key="Count_Display_Key" description-key="Count_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="ActionLabel" display-name-key="ActionLabel_Display_Key" description-key="ActionLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="ShowDivider" display-name-key="ShowDivider_Display_Key" description-key="ShowDivider_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <event name="OnAction" display-name-key="OnAction_Display_Key" description-key="OnAction_Desc_Key" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/SectionHeader.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

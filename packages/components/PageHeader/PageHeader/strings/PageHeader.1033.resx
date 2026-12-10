@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PageHeader_Display_Key" xml:space="preserve">
+    <value>PageHeader</value>
+  </data>
+  <data name="PageHeader_Desc_Key" xml:space="preserve">
+    <value>Page header with optional back button, title, subtitle, status badge, metadata strip (plant, inspector, date) and action buttons.</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Page title.</value>
+  </data>
+  <data name="Subtitle_Display_Key" xml:space="preserve">
+    <value>Subtitle</value>
+  </data>
+  <data name="Subtitle_Desc_Key" xml:space="preserve">
+    <value>Text under the title.</value>
+  </data>
+  <data name="Meta_Display_Key" xml:space="preserve">
+    <value>Meta</value>
+  </data>
+  <data name="Meta_Desc_Key" xml:space="preserve">
+    <value>JSON array of { label, value } shown as a metadata strip.</value>
+  </data>
+  <data name="Actions_Display_Key" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Actions_Desc_Key" xml:space="preserve">
+    <value>JSON array of { key, label, appearance, disabled } buttons.</value>
+  </data>
+  <data name="ShowBack_Display_Key" xml:space="preserve">
+    <value>ShowBack</value>
+  </data>
+  <data name="ShowBack_Desc_Key" xml:space="preserve">
+    <value>Shows the back button.</value>
+  </data>
+  <data name="BackLabel_Display_Key" xml:space="preserve">
+    <value>BackLabel</value>
+  </data>
+  <data name="BackLabel_Desc_Key" xml:space="preserve">
+    <value>Back button text.</value>
+  </data>
+  <data name="BadgeText_Display_Key" xml:space="preserve">
+    <value>BadgeText</value>
+  </data>
+  <data name="BadgeText_Desc_Key" xml:space="preserve">
+    <value>Status badge text; hidden when empty.</value>
+  </data>
+  <data name="BadgeColor_Display_Key" xml:space="preserve">
+    <value>BadgeColor</value>
+  </data>
+  <data name="BadgeColor_Desc_Key" xml:space="preserve">
+    <value>Status badge color.</value>
+  </data>
+  <data name="BadgeColor_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="BadgeColor_informative_Display_Key" xml:space="preserve">
+    <value>Informative</value>
+  </data>
+  <data name="BadgeColor_success_Display_Key" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="BadgeColor_warning_Display_Key" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="BadgeColor_danger_Display_Key" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="BadgeColor_severe_Display_Key" xml:space="preserve">
+    <value>Severe</value>
+  </data>
+  <data name="BadgeColor_important_Display_Key" xml:space="preserve">
+    <value>Important</value>
+  </data>
+  <data name="BadgeColor_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="ShowDivider_Display_Key" xml:space="preserve">
+    <value>ShowDivider</value>
+  </data>
+  <data name="ShowDivider_Desc_Key" xml:space="preserve">
+    <value>Shows a divider under the header.</value>
+  </data>
+  <data name="ActionKey_Display_Key" xml:space="preserve">
+    <value>ActionKey</value>
+  </data>
+  <data name="ActionKey_Desc_Key" xml:space="preserve">
+    <value>Key of the action button pressed last.</value>
+  </data>
+  <data name="OnBack_Display_Key" xml:space="preserve">
+    <value>OnBack</value>
+  </data>
+  <data name="OnBack_Desc_Key" xml:space="preserve">
+    <value>Raised when the back button is pressed.</value>
+  </data>
+  <data name="OnAction_Display_Key" xml:space="preserve">
+    <value>OnAction</value>
+  </data>
+  <data name="OnAction_Desc_Key" xml:space="preserve">
+    <value>Raised when an action button is pressed (see ActionKey).</value>
+  </data>
+</root>

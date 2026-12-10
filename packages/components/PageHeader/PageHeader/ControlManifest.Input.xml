@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="PageHeader" version="0.0.1" display-name-key="PageHeader_Display_Key" description-key="PageHeader_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Subtitle" display-name-key="Subtitle_Display_Key" description-key="Subtitle_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Meta" display-name-key="Meta_Display_Key" description-key="Meta_Desc_Key" of-type="Multiple" usage="input" required="false" />
+    <property name="Actions" display-name-key="Actions_Display_Key" description-key="Actions_Desc_Key" of-type="Multiple" usage="input" required="false" />
+    <property name="ShowBack" display-name-key="ShowBack_Display_Key" description-key="ShowBack_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="BackLabel" display-name-key="BackLabel_Display_Key" description-key="BackLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Back" />
+    <property name="BadgeText" display-name-key="BadgeText_Display_Key" description-key="BadgeText_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="BadgeColor" display-name-key="BadgeColor_Display_Key" description-key="BadgeColor_Desc_Key" of-type="Enum" usage="input" required="false" default-value="informative">
+      <value name="brand" display-name-key="BadgeColor_brand_Display_Key">brand</value>
+      <value name="informative" display-name-key="BadgeColor_informative_Display_Key">informative</value>
+      <value name="success" display-name-key="BadgeColor_success_Display_Key">success</value>
+      <value name="warning" display-name-key="BadgeColor_warning_Display_Key">warning</value>
+      <value name="danger" display-name-key="BadgeColor_danger_Display_Key">danger</value>
+      <value name="severe" display-name-key="BadgeColor_severe_Display_Key">severe</value>
+      <value name="important" display-name-key="BadgeColor_important_Display_Key">important</value>
+      <value name="subtle" display-name-key="BadgeColor_subtle_Display_Key">subtle</value>
+    </property>
+    <property name="ShowDivider" display-name-key="ShowDivider_Display_Key" description-key="ShowDivider_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="ActionKey" display-name-key="ActionKey_Display_Key" description-key="ActionKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <event name="OnBack" display-name-key="OnBack_Display_Key" description-key="OnBack_Desc_Key" />
+    <event name="OnAction" display-name-key="OnAction_Display_Key" description-key="OnAction_Desc_Key" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/PageHeader.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

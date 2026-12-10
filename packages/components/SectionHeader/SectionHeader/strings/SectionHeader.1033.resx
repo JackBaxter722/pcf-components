@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="SectionHeader_Display_Key" xml:space="preserve">
+    <value>SectionHeader</value>
+  </data>
+  <data name="SectionHeader_Desc_Key" xml:space="preserve">
+    <value>Section heading with description, optional count badge, optional action link and divider.</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Section title.</value>
+  </data>
+  <data name="Description_Display_Key" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Description_Desc_Key" xml:space="preserve">
+    <value>Text under the title.</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Heading size.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Count_Display_Key" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="Count_Desc_Key" xml:space="preserve">
+    <value>Count shown in a badge next to the title; hidden when empty.</value>
+  </data>
+  <data name="ActionLabel_Display_Key" xml:space="preserve">
+    <value>ActionLabel</value>
+  </data>
+  <data name="ActionLabel_Desc_Key" xml:space="preserve">
+    <value>Action link text; hidden when empty.</value>
+  </data>
+  <data name="ShowDivider_Display_Key" xml:space="preserve">
+    <value>ShowDivider</value>
+  </data>
+  <data name="ShowDivider_Desc_Key" xml:space="preserve">
+    <value>Shows a divider under the header.</value>
+  </data>
+  <data name="OnAction_Display_Key" xml:space="preserve">
+    <value>OnAction</value>
+  </data>
+  <data name="OnAction_Desc_Key" xml:space="preserve">
+    <value>Raised when the action link is pressed.</value>
+  </data>
+</root>

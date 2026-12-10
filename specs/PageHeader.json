@@ -1,0 +1,36 @@
+{
+  "name": "PageHeader",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "description": "Page header with optional back button, title, subtitle, status badge, metadata strip (plant, inspector, date) and action buttons.",
+  "properties": [
+    { "name": "Title", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "Page title." },
+    { "name": "Subtitle", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Text under the title." },
+    { "name": "Meta", "ofType": "Multiple", "usage": "input", "required": false, "description": "JSON array of { label, value } shown as a metadata strip." },
+    { "name": "Actions", "ofType": "Multiple", "usage": "input", "required": false, "description": "JSON array of { key, label, appearance, disabled } buttons." },
+    { "name": "ShowBack", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Shows the back button." },
+    { "name": "BackLabel", "ofType": "SingleLine.Text", "usage": "input", "required": false, "defaultValue": "Back", "description": "Back button text." },
+    { "name": "BadgeText", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Status badge text; hidden when empty." },
+    { "name": "BadgeColor", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "informative", "description": "Status badge color.", "enumValues": [
+      { "name": "brand", "displayName": "Brand" },
+      { "name": "informative", "displayName": "Informative" },
+      { "name": "success", "displayName": "Success" },
+      { "name": "warning", "displayName": "Warning" },
+      { "name": "danger", "displayName": "Danger" },
+      { "name": "severe", "displayName": "Severe" },
+      { "name": "important", "displayName": "Important" },
+      { "name": "subtle", "displayName": "Subtle" }
+    ] },
+    { "name": "ShowDivider", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "true", "description": "Shows a divider under the header." },
+    { "name": "ActionKey", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Key of the action button pressed last." }
+  ],
+  "events": [
+    { "name": "OnBack", "description": "Raised when the back button is pressed." },
+    { "name": "OnAction", "description": "Raised when an action button is pressed (see ActionKey)." }
+  ],
+  "unmappedProps": []
+}
