@@ -1,22 +1,61 @@
 {
   "component": "DataGrid",
+  "status": "partial",
+  "fluentDelivery": "platform",
+  "sizeTier": "icons",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-table@9.20.0",
+    "@fluentui/react-badge",
+    "@fluentui/react-link",
+    "@fluentui/react-menu"
+  ],
   "stories": [
     {
       "id": "components-datagrid-datagrid--default",
-      "status": "partial",
-      "mapsTo": [
-        "InputEvent",
-        "EventName",
-        "EventColumn",
-        "EventRowKey"
-      ],
-      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+      "status": "partial"
     }
   ],
+  "mapsTo": [
+    "InputEvent",
+    "Size",
+    "SelectionMode",
+    "SubtleSelection",
+    "InlineRowActions",
+    "ClientSideSort",
+    "SelectedKeys",
+    "EventName",
+    "EventColumn",
+    "EventRowKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Added per the Table docs request, but the Storybook (storybooks.fluentui.dev) is DNS-blocked here, so slots/props were taken from the installed react-table 9.20.0 .d.ts instead: TableProps {size, noNativeElements, sortable}, DataGridProps {selectionMode, selectedItems, onSelectionChange, resizableColumns, columnSizingOptions, subtleSelection, selectionAppearance, focusMode}, TableCellLayout {media, main, description, content, appearance, truncate}, TableCellActions {visible}, TableSelectionCell {type, checked, subtle}. Cell types: text -> TableCellLayout (truncate, optional description from ColSecondaryField); link -> Link; badge -> Badge (color from a record field or ColBadgeColor, appearance from ColBadgeAppearance); actions -> Menu trigger with MoreHorizontal icon over the RowActions dataset. Row actions are also available inline (InlineRowActions -> TableCellActions in the first column, revealed on hover/focus). Status stays partial: virtualization, custom cell/header renderers and per-row actions (actions are shared by all rows) are not expressible. Fluent 2 guidance not consulted (unreachable); see docs/adr/0007.",
   "unmappedProps": [
     {
-      "prop": "selectionMode render props",
-      "reason": "Deferred: full selection-mode parity needs the InputEvent command list finalized in Phase 1 review."
+      "prop": "DataGridBody itemSize/height (virtualization)",
+      "reason": "Virtualized rows need a render-prop container with a fixed height; not exposed yet."
+    },
+    {
+      "prop": "custom cell/header render functions",
+      "reason": "Arbitrary render props are not expressible in PCF; use the typed cell types."
+    },
+    {
+      "prop": "per-row actions",
+      "reason": "RowActions is a single dataset applied to all rows; row-specific actions need a Power Fx filter."
+    },
+    {
+      "prop": "TableCellLayout media slot",
+      "reason": "Needs avatar/image mapping; not yet wired."
+    },
+    {
+      "prop": "noNativeElements / as",
+      "reason": "Polymorphism is not expressible in PCF."
+    },
+    {
+      "prop": "focusMode",
+      "reason": "Left at the Fluent default."
     }
   ]
 }

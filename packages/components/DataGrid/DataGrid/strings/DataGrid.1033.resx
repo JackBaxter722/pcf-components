@@ -8,19 +8,73 @@
     <value>DataGrid</value>
   </data>
   <data name="DataGrid_Desc_Key" xml:space="preserve">
-    <value>Wraps Fluent UI v9 DataGrid, dataset-driven per the DetailsList pattern (brief section 5/6).</value>
+    <value>Wraps Fluent UI v9 DataGrid, dataset-driven per the DetailsList pattern: Records + Columns datasets, typed columns (text, link, badge, actions), a shared RowActions dataset (inline hover actions and a More-horizontal menu), selection and client-side sort.</value>
   </data>
   <data name="InputEvent_Display_Key" xml:space="preserve">
     <value>InputEvent</value>
   </data>
   <data name="InputEvent_Desc_Key" xml:space="preserve">
-    <value>Imperative command channel (ADR-0005): SetFocus, ClearSelection, SetSelection:&lt;keys&gt;.</value>
+    <value>Imperative command channel: SetFocus, ClearSelection, SetSelection:&lt;keys comma-separated&gt;, Sort:&lt;column&gt;.</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Row density.</value>
+  </data>
+  <data name="Size_extra-small_Display_Key" xml:space="preserve">
+    <value>Extra Small</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="SelectionMode_Display_Key" xml:space="preserve">
+    <value>SelectionMode</value>
+  </data>
+  <data name="SelectionMode_Desc_Key" xml:space="preserve">
+    <value>Row selection mode.</value>
+  </data>
+  <data name="SelectionMode_none_Display_Key" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="SelectionMode_single_Display_Key" xml:space="preserve">
+    <value>Single</value>
+  </data>
+  <data name="SelectionMode_multiselect_Display_Key" xml:space="preserve">
+    <value>Multiselect</value>
+  </data>
+  <data name="SubtleSelection_Display_Key" xml:space="preserve">
+    <value>SubtleSelection</value>
+  </data>
+  <data name="SubtleSelection_Desc_Key" xml:space="preserve">
+    <value>Selection checkboxes only appear on hover/focus.</value>
+  </data>
+  <data name="InlineRowActions_Display_Key" xml:space="preserve">
+    <value>InlineRowActions</value>
+  </data>
+  <data name="InlineRowActions_Desc_Key" xml:space="preserve">
+    <value>Show the RowActions as hover-revealed buttons in the first column (TableCellActions).</value>
+  </data>
+  <data name="ClientSideSort_Display_Key" xml:space="preserve">
+    <value>ClientSideSort</value>
+  </data>
+  <data name="ClientSideSort_Desc_Key" xml:space="preserve">
+    <value>Sort rows locally when a sortable column header is clicked; turn off when Power Fx sorts the source.</value>
+  </data>
+  <data name="SelectedKeys_Display_Key" xml:space="preserve">
+    <value>SelectedKeys</value>
+  </data>
+  <data name="SelectedKeys_Desc_Key" xml:space="preserve">
+    <value>Comma-separated keys of the selected rows.</value>
   </data>
   <data name="EventName_Display_Key" xml:space="preserve">
     <value>EventName</value>
   </data>
   <data name="EventName_Desc_Key" xml:space="preserve">
-    <value>Name of the most recently raised event.</value>
+    <value>Name of the most recently raised event (Sort, Select, LinkClick, RowAction).</value>
   </data>
   <data name="EventColumn_Display_Key" xml:space="preserve">
     <value>EventColumn</value>
@@ -33,6 +87,24 @@
   </data>
   <data name="EventRowKey_Desc_Key" xml:space="preserve">
     <value>Row key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event (link URL, action key).</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
   </data>
   <data name="Records_Display_Key" xml:space="preserve">
     <value>Records</value>
@@ -50,19 +122,25 @@
     <value>ColDisplayName</value>
   </data>
   <data name="ColDisplayName_Desc_Key" xml:space="preserve">
-    <value>ColDisplayName</value>
+    <value>Header text.</value>
   </data>
   <data name="ColWidth_Display_Key" xml:space="preserve">
     <value>ColWidth</value>
   </data>
   <data name="ColWidth_Desc_Key" xml:space="preserve">
-    <value>ColWidth</value>
+    <value>Ideal column width (px).</value>
+  </data>
+  <data name="ColMinWidth_Display_Key" xml:space="preserve">
+    <value>ColMinWidth</value>
+  </data>
+  <data name="ColMinWidth_Desc_Key" xml:space="preserve">
+    <value>Minimum column width (px).</value>
   </data>
   <data name="ColCellType_Display_Key" xml:space="preserve">
     <value>ColCellType</value>
   </data>
   <data name="ColCellType_Desc_Key" xml:space="preserve">
-    <value>ColCellType</value>
+    <value>text (default) | link | badge | actions.</value>
   </data>
   <data name="ColSortable_Display_Key" xml:space="preserve">
     <value>ColSortable</value>
@@ -74,12 +152,78 @@
     <value>ColResizable</value>
   </data>
   <data name="ColResizable_Desc_Key" xml:space="preserve">
-    <value>ColResizable</value>
+    <value>Any resizable column enables column resizing for the grid.</value>
+  </data>
+  <data name="ColSecondaryField_Display_Key" xml:space="preserve">
+    <value>ColSecondaryField</value>
+  </data>
+  <data name="ColSecondaryField_Desc_Key" xml:space="preserve">
+    <value>Record field shown as secondary text under the value (text cells).</value>
+  </data>
+  <data name="ColHrefField_Display_Key" xml:space="preserve">
+    <value>ColHrefField</value>
+  </data>
+  <data name="ColHrefField_Desc_Key" xml:space="preserve">
+    <value>Record field holding the link URL (link cells); defaults to the cell value.</value>
+  </data>
+  <data name="ColBadgeColorField_Display_Key" xml:space="preserve">
+    <value>ColBadgeColorField</value>
+  </data>
+  <data name="ColBadgeColorField_Desc_Key" xml:space="preserve">
+    <value>Record field holding a badge color name (brand, danger, important, informative, severe, subtle, success, warning).</value>
+  </data>
+  <data name="ColBadgeColor_Display_Key" xml:space="preserve">
+    <value>ColBadgeColor</value>
+  </data>
+  <data name="ColBadgeColor_Desc_Key" xml:space="preserve">
+    <value>Fixed badge color when ColBadgeColorField is empty.</value>
+  </data>
+  <data name="ColBadgeAppearance_Display_Key" xml:space="preserve">
+    <value>ColBadgeAppearance</value>
+  </data>
+  <data name="ColBadgeAppearance_Desc_Key" xml:space="preserve">
+    <value>filled | ghost | outline | tint.</value>
+  </data>
+  <data name="RowActions_Display_Key" xml:space="preserve">
+    <value>RowActions</value>
+  </data>
+  <data name="RowActions_Desc_Key" xml:space="preserve">
+    <value>Actions applied to every row (inline buttons and the actions column menu).</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemIconName_Display_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemIconName_Desc_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
   </data>
   <data name="OnSort_Display_Key" xml:space="preserve">
     <value>OnSort</value>
   </data>
   <data name="OnSort_Desc_Key" xml:space="preserve">
     <value>Raised when a column sort is applied.</value>
+  </data>
+  <data name="OnCellAction_Display_Key" xml:space="preserve">
+    <value>OnCellAction</value>
+  </data>
+  <data name="OnCellAction_Desc_Key" xml:space="preserve">
+    <value>Raised for a link click (EventName=LinkClick) or a row action (EventName=RowAction, EventValue=action key).</value>
   </data>
 </root>

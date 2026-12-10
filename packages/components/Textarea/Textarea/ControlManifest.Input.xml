@@ -38,6 +38,8 @@
     </property>
     <property name="Rows" display-name-key="Rows_Display_Key" description-key="Rows_Desc_Key" of-type="Whole.None" usage="input" required="false" />
     <property name="MaxLength" display-name-key="MaxLength_Display_Key" description-key="MaxLength_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-event name="OnChange" />
 
     <resources>

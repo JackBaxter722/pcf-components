@@ -16,6 +16,8 @@ Storybook parity: components-input-input--default — see `parity/Input.json`.
 | Required | TwoOptions | input | no | Field wrapper's required indicator. |
 | ValidationMessage | SingleLine.Text | input | no | Field wrapper's validation message. |
 | ValidationState | Enum | input | no | Field wrapper's validation state. |
+| AutoWidth | Whole.None | output | no | Rendered width of the control in pixels (responsive: follows the allocated width). |
+| AutoHeight | Whole.None | output | no | Rendered content height of the control in pixels. |
 
 ## Events
 

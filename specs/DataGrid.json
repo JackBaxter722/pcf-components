@@ -2,19 +2,156 @@
   "name": "DataGrid",
   "namespace": "FluentCAT",
   "family": "Components",
-  "storyIds": ["components-datagrid-datagrid--default"],
+  "storyIds": [
+    "components-datagrid-datagrid--default"
+  ],
   "template": "dataset",
   "fluentDelivery": "platform",
-  "usesIcons": false,
-  "description": "Wraps Fluent UI v9 DataGrid, dataset-driven per the DetailsList pattern (brief section 5/6).",
+  "usesIcons": true,
+  "sizeTier": "icons",
+  "description": "Wraps Fluent UI v9 DataGrid, dataset-driven per the DetailsList pattern: Records + Columns datasets, typed columns (text, link, badge, actions), a shared RowActions dataset (inline hover actions and a More-horizontal menu), selection and client-side sort.",
+  "parityStatus": "partial",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-table@9.20.0",
+    "@fluentui/react-badge",
+    "@fluentui/react-link",
+    "@fluentui/react-menu"
+  ],
+  "parityNotes": "Added per the Table docs request, but the Storybook (storybooks.fluentui.dev) is DNS-blocked here, so slots/props were taken from the installed react-table 9.20.0 .d.ts instead: TableProps {size, noNativeElements, sortable}, DataGridProps {selectionMode, selectedItems, onSelectionChange, resizableColumns, columnSizingOptions, subtleSelection, selectionAppearance, focusMode}, TableCellLayout {media, main, description, content, appearance, truncate}, TableCellActions {visible}, TableSelectionCell {type, checked, subtle}. Cell types: text -> TableCellLayout (truncate, optional description from ColSecondaryField); link -> Link; badge -> Badge (color from a record field or ColBadgeColor, appearance from ColBadgeAppearance); actions -> Menu trigger with MoreHorizontal icon over the RowActions dataset. Row actions are also available inline (InlineRowActions -> TableCellActions in the first column, revealed on hover/focus). Status stays partial: virtualization, custom cell/header renderers and per-row actions (actions are shared by all rows) are not expressible. Fluent 2 guidance not consulted (unreachable); see docs/adr/0007.",
   "properties": [
-    { "name": "InputEvent", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Imperative command channel (ADR-0005): SetFocus, ClearSelection, SetSelection:<keys>." },
-    { "name": "EventName", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Name of the most recently raised event." },
-    { "name": "EventColumn", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Column key involved in the most recent event." },
-    { "name": "EventRowKey", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Row key involved in the most recent event." }
+    {
+      "name": "InputEvent",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Imperative command channel: SetFocus, ClearSelection, SetSelection:<keys comma-separated>, Sort:<column>."
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Row density.",
+      "enumValues": [
+        {
+          "name": "extra-small",
+          "displayName": "Extra Small"
+        },
+        {
+          "name": "small",
+          "displayName": "Small"
+        },
+        {
+          "name": "medium",
+          "displayName": "Medium"
+        }
+      ]
+    },
+    {
+      "name": "SelectionMode",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "none",
+      "description": "Row selection mode.",
+      "enumValues": [
+        {
+          "name": "none",
+          "displayName": "None"
+        },
+        {
+          "name": "single",
+          "displayName": "Single"
+        },
+        {
+          "name": "multiselect",
+          "displayName": "Multiselect"
+        }
+      ]
+    },
+    {
+      "name": "SubtleSelection",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Selection checkboxes only appear on hover/focus."
+    },
+    {
+      "name": "InlineRowActions",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Show the RowActions as hover-revealed buttons in the first column (TableCellActions)."
+    },
+    {
+      "name": "ClientSideSort",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Sort rows locally when a sortable column header is clicked; turn off when Power Fx sorts the source."
+    },
+    {
+      "name": "SelectedKeys",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Comma-separated keys of the selected rows."
+    },
+    {
+      "name": "EventName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Name of the most recently raised event (Sort, Select, LinkClick, RowAction)."
+    },
+    {
+      "name": "EventColumn",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Column key involved in the most recent event."
+    },
+    {
+      "name": "EventRowKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Row key involved in the most recent event."
+    },
+    {
+      "name": "EventValue",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Value involved in the most recent event (link URL, action key)."
+    }
   ],
   "events": [
-    { "name": "OnSort", "isCommonEvent": false, "description": "Raised when a column sort is applied." }
+    {
+      "name": "OnSelect",
+      "isCommonEvent": true,
+      "description": "Raised when a row is activated (clicked)."
+    },
+    {
+      "name": "OnChange",
+      "isCommonEvent": true,
+      "description": "Raised when the selection changes; SelectedKeys holds the result."
+    },
+    {
+      "name": "OnSort",
+      "isCommonEvent": false,
+      "description": "Raised when a column sort is applied."
+    },
+    {
+      "name": "OnCellAction",
+      "isCommonEvent": false,
+      "description": "Raised for a link click (EventName=LinkClick) or a row action (EventName=RowAction, EventValue=action key)."
+    }
   ],
   "datasets": [
     {
@@ -24,15 +161,144 @@
     {
       "name": "Columns",
       "propertySet": [
-        { "name": "ColDisplayName", "ofType": "SingleLine.Text", "usage": "input" },
-        { "name": "ColWidth", "ofType": "Whole.None", "usage": "input" },
-        { "name": "ColCellType", "ofType": "SingleLine.Text", "usage": "input" },
-        { "name": "ColSortable", "ofType": "TwoOptions", "usage": "input" },
-        { "name": "ColResizable", "ofType": "TwoOptions", "usage": "input" }
+        {
+          "name": "ColDisplayName",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Header text."
+        },
+        {
+          "name": "ColWidth",
+          "ofType": "Whole.None",
+          "usage": "input",
+          "description": "Ideal column width (px)."
+        },
+        {
+          "name": "ColMinWidth",
+          "ofType": "Whole.None",
+          "usage": "input",
+          "description": "Minimum column width (px)."
+        },
+        {
+          "name": "ColCellType",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "text (default) | link | badge | actions."
+        },
+        {
+          "name": "ColSortable",
+          "ofType": "TwoOptions",
+          "usage": "input"
+        },
+        {
+          "name": "ColResizable",
+          "ofType": "TwoOptions",
+          "usage": "input",
+          "description": "Any resizable column enables column resizing for the grid."
+        },
+        {
+          "name": "ColSecondaryField",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Record field shown as secondary text under the value (text cells)."
+        },
+        {
+          "name": "ColHrefField",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Record field holding the link URL (link cells); defaults to the cell value."
+        },
+        {
+          "name": "ColBadgeColorField",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Record field holding a badge color name (brand, danger, important, informative, severe, subtle, success, warning)."
+        },
+        {
+          "name": "ColBadgeColor",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Fixed badge color when ColBadgeColorField is empty."
+        },
+        {
+          "name": "ColBadgeAppearance",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "filled | ghost | outline | tint."
+        }
+      ]
+    },
+    {
+      "name": "RowActions",
+      "description": "Actions applied to every row (inline buttons and the actions column menu).",
+      "propertySet": [
+        {
+          "name": "ItemKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemIconName",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemDisabled",
+          "ofType": "TwoOptions",
+          "usage": "input"
+        }
       ]
     }
   ],
+  "inputEvents": [
+    {
+      "name": "SetFocus",
+      "description": "Focuses the grid."
+    },
+    {
+      "name": "ClearSelection",
+      "description": "Clears the selection."
+    },
+    {
+      "name": "SetSelection",
+      "arg": "<keys>",
+      "description": "Selects the comma-separated row keys."
+    },
+    {
+      "name": "Sort",
+      "arg": "<column>",
+      "description": "Sorts by the column (raises OnSort)."
+    }
+  ],
   "unmappedProps": [
-    { "prop": "selectionMode render props", "reason": "Deferred: full selection-mode parity needs the InputEvent command list finalized in Phase 1 review." }
+    {
+      "prop": "DataGridBody itemSize/height (virtualization)",
+      "reason": "Virtualized rows need a render-prop container with a fixed height; not exposed yet."
+    },
+    {
+      "prop": "custom cell/header render functions",
+      "reason": "Arbitrary render props are not expressible in PCF; use the typed cell types."
+    },
+    {
+      "prop": "per-row actions",
+      "reason": "RowActions is a single dataset applied to all rows; row-specific actions need a Power Fx filter."
+    },
+    {
+      "prop": "TableCellLayout media slot",
+      "reason": "Needs avatar/image mapping; not yet wired."
+    },
+    {
+      "prop": "noNativeElements / as",
+      "reason": "Polymorphism is not expressible in PCF."
+    },
+    {
+      "prop": "focusMode",
+      "reason": "Left at the Fluent default."
+    }
   ]
 }

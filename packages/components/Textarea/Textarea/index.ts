@@ -1,5 +1,6 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
+import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { Field, Textarea as FluentTextarea, TextareaProps } from "@fluentui/react-components";
 import { fieldProps } from "../../../core/field";
 
@@ -7,6 +8,8 @@ export class Textarea implements ComponentFramework.ReactControl<IInputs, IOutpu
     private notifyOutputChanged: () => void;
     private context: ComponentFramework.Context<IInputs>;
     private value: string;
+
+    private readonly size = new SizeTracker(() => this.notifyOutputChanged());
 
     constructor() {
         // Empty
@@ -17,6 +20,7 @@ export class Textarea implements ComponentFramework.ReactControl<IInputs, IOutpu
         notifyOutputChanged: () => void,
     ): void {
         this.notifyOutputChanged = notifyOutputChanged;
+        this.size.attach(context);
         this.context = context;
         this.value = context.parameters.Value.raw ?? "";
     }
@@ -27,7 +31,7 @@ export class Textarea implements ComponentFramework.ReactControl<IInputs, IOutpu
         const p = context.parameters;
         const field = fieldProps(p);
 
-        return React.createElement(
+        return withSizeReporting(this.size, React.createElement(
             Field,
             {
                 label: field.label,
@@ -52,11 +56,11 @@ export class Textarea implements ComponentFramework.ReactControl<IInputs, IOutpu
                     this.context.events.OnChange();
                 },
             }),
-        );
+        ));
     }
 
     public getOutputs(): IOutputs {
-        return { Value: this.value };
+        return { Value: this.value, ...this.size.outputs() };
     }
 
     public destroy(): void {

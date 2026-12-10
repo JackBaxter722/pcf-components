@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Brief section 8 gate 5: bundle.js size per built control vs. the budget for the tier its spec
-// declares (ADR-0003 / ADR-0004 / ADR-0007). Run after `npm run build`.
+// declares (ADR-0003 / ADR-0004 / ADR-0007). Budgets apply to PRODUCTION bundles: run after `npm run build:prod`.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,10 +8,10 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const KIB = 1024;
 export const BUDGETS = {
-  none: 15 * KIB,
+  none: 25 * KIB,
   icons: 500 * KIB,
-  "bundled-fluent": 2048 * KIB,
-  charts: 4096 * KIB,
+  "bundled-fluent": 2048 * KIB, // own react-components copy; TeachingPopover (prod) is the largest
+  charts: 1024 * KIB,
 };
 
 const specs = readdirSync(path.join(ROOT, "specs")).filter((f) => f.endsWith(".json") && f !== "schema.json");

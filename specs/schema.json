@@ -28,6 +28,7 @@
       "description": "If true, the generator also emits featureconfig.json + webpack.config.js with the fullySpecified:false rule (ADR-0003)."
     },
     "description": { "type": "string" },
+    "reportsSize": { "type": "boolean", "default": true, "description": "The generator injects AutoWidth/AutoHeight output properties (set via packages/core/size.ts) unless false." },
     "parityStatus": { "type": "string", "enum": ["verified", "partial", "unverified"], "description": "verified only once every mapped/unmapped prop was checked against the real installed .d.ts (see verifiedAgainst)." },
     "parityNotes": { "type": "string", "description": "Where installed Fluent v9 diverges from Fluent 2 guidance, and design/mapping decisions." },
     "verifiedAgainst": { "type": "array", "items": { "type": "string" }, "description": "npm package@version whose .d.ts was read, e.g. @fluentui/react-menu@9.14.x." },

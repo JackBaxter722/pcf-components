@@ -15,4 +15,6 @@ export interface IOutputs {
     EventName?: string;
     EventKey?: string;
     EventValue?: string;
+    AutoWidth?: number;
+    AutoHeight?: number;
 }

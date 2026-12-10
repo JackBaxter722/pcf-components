@@ -374,8 +374,23 @@ function ensureDir(p) {
   mkdirSync(p, { recursive: true });
 }
 
+// Every control reports its rendered size (AutoWidth/AutoHeight, set by packages/core/size.ts)
+// so Power Fx can read Self.AutoWidth/Self.AutoHeight. Injected here so specs don't repeat it;
+// opt out with "reportsSize": false.
+function withSizeOutputs(spec) {
+  if (spec.reportsSize === false) return spec;
+  const have = new Set((spec.properties ?? []).map((p) => p.name));
+  const extra = [
+    ["AutoWidth", "Rendered width of the control in pixels (responsive: follows the allocated width)."],
+    ["AutoHeight", "Rendered content height of the control in pixels."],
+  ]
+    .filter(([name]) => !have.has(name))
+    .map(([name, description]) => ({ name, ofType: "Whole.None", usage: "output", required: false, description }));
+  return { ...spec, properties: [...(spec.properties ?? []), ...extra] };
+}
+
 function generateOne(specPath, outRoot) {
-  const spec = JSON.parse(readFileSync(specPath, "utf8"));
+  const spec = withSizeOutputs(JSON.parse(readFileSync(specPath, "utf8")));
   const family = familySlug(spec.family);
   const pkgDir = path.join(outRoot, "packages", family, spec.name);
   const controlDir = path.join(pkgDir, spec.name);

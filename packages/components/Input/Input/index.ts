@@ -1,11 +1,14 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
+import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { Input as FluentInput, InputProps, Field } from "@fluentui/react-components";
 
 export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
     private context: ComponentFramework.Context<IInputs>;
     private value: string;
+
+    private readonly size = new SizeTracker(() => this.notifyOutputChanged());
 
     constructor() {
         // Empty
@@ -16,6 +19,7 @@ export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs>
         notifyOutputChanged: () => void,
     ): void {
         this.notifyOutputChanged = notifyOutputChanged;
+        this.size.attach(context);
         this.context = context;
         this.value = context.parameters.Value.raw ?? "";
     }
@@ -27,7 +31,7 @@ export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs>
         const validationState = context.parameters.ValidationState.raw ?? "none";
         const validationMessage = context.parameters.ValidationMessage.raw ?? undefined;
 
-        return React.createElement(
+        return withSizeReporting(this.size, React.createElement(
             Field,
             {
                 required: context.parameters.Required.raw === true,
@@ -45,12 +49,13 @@ export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs>
                     this.context.events.OnChange();
                 },
             }),
-        );
+        ));
     }
 
     public getOutputs(): IOutputs {
         return {
             Value: this.value,
+            ...this.size.outputs(),
         };
     }
 

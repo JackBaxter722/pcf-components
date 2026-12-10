@@ -17,6 +17,8 @@
       <value name="warning" display-name-key="ValidationState_warning_Display_Key">warning</value>
       <value name="success" display-name-key="ValidationState_success_Display_Key">success</value>
     </property>
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-event name="OnChange" />
 
     <resources>
