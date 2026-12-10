@@ -1,0 +1,35 @@
+{
+  "sections": [
+    {
+      "key": "safety", "title": "Safety",
+      "questions": [
+        { "key": "guard", "type": "yesno", "label": "Guard fitted?", "required": true },
+        { "key": "guardWhy", "type": "text", "label": "Why not?", "required": true, "visibleWhen": { "field": "guard", "value": "no" } },
+        { "key": "ppe", "type": "checkboxGroup", "label": "PPE in use", "options": ["Gloves", "Goggles", "Ear defenders"] }
+      ]
+    },
+    {
+      "key": "mechanical", "title": "Mechanical",
+      "questions": [
+        { "key": "vibration", "type": "slider", "label": "Vibration level (0-10)", "min": 0, "max": 10 },
+        { "key": "leaks", "type": "yesno", "label": "Leaks observed?", "required": true },
+        { "key": "leakRate", "type": "number", "label": "Estimated leak rate (L/min)", "min": 0, "required": true, "visibleWhen": { "field": "leaks", "value": "yes" } }
+      ]
+    },
+    {
+      "key": "electrical", "title": "Electrical",
+      "questions": [
+        { "key": "reading", "type": "spin", "label": "Motor current (A)", "min": 0, "max": 200, "required": true },
+        { "key": "overheat", "type": "switch", "label": "Overheating signs" },
+        { "key": "rating", "type": "rating", "label": "Overall wiring condition", "max": 5 }
+      ]
+    },
+    {
+      "key": "signoff", "title": "Sign-off",
+      "questions": [
+        { "key": "notes", "type": "textarea", "label": "Notes" },
+        { "key": "signedBy", "type": "text", "label": "Signed by", "required": true }
+      ]
+    }
+  ]
+}

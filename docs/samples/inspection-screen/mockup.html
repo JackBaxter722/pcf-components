@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Inspection screen mockup</title>
+<style>
+ body{font:14px Segoe UI,system-ui,sans-serif;margin:0;background:#f5f5f5;color:#242424}
+ .page{max-width:980px;margin:24px auto;background:#fff;padding:24px;border-radius:8px;box-shadow:0 1px 4px #0002;display:flex;flex-direction:column;gap:20px}
+ h1{margin:0;font-size:24px}.badge{background:#ebf3fc;color:#0f6cbd;border-radius:10px;padding:2px 8px;font-size:12px}
+ .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.muted{color:#616161;font-size:12px}
+ button{padding:6px 14px;border:1px solid #d1d1d1;border-radius:4px;background:#fff;cursor:pointer}button.p{background:#0f6cbd;color:#fff;border-color:#0f6cbd}
+ hr{border:0;border-top:1px solid #e0e0e0;width:100%}.sec{font-weight:600;font-size:16px}
+ .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px}.full{grid-column:1/-1}
+ label{display:block;font-weight:600;margin-bottom:4px}input,select,textarea{width:100%;box-sizing:border-box;padding:6px;border:1px solid #d1d1d1;border-radius:4px;font:inherit}
+ .q{display:flex;gap:24px;flex-wrap:wrap}.nav{flex:0 0 200px;list-style:none;margin:0;padding:0}.nav li{position:relative;padding-bottom:16px;display:flex;gap:10px}
+ .nav li:not(:last-child)::before{content:"";position:absolute;left:9px;top:22px;bottom:2px;width:2px;background:#e0e0e0}.nav li.complete::before{background:#107c10}
+ .ic{width:20px;text-align:center}.complete .ic{color:#107c10}.progress .ic{color:#0f6cbd}.error .ic{color:#c50f1f}.none .ic{color:#707070}.error small{color:#c50f1f;display:block}
+ .qf{flex:1 1 320px;display:flex;flex-direction:column;gap:12px}.bar{height:6px;background:#e0e0e0;border-radius:3px}.bar i{display:block;height:100%;width:40%;background:#0f6cbd;border-radius:3px}
+</style>
+<div class="page">
+ <header>
+  <div><button style="border:0">‹ Back</button></div>
+  <div class="row"><div><div class="row" style="justify-content:flex-start"><h1>Inspection #42</h1><span class="badge">Open</span></div><div class="muted">Pump 3 · North Plant</div></div>
+   <div><button>Save draft</button> <button class="p">Submit</button></div></div>
+  <div class="muted">Plant: <b>North</b> &nbsp; Inspector: <b>J. Baxter</b> &nbsp; Date: <b>2026-12-10</b></div><hr>
+ </header>
+ <div><div class="sec">Equipment details</div><div class="muted">Identify the asset being inspected</div><hr></div>
+ <div class="grid">
+  <div><label>Asset *</label><select><option>Pump 3</option></select></div>
+  <div><label>Location</label><input placeholder="e.g. Bay 2"></div>
+  <div><label>Inspection date *</label><input type="date" value="2026-12-10"></div>
+  <div><label>Condition *</label><label><input type="radio" name="c" style="width:auto"> OK</label> <label><input type="radio" name="c" style="width:auto" checked> Defect</label></div>
+  <div><label>Severity *</label><select><option>medium</option></select></div><div></div>
+  <div class="full"><label>Defect details *</label><textarea rows="3"></textarea></div>
+ </div>
+ <div><div class="sec">Checklist <span class="badge">4</span></div><hr></div>
+ <div class="q">
+  <ol class="nav">
+   <li class="complete"><span class="ic">✔</span><span>Safety</span></li>
+   <li class="progress"><span class="ic">◐</span><b>Mechanical</b></li>
+   <li class="none"><span class="ic">○</span><span>Electrical</span></li>
+   <li class="error"><span class="ic">⛔</span><span>Sign-off<small>Needs attention</small></span></li>
+  </ol>
+  <div class="qf">
+   <div><div class="bar"><i></i></div><div class="muted">Page 2 of 4 · 4/10 answered</div></div>
+   <div><label>4. Vibration level (0-10)</label><input type="range" min="0" max="10" value="4"></div>
+   <div><label>5. Leaks observed? *</label><label><input type="radio" name="l" style="width:auto" checked> Yes</label> <label><input type="radio" name="l" style="width:auto"> No</label></div>
+   <div><label>6. Estimated leak rate (L/min) *</label><input type="number" min="0"></div>
+   <div class="row" style="justify-content:flex-start"><button>Back</button><button class="p">Next</button></div>
+  </div>
+ </div>
+</div>
+</html>
