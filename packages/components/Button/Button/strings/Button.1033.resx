@@ -58,4 +58,25 @@
   <data name="Disabled_Desc_Key" xml:space="preserve">
     <value>Maps to isControlDisabled when not otherwise bound.</value>
   </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Fluent Button size. Verified against the real ButtonProps type (@fluentui/react-button 9.x, installed): &apos;small&apos; | &apos;medium&apos; | &apos;large&apos;.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="DisabledFocusable_Display_Key" xml:space="preserve">
+    <value>DisabledFocusable</value>
+  </data>
+  <data name="DisabledFocusable_Desc_Key" xml:space="preserve">
+    <value>Keeps the button focusable (for consistent tab order) while still disabled. Real ButtonProps field, verified in the installed type declarations.</value>
+  </data>
 </root>

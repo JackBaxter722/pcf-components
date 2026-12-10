@@ -3,20 +3,27 @@
   "stories": [
     {
       "id": "components-datagrid-datagrid--default",
-      "status": "partial",
+      "status": "verified",
       "mapsTo": [
         "InputEvent",
         "EventName",
         "EventColumn",
-        "EventRowKey"
+        "EventRowKey",
+        "SelectedRowKeys",
+        "SelectionMode",
+        "ResizableColumns"
       ],
-      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+      "notes": "Verified against the real, installed @fluentui/react-table 9.x DataGridProps/TableColumnDefinition type declarations during Phase 1, including resolving the real SortState/OnSelectionChangeData shapes (sortColumn is singular, not sortColumns; selectedItems is a Set<TableRowId>) after a real pcf-scripts build caught the mismatch. Deferred: column-sizing tuning knobs and focus/selection-appearance visual knobs (see unmappedProps)."
     }
   ],
   "unmappedProps": [
     {
-      "prop": "selectionMode render props",
-      "reason": "Deferred: full selection-mode parity needs the InputEvent command list finalized in Phase 1 review."
+      "prop": "onColumnResize/columnSizingOptions/containerWidthOffset/resizableColumnsOptions",
+      "reason": "Fine-grained column-sizing tuning beyond the on/off ResizableColumns switch; deferred — not needed for first-cut parity."
+    },
+    {
+      "prop": "focusMode/subtleSelection/selectionAppearance",
+      "reason": "Visual/focus-behavior tuning knobs, not data-shape or event-contract properties; deferred to a future visual-parity pass."
     }
   ]
 }

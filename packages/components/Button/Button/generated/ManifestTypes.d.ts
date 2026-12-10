@@ -8,6 +8,8 @@ export interface IInputs {
     Appearance: ComponentFramework.PropertyTypes.EnumProperty<"secondary" | "primary" | "outline" | "subtle" | "transparent">;
     Shape: ComponentFramework.PropertyTypes.EnumProperty<"rounded" | "circular" | "square">;
     Disabled: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    Size: ComponentFramework.PropertyTypes.EnumProperty<"small" | "medium" | "large">;
+    DisabledFocusable: ComponentFramework.PropertyTypes.TwoOptionsProperty;
 }
 export interface IOutputs {
 }

@@ -2,19 +2,91 @@
   "name": "DataGrid",
   "namespace": "FluentCAT",
   "family": "Components",
-  "storyIds": ["components-datagrid-datagrid--default"],
+  "storyIds": [
+    "components-datagrid-datagrid--default"
+  ],
   "template": "dataset",
   "fluentDelivery": "platform",
   "usesIcons": false,
   "description": "Wraps Fluent UI v9 DataGrid, dataset-driven per the DetailsList pattern (brief section 5/6).",
   "properties": [
-    { "name": "InputEvent", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Imperative command channel (ADR-0005): SetFocus, ClearSelection, SetSelection:<keys>." },
-    { "name": "EventName", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Name of the most recently raised event." },
-    { "name": "EventColumn", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Column key involved in the most recent event." },
-    { "name": "EventRowKey", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Row key involved in the most recent event." }
+    {
+      "name": "InputEvent",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Imperative command channel (ADR-0005): ClearSelection."
+    },
+    {
+      "name": "EventName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Name of the most recently raised event (Sort or Select)."
+    },
+    {
+      "name": "EventColumn",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Column key involved in the most recent event."
+    },
+    {
+      "name": "EventRowKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Row key involved in the most recent event (last-clicked row for a Select event)."
+    },
+    {
+      "name": "SelectedRowKeys",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Comma-separated row keys currently selected. Closes the 'selectionMode render props' gap flagged at the end of Phase 0 \u2014 resolved in Phase 1 using the real DataGridProps.selectionMode/selectedItems fields verified in the installed @fluentui/react-table types."
+    },
+    {
+      "name": "SelectionMode",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "none",
+      "description": "Verified against the real DataGridProps type: selectionMode is 'single' | 'multiselect' (no 'none' value on the real prop \u2014 PCF's enum needs one, so 'none' here means the prop is simply omitted from the real DataGrid call).",
+      "enumValues": [
+        {
+          "name": "none",
+          "displayName": "None"
+        },
+        {
+          "name": "single",
+          "displayName": "Single"
+        },
+        {
+          "name": "multiselect",
+          "displayName": "Multiselect"
+        }
+      ]
+    },
+    {
+      "name": "ResizableColumns",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Real DataGridProps.resizableColumns field."
+    }
   ],
   "events": [
-    { "name": "OnSort", "isCommonEvent": false, "description": "Raised when a column sort is applied." }
+    {
+      "name": "OnSort",
+      "isCommonEvent": false,
+      "description": "Raised when a column sort is applied."
+    },
+    {
+      "name": "OnSelect",
+      "isCommonEvent": true,
+      "description": "Raised when the row selection changes (reserved PCF common-event name, verified in ADR-0005/ADR-0006)."
+    }
   ],
   "datasets": [
     {
@@ -24,15 +96,44 @@
     {
       "name": "Columns",
       "propertySet": [
-        { "name": "ColDisplayName", "ofType": "SingleLine.Text", "usage": "input" },
-        { "name": "ColWidth", "ofType": "Whole.None", "usage": "input" },
-        { "name": "ColCellType", "ofType": "SingleLine.Text", "usage": "input" },
-        { "name": "ColSortable", "ofType": "TwoOptions", "usage": "input" },
-        { "name": "ColResizable", "ofType": "TwoOptions", "usage": "input" }
+        {
+          "name": "ColDisplayName",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ColWidth",
+          "ofType": "Whole.None",
+          "usage": "input"
+        },
+        {
+          "name": "ColCellType",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ColSortable",
+          "ofType": "TwoOptions",
+          "usage": "input"
+        },
+        {
+          "name": "ColResizable",
+          "ofType": "TwoOptions",
+          "usage": "input"
+        }
       ]
     }
   ],
   "unmappedProps": [
-    { "prop": "selectionMode render props", "reason": "Deferred: full selection-mode parity needs the InputEvent command list finalized in Phase 1 review." }
-  ]
+    {
+      "prop": "onColumnResize/columnSizingOptions/containerWidthOffset/resizableColumnsOptions",
+      "reason": "Fine-grained column-sizing tuning beyond the on/off ResizableColumns switch; deferred \u2014 not needed for first-cut parity."
+    },
+    {
+      "prop": "focusMode/subtleSelection/selectionAppearance",
+      "reason": "Visual/focus-behavior tuning knobs, not data-shape or event-contract properties; deferred to a future visual-parity pass."
+    }
+  ],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-table 9.x DataGridProps/TableColumnDefinition type declarations during Phase 1, including resolving the real SortState/OnSelectionChangeData shapes (sortColumn is singular, not sortColumns; selectedItems is a Set<TableRowId>) after a real pcf-scripts build caught the mismatch. Deferred: column-sizing tuning knobs and focus/selection-appearance visual knobs (see unmappedProps)."
 }

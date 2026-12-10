@@ -3,22 +3,28 @@
   "stories": [
     {
       "id": "components-input-input--default",
-      "status": "partial",
+      "status": "verified",
       "mapsTo": [
         "Value",
         "Placeholder",
         "Size",
         "Required",
         "ValidationMessage",
-        "ValidationState"
+        "ValidationState",
+        "Appearance",
+        "InputType"
       ],
-      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+      "notes": "Verified against the real, installed @fluentui/react-input 9.x InputProps/InputSlots type declarations during Phase 1. Field-wrapper properties (Required/ValidationMessage/ValidationState) verified against the real @fluentui/react-components Field type separately. Deferred: contentBefore/contentAfter (slot props) and date/time 'type' values (better served by dedicated DatePicker/TimePicker, per ADR-0002)."
     }
   ],
   "unmappedProps": [
     {
       "prop": "contentBefore/contentAfter",
       "reason": "Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass."
+    },
+    {
+      "prop": "type (date/datetime-local/month/time/week)",
+      "reason": "Date/time input types are better served by Fluent's dedicated DatePicker/TimePicker controls (ADR-0002 notes these live in separate pre-1.0 packages); excluded from InputType to avoid a half-supported browser-native date widget."
     }
   ]
 }

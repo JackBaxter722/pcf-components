@@ -17,6 +17,23 @@
       <value name="warning" display-name-key="ValidationState_warning_Display_Key">warning</value>
       <value name="success" display-name-key="ValidationState_success_Display_Key">success</value>
     </property>
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="outline">
+      <value name="outline" display-name-key="Appearance_outline_Display_Key">outline</value>
+      <value name="underline" display-name-key="Appearance_underline_Display_Key">underline</value>
+      <value name="filled-darker" display-name-key="Appearance_filled-darker_Display_Key">filled-darker</value>
+      <value name="filled-lighter" display-name-key="Appearance_filled-lighter_Display_Key">filled-lighter</value>
+      <value name="filled-darker-shadow" display-name-key="Appearance_filled-darker-shadow_Display_Key">filled-darker-shadow</value>
+      <value name="filled-lighter-shadow" display-name-key="Appearance_filled-lighter-shadow_Display_Key">filled-lighter-shadow</value>
+    </property>
+    <property name="InputType" display-name-key="InputType_Display_Key" description-key="InputType_Desc_Key" of-type="Enum" usage="input" required="false" default-value="text">
+      <value name="text" display-name-key="InputType_text_Display_Key">text</value>
+      <value name="email" display-name-key="InputType_email_Display_Key">email</value>
+      <value name="password" display-name-key="InputType_password_Display_Key">password</value>
+      <value name="search" display-name-key="InputType_search_Display_Key">search</value>
+      <value name="tel" display-name-key="InputType_tel_Display_Key">tel</value>
+      <value name="url" display-name-key="InputType_url_Display_Key">url</value>
+      <value name="number" display-name-key="InputType_number_Display_Key">number</value>
+    </property>
     <common-event name="OnChange" />
 
     <resources>

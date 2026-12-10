@@ -10,6 +10,8 @@ export interface IInputs {
     Required: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     ValidationMessage: ComponentFramework.PropertyTypes.StringProperty;
     ValidationState: ComponentFramework.PropertyTypes.EnumProperty<"none" | "error" | "warning" | "success">;
+    Appearance: ComponentFramework.PropertyTypes.EnumProperty<"outline" | "underline" | "filled-darker" | "filled-lighter" | "filled-darker-shadow" | "filled-lighter-shadow">;
+    InputType: ComponentFramework.PropertyTypes.EnumProperty<"text" | "email" | "password" | "search" | "tel" | "url" | "number">;
 }
 export interface IOutputs {
     Value?: string;

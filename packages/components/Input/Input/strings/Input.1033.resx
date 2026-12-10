@@ -67,4 +67,55 @@
   <data name="ValidationState_success_Display_Key" xml:space="preserve">
     <value>Success</value>
   </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Verified against the real InputProps type (@fluentui/react-input, installed): filled-darker-shadow/filled-lighter-shadow are marked deprecated in that type&apos;s own doc comment but still included below since they&apos;re still valid values today.</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_underline_Display_Key" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="Appearance_filled-darker_Display_Key" xml:space="preserve">
+    <value>Filled darker</value>
+  </data>
+  <data name="Appearance_filled-lighter_Display_Key" xml:space="preserve">
+    <value>Filled lighter</value>
+  </data>
+  <data name="Appearance_filled-darker-shadow_Display_Key" xml:space="preserve">
+    <value>Filled darker shadow (deprecated)</value>
+  </data>
+  <data name="Appearance_filled-lighter-shadow_Display_Key" xml:space="preserve">
+    <value>Filled lighter shadow (deprecated)</value>
+  </data>
+  <data name="InputType_Display_Key" xml:space="preserve">
+    <value>InputType</value>
+  </data>
+  <data name="InputType_Desc_Key" xml:space="preserve">
+    <value>Maps to the real InputProps &apos;type&apos; field (renamed to avoid colliding with PCF&apos;s own &apos;type&apos; concept).</value>
+  </data>
+  <data name="InputType_text_Display_Key" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="InputType_email_Display_Key" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="InputType_password_Display_Key" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="InputType_search_Display_Key" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="InputType_tel_Display_Key" xml:space="preserve">
+    <value>Telephone</value>
+  </data>
+  <data name="InputType_url_Display_Key" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="InputType_number_Display_Key" xml:space="preserve">
+    <value>Number</value>
+  </data>
 </root>

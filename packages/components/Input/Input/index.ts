@@ -36,6 +36,8 @@ export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs>
             },
             React.createElement<InputProps>(FluentInput, {
                 size,
+                appearance: context.parameters.Appearance.raw ?? "outline",
+                type: context.parameters.InputType.raw ?? "text",
                 value: this.value,
                 placeholder: context.parameters.Placeholder.raw ?? undefined,
                 disabled: context.mode.isControlDisabled,

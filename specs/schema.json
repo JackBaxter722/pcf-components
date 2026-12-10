@@ -90,6 +90,16 @@
         }
       }
     },
+    "parityStatus": {
+      "type": "string",
+      "enum": ["partial", "verified"],
+      "default": "partial",
+      "description": "Feeds parity/<Name>.json's story status. 'verified' means every mappable prop was checked against a real, authoritative Fluent source (installed .d.ts or live Storybook argTypes), not guessed."
+    },
+    "parityNotes": {
+      "type": "string",
+      "description": "Feeds parity/<Name>.json's story notes — what was checked and against which source. Omit to keep the generator's default 'unverified spike stub' note."
+    },
     "unmappedProps": {
       "type": "array",
       "description": "Fluent props with no PCF representation (brief section 5 mapping table) — feeds parity.json and the gap report.",

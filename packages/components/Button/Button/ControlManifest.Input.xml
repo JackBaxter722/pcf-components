@@ -16,6 +16,12 @@
       <value name="square" display-name-key="Shape_square_Display_Key">square</value>
     </property>
     <property name="Disabled" display-name-key="Disabled_Display_Key" description-key="Disabled_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+    </property>
+    <property name="DisabledFocusable" display-name-key="DisabledFocusable_Display_Key" description-key="DisabledFocusable_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <common-event name="OnSelect" />
 
     <resources>

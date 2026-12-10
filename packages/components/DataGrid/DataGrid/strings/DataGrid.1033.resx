@@ -14,13 +14,13 @@
     <value>InputEvent</value>
   </data>
   <data name="InputEvent_Desc_Key" xml:space="preserve">
-    <value>Imperative command channel (ADR-0005): SetFocus, ClearSelection, SetSelection:&lt;keys&gt;.</value>
+    <value>Imperative command channel (ADR-0005): ClearSelection.</value>
   </data>
   <data name="EventName_Display_Key" xml:space="preserve">
     <value>EventName</value>
   </data>
   <data name="EventName_Desc_Key" xml:space="preserve">
-    <value>Name of the most recently raised event.</value>
+    <value>Name of the most recently raised event (Sort or Select).</value>
   </data>
   <data name="EventColumn_Display_Key" xml:space="preserve">
     <value>EventColumn</value>
@@ -32,7 +32,34 @@
     <value>EventRowKey</value>
   </data>
   <data name="EventRowKey_Desc_Key" xml:space="preserve">
-    <value>Row key involved in the most recent event.</value>
+    <value>Row key involved in the most recent event (last-clicked row for a Select event).</value>
+  </data>
+  <data name="SelectedRowKeys_Display_Key" xml:space="preserve">
+    <value>SelectedRowKeys</value>
+  </data>
+  <data name="SelectedRowKeys_Desc_Key" xml:space="preserve">
+    <value>Comma-separated row keys currently selected. Closes the &apos;selectionMode render props&apos; gap flagged at the end of Phase 0 — resolved in Phase 1 using the real DataGridProps.selectionMode/selectedItems fields verified in the installed @fluentui/react-table types.</value>
+  </data>
+  <data name="SelectionMode_Display_Key" xml:space="preserve">
+    <value>SelectionMode</value>
+  </data>
+  <data name="SelectionMode_Desc_Key" xml:space="preserve">
+    <value>Verified against the real DataGridProps type: selectionMode is &apos;single&apos; | &apos;multiselect&apos; (no &apos;none&apos; value on the real prop — PCF&apos;s enum needs one, so &apos;none&apos; here means the prop is simply omitted from the real DataGrid call).</value>
+  </data>
+  <data name="SelectionMode_none_Display_Key" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="SelectionMode_single_Display_Key" xml:space="preserve">
+    <value>Single</value>
+  </data>
+  <data name="SelectionMode_multiselect_Display_Key" xml:space="preserve">
+    <value>Multiselect</value>
+  </data>
+  <data name="ResizableColumns_Display_Key" xml:space="preserve">
+    <value>ResizableColumns</value>
+  </data>
+  <data name="ResizableColumns_Desc_Key" xml:space="preserve">
+    <value>Real DataGridProps.resizableColumns field.</value>
   </data>
   <data name="OnSort_Display_Key" xml:space="preserve">
     <value>OnSort</value>

@@ -240,9 +240,11 @@ function buildParityStub(spec) {
         component: spec.name,
         stories: (spec.storyIds ?? []).map((id) => ({
           id,
-          status: "partial",
+          status: spec.parityStatus ?? "partial",
           mapsTo: (spec.properties ?? []).map((p) => p.name),
-          notes: "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes.",
+          notes:
+            spec.parityNotes ??
+            "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes.",
         })),
         unmappedProps: spec.unmappedProps ?? [],
       },

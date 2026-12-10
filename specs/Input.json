@@ -2,32 +2,181 @@
   "name": "Input",
   "namespace": "FluentCAT",
   "family": "Components",
-  "storyIds": ["components-input-input--default"],
+  "storyIds": [
+    "components-input-input--default"
+  ],
   "template": "field",
   "fluentDelivery": "platform",
   "usesIcons": false,
   "description": "Wraps Fluent UI v9 Input as a bound text field.",
   "properties": [
-    { "name": "Value", "ofType": "SingleLine.Text", "usage": "bound", "required": true, "description": "The field's bound text value." },
-    { "name": "Placeholder", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Placeholder text." },
-    { "name": "Size", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Fluent Input size.", "enumValues": [
-      { "name": "small", "displayName": "Small" },
-      { "name": "medium", "displayName": "Medium" },
-      { "name": "large", "displayName": "Large" }
-    ] },
-    { "name": "Required", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Field wrapper's required indicator." },
-    { "name": "ValidationMessage", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Field wrapper's validation message." },
-    { "name": "ValidationState", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "none", "description": "Field wrapper's validation state.", "enumValues": [
-      { "name": "none", "displayName": "None" },
-      { "name": "error", "displayName": "Error" },
-      { "name": "warning", "displayName": "Warning" },
-      { "name": "success", "displayName": "Success" }
-    ] }
+    {
+      "name": "Value",
+      "ofType": "SingleLine.Text",
+      "usage": "bound",
+      "required": true,
+      "description": "The field's bound text value."
+    },
+    {
+      "name": "Placeholder",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Placeholder text."
+    },
+    {
+      "name": "Size",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Fluent Input size.",
+      "enumValues": [
+        {
+          "name": "small",
+          "displayName": "Small"
+        },
+        {
+          "name": "medium",
+          "displayName": "Medium"
+        },
+        {
+          "name": "large",
+          "displayName": "Large"
+        }
+      ]
+    },
+    {
+      "name": "Required",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Field wrapper's required indicator."
+    },
+    {
+      "name": "ValidationMessage",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field wrapper's validation message."
+    },
+    {
+      "name": "ValidationState",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "none",
+      "description": "Field wrapper's validation state.",
+      "enumValues": [
+        {
+          "name": "none",
+          "displayName": "None"
+        },
+        {
+          "name": "error",
+          "displayName": "Error"
+        },
+        {
+          "name": "warning",
+          "displayName": "Warning"
+        },
+        {
+          "name": "success",
+          "displayName": "Success"
+        }
+      ]
+    },
+    {
+      "name": "Appearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "outline",
+      "description": "Verified against the real InputProps type (@fluentui/react-input, installed): filled-darker-shadow/filled-lighter-shadow are marked deprecated in that type's own doc comment but still included below since they're still valid values today.",
+      "enumValues": [
+        {
+          "name": "outline",
+          "displayName": "Outline"
+        },
+        {
+          "name": "underline",
+          "displayName": "Underline"
+        },
+        {
+          "name": "filled-darker",
+          "displayName": "Filled darker"
+        },
+        {
+          "name": "filled-lighter",
+          "displayName": "Filled lighter"
+        },
+        {
+          "name": "filled-darker-shadow",
+          "displayName": "Filled darker shadow (deprecated)"
+        },
+        {
+          "name": "filled-lighter-shadow",
+          "displayName": "Filled lighter shadow (deprecated)"
+        }
+      ]
+    },
+    {
+      "name": "InputType",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "text",
+      "description": "Maps to the real InputProps 'type' field (renamed to avoid colliding with PCF's own 'type' concept).",
+      "enumValues": [
+        {
+          "name": "text",
+          "displayName": "Text"
+        },
+        {
+          "name": "email",
+          "displayName": "Email"
+        },
+        {
+          "name": "password",
+          "displayName": "Password"
+        },
+        {
+          "name": "search",
+          "displayName": "Search"
+        },
+        {
+          "name": "tel",
+          "displayName": "Telephone"
+        },
+        {
+          "name": "url",
+          "displayName": "URL"
+        },
+        {
+          "name": "number",
+          "displayName": "Number"
+        }
+      ]
+    }
   ],
   "events": [
-    { "name": "OnChange", "isCommonEvent": true, "description": "Raised when the bound Value changes (also drives notifyOutputChanged for the Value output)." }
+    {
+      "name": "OnChange",
+      "isCommonEvent": true,
+      "description": "Raised when the bound Value changes (also drives notifyOutputChanged for the Value output)."
+    }
   ],
   "unmappedProps": [
-    { "prop": "contentBefore/contentAfter", "reason": "Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass." }
-  ]
+    {
+      "prop": "contentBefore/contentAfter",
+      "reason": "Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass."
+    },
+    {
+      "prop": "type (date/datetime-local/month/time/week)",
+      "reason": "Date/time input types are better served by Fluent's dedicated DatePicker/TimePicker controls (ADR-0002 notes these live in separate pre-1.0 packages); excluded from InputType to avoid a half-supported browser-native date widget."
+    }
+  ],
+  "parityStatus": "verified",
+  "parityNotes": "Verified against the real, installed @fluentui/react-input 9.x InputProps/InputSlots type declarations during Phase 1. Field-wrapper properties (Required/ValidationMessage/ValidationState) verified against the real @fluentui/react-components Field type separately. Deferred: contentBefore/contentAfter (slot props) and date/time 'type' values (better served by dedicated DatePicker/TimePicker, per ADR-0002)."
 }
