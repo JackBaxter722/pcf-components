@@ -94,6 +94,18 @@
   <data name="ActionKey_Desc_Key" xml:space="preserve">
     <value>Key of the action button pressed last.</value>
   </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
   <data name="OnBack_Display_Key" xml:space="preserve">
     <value>OnBack</value>
   </data>

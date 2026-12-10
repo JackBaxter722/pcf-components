@@ -28,6 +28,8 @@ Storybook parity: components-field--default — see `parity/Questionnaire.json`.
 | CurrentPage | Whole.None | output | no | Zero-based page index (paged layout). |
 | Errors | Multiple | output | no | JSON object of validation messages keyed by question key. |
 | Steps | Multiple | output | no | JSON object of step status keyed by section key: notStarted | inProgress | complete | error. |
+| AutoWidth | Whole.None | output | no | Rendered width of the control in pixels (responsive: follows the allocated width). |
+| AutoHeight | Whole.None | output | no | Rendered content height of the control in pixels. |
 
 ## Events
 

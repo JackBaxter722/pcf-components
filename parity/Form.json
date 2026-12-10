@@ -19,7 +19,9 @@
         "ResetLabel",
         "IsValid",
         "Errors",
-        "ChangedField"
+        "ChangedField",
+        "AutoWidth",
+        "AutoHeight"
       ],
       "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
     }

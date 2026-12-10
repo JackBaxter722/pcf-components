@@ -22,4 +22,6 @@ export interface IOutputs {
     IsValid?: boolean;
     Errors?: string;
     ChangedField?: string;
+    AutoWidth?: number;
+    AutoHeight?: number;
 }

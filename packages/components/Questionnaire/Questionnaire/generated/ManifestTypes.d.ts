@@ -25,4 +25,6 @@ export interface IOutputs {
     CurrentPage?: number;
     Errors?: string;
     Steps?: string;
+    AutoWidth?: number;
+    AutoHeight?: number;
 }

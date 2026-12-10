@@ -25,6 +25,8 @@ Storybook parity: components-field--default — see `parity/Form.json`.
 | IsValid | TwoOptions | output | no | True when no visible field has a validation error. |
 | Errors | Multiple | output | no | JSON object of validation messages keyed by field key (visible fields only). |
 | ChangedField | SingleLine.Text | output | no | Key of the field that changed last. |
+| AutoWidth | Whole.None | output | no | Rendered width of the control in pixels (responsive: follows the allocated width). |
+| AutoHeight | Whole.None | output | no | Rendered content height of the control in pixels. |
 
 ## Events
 

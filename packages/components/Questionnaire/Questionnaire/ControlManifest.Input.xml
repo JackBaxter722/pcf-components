@@ -31,6 +31,8 @@
     <property name="CurrentPage" display-name-key="CurrentPage_Display_Key" description-key="CurrentPage_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="Errors" display-name-key="Errors_Display_Key" description-key="Errors_Desc_Key" of-type="Multiple" usage="output" required="false" />
     <property name="Steps" display-name-key="Steps_Display_Key" description-key="Steps_Desc_Key" of-type="Multiple" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-event name="OnChange" />
     <event name="OnSubmit" display-name-key="OnSubmit_Display_Key" description-key="OnSubmit_Desc_Key" />
     <event name="OnPageChange" display-name-key="OnPageChange_Display_Key" description-key="OnPageChange_Desc_Key" />

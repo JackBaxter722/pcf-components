@@ -22,7 +22,9 @@
         "Progress",
         "CurrentPage",
         "Errors",
-        "Steps"
+        "Steps",
+        "AutoWidth",
+        "AutoHeight"
       ],
       "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
     }

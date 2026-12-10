@@ -12,4 +12,6 @@ export interface IInputs {
     ShowDivider: ComponentFramework.PropertyTypes.TwoOptionsProperty;
 }
 export interface IOutputs {
+    AutoWidth?: number;
+    AutoHeight?: number;
 }

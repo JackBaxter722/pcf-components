@@ -16,6 +16,8 @@ Storybook parity: not yet mapped — see `parity/SectionHeader.json`.
 | Count | Whole.None | input | no | Count shown in a badge next to the title; hidden when empty. |
 | ActionLabel | SingleLine.Text | input | no | Action link text; hidden when empty. |
 | ShowDivider | TwoOptions | input | no | Shows a divider under the header. |
+| AutoWidth | Whole.None | output | no | Rendered width of the control in pixels (responsive: follows the allocated width). |
+| AutoHeight | Whole.None | output | no | Rendered content height of the control in pixels. |
 
 ## Events
 

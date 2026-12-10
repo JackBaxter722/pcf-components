@@ -32,6 +32,8 @@
     <property name="IsValid" display-name-key="IsValid_Display_Key" description-key="IsValid_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
     <property name="Errors" display-name-key="Errors_Display_Key" description-key="Errors_Desc_Key" of-type="Multiple" usage="output" required="false" />
     <property name="ChangedField" display-name-key="ChangedField_Display_Key" description-key="ChangedField_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-event name="OnChange" />
     <event name="OnSubmit" display-name-key="OnSubmit_Display_Key" description-key="OnSubmit_Desc_Key" />
     <event name="OnReset" display-name-key="OnReset_Display_Key" description-key="OnReset_Desc_Key" />

@@ -16,4 +16,6 @@ export interface IInputs {
 }
 export interface IOutputs {
     ActionKey?: string;
+    AutoWidth?: number;
+    AutoHeight?: number;
 }

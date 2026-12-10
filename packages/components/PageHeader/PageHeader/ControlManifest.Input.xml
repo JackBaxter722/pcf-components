@@ -21,6 +21,8 @@
     </property>
     <property name="ShowDivider" display-name-key="ShowDivider_Display_Key" description-key="ShowDivider_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
     <property name="ActionKey" display-name-key="ActionKey_Display_Key" description-key="ActionKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <event name="OnBack" display-name-key="OnBack_Display_Key" description-key="OnBack_Desc_Key" />
     <event name="OnAction" display-name-key="OnAction_Display_Key" description-key="OnAction_Desc_Key" />
 

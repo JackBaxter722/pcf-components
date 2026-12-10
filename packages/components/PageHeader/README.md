@@ -20,6 +20,8 @@ Storybook parity: not yet mapped — see `parity/PageHeader.json`.
 | BadgeColor | Enum | input | no | Status badge color. |
 | ShowDivider | TwoOptions | input | no | Shows a divider under the header. |
 | ActionKey | SingleLine.Text | output | no | Key of the action button pressed last. |
+| AutoWidth | Whole.None | output | no | Rendered width of the control in pixels (responsive: follows the allocated width). |
+| AutoHeight | Whole.None | output | no | Rendered content height of the control in pixels. |
 
 ## Events
 
