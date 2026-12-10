@@ -44,13 +44,24 @@ heavier task than this inventory pass).
 Source: `https://unpkg.com/@fluentui/react-charts@9.3.30/dist/index.d.ts` (real, fetched type
 declarations — 5815 lines), package metadata from the same version's `package.json`
 (`charts-package.json`). **Not** sourced from Storybook: the main Fluent v9 Storybook
-(`react.fluentui.dev`) contains **no Charts section at all** — searching its full index for any
-title or id containing "chart" turns up only a single Concepts migration-guide doc page
-(`Concepts/Migration/from v8/Components/Charts Migration`). Charts stories live in a different,
-separate Storybook instance that this pass did not locate a working URL for. **This is a real
-gap**, not a fabricated result — flag it for Phase 4 (Charts) so the component-building and
-parity work doesn't depend on a Storybook URL that doesn't exist at the address the brief
-assumed.
+(`react.fluentui.dev`) contains **no Charts section browsable the same way as other
+components** — searching its full index for any title or id containing "chart" turns up only a
+single Concepts migration-guide doc page (`Concepts/Migration/from v8/Components/Charts
+Migration`).
+
+**Gap resolved**: a chart-specific docs/intro route does exist inside the main Storybook, linked
+from the `@fluentui/react-charts` npm README as `aka.ms/fluentcharting` —
+`https://react.fluentui.dev/?path=/docs/charts_introduction--docs` — but it's a client-rendered
+SPA route, not separately crawlable the way `index.json` is. The real, substantive per-chart
+docs/story-equivalent content lives on a **separate dedicated site**:
+`https://microsoft.github.io/fluentui-charting-contrib` (repo `microsoft/fluentui-charting-contrib`),
+with per-concept pages such as `.../docs/Charting-Concepts/HorizontalBarChart` and
+`.../docs/Charting-Concepts/StackedBarChart`. That host is **not yet on this environment's
+network allowlist** (confirmed via a direct `curl` returning a proxy 403, after confirming via
+search that the URLs themselves are real) — add `microsoft.github.io` to the allowlist before
+Phase 4 if per-chart story-parity content from that site is needed; until then, treat the chart
+inventory below as **npm-exports-only for API shape**, with that site as the known, real
+source for story-equivalent parity content once reachable.
 
 25 component-level exports verified directly in the real `.d.ts` (not guessed):
 
@@ -69,11 +80,15 @@ Cross-check against the brief's claimed list:
   `SankeyChart`, `Sparkline`, `VerticalBarChart`, `GroupedVerticalBarChart`,
   `VerticalStackedBarChart`, `ScatterChart`, `GanttChart`, `DeclarativeChart` (the
   "Plotly-schema" chart).
-- **Not found as a separate export** — the brief implied `HorizontalBarChart` has a distinct
-  "multi-stacked" variant export; instead there's a single `enum HorizontalBarChartVariant`
-  (not yet inspected for its members) that likely selects the stacked/multi-stacked rendering
-  via a prop on `HorizontalBarChartWithAxis`, not via a separate component. Needs follow-up
-  before writing the chart's `ComponentSpec`.
+- **Gap resolved — no separate "multi-stacked" export exists.** `HorizontalBarChartVariant` is
+  confirmed, directly from the real `.d.ts`, to be a two-member props enum on `HorizontalBarChart`
+  itself (`PartToWhole`, `AbsoluteScale`) — not a stacked/multi-stacked rendering mode, and not a
+  separate component. A grep of the real `.d.ts` for `MultiStackedBarChart` returns zero matches:
+  that name does not exist anywhere in the package. The brief's "multi-stacked" reference
+  resolves instead to two real, separate, already-listed exports: `VerticalStackedBarChart`
+  (single-series stacked) and `GroupedVerticalBarChart` (grouped/multi-series) — both vertical-axis
+  only. There is no horizontal-axis stacked or multi-series chart in this package at all. See the
+  `notes` field on the `HorizontalBarChart` entry in `charts.json`.
 - **Exported but NOT mentioned in the brief at all** (`verifiedInDts: true`,
   `inBriefList: false` in `charts.json`): `AnnotationOnlyChart`, `CartesianChart`,
   `ChartAnnotationLayer`, `ChartPopover`, `ChartTable`, `FunnelChart`, `PolarChart`,
@@ -96,5 +111,8 @@ limits (section 4, "per component record the minimum Fluent version").
 - Story-level `argTypes` / parity extraction (`parity/*.json`) — out of scope for this inventory
   pass; needs the `microsoft/fluentui` source checkout, not just the Storybook index.
 - No fetch failed or was blocked during this pass (`react.fluentui.dev` and `unpkg.com` were
-  both reachable after the network allowlist was updated); the Charts-Storybook gap above is a
-  real finding about the data, not a network failure.
+  both reachable after the network allowlist was updated); the Charts-Storybook gap above was
+  (as of this writing) a real finding about the data, not a network failure — it is now resolved
+  to a specific, real URL (`microsoft.github.io/fluentui-charting-contrib`) that this
+  environment's network allowlist does not yet cover; add that host before relying on it for
+  per-chart story-parity content in Phase 4.
