@@ -1,9 +1,13 @@
 {
   "component": "Form",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": ["@fluentui/react-field@9.5.7"],
   "stories": [
     {
       "id": "components-field--default",
-      "status": "partial",
+      "status": "verified",
       "mapsTo": [
         "Definition",
         "Values",
@@ -23,9 +27,10 @@
         "AutoWidth",
         "AutoHeight"
       ],
-      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+      "notes": "Checked against the live storybooks.fluentui.dev/react index (story ID confirmed live) and the published react-field@9.5.7 .d.ts."
     }
   ],
+  "notes": "Composite control built on Field. Checked packages/core/formView.ts against the published react-field@9.5.7 .d.ts: LabelOrientation/Size/ReadOnly/Required/ValidationState/ValidationMessage map to Field's orientation/size/(per-control readOnly)/required/validationState/validationMessage, and each field definition's optional `hint` is wired to Field's hint slot (confirmed in formView.ts:renderField, though not documented in the Definition property's description). Date/time pickers use native date/time inputs through Fluent Input because DatePicker/TimePicker live in separate compat packages (ADR-0002).",
   "unmappedProps": [
     {
       "prop": "DatePicker/TimePicker",

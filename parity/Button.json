@@ -1,9 +1,13 @@
 {
   "component": "Button",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": ["@fluentui/react-button@9.11.4"],
   "stories": [
     {
       "id": "components-button-button--default",
-      "status": "partial",
+      "status": "verified",
       "mapsTo": [
         "Label",
         "Appearance",
@@ -12,9 +16,10 @@
         "AutoWidth",
         "AutoHeight"
       ],
-      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+      "notes": "Checked against the live storybooks.fluentui.dev/react index and the published react-button@9.11.4 .d.ts. Story ID confirmed live."
     }
   ],
+  "notes": "Checked against the live storybooks.fluentui.dev/react index and the published react-button@9.11.4 .d.ts (ButtonProps: appearance, disabled, disabledFocusable, iconPosition, shape, size; slots root/icon). Label maps to the root slot's children; Appearance, Shape and Disabled map directly. Size, disabledFocusable and iconPosition are not exposed (see unmappedProps).",
   "unmappedProps": [
     {
       "prop": "as",
@@ -23,6 +28,18 @@
     {
       "prop": "icon",
       "reason": "Deferred to Phase 2 icon-registry pass; not in this spec's first cut."
+    },
+    {
+      "prop": "iconPosition",
+      "reason": "Tied to the deferred icon slot; deferred alongside it."
+    },
+    {
+      "prop": "size",
+      "reason": "small/medium/large sizing not exposed; not in this spec's first cut."
+    },
+    {
+      "prop": "disabledFocusable",
+      "reason": "Keep-focusable-while-disabled a11y pattern not exposed."
     }
   ]
 }

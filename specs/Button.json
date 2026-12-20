@@ -6,7 +6,11 @@
   "template": "field",
   "fluentDelivery": "platform",
   "usesIcons": false,
+  "sizeTier": "none",
   "description": "Wraps Fluent UI v9 Button.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-button@9.11.4"],
+  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index and the published react-button@9.11.4 .d.ts (ButtonProps: appearance, disabled, disabledFocusable, iconPosition, shape, size; slots root/icon). Label maps to the root slot's children; Appearance, Shape and Disabled map directly. Size, disabledFocusable and iconPosition are not exposed (see unmappedProps). Story ID confirmed live as components-button-button--default.",
   "properties": [
     { "name": "Label", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "Button text." },
     { "name": "Appearance", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "secondary", "description": "Fluent Button appearance.", "enumValues": [
@@ -28,6 +32,9 @@
   ],
   "unmappedProps": [
     { "prop": "as", "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF." },
-    { "prop": "icon", "reason": "Deferred to Phase 2 icon-registry pass; not in this spec's first cut." }
+    { "prop": "icon", "reason": "Deferred to Phase 2 icon-registry pass; not in this spec's first cut." },
+    { "prop": "iconPosition", "reason": "Tied to the deferred icon slot; deferred alongside it." },
+    { "prop": "size", "reason": "small/medium/large sizing not exposed; not in this spec's first cut." },
+    { "prop": "disabledFocusable", "reason": "Keep-focusable-while-disabled a11y pattern not exposed." }
   ]
 }

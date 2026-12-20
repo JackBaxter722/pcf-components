@@ -6,8 +6,11 @@
   "template": "field",
   "fluentDelivery": "platform",
   "usesIcons": false,
+  "sizeTier": "none",
   "description": "Dynamic form rendered from a JSON definition: 1-3 columns, sections, every Fluent input/picker, conditional visibility, validation. Emits the values as JSON.",
-  "parityNotes": "Composite control built on Field. Date/time pickers use native date/time inputs through Fluent Input because DatePicker/TimePicker live in separate compat packages (ADR-0002).",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-field@9.5.7"],
+  "parityNotes": "Composite control built on Field. Checked packages/core/formView.ts against the published react-field@9.5.7 .d.ts: LabelOrientation/Size/ReadOnly/Required/ValidationState/ValidationMessage map to Field's orientation/size/(per-control readOnly)/required/validationState/validationMessage, and each field definition's optional `hint` is wired to Field's hint slot (confirmed in formView.ts:renderField, though not documented in the Definition property's description). Date/time pickers use native date/time inputs through Fluent Input because DatePicker/TimePicker live in separate compat packages (ADR-0002).",
   "properties": [
     { "name": "Definition", "ofType": "Multiple", "usage": "input", "required": true, "description": "Form definition JSON: { columns, sections: [{ title, columns, visibleWhen, fields: [{ key, type, label, required, visibleWhen, span, options, ... }] }] }." },
     { "name": "Values", "ofType": "Multiple", "usage": "bound", "required": false, "description": "Form values as a JSON object keyed by field key. Read as initial/external values; written on every change." },
