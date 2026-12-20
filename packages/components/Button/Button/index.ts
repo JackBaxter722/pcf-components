@@ -26,11 +26,14 @@ export class Button implements ComponentFramework.ReactControl<IInputs, IOutputs
         this.context = context;
         const appearance = context.parameters.Appearance.raw ?? "secondary";
         const shape = context.parameters.Shape.raw ?? "rounded";
+        const size = context.parameters.Size.raw ?? "medium";
         return withSizeReporting(this.size, React.createElement(ButtonView, {
             label: context.parameters.Label.raw ?? "",
             appearance,
             shape,
+            size,
             disabled: context.parameters.Disabled.raw === true || context.mode.isControlDisabled,
+            disabledFocusable: context.parameters.DisabledFocusable.raw === true,
             onClick: () => this.context.events.OnSelect(),
         }));
     }
