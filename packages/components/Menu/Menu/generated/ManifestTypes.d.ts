@@ -10,6 +10,8 @@ export interface IInputs {
     Size: ComponentFramework.PropertyTypes.EnumProperty<"small" | "medium" | "large">;
     OpenOnHover: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     PersistOnItemClick: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    Position: ComponentFramework.PropertyTypes.EnumProperty<"above" | "below" | "before" | "after">;
+    Align: ComponentFramework.PropertyTypes.EnumProperty<"start" | "center" | "end">;
     Items: ComponentFramework.PropertyTypes.DataSet;
 }
 export interface IOutputs {

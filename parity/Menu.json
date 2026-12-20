@@ -57,6 +57,8 @@
     "Size",
     "OpenOnHover",
     "PersistOnItemClick",
+    "Position",
+    "Align",
     "IsOpen",
     "SelectedKey",
     "CheckedKeys",
@@ -66,7 +68,7 @@
     "AutoWidth",
     "AutoHeight"
   ],
-  "notes": "Verified against the installed react-menu 9.25.10 .d.ts. Controlled API confirmed: MenuProps {open, defaultOpen, onOpenChange(e, {open, type}), checkedValues: Record<string,string[]>, defaultCheckedValues, onCheckedValueChange(e, {name, checkedItems}), hasIcons, hasCheckmarks, persistOnItemClick, openOnHover, openOnContext, positioning, inline, mountNode}. The control is fully controlled: open lives in the IsOpen output (driven by onOpenChange and the InputEvent Open/Close/Toggle commands) and checked values live in an internal Record<name,string[]> seeded from ItemChecked and re-seeded only when the dataset's keys/checked flags change; CheckedKeys exposes the checked item keys of all groups, comma-joined. ItemType values: item | checkbox | radio | divider | header. ItemValue is the checkbox/radio group name (defaults to 'default'); the item key is the Fluent item value. A header item opens a MenuGroup (MenuGroupHeader gives the group its aria-labelledby automatically) that runs until the next header or divider. ItemParentKey: an item that has children renders as a nested Menu (MenuTrigger + MenuItem + MenuPopover) one level deep; descendants deeper than that are flattened into that submenu's list, not nested further. hasIcons/hasCheckmarks are derived from the dataset so item text aligns. Root popover renders in a portal on document.body (Fluent default). Platform delivery: the trigger is a Fluent Button, so it follows the host theme. Checkbox/radio items raise OnChange only (not also OnSelect) because both write the shared EventName/EventValue outputs and the second would overwrite the first; activating any item also closes the menu, so OnOpenChange handlers should read IsOpen rather than EventName. Divergence vs Fluent 2 guidance NOT assessed: the Fluent 2 guidance site is DNS-blocked here and was not consulted.",
+  "notes": "Verified against the installed react-menu 9.25.10 .d.ts. Controlled API confirmed: MenuProps {open, defaultOpen, onOpenChange(e, {open, type}), checkedValues: Record<string,string[]>, defaultCheckedValues, onCheckedValueChange(e, {name, checkedItems}), hasIcons, hasCheckmarks, persistOnItemClick, openOnHover, openOnContext, positioning, inline, mountNode}. The control is fully controlled: open lives in the IsOpen output (driven by onOpenChange and the InputEvent Open/Close/Toggle commands) and checked values live in an internal Record<name,string[]> seeded from ItemChecked and re-seeded only when the dataset's keys/checked flags change; CheckedKeys exposes the checked item keys of all groups, comma-joined. ItemType values: item | checkbox | radio | divider | header. ItemValue is the checkbox/radio group name (defaults to 'default'); the item key is the Fluent item value. A header item opens a MenuGroup (MenuGroupHeader gives the group its aria-labelledby automatically) that runs until the next header or divider. ItemParentKey: an item that has children renders as a nested Menu (MenuTrigger + MenuItem + MenuPopover) one level deep; descendants deeper than that are flattened into that submenu's list, not nested further. hasIcons/hasCheckmarks are derived from the dataset so item text aligns. Root popover renders in a portal on document.body (Fluent default). Platform delivery: the trigger is a Fluent Button, so it follows the host theme. Checkbox/radio items raise OnChange only (not also OnSelect) because both write the shared EventName/EventValue outputs and the second would overwrite the first; activating any item also closes the menu, so OnOpenChange handlers should read IsOpen rather than EventName. Divergence vs Fluent 2 guidance NOT assessed: the Fluent 2 guidance site is DNS-blocked here and was not consulted. POSITIONING: positioning's real type (@fluentui/react-positioning, re-verified) is PositioningShorthand = PositioningProps | PositioningShorthandValue, where PositioningShorthandValue is the same above/below/before/after (+ -start/-end/-top/-bottom) shorthand already exposed by Popover/TeachingPopover; Position+Align are now exposed the same way (passed as the {position, align} object form), applied only to the root popover, not to nested submenus, which keep Fluent's own cascading placement.",
   "unmappedProps": [
     {
       "prop": "Menu children (MenuTrigger custom trigger / render-function trigger)",
@@ -77,8 +79,8 @@
       "reason": "Anchoring to an arbitrary canvas element is not possible from inside a PCF control; openOnContext would need a host element to right-click."
     },
     {
-      "prop": "Menu positioning",
-      "reason": "Placement/offset objects are not expressible as flat PCF properties; Fluent's default (below-start, auto-flip) is used. UNVERIFIED whether a simple enum is worth adding."
+      "prop": "Menu positioning advanced options (offset, fallbackPositions, autoSize, flipBoundary, coverTarget...)",
+      "reason": "positioning accepts PositioningShorthand = PositioningProps | PositioningShorthandValue (@fluentui/react-positioning, re-verified); only position + align are exposed (root popover only), the same shorthand subset already exposed by Popover/TeachingPopover. The full object form's other fields are not expressible as flat PCF properties."
     },
     {
       "prop": "Menu inline / mountNode",

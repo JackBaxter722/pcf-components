@@ -117,6 +117,14 @@ describe("Menu", () => {
         view.unmount();
     });
 
+    it("renders with non-default Position/Align without error", () => {
+        // jsdom has no real layout engine, so the actual placement Fluent computes isn't observable here;
+        // this only confirms the {position, align} object reaches the root Menu without throwing.
+        const { view } = setup({ InputEvent: "Open", Position: "before", Align: "end" });
+        expect(popover()).not.toBeNull();
+        view.unmount();
+    });
+
     it("disables the trigger when the control is disabled and tolerates an empty dataset", () => {
         const control = new Menu();
         const ctx = mockContext<never>({ Items: mockDataset([]), Label: "x" }, { disabled: true });

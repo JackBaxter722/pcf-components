@@ -13,6 +13,10 @@ import {
     MenuProps,
     MenuTrigger,
 } from "@fluentui/react-components";
+import type { PositioningProps } from "@fluentui/react-components";
+
+export type Position = NonNullable<PositioningProps["position"]>;
+export type Align = NonNullable<PositioningProps["align"]>;
 import { DatasetItem, ItemTreeNode, buildItemTree } from "../../../core/dataset";
 import { iconElement } from "../../../core/icons";
 import { OpenState, useOpenState } from "../../../core/openState";
@@ -80,6 +84,8 @@ export interface MenuViewProps {
     size: "small" | "medium" | "large";
     openOnHover: boolean;
     persistOnItemClick: boolean;
+    position: Position;
+    align: Align;
     disabled: boolean;
     openState: OpenState;
     checkedState: CheckedState;
@@ -184,6 +190,7 @@ export function MenuView(props: MenuViewProps): React.ReactElement {
             open,
             onOpenChange: (_e: unknown, data: { open: boolean }) => props.onOpenChange(data.open),
             openOnHover: props.openOnHover,
+            positioning: { position: props.position, align: props.align },
             ...menuProps(rootEntries),
         },
         <MenuTrigger disableButtonEnhancement>
