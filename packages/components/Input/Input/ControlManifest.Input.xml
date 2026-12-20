@@ -17,6 +17,26 @@
       <value name="warning" display-name-key="ValidationState_warning_Display_Key">warning</value>
       <value name="success" display-name-key="ValidationState_success_Display_Key">success</value>
     </property>
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="outline">
+      <value name="outline" display-name-key="Appearance_outline_Display_Key">outline</value>
+      <value name="underline" display-name-key="Appearance_underline_Display_Key">underline</value>
+      <value name="filled-darker" display-name-key="Appearance_filled-darker_Display_Key">filled-darker</value>
+      <value name="filled-lighter" display-name-key="Appearance_filled-lighter_Display_Key">filled-lighter</value>
+    </property>
+    <property name="Type" display-name-key="Type_Display_Key" description-key="Type_Desc_Key" of-type="Enum" usage="input" required="false" default-value="text">
+      <value name="text" display-name-key="Type_text_Display_Key">text</value>
+      <value name="email" display-name-key="Type_email_Display_Key">email</value>
+      <value name="password" display-name-key="Type_password_Display_Key">password</value>
+      <value name="search" display-name-key="Type_search_Display_Key">search</value>
+      <value name="tel" display-name-key="Type_tel_Display_Key">tel</value>
+      <value name="url" display-name-key="Type_url_Display_Key">url</value>
+      <value name="number" display-name-key="Type_number_Display_Key">number</value>
+      <value name="date" display-name-key="Type_date_Display_Key">date</value>
+      <value name="datetime-local" display-name-key="Type_datetime-local_Display_Key">datetime-local</value>
+      <value name="month" display-name-key="Type_month_Display_Key">month</value>
+      <value name="time" display-name-key="Type_time_Display_Key">time</value>
+      <value name="week" display-name-key="Type_week_Display_Key">week</value>
+    </property>
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-event name="OnChange" />

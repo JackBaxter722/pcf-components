@@ -20,22 +20,20 @@
     "Required",
     "ValidationMessage",
     "ValidationState",
+    "Appearance",
+    "Type",
     "AutoWidth",
     "AutoHeight"
   ],
-  "notes": "Checked against the live storybooks.fluentui.dev/react index (actual story ID is components-input--default; the spec's storyIds entry components-input-input--default was wrong and is fixed here) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts. This control composites Input inside Field: Value/Placeholder/Size map to InputProps (value, placeholder via native passthrough, size); Required/ValidationMessage/ValidationState map to the wrapping FieldProps, not InputProps itself. Input's own appearance and type props, and Field's hint slot, are not exposed (see unmappedProps).",
+  "notes": "Checked against the live storybooks.fluentui.dev/react index (actual story ID is components-input--default; the spec's storyIds entry components-input-input--default was wrong and is fixed here) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts. This control composites Input inside Field: Value/Placeholder/Size/Appearance/Type map to InputProps (value, placeholder via native passthrough, size, appearance, type); Required/ValidationMessage/ValidationState map to the wrapping FieldProps, not InputProps itself. Appearance excludes InputProps' deprecated filled-darker-shadow/filled-lighter-shadow values. Field's hint slot is still not exposed (see unmappedProps).",
   "unmappedProps": [
     {
       "prop": "contentBefore/contentAfter",
       "reason": "Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass."
     },
     {
-      "prop": "appearance",
-      "reason": "outline/underline/filled-darker/filled-lighter visual style not exposed; always renders Fluent's default (outline)."
-    },
-    {
-      "prop": "type",
-      "reason": "email/password/search/tel/url/number/date/etc. input types not exposed; always renders as text."
+      "prop": "appearance (filled-darker-shadow/filled-lighter-shadow)",
+      "reason": "Deprecated InputProps values, excluded from the Appearance enum."
     },
     {
       "prop": "Field hint slot",
