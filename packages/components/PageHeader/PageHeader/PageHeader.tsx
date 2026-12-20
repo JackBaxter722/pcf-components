@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, BadgeProps, Button, Divider } from "@fluentui/react-components";
+import { Badge, BadgeProps, Button, Divider, typographyStyles } from "@fluentui/react-components";
 
 export interface MetaItem {
     label?: string;
@@ -53,7 +53,7 @@ export const PageHeaderView = ({
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>{title}</h1>
+                    <h1 style={{ margin: 0, ...typographyStyles.title3 }}>{title}</h1>
                     {badgeText ? (
                         <Badge appearance="filled" color={badgeColor}>
                             {badgeText}
@@ -78,11 +78,11 @@ export const PageHeaderView = ({
             ) : null}
         </div>
         {meta.length ? (
-            <dl style={{ display: "flex", flexWrap: "wrap", gap: "4px 24px", margin: 0, fontSize: 12 }}>
+            <dl style={{ display: "flex", flexWrap: "wrap", gap: "4px 24px", margin: 0 }}>
                 {meta.map((m, i) => (
                     <div key={i} style={{ display: "flex", gap: 4 }}>
-                        <dt style={{ opacity: 0.75 }}>{m.label ? `${m.label}:` : ""}</dt>
-                        <dd style={{ margin: 0, fontWeight: 600 }}>{m.value ?? ""}</dd>
+                        <dt style={{ ...typographyStyles.caption1, opacity: 0.75 }}>{m.label ? `${m.label}:` : ""}</dt>
+                        <dd style={{ margin: 0, ...typographyStyles.caption1Strong }}>{m.value ?? ""}</dd>
                     </div>
                 ))}
             </dl>
