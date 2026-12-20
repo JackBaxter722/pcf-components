@@ -96,6 +96,40 @@ describe("Toast", () => {
         expect(toast?.className).not.toMatch(/f1w7i9ko/);
         view.unmount();
     });
+
+    it("Pause/Play dispatch the real pauseToast/playToast document events for the given toast id", () => {
+        const { send, view } = setup();
+        send("Show:info|One|first|-1|my-id");
+        const paused: string[] = [];
+        const played: string[] = [];
+        const onPause = (e: Event) => paused.push((e as CustomEvent<{ toastId: string }>).detail.toastId);
+        const onPlay = (e: Event) => played.push((e as CustomEvent<{ toastId: string }>).detail.toastId);
+        document.addEventListener("fui-toast-pause", onPause);
+        document.addEventListener("fui-toast-play", onPlay);
+        try {
+            send("Pause:my-id");
+            expect(paused).toEqual(["my-id"]);
+            send("Play:my-id");
+            expect(played).toEqual(["my-id"]);
+        } finally {
+            document.removeEventListener("fui-toast-pause", onPause);
+            document.removeEventListener("fui-toast-play", onPlay);
+        }
+        view.unmount();
+    });
+
+    it("ignores Pause/Play with an empty toast id", () => {
+        const { send, view } = setup();
+        const onPause = jest.fn();
+        document.addEventListener("fui-toast-pause", onPause);
+        try {
+            send("Pause:");
+            expect(onPause).not.toHaveBeenCalled();
+        } finally {
+            document.removeEventListener("fui-toast-pause", onPause);
+        }
+        view.unmount();
+    });
 });
 
 describe("Toast sizing", () => {

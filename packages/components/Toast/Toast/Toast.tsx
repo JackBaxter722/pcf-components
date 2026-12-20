@@ -26,6 +26,8 @@ export interface ToastApi {
     show: (req: ToastRequest) => void;
     dismiss: (id: string) => void;
     dismissAll: () => void;
+    pause: (id: string) => void;
+    play: (id: string) => void;
 }
 
 export interface ToastViewProps {
@@ -44,7 +46,7 @@ export interface ToastViewProps {
 }
 
 export const ToastView: React.FC<ToastViewProps> = (props) => {
-    const { dispatchToast, dismissToast, dismissAllToasts } = useToastController(props.toasterId);
+    const { dispatchToast, dismissToast, dismissAllToasts, pauseToast, playToast } = useToastController(props.toasterId);
     const latest = React.useRef(props);
     latest.current = props;
     React.useEffect(() => {
@@ -70,10 +72,12 @@ export const ToastView: React.FC<ToastViewProps> = (props) => {
             },
             dismiss: dismissToast,
             dismissAll: dismissAllToasts,
+            pause: pauseToast,
+            play: playToast,
         });
         return () => props.register(undefined);
         // registers once per controller identity; `latest` carries the current props
-    }, [dispatchToast, dismissToast, dismissAllToasts]);
+    }, [dispatchToast, dismissToast, dismissAllToasts, pauseToast, playToast]);
 
     return (
         <Toaster
