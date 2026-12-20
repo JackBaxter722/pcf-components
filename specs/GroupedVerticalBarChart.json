@@ -1,0 +1,72 @@
+{
+  "name": "GroupedVerticalBarChart",
+  "namespace": "FluentCAT",
+  "family": "Charts",
+  "template": "dataset",
+  "fluentDelivery": "bundled-private",
+  "usesIcons": false,
+  "sizeTier": "charts",
+  "description": "Wraps Fluent UI v9 Charts GroupedVerticalBarChart as a dataset of (category, series, value, colour) rows grouped by category.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-charts@9.3.30", "@fluentui/react-components@9.68.0"],
+  "parityNotes": "Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts (GroupedVerticalBarChartProps extends CartesianChartProps; data?: GroupedVerticalBarChartData[] where each entry is {name, series: GVBarChartSeriesPoint[]} and GVBarChartSeriesPoint {key, data, color?, legend, onClick?, useSecondaryYScale?, barLabel?}). Same bundled-private delivery as VerticalBarChart/AreaChart/LineChart (ADR-0004). Items dataset is ItemCategory/ItemSeries/ItemValue/ItemColor/ItemKey rows grouped by category via packages/core/chartData.ts readGroupedCategoryDataset (shared with VerticalStackedBarChart); each category becomes one GroupedVerticalBarChartData entry (name=category), each row within it one GVBarChartSeriesPoint (key=series, legend=series). Shared cartesian inputs reuse readCartesianInputs/buildCartesianProps. Events: OnSelect fires when a bar segment is clicked (EventName=BarSelect, EventKey=ItemKey, EventValue=value). Outputs are set before notifyOutputChanged() and the event. ClearSelection resets the Selected* outputs.",
+  "properties": [
+    { "name": "InputEvent", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Imperative command channel: ClearSelection." },
+    { "name": "Title", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Chart title (accessible name only; not drawn visually)." },
+    { "name": "Height", "ofType": "Whole.None", "usage": "input", "required": false, "description": "Chart height in px. 0 = use the height allocated to the control by the host." },
+    { "name": "Width", "ofType": "Whole.None", "usage": "input", "required": false, "description": "Chart width in px. 0 = use the width allocated to the control by the host." },
+    { "name": "YAxisTitle", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Y axis title." },
+    { "name": "HideLegend", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Hides the legend." },
+    { "name": "HideTooltip", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Hides the hover callout." },
+    { "name": "HideLabels", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Hides the value label drawn on each bar." },
+    { "name": "Culture", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Culture (e.g. en-GB) used to localize numbers." },
+    { "name": "YMinValue", "ofType": "Decimal", "usage": "input", "required": false, "description": "Minimum y axis value. Empty = automatic." },
+    { "name": "YMaxValue", "ofType": "Decimal", "usage": "input", "required": false, "description": "Maximum y axis value. Empty = automatic." },
+    { "name": "YAxisTickFormat", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "d3-format specifier for y tick labels (e.g. .1f). Invalid specifiers are ignored." },
+    { "name": "RotateXAxisLabels", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Rotates x axis (category) labels by 45 degrees." },
+    { "name": "ShowXAxisLabelsTooltip", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Ellipsizes x axis labels and shows the full label in a tooltip." },
+    { "name": "RoundCorners", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Rounds the top corners of each bar." },
+    { "name": "IsCalloutForStack", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Shows one combined callout for all series in a category instead of one per bar." },
+    { "name": "SelectedKey", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "ItemKey (or record id) of the most recently clicked bar." },
+    { "name": "SelectedCategory", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Category of the most recently clicked bar." },
+    { "name": "SelectedSeries", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Series of the most recently clicked bar." },
+    { "name": "SelectedValue", "ofType": "Decimal", "usage": "output", "required": false, "description": "Value of the most recently clicked bar." },
+    { "name": "EventName", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Name of the most recently raised event." },
+    { "name": "EventKey", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Item key involved in the most recent event." },
+    { "name": "EventValue", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Value involved in the most recent event." }
+  ],
+  "events": [
+    { "name": "OnSelect", "isCommonEvent": true, "description": "Raised when a bar segment is clicked." }
+  ],
+  "datasets": [
+    {
+      "name": "Items",
+      "description": "One row per bar segment; rows sharing the same ItemCategory are grouped into one set of bars.",
+      "propertySet": [
+        { "name": "ItemCategory", "ofType": "SingleLine.Text", "usage": "input", "description": "Bar group category (x axis label)." },
+        { "name": "ItemSeries", "ofType": "SingleLine.Text", "usage": "input", "description": "Series name within the category (legend label)." },
+        { "name": "ItemValue", "ofType": "Decimal", "usage": "input", "description": "Bar value (y axis)." },
+        { "name": "ItemColor", "ofType": "SingleLine.Text", "usage": "input", "description": "Bar colour (hex / CSS colour). Text, not TwoOptions." },
+        { "name": "ItemKey", "ofType": "SingleLine.Text", "usage": "input", "description": "Optional bar key returned in SelectedKey/EventKey (default: record id)." }
+      ]
+    }
+  ],
+  "inputEvents": [
+    { "name": "ClearSelection", "description": "Resets the Selected* outputs." }
+  ],
+  "unmappedProps": [
+    { "prop": "styles / className / titleStyles", "reason": "Griffel class overrides are not expressible in PCF; the control themes through the bundled FluentProvider." },
+    { "prop": "onRenderCalloutPerDataPoint / calloutProps", "reason": "Render props are not expressible in PCF." },
+    { "prop": "barWidth / maxBarWidth / xAxisInnerPadding / xAxisOuterPadding", "reason": "Fine bar-sizing tuning left at chart defaults; not mapped in this version." },
+    { "prop": "colors / useSingleColor", "reason": "Per-bar ItemColor already covers per-bar colour; the chart-level palette override is not mapped." },
+    { "prop": "mode", "reason": "Left at the chart default ('default'); 'plotly' spacing variant not mapped." },
+    { "prop": "tickValues / margins / xAxisTickPadding", "reason": "Advanced axis configuration (arrays/objects); not mapped, same precedent as VerticalBarChart." },
+    { "prop": "componentRef / parentRef / href", "reason": "Imperative refs or hosting concerns; not expressible (size comes from the host allocation)." },
+    { "prop": "series[].barLabel / useSecondaryYScale / stackCallOutAccessibilityData", "reason": "Per-bar custom label text, secondary axis assignment, and accessibility overrides have no dataset column; not mapped in this version." },
+    { "prop": "dataV2", "reason": "Alternate flexible bar/line-series data shape; this control models only the classic `data` shape (data/series + ItemSeries dataset)." }
+  ],
+  "npmDependencies": {
+    "@fluentui/react-components": "9.68.0",
+    "@fluentui/react-charts": "9.3.30"
+  }
+}

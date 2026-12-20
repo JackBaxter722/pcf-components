@@ -1,4 +1,13 @@
-import { buildCartesianProps, formatX, parseX, parseY, readCartesianInputs, readChartDataset } from "../chartData";
+import {
+  buildCartesianProps,
+  formatX,
+  parseX,
+  parseY,
+  readCartesianInputs,
+  readCategoryDataset,
+  readChartDataset,
+  readGroupedCategoryDataset,
+} from "../chartData";
 import { mockDataset } from "../testing";
 
 describe("parseX / parseY", () => {
@@ -86,5 +95,40 @@ describe("buildCartesianProps", () => {
   it("formats x for outputs", () => {
     expect(formatX(new Date("2024-05-01T10:00:00Z"))).toBe("2024-05-01T10:00:00.000Z");
     expect(formatX(4)).toBe("4");
+  });
+});
+
+describe("readCategoryDataset", () => {
+  it("reads ItemCategory/ItemValue/ItemColor/ItemKey rows in dataset order, dropping invalid values", () => {
+    const points = readCategoryDataset(
+      mockDataset([
+        { id: "1", ItemCategory: "Q1", ItemValue: 10, ItemColor: "#ff0000" },
+        { id: "2", ItemCategory: "Q2", ItemValue: "abc" },
+        { id: "3", ItemCategory: "Q3", ItemValue: 30, ItemKey: "k3" },
+      ]),
+    );
+    expect(points).toEqual([
+      { key: "1", category: "Q1", value: 10, color: "#ff0000" },
+      { key: "k3", category: "Q3", value: 30, color: undefined },
+    ]);
+  });
+});
+
+describe("readGroupedCategoryDataset", () => {
+  it("groups rows by category, categories and series in first-seen order", () => {
+    const groups = readGroupedCategoryDataset(
+      mockDataset([
+        { id: "1", ItemCategory: "Q1", ItemSeries: "Actual", ItemValue: 10 },
+        { id: "2", ItemCategory: "Q1", ItemSeries: "Plan", ItemValue: 12 },
+        { id: "3", ItemCategory: "Q2", ItemSeries: "Actual", ItemValue: 20, ItemColor: "#00ff00" },
+        { id: "4", ItemCategory: "Q2", ItemSeries: "Plan", ItemValue: "bad" },
+      ]),
+    );
+    expect(groups.map((g) => g.category)).toEqual(["Q1", "Q2"]);
+    expect(groups[0].series).toEqual([
+      { key: "1", series: "Actual", value: 10, color: undefined },
+      { key: "2", series: "Plan", value: 12, color: undefined },
+    ]);
+    expect(groups[1].series).toEqual([{ key: "3", series: "Actual", value: 20, color: "#00ff00" }]);
   });
 });

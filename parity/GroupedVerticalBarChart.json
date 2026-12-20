@@ -1,0 +1,77 @@
+{
+  "component": "GroupedVerticalBarChart",
+  "status": "verified",
+  "fluentDelivery": "bundled-private",
+  "sizeTier": "charts",
+  "verifiedAgainst": [
+    "@fluentui/react-charts@9.3.30",
+    "@fluentui/react-components@9.68.0"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "InputEvent",
+    "Title",
+    "Height",
+    "Width",
+    "YAxisTitle",
+    "HideLegend",
+    "HideTooltip",
+    "HideLabels",
+    "Culture",
+    "YMinValue",
+    "YMaxValue",
+    "YAxisTickFormat",
+    "RotateXAxisLabels",
+    "ShowXAxisLabelsTooltip",
+    "RoundCorners",
+    "IsCalloutForStack",
+    "SelectedKey",
+    "SelectedCategory",
+    "SelectedSeries",
+    "SelectedValue",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts (GroupedVerticalBarChartProps extends CartesianChartProps; data?: GroupedVerticalBarChartData[] where each entry is {name, series: GVBarChartSeriesPoint[]} and GVBarChartSeriesPoint {key, data, color?, legend, onClick?, useSecondaryYScale?, barLabel?}). Same bundled-private delivery as VerticalBarChart/AreaChart/LineChart (ADR-0004). Items dataset is ItemCategory/ItemSeries/ItemValue/ItemColor/ItemKey rows grouped by category via packages/core/chartData.ts readGroupedCategoryDataset (shared with VerticalStackedBarChart); each category becomes one GroupedVerticalBarChartData entry (name=category), each row within it one GVBarChartSeriesPoint (key=series, legend=series). Shared cartesian inputs reuse readCartesianInputs/buildCartesianProps. Events: OnSelect fires when a bar segment is clicked (EventName=BarSelect, EventKey=ItemKey, EventValue=value). Outputs are set before notifyOutputChanged() and the event. ClearSelection resets the Selected* outputs.",
+  "unmappedProps": [
+    {
+      "prop": "styles / className / titleStyles",
+      "reason": "Griffel class overrides are not expressible in PCF; the control themes through the bundled FluentProvider."
+    },
+    {
+      "prop": "onRenderCalloutPerDataPoint / calloutProps",
+      "reason": "Render props are not expressible in PCF."
+    },
+    {
+      "prop": "barWidth / maxBarWidth / xAxisInnerPadding / xAxisOuterPadding",
+      "reason": "Fine bar-sizing tuning left at chart defaults; not mapped in this version."
+    },
+    {
+      "prop": "colors / useSingleColor",
+      "reason": "Per-bar ItemColor already covers per-bar colour; the chart-level palette override is not mapped."
+    },
+    {
+      "prop": "mode",
+      "reason": "Left at the chart default ('default'); 'plotly' spacing variant not mapped."
+    },
+    {
+      "prop": "tickValues / margins / xAxisTickPadding",
+      "reason": "Advanced axis configuration (arrays/objects); not mapped, same precedent as VerticalBarChart."
+    },
+    {
+      "prop": "componentRef / parentRef / href",
+      "reason": "Imperative refs or hosting concerns; not expressible (size comes from the host allocation)."
+    },
+    {
+      "prop": "series[].barLabel / useSecondaryYScale / stackCallOutAccessibilityData",
+      "reason": "Per-bar custom label text, secondary axis assignment, and accessibility overrides have no dataset column; not mapped in this version."
+    },
+    {
+      "prop": "dataV2",
+      "reason": "Alternate flexible bar/line-series data shape; this control models only the classic `data` shape (data/series + ItemSeries dataset)."
+    }
+  ]
+}
