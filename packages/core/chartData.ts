@@ -185,3 +185,68 @@ export function readCartesianInputs(parameters: object): CartesianInputs {
 export function formatX(x: number | Date): string {
   return x instanceof Date ? x.toISOString() : String(x);
 }
+
+// Shared mapping for the category-based bar/pie/gauge charts (VerticalBarChart, HorizontalBarChartWithAxis,
+// DonutChart, GaugeChart segments): a flat ItemCategory/ItemValue/ItemColor/ItemKey row per bar/slice/segment.
+
+export interface CategoryPoint {
+  key: string;
+  category: string;
+  value: number;
+  color?: string;
+}
+
+/** Reads ItemCategory/ItemValue/ItemColor/ItemKey records in dataset order; rows with a missing/invalid value are dropped. */
+export function readCategoryDataset(dataset: DataSet | undefined): CategoryPoint[] {
+  if (!dataset || dataset.loading) return [];
+  const points: CategoryPoint[] = [];
+  for (const id of dataset.sortedRecordIds) {
+    const r = dataset.records[id];
+    const value = parseY(r.getValue('ItemValue'));
+    if (value === undefined) continue;
+    points.push({
+      key: str(r.getValue('ItemKey')) ?? id,
+      category: str(r.getValue('ItemCategory')) ?? id,
+      value,
+      color: str(r.getValue('ItemColor')),
+    });
+  }
+  return points;
+}
+
+// Shared mapping for the grouped/stacked bar charts (GroupedVerticalBarChart, VerticalStackedBarChart): a flat
+// ItemCategory/ItemSeries/ItemValue/ItemColor/ItemKey row per bar segment, regrouped by category.
+
+export interface GroupedSeriesPoint {
+  key: string;
+  series: string;
+  value: number;
+  color?: string;
+}
+
+export interface GroupedCategory {
+  category: string;
+  series: GroupedSeriesPoint[];
+}
+
+/** Groups ItemCategory/ItemSeries/ItemValue/ItemColor/ItemKey rows by category, categories and series in first-seen order. */
+export function readGroupedCategoryDataset(dataset: DataSet | undefined): GroupedCategory[] {
+  if (!dataset || dataset.loading) return [];
+  const byCategory = new Map<string, GroupedCategory>();
+  for (const id of dataset.sortedRecordIds) {
+    const r = dataset.records[id];
+    const value = parseY(r.getValue('ItemValue'));
+    if (value === undefined) continue;
+    const category = str(r.getValue('ItemCategory')) ?? id;
+    const series = str(r.getValue('ItemSeries')) ?? 'Series';
+    let g = byCategory.get(category);
+    if (!g) byCategory.set(category, (g = { category, series: [] }));
+    g.series.push({
+      key: str(r.getValue('ItemKey')) ?? id,
+      series,
+      value,
+      color: str(r.getValue('ItemColor')),
+    });
+  }
+  return Array.from(byCategory.values());
+}
