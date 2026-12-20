@@ -6,7 +6,11 @@
   "template": "field",
   "fluentDelivery": "platform",
   "usesIcons": false,
+  "sizeTier": "none",
   "description": "Page header with optional back button, title, subtitle, status badge, metadata strip (plant, inspector, date) and action buttons.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-badge@9.5.9", "@fluentui/react-divider@9.7.7", "@fluentui/react-components@9.46.2 (Button)"],
+  "parityNotes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked PageHeader.tsx's Fluent usage against the published .d.ts: BadgeColor's 8 enum values exactly match BadgeProps.color; the back/action buttons' appearance values match ButtonProps.appearance; ShowDivider maps straight to Divider. The title/subtitle are a plain <h1>/<div> with hardcoded inline font-size/weight rather than Fluent's typography tokens or a Text/Title component, so they won't track future changes to the Fluent 2 type ramp.",
   "properties": [
     { "name": "Title", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "Page title." },
     { "name": "Subtitle", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Text under the title." },
@@ -32,5 +36,7 @@
     { "name": "OnBack", "description": "Raised when the back button is pressed." },
     { "name": "OnAction", "description": "Raised when an action button is pressed (see ActionKey)." }
   ],
-  "unmappedProps": []
+  "unmappedProps": [
+    { "prop": "typography tokens", "reason": "Title/subtitle use hardcoded px font-size/weight instead of Fluent's type ramp tokens or a Text/Title component." }
+  ]
 }

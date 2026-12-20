@@ -1,9 +1,13 @@
 {
   "component": "Input",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": ["@fluentui/react-input@9.8.10", "@fluentui/react-field@9.5.7"],
   "stories": [
     {
-      "id": "components-input-input--default",
-      "status": "partial",
+      "id": "components-input--default",
+      "status": "verified",
       "mapsTo": [
         "Value",
         "Placeholder",
@@ -14,13 +18,26 @@
         "AutoWidth",
         "AutoHeight"
       ],
-      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+      "notes": "Checked against the live storybooks.fluentui.dev/react index (story ID was wrong in the spec: components-input-input--default -> components-input--default, fixed) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts."
     }
   ],
+  "notes": "This control composites Input inside Field: Value/Placeholder/Size map to InputProps (value, placeholder via native passthrough, size); Required/ValidationMessage/ValidationState map to the wrapping FieldProps, not InputProps itself. Input's own appearance and type props, and Field's hint slot, are not exposed (see unmappedProps).",
   "unmappedProps": [
     {
       "prop": "contentBefore/contentAfter",
       "reason": "Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass."
+    },
+    {
+      "prop": "appearance",
+      "reason": "outline/underline/filled-darker/filled-lighter visual style not exposed; always renders Fluent's default (outline)."
+    },
+    {
+      "prop": "type",
+      "reason": "email/password/search/tel/url/number/date/etc. input types not exposed; always renders as text."
+    },
+    {
+      "prop": "Field hint slot",
+      "reason": "Field's hint text (below the control) is not exposed by this control."
     }
   ]
 }
