@@ -27,8 +27,10 @@ export interface NavViewProps {
     disabled: boolean;
     openState: OpenState;
     selected: Store<string>;
+    expanded: Store<string[]>;
     onToggle: () => void;
     onSelect: (item: DatasetItem) => void;
+    onCategoryToggle: (category: string) => void;
 }
 
 // Nav supports two levels only: everything below a category is shown as its sub-items.
@@ -39,7 +41,7 @@ function flatten(nodes: ItemTreeNode[]): DatasetItem[] {
 export function NavView(props: NavViewProps): React.ReactElement {
     const open = useOpenState(props.openState);
     const selectedKey = useStore(props.selected);
-    const [openCategories, setOpenCategories] = React.useState<string[]>([]);
+    const openCategories = useStore(props.expanded);
 
     const roots = React.useMemo(() => buildItemTree(props.items), [props.items]);
     const parentOf = React.useMemo(() => {
@@ -52,9 +54,12 @@ export function NavView(props: NavViewProps): React.ReactElement {
     const selectedCategory = parentOf.get(selectedKey) ?? "";
 
     // A selected sub-item (set by the user or from Power Fx) keeps its category expanded.
+    // Written straight into the shared store (not a raised event): matches how a bound
+    // SelectedKey assignment itself never raises OnSelect either.
     React.useEffect(() => {
-        if (selectedCategory) setOpenCategories((cur) => (cur.includes(selectedCategory) ? cur : [...cur, selectedCategory]));
-    }, [selectedCategory]);
+        const expanded = props.expanded;
+        if (selectedCategory && !expanded.get().includes(selectedCategory)) expanded.set([...expanded.get(), selectedCategory]);
+    }, [selectedCategory, props.expanded]);
 
     const byKey = new Map(props.items.map((i) => [i.key, i]));
 
@@ -100,12 +105,7 @@ export function NavView(props: NavViewProps): React.ReactElement {
                     if (item) props.onSelect(item);
                 }}
                 onNavCategoryItemToggle={(_e, data) => {
-                    const category = data.categoryValue;
-                    if (category === undefined) return;
-                    setOpenCategories((cur) => {
-                        if (cur.includes(category)) return cur.filter((c) => c !== category);
-                        return props.multiple ? [...cur, category] : [category];
-                    });
+                    if (data.categoryValue !== undefined) props.onCategoryToggle(data.categoryValue);
                 }}
             >
                 <NavDrawerHeader>{hamburger()}</NavDrawerHeader>

@@ -12,6 +12,7 @@
     <property name="Multiple" display-name-key="Multiple_Display_Key" description-key="Multiple_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
     <property name="HamburgerLabel" display-name-key="HamburgerLabel_Display_Key" description-key="HamburgerLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="IsOpen" display-name-key="IsOpen_Display_Key" description-key="IsOpen_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <property name="ExpandedKeys" display-name-key="ExpandedKeys_Display_Key" description-key="ExpandedKeys_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
@@ -19,6 +20,7 @@
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-event name="OnSelect" />
     <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
+    <event name="OnCategoryToggle" display-name-key="OnCategoryToggle_Display_Key" description-key="OnCategoryToggle_Desc_Key" />
     <data-set name="Items" display-name-key="Items_Display_Key" description-key="Items_Desc_Key">
       <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />

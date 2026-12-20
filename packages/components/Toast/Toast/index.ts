@@ -36,6 +36,14 @@ export class Toast implements ComponentFramework.ReactControl<IInputs, IOutputs>
             if (id) this.withApi((api) => api.dismiss(id));
         },
         [InputEvents.DismissAll]: () => this.withApi((api) => api.dismissAll()),
+        [InputEvents.Pause]: (arg) => {
+            const id = arg.trim();
+            if (id) this.withApi((api) => api.pause(id));
+        },
+        [InputEvents.Play]: (arg) => {
+            const id = arg.trim();
+            if (id) this.withApi((api) => api.play(id));
+        },
     });
 
     constructor() {

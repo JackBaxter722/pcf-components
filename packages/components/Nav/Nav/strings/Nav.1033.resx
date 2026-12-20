@@ -58,6 +58,12 @@
   <data name="IsOpen_Desc_Key" xml:space="preserve">
     <value>True while the drawer is open (expanded); false when collapsed.</value>
   </data>
+  <data name="ExpandedKeys_Display_Key" xml:space="preserve">
+    <value>ExpandedKeys</value>
+  </data>
+  <data name="ExpandedKeys_Desc_Key" xml:space="preserve">
+    <value>Comma-separated keys of the currently expanded categories.</value>
+  </data>
   <data name="EventName_Display_Key" xml:space="preserve">
     <value>EventName</value>
   </data>
@@ -135,5 +141,11 @@
   </data>
   <data name="OnOpenChange_Desc_Key" xml:space="preserve">
     <value>Raised when the user toggles the hamburger (not for InputEvent commands); IsOpen and EventValue (&apos;true&apos;/&apos;false&apos;) hold the new state.</value>
+  </data>
+  <data name="OnCategoryToggle_Display_Key" xml:space="preserve">
+    <value>OnCategoryToggle</value>
+  </data>
+  <data name="OnCategoryToggle_Desc_Key" xml:space="preserve">
+    <value>Raised when the user expands or collapses a category (not for InputEvent commands, nor for the auto-expand that follows selecting one of its sub-items); ExpandedKeys, EventKey (category key) and EventValue (&apos;true&apos;/&apos;false&apos;) hold the result.</value>
   </data>
 </root>
