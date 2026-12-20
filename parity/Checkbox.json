@@ -1,0 +1,40 @@
+{
+  "component": "Checkbox",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-checkbox@9.6.7"
+  ],
+  "stories": [
+    {
+      "id": "components-checkbox--default",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "Label",
+    "Checked",
+    "LabelPosition",
+    "Shape",
+    "Size",
+    "Disabled",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Checked against the live storybooks.fluentui.dev/react index (components-checkbox--default confirmed live) and the installed react-checkbox@9.6.7 .d.ts. CheckboxProps.checked is 'mixed' | boolean; PCF's TwoOptions is boolean-only, so the tri-state 'mixed' value isn't modeled (see unmappedProps). Checked is a bound property (two-way, same pattern as Input's Value) so canvas-app formulas can both read and set it. Label/LabelPosition/Shape/Size/Disabled map directly to CheckboxProps.",
+  "unmappedProps": [
+    {
+      "prop": "as",
+      "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF."
+    },
+    {
+      "prop": "checked: 'mixed' (tri-state/indeterminate)",
+      "reason": "PCF's TwoOptions is boolean only; Checked models only true/false, not the indeterminate 'mixed' value."
+    },
+    {
+      "prop": "native input passthrough (required, name, value, aria-*)",
+      "reason": "Only the explicitly modeled properties above are exposed; arbitrary HTML attribute passthrough isn't surfaced as PCF properties."
+    }
+  ]
+}
