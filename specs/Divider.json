@@ -1,0 +1,34 @@
+{
+  "name": "Divider",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": ["components-divider--default"],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "sizeTier": "none",
+  "description": "Wraps Fluent UI v9 Divider.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-divider"],
+  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index (components-divider--default confirmed live) and the installed react-divider .d.ts. Divider is purely presentational (no DividerProps callback exists), so this control declares no events. Content/AlignContent/Appearance/Vertical/Inset map directly to DividerProps; Content maps to the divider's children (the text shown inline on the line, e.g. \"OR\").",
+  "properties": [
+    { "name": "Content", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Optional text shown inline on the divider line (e.g. \"OR\")." },
+    { "name": "AlignContent", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "center", "description": "Alignment of Content within the divider.", "enumValues": [
+      { "name": "start", "displayName": "Start" },
+      { "name": "center", "displayName": "Center" },
+      { "name": "end", "displayName": "End" }
+    ] },
+    { "name": "Appearance", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "default", "description": "Fluent Divider appearance.", "enumValues": [
+      { "name": "default", "displayName": "Default" },
+      { "name": "brand", "displayName": "Brand" },
+      { "name": "strong", "displayName": "Strong" },
+      { "name": "subtle", "displayName": "Subtle" }
+    ] },
+    { "name": "Vertical", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Renders the divider vertically instead of horizontally." },
+    { "name": "Inset", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Adds padding to the beginning and end of the divider." }
+  ],
+  "events": [],
+  "unmappedProps": [
+    { "prop": "as", "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF." }
+  ]
+}

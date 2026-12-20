@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Divider" version="0.0.1" display-name-key="Divider_Display_Key" description-key="Divider_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Content" display-name-key="Content_Display_Key" description-key="Content_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="AlignContent" display-name-key="AlignContent_Display_Key" description-key="AlignContent_Desc_Key" of-type="Enum" usage="input" required="false" default-value="center">
+      <value name="start" display-name-key="AlignContent_start_Display_Key">start</value>
+      <value name="center" display-name-key="AlignContent_center_Display_Key">center</value>
+      <value name="end" display-name-key="AlignContent_end_Display_Key">end</value>
+    </property>
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="default">
+      <value name="default" display-name-key="Appearance_default_Display_Key">default</value>
+      <value name="brand" display-name-key="Appearance_brand_Display_Key">brand</value>
+      <value name="strong" display-name-key="Appearance_strong_Display_Key">strong</value>
+      <value name="subtle" display-name-key="Appearance_subtle_Display_Key">subtle</value>
+    </property>
+    <property name="Vertical" display-name-key="Vertical_Display_Key" description-key="Vertical_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Inset" display-name-key="Inset_Display_Key" description-key="Inset_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Divider.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
