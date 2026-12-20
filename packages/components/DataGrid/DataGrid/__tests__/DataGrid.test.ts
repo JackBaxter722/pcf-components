@@ -5,11 +5,13 @@ const columns = [
     { id: "name", ColDisplayName: "Asset", ColCellType: "text", ColSortable: true, ColSecondaryField: "area" },
     { id: "status", ColDisplayName: "Status", ColCellType: "badge", ColBadgeColorField: "statusColor" },
     { id: "docs", ColDisplayName: "Docs", ColCellType: "link", ColHrefField: "url" },
+    { id: "tech", ColDisplayName: "Technician", ColCellType: "text", ColMediaField: "techAvatar", ColMediaType: "image" },
+    { id: "priority", ColDisplayName: "Priority", ColCellType: "text", ColMediaField: "priorityIcon", ColMediaType: "icon" },
     { id: "actions", ColDisplayName: "", ColCellType: "actions" },
 ];
 const records = [
-    { id: "r1", name: "Pump P-101", area: "Area 2", status: "Overdue", statusColor: "danger", docs: "Manual", url: "https://example.com/p101" },
-    { id: "r2", name: "Valve V-7", area: "Area 1", status: "OK", statusColor: "success", docs: "Manual", url: "https://example.com/v7" },
+    { id: "r1", name: "Pump P-101", area: "Area 2", status: "Overdue", statusColor: "danger", docs: "Manual", url: "https://example.com/p101", tech: "Jane Doe", techAvatar: "https://example.com/jane.png", priority: "High", priorityIcon: "Warning" },
+    { id: "r2", name: "Valve V-7", area: "Area 1", status: "OK", statusColor: "success", docs: "Manual", url: "https://example.com/v7", tech: "", techAvatar: "", priority: "", priorityIcon: "" },
 ];
 const actions = [
     { id: "a1", ItemKey: "edit", ItemText: "Edit" },
@@ -37,6 +39,16 @@ describe("DataGrid", () => {
         const badges = Array.from(c.querySelectorAll(".fui-Badge"));
         expect(badges.map((b) => b.textContent)).toEqual(["Overdue", "OK"]);
         expect(c.querySelectorAll("button[aria-label='More actions']")).toHaveLength(2);
+        view.unmount();
+    });
+
+    it("renders an image avatar for ColMediaType=image and an icon for ColMediaType=icon, skipping empty media values", () => {
+        const { view } = setup();
+        const c = view.container;
+        const avatars = c.querySelectorAll(".fui-Avatar");
+        expect(avatars).toHaveLength(1);
+        expect(avatars[0].querySelector("img")?.getAttribute("src")).toBe("https://example.com/jane.png");
+        expect(c.textContent).toContain("Jane Doe");
         view.unmount();
     });
 

@@ -184,6 +184,18 @@
   <data name="ColBadgeAppearance_Desc_Key" xml:space="preserve">
     <value>filled | ghost | outline | tint.</value>
   </data>
+  <data name="ColMediaField_Display_Key" xml:space="preserve">
+    <value>ColMediaField</value>
+  </data>
+  <data name="ColMediaField_Desc_Key" xml:space="preserve">
+    <value>Record field holding the media value for text cells: an icon name (ColMediaType=icon) or image URL (ColMediaType=image).</value>
+  </data>
+  <data name="ColMediaType_Display_Key" xml:space="preserve">
+    <value>ColMediaType</value>
+  </data>
+  <data name="ColMediaType_Desc_Key" xml:space="preserve">
+    <value>icon | image. Controls how ColMediaField is rendered in the TableCellLayout media slot (text cells only).</value>
+  </data>
   <data name="RowActions_Display_Key" xml:space="preserve">
     <value>RowActions</value>
   </data>

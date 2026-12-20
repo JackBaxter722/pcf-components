@@ -42,6 +42,8 @@
       <property-set name="ColBadgeColorField" display-name-key="ColBadgeColorField_Display_Key" description-key="ColBadgeColorField_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ColBadgeColor" display-name-key="ColBadgeColor_Display_Key" description-key="ColBadgeColor_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ColBadgeAppearance" display-name-key="ColBadgeAppearance_Display_Key" description-key="ColBadgeAppearance_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ColMediaField" display-name-key="ColMediaField_Display_Key" description-key="ColMediaField_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ColMediaType" display-name-key="ColMediaType_Display_Key" description-key="ColMediaType_Desc_Key" of-type="SingleLine.Text" usage="input" />
     </data-set>
     <data-set name="RowActions" display-name-key="RowActions_Display_Key" description-key="RowActions_Desc_Key">
       <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
