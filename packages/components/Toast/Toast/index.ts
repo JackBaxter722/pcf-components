@@ -1,6 +1,6 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import type { ToastIntent, ToastPosition } from "@fluentui/react-components";
+import type { ToastIntent, ToastPosition, ToastProps } from "@fluentui/react-components";
 import { InputEventChannel } from "../../../core/inputEvent";
 import { InputEvents } from "./ManifestConstants";
 import { parseShow } from "./parseShow";
@@ -8,6 +8,10 @@ import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { ToastApi, ToastView } from "./Toast";
 
 const INTENTS: ToastIntent[] = ["info", "success", "warning", "error"];
+
+function toAppearance(raw: string | null): ToastProps["appearance"] {
+    return raw === "inverted" || raw === "brand" ? raw : undefined;
+}
 
 let instanceCounter = 0;
 
@@ -106,6 +110,7 @@ export class Toast implements ComponentFramework.ReactControl<IInputs, IOutputs>
             pauseOnHover: p.PauseOnHover.raw ?? false,
             pauseOnWindowBlur: p.PauseOnWindowBlur.raw ?? false,
             inline: p.Inline.raw ?? false,
+            appearance: toAppearance(p.Appearance.raw),
             showDismiss: p.ShowDismiss.raw ?? true,
             dismissLabel: (p.DismissLabel.raw ?? "").trim() || "Dismiss",
             register: this.register,

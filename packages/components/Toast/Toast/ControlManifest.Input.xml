@@ -23,6 +23,11 @@
       <value name="assertive" display-name-key="Politeness_assertive_Display_Key">assertive</value>
     </property>
     <property name="Inline" display-name-key="Inline_Display_Key" description-key="Inline_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="none">
+      <value name="none" display-name-key="Appearance_none_Display_Key">none</value>
+      <value name="inverted" display-name-key="Appearance_inverted_Display_Key">inverted</value>
+      <value name="brand" display-name-key="Appearance_brand_Display_Key">brand</value>
+    </property>
     <property name="ShowDismiss" display-name-key="ShowDismiss_Display_Key" description-key="ShowDismiss_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
     <property name="DismissLabel" display-name-key="DismissLabel_Display_Key" description-key="DismissLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="LastToastId" display-name-key="LastToastId_Display_Key" description-key="LastToastId_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />

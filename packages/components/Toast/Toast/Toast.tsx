@@ -8,7 +8,7 @@ import {
     ToastTrigger,
     useToastController,
 } from "@fluentui/react-components";
-import type { ToastIntent, ToastPosition, ToastPoliteness } from "@fluentui/react-components";
+import type { ToastIntent, ToastPosition, ToastPoliteness, ToastProps } from "@fluentui/react-components";
 
 export type StatusHandler = (event: null, data: { status: string }) => void;
 
@@ -37,6 +37,7 @@ export interface ToastViewProps {
     pauseOnHover: boolean;
     pauseOnWindowBlur: boolean;
     inline: boolean;
+    appearance: ToastProps["appearance"];
     showDismiss: boolean;
     dismissLabel: string;
     register: (api: ToastApi | undefined) => void;
@@ -54,7 +55,7 @@ export const ToastView: React.FC<ToastViewProps> = (props) => {
                     ? <ToastTrigger><Link>{dismissLabel}</Link></ToastTrigger>
                     : undefined;
                 dispatchToast(
-                    <FluentToast>
+                    <FluentToast appearance={latest.current.appearance}>
                         <ToastTitle action={action}>{req.title}</ToastTitle>
                         {req.body ? <ToastBody>{req.body}</ToastBody> : undefined}
                     </FluentToast>,
