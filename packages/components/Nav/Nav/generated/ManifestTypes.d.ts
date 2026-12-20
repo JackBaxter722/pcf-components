@@ -15,6 +15,7 @@ export interface IInputs {
 export interface IOutputs {
     SelectedKey?: string;
     IsOpen?: boolean;
+    ExpandedKeys?: string;
     EventName?: string;
     EventKey?: string;
     EventValue?: string;

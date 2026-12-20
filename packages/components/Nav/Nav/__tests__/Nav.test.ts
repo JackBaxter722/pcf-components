@@ -79,6 +79,32 @@ describe("Nav", () => {
         view.unmount();
     });
 
+    it("expands and collapses a category on click, raising OnCategoryToggle with ExpandedKeys set first", () => {
+        const { control, notify, ctx, view, rerender } = setup();
+        expect(byText("Plant A")).toBeUndefined();
+        act(() => byText("Plants").click());
+        expect(control.getOutputs()).toMatchObject({ ExpandedKeys: "plant", EventName: "CategoryToggle", EventKey: "plant", EventValue: "true" });
+        expect(ctx.events.OnCategoryToggle).toHaveBeenCalledTimes(1);
+        const next = rerender();
+        expect(byText("Plant A")).toBeDefined();
+        const order: string[] = [];
+        notify.mockImplementation(() => order.push("notify"));
+        next.events.OnCategoryToggle.mockImplementation(() => order.push("event"));
+        act(() => byText("Plants").click());
+        expect(control.getOutputs()).toMatchObject({ ExpandedKeys: "", EventKey: "plant", EventValue: "false" });
+        expect(order).toEqual(["notify", "event"]);
+        view.unmount();
+    });
+
+    it("sets the expanded categories via the SetExpanded InputEvent without raising OnCategoryToggle", () => {
+        const { control, ctx, view, rerender } = setup();
+        rerender({ InputEvent: "SetExpanded:plant" });
+        expect(control.getOutputs().ExpandedKeys).toBe("plant");
+        expect(ctx.events.OnCategoryToggle).not.toHaveBeenCalled();
+        expect(byText("Plant A")).toBeDefined();
+        view.unmount();
+    });
+
     it("toggles via the hamburger (OnOpenChange) and keeps a hamburger visible when collapsed", () => {
         const { control, ctx, view, rerender } = setup();
         act(() => q(".fui-NavDrawerHeader .fui-Hamburger")[0].click());

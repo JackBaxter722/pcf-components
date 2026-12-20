@@ -12,6 +12,7 @@ export class Nav implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private context: ComponentFramework.Context<IInputs>;
     private openState = new OpenState(true);
     private readonly selected = new Store<string>("");
+    private readonly expanded = new Store<string[]>([]);
     private lastSelectedInput: string | null | undefined;
     private eventName = "";
     private eventKey = "";
@@ -20,6 +21,11 @@ export class Nav implements ComponentFramework.ReactControl<IInputs, IOutputs> {
         [InputEvents.Open]: () => this.command(true),
         [InputEvents.Close]: () => this.command(false),
         [InputEvents.Toggle]: () => this.command(!this.openState.open),
+        [InputEvents.SetExpanded]: (arg) => {
+            const keys = arg.split(",").map((k) => k.trim()).filter(Boolean);
+            this.expanded.set(this.multiple() ? keys : keys.slice(-1));
+            this.notifyOutputChanged();
+        },
     });
 
     constructor() {
@@ -37,6 +43,10 @@ export class Nav implements ComponentFramework.ReactControl<IInputs, IOutputs> {
 
     private command(open: boolean): void {
         if (this.openState.set(open)) this.notifyOutputChanged();
+    }
+
+    private multiple(): boolean {
+        return this.context.parameters.Multiple.raw !== false;
     }
 
     private handleToggle = (): void => {
@@ -57,6 +67,17 @@ export class Nav implements ComponentFramework.ReactControl<IInputs, IOutputs> {
         this.context.events.OnSelect();
     };
 
+    private handleCategoryToggle = (category: string): void => {
+        const cur = this.expanded.get();
+        const isOpen = cur.includes(category);
+        this.expanded.set(isOpen ? cur.filter((c) => c !== category) : this.multiple() ? [...cur, category] : [category]);
+        this.eventName = "CategoryToggle";
+        this.eventKey = category;
+        this.eventValue = String(!isOpen);
+        this.notifyOutputChanged();
+        this.context.events.OnCategoryToggle();
+    };
+
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
         this.context = context;
         const p = context.parameters;
@@ -74,8 +95,10 @@ export class Nav implements ComponentFramework.ReactControl<IInputs, IOutputs> {
             disabled: context.mode.isControlDisabled,
             openState: this.openState,
             selected: this.selected,
+            expanded: this.expanded,
             onToggle: this.handleToggle,
             onSelect: this.handleSelect,
+            onCategoryToggle: this.handleCategoryToggle,
         });
     }
 
@@ -83,6 +106,7 @@ export class Nav implements ComponentFramework.ReactControl<IInputs, IOutputs> {
         return {
             SelectedKey: this.selected.get(),
             IsOpen: this.openState.open,
+            ExpandedKeys: this.expanded.get().join(","),
             EventName: this.eventName,
             EventKey: this.eventKey,
             EventValue: this.eventValue,
