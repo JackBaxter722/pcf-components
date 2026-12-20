@@ -3,13 +3,8 @@
   "status": "verified",
   "fluentDelivery": "platform",
   "sizeTier": "none",
-  "verifiedAgainst": ["@fluentui/react-badge@9.5.9", "@fluentui/react-divider@9.7.7", "@fluentui/react-components@9.46.2 (Button)"],
+  "verifiedAgainst": ["@fluentui/react-badge@9.5.9", "@fluentui/react-divider@9.7.7", "@fluentui/react-components@9.46.2 (Button, typographyStyles)"],
   "stories": [],
-  "notes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked PageHeader.tsx's Fluent usage against the published .d.ts: BadgeColor's 8 enum values exactly match BadgeProps.color; the back/action buttons' appearance values match ButtonProps.appearance; ShowDivider maps straight to Divider. The title/subtitle are a plain <h1>/<div> with hardcoded inline font-size/weight rather than Fluent's typography tokens or a Text/Title component, so they won't track future changes to the Fluent 2 type ramp.",
-  "unmappedProps": [
-    {
-      "prop": "typography tokens",
-      "reason": "Title/subtitle use hardcoded px font-size/weight instead of Fluent's type ramp tokens or a Text/Title component."
-    }
-  ]
+  "notes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked PageHeader.tsx's Fluent usage against the published .d.ts: BadgeColor's 8 enum values exactly match BadgeProps.color; the back/action buttons' appearance values match ButtonProps.appearance; ShowDivider maps straight to Divider. The title now uses typographyStyles.title3 (its old hardcoded 24px/600 matched that preset exactly) and the meta strip's label/value use typographyStyles.caption1/caption1Strong (old 12px, regular/600), so they track the Fluent 2 type ramp instead of hardcoded px values.",
+  "unmappedProps": []
 }

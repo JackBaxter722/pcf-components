@@ -9,8 +9,8 @@
   "sizeTier": "none",
   "description": "Section heading with description, optional count badge, optional action link and divider.",
   "parityStatus": "verified",
-  "verifiedAgainst": ["@fluentui/react-badge@9.5.9", "@fluentui/react-divider@9.7.7", "@fluentui/react-link@9.8.7"],
-  "parityNotes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked SectionHeader.tsx against the published .d.ts: the count Badge's appearance/color/shape values are valid BadgeProps values; the action Link's as=\"button\" + disabled usage matches LinkProps/LinkSlots (root renders as 'a' | 'button' | 'span'); ShowDivider maps straight to Divider. The title is a hardcoded-px div with role=\"heading\" rather than Fluent's typography tokens or a Text/Title component, so it won't track future changes to the Fluent 2 type ramp.",
+  "verifiedAgainst": ["@fluentui/react-badge@9.5.9", "@fluentui/react-divider@9.7.7", "@fluentui/react-link@9.8.7", "@fluentui/react-components@9.46.2 (typographyStyles)"],
+  "parityNotes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked SectionHeader.tsx against the published .d.ts: the count Badge's appearance/color/shape values are valid BadgeProps values; the action Link's as=\"button\" + disabled usage matches LinkProps/LinkSlots (root renders as 'a' | 'button' | 'span'); ShowDivider maps straight to Divider. The title's role=\"heading\" div and the description now use typographyStyles presets per Size (small -> body1Strong, medium -> subtitle2, large -> subtitle1; description -> caption1) instead of hardcoded px values, matching exactly what the old hardcoded numbers already rendered, so they now track the Fluent 2 type ramp.",
   "properties": [
     { "name": "Title", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "Section title." },
     { "name": "Description", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Text under the title." },
@@ -26,7 +26,5 @@
   "events": [
     { "name": "OnAction", "description": "Raised when the action link is pressed." }
   ],
-  "unmappedProps": [
-    { "prop": "typography tokens", "reason": "Title uses a hardcoded-px div instead of Fluent's type ramp tokens or a Text/Title component." }
-  ]
+  "unmappedProps": []
 }

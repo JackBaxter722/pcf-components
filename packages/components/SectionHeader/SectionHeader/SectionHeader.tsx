@@ -1,11 +1,15 @@
 import * as React from "react";
-import { Badge, Divider, Link } from "@fluentui/react-components";
+import { Badge, Divider, Link, typographyStyles } from "@fluentui/react-components";
 
-const TITLE_SIZE = { small: 14, medium: 16, large: 20 } as const;
+const TITLE_STYLE = {
+    small: typographyStyles.body1Strong,
+    medium: typographyStyles.subtitle2,
+    large: typographyStyles.subtitle1,
+} as const;
 
 export interface SectionHeaderViewProps {
     title: string;
-    size: keyof typeof TITLE_SIZE;
+    size: keyof typeof TITLE_STYLE;
     count: number | null | undefined;
     actionLabel: string | null;
     description: string | null;
@@ -27,7 +31,7 @@ export const SectionHeaderView = ({
     <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-                <div role="heading" aria-level={2} style={{ fontWeight: 600, fontSize: TITLE_SIZE[size] }}>
+                <div role="heading" aria-level={2} style={TITLE_STYLE[size]}>
                     {title}
                 </div>
                 {count !== null && count !== undefined ? (
@@ -42,7 +46,7 @@ export const SectionHeaderView = ({
                 </Link>
             ) : null}
         </div>
-        {description ? <div style={{ fontSize: 12, opacity: 0.75 }}>{description}</div> : null}
+        {description ? <div style={{ ...typographyStyles.caption1, opacity: 0.75 }}>{description}</div> : null}
         {showDivider ? <Divider /> : null}
     </div>
 );
