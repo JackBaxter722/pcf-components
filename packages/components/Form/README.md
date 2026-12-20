@@ -39,9 +39,9 @@ Storybook parity: components-field--default — see `parity/Form.json`.
 
 ## Parity
 
-Status: unverified · Bundle tier: none
+Status: verified · Bundle tier: none
 
-Composite control built on Field. Date/time pickers use native date/time inputs through Fluent Input because DatePicker/TimePicker live in separate compat packages (ADR-0002).
+Composite control built on Field. Checked packages/core/formView.ts against the published react-field@9.5.7 .d.ts: LabelOrientation/Size/ReadOnly/Required/ValidationState/ValidationMessage map to Field's orientation/size/(per-control readOnly)/required/validationState/validationMessage, and each field definition's optional `hint` is wired to Field's hint slot (confirmed in formView.ts:renderField, though not documented in the Definition property's description). Date/time pickers use native date/time inputs through Fluent Input because DatePicker/TimePicker live in separate compat packages (ADR-0002).
 
 ## Unmapped Fluent props
 

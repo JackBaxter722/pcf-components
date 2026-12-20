@@ -4,7 +4,7 @@ Wraps Fluent UI v9 Input as a bound text field.
 
 Family: Components · Template: field · Fluent delivery: platform
 
-Storybook parity: components-input-input--default — see `parity/Input.json`.
+Storybook parity: components-input--default — see `parity/Input.json`.
 
 ## Properties
 
@@ -28,13 +28,16 @@ Storybook parity: components-input-input--default — see `parity/Input.json`.
 
 ## Parity
 
-Status: unverified · Bundle tier: none
+Status: verified · Bundle tier: none
 
-_no notes recorded_
+Checked against the live storybooks.fluentui.dev/react index (actual story ID is components-input--default; the spec's storyIds entry components-input-input--default was wrong and is fixed here) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts. This control composites Input inside Field: Value/Placeholder/Size map to InputProps (value, placeholder via native passthrough, size); Required/ValidationMessage/ValidationState map to the wrapping FieldProps, not InputProps itself. Input's own appearance and type props, and Field's hint slot, are not exposed (see unmappedProps).
 
 ## Unmapped Fluent props
 
 - `contentBefore/contentAfter`: Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass.
+- `appearance`: outline/underline/filled-darker/filled-lighter visual style not exposed; always renders Fluent's default (outline).
+- `type`: email/password/search/tel/url/number/date/etc. input types not exposed; always renders as text.
+- `Field hint slot`: Field's hint text (below the control) is not exposed by this control.
 
 ---
 Generated from `specs/Input.json` by `tools/generate.mjs`. Do not hand-edit the tables

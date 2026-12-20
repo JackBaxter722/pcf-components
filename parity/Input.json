@@ -3,25 +3,27 @@
   "status": "verified",
   "fluentDelivery": "platform",
   "sizeTier": "none",
-  "verifiedAgainst": ["@fluentui/react-input@9.8.10", "@fluentui/react-field@9.5.7"],
+  "verifiedAgainst": [
+    "@fluentui/react-input@9.8.10",
+    "@fluentui/react-field@9.5.7"
+  ],
   "stories": [
     {
       "id": "components-input--default",
-      "status": "verified",
-      "mapsTo": [
-        "Value",
-        "Placeholder",
-        "Size",
-        "Required",
-        "ValidationMessage",
-        "ValidationState",
-        "AutoWidth",
-        "AutoHeight"
-      ],
-      "notes": "Checked against the live storybooks.fluentui.dev/react index (story ID was wrong in the spec: components-input-input--default -> components-input--default, fixed) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts."
+      "status": "verified"
     }
   ],
-  "notes": "This control composites Input inside Field: Value/Placeholder/Size map to InputProps (value, placeholder via native passthrough, size); Required/ValidationMessage/ValidationState map to the wrapping FieldProps, not InputProps itself. Input's own appearance and type props, and Field's hint slot, are not exposed (see unmappedProps).",
+  "mapsTo": [
+    "Value",
+    "Placeholder",
+    "Size",
+    "Required",
+    "ValidationMessage",
+    "ValidationState",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Checked against the live storybooks.fluentui.dev/react index (actual story ID is components-input--default; the spec's storyIds entry components-input-input--default was wrong and is fixed here) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts. This control composites Input inside Field: Value/Placeholder/Size map to InputProps (value, placeholder via native passthrough, size); Required/ValidationMessage/ValidationState map to the wrapping FieldProps, not InputProps itself. Input's own appearance and type props, and Field's hint slot, are not exposed (see unmappedProps).",
   "unmappedProps": [
     {
       "prop": "contentBefore/contentAfter",

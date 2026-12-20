@@ -33,9 +33,9 @@ Storybook parity: not yet mapped — see `parity/PageHeader.json`.
 
 ## Parity
 
-Status: unverified · Bundle tier: none
+Status: verified · Bundle tier: none
 
-_no notes recorded_
+Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked PageHeader.tsx's Fluent usage against the published .d.ts: BadgeColor's 8 enum values exactly match BadgeProps.color; the back/action buttons' appearance values match ButtonProps.appearance; ShowDivider maps straight to Divider. The title now uses typographyStyles.title3 (its old hardcoded 24px/600 matched that preset exactly) and the meta strip's label/value use typographyStyles.caption1/caption1Strong (old 12px, regular/600), so they track the Fluent 2 type ramp instead of hardcoded px values.
 
 ## Unmapped Fluent props
 
