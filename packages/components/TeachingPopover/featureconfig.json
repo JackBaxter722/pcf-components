@@ -1,3 +1,5 @@
 {
+  "treatValidationErrorsAsWarnings": "on",
+  "pcfAllowEvents": "on",
   "pcfAllowCustomWebpack": "on"
 }

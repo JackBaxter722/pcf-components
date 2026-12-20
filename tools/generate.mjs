@@ -357,9 +357,18 @@ function scaffoldStatic(spec, pkgDir) {
   out["jest.config.js"] = `module.exports = { ...require("../../../jest.base.config.js"), rootDir: __dirname };\n`;
   // ADR-0003: any control that bundles @griffel/react (icons, bundled Fluent, charts) needs the
   // custom-webpack feature + fullySpecified:false rule.
-  if (spec.usesIcons || spec.fluentDelivery !== "platform") {
-    out["featureconfig.json"] = JSON.stringify({ pcfAllowCustomWebpack: "on" }, null, 2) + "\n";
+  const needsWebpack = spec.usesIcons || spec.fluentDelivery !== "platform";
+  if (needsWebpack) {
     out["webpack.config.js"] = `module.exports = {\n  module: { rules: [{ test: /\\.m?js$/, resolve: { fullySpecified: false } }] },\n};\n`;
+  }
+  // pcf-scripts' manifest validator rejects <event>/<common-event> nodes (e.g. OnSelect/OnChange)
+  // unless pcfAllowEvents is enabled; matches the reference powercat-code-components featureconfig.
+  if ((spec.events ?? []).length > 0) {
+    const featureConfig = { treatValidationErrorsAsWarnings: "on", pcfAllowEvents: "on" };
+    if (needsWebpack) featureConfig.pcfAllowCustomWebpack = "on";
+    out["featureconfig.json"] = JSON.stringify(featureConfig, null, 2) + "\n";
+  } else if (needsWebpack) {
+    out["featureconfig.json"] = JSON.stringify({ pcfAllowCustomWebpack: "on" }, null, 2) + "\n";
   }
   const written = [];
   for (const [name, content] of Object.entries(out)) {
