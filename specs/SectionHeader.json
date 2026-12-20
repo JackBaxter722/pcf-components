@@ -6,7 +6,11 @@
   "template": "field",
   "fluentDelivery": "platform",
   "usesIcons": false,
+  "sizeTier": "none",
   "description": "Section heading with description, optional count badge, optional action link and divider.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-badge@9.5.9", "@fluentui/react-divider@9.7.7", "@fluentui/react-link@9.8.7"],
+  "parityNotes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked SectionHeader.tsx against the published .d.ts: the count Badge's appearance/color/shape values are valid BadgeProps values; the action Link's as=\"button\" + disabled usage matches LinkProps/LinkSlots (root renders as 'a' | 'button' | 'span'); ShowDivider maps straight to Divider. The title is a hardcoded-px div with role=\"heading\" rather than Fluent's typography tokens or a Text/Title component, so it won't track future changes to the Fluent 2 type ramp.",
   "properties": [
     { "name": "Title", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "Section title." },
     { "name": "Description", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Text under the title." },
@@ -22,5 +26,7 @@
   "events": [
     { "name": "OnAction", "description": "Raised when the action link is pressed." }
   ],
-  "unmappedProps": []
+  "unmappedProps": [
+    { "prop": "typography tokens", "reason": "Title uses a hardcoded-px div instead of Fluent's type ramp tokens or a Text/Title component." }
+  ]
 }

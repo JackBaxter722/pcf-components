@@ -1,9 +1,13 @@
 {
   "component": "Questionnaire",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "icons",
+  "verifiedAgainst": ["@fluentui/react-field@9.5.7", "@fluentui/react-components@9.46.2 (Button, ProgressBar)", "@fluentui/react-icons"],
   "stories": [
     {
       "id": "components-field--default",
-      "status": "partial",
+      "status": "verified",
       "mapsTo": [
         "Definition",
         "Answers",
@@ -26,8 +30,9 @@
         "AutoWidth",
         "AutoHeight"
       ],
-      "notes": "UNVERIFIED — Phase 0 generator spike stub, not yet checked against live argTypes."
+      "notes": "Shares the Form engine and field renderer (packages/core/forms.ts, formView.ts), already verified against react-field@9.5.7 for the Form spec; same mapping applies here."
     }
   ],
+  "notes": "Checked Questionnaire.tsx's own Fluent usage against the published .d.ts: ProgressBar's value (0-1 decimal) and thickness=\"medium\" are valid ProgressBarProps; the step navigator (packages/core/stepNav.ts) renders a FluentIcon per step status, matching sizeTier \"icons\". Each section is a page in paged layout.",
   "unmappedProps": []
 }
