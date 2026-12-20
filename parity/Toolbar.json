@@ -52,7 +52,7 @@
     "AutoWidth",
     "AutoHeight"
   ],
-  "notes": "Verified against the installed react-toolbar 9.8.8 .d.ts. Exports: Toolbar, ToolbarButton, ToolbarDivider, ToolbarToggleButton, ToolbarRadioButton, ToolbarRadioGroup, ToolbarGroup. ToolbarProps {size: 'small'|'medium'|'large', vertical, checkedValues: Record<string,string[]>, defaultCheckedValues, onCheckedValueChange(e, {name, checkedItems})} (the doc comment says small|medium but the type includes large; all three are mapped). ToolbarButton accepts appearance (primary|subtle|transparent), disabled, disabledFocusable; ToolbarToggleButton and ToolbarRadioButton require name and value; ToolbarRadioGroup is a layout wrapper (consecutive radio items of the same group are wrapped in one). ItemType: button | toggle | radio | divider; ItemValue is the toggle/radio group name (default 'default'), the item key is the checked value. Checked state is controlled (checkedValues) and held in the control instance: it is re-seeded from ItemChecked only when keys/types/groups/checked flags change, so a user change is not overwritten by an unchanged dataset. A radio group keeps at most one checked item (the first ItemChecked wins).",
+  "notes": "Verified against the installed react-toolbar 9.8.8 .d.ts. Exports: Toolbar, ToolbarButton, ToolbarDivider, ToolbarToggleButton, ToolbarRadioButton, ToolbarRadioGroup, ToolbarGroup. ToolbarProps {size: 'small'|'medium'|'large', vertical, checkedValues: Record<string,string[]>, defaultCheckedValues, onCheckedValueChange(e, {name, checkedItems})} (the doc comment says small|medium but the type includes large; all three are mapped). ToolbarButton/ToolbarToggleButton/ToolbarRadioButton accept appearance (primary|subtle|transparent), disabled, disabledFocusable (now mapped to ItemDisabledFocusable) via Partial<Pick<ButtonProps/ToggleButtonProps, 'disabled'|'disabledFocusable'>> — iconPosition is NOT in that Pick, so it genuinely isn't an available prop on any Toolbar item type (not a deferral, a real absence, re-checked against the live .d.ts); ToolbarToggleButton and ToolbarRadioButton require name and value; ToolbarRadioGroup is a layout wrapper (consecutive radio items of the same group are wrapped in one). ItemType: button | toggle | radio | divider; ItemValue is the toggle/radio group name (default 'default'), the item key is the checked value. Checked state is controlled (checkedValues) and held in the control instance: it is re-seeded from ItemChecked only when keys/types/groups/checked flags change, so a user change is not overwritten by an unchanged dataset. A radio group keeps at most one checked item (the first ItemChecked wins).",
   "unmappedProps": [
     {
       "prop": "ToolbarGroup / custom children (menus, dropdowns, inputs in a toolbar)",
@@ -67,8 +67,8 @@
       "reason": "Appearance is one control-level property, not per item."
     },
     {
-      "prop": "ToolbarButton disabledFocusable / iconPosition / tooltip",
-      "reason": "Not exposed; disabled items are removed from the tab order."
+      "prop": "ToolbarButton/ToolbarToggleButton/ToolbarRadioButton iconPosition / tooltip",
+      "reason": "iconPosition is not in those types' Partial<Pick<...>> of Button/ToggleButton props (re-verified against the live .d.ts, not a deferral); tooltip needs an arbitrary slot, not expressible in PCF."
     },
     {
       "prop": "ItemIconName",

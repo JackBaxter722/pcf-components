@@ -1,7 +1,7 @@
 import { Toolbar } from "../index";
-import { mockContext, mockDataset, render, act } from "../../../../core/testing";
+import { mockContext, mockDataset, render, act, MockRecord } from "../../../../core/testing";
 
-const rows = [
+const rows: MockRecord[] = [
     { id: "1", ItemKey: "new", ItemText: "New", ItemIconName: "Add" },
     { id: "2", ItemKey: "d", ItemType: "divider" },
     { id: "3", ItemKey: "bold", ItemText: "Bold", ItemType: "toggle", ItemChecked: true },
@@ -80,6 +80,18 @@ describe("Toolbar", () => {
     it("renders an empty dataset", () => {
         const { view } = setup({}, []);
         expect(document.body.querySelectorAll("button")).toHaveLength(0);
+        view.unmount();
+    });
+
+    it("keeps a disabled item focusable when ItemDisabledFocusable is set", () => {
+        const { view } = setup({}, [
+            ...rows,
+            { id: "8", ItemKey: "focusable-del", ItemText: "Archive", ItemDisabled: true, ItemDisabledFocusable: true },
+        ]);
+        const button = btn("Archive");
+        expect(button.hasAttribute("disabled")).toBe(false);
+        expect(button.getAttribute("aria-disabled")).toBe("true");
+        expect(button.tabIndex).toBe(0);
         view.unmount();
     });
 });

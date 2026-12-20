@@ -7,6 +7,7 @@ export interface DatasetItem {
   text: string;
   iconName?: string;
   disabled: boolean;
+  disabledFocusable: boolean;
   parentKey?: string;
   itemType: string;
   checked: boolean;
@@ -39,6 +40,7 @@ export function readDatasetItems(dataset: DataSet | undefined): DatasetItem[] {
       text: text(r, 'ItemText') ?? text(r, 'ItemKey') ?? id,
       iconName: text(r, 'ItemIconName'),
       disabled: flag(r, 'ItemDisabled'),
+      disabledFocusable: flag(r, 'ItemDisabledFocusable'),
       parentKey: text(r, 'ItemParentKey'),
       itemType: text(r, 'ItemType') ?? 'item',
       checked: flag(r, 'ItemChecked'),
