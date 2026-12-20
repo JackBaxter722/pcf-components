@@ -4,7 +4,14 @@ import { DatasetItem, readDatasetItems } from "../../../core/dataset";
 import { InputEventChannel } from "../../../core/inputEvent";
 import { OpenState } from "../../../core/openState";
 import { InputEvents } from "./ManifestConstants";
-import { CheckedState, MenuView } from "./Menu";
+import { Align, CheckedState, MenuView, Position } from "./Menu";
+
+function toAlign(position: Position, align: string | null): Align {
+    const vertical = position === "before" || position === "after";
+    if (align === "end") return vertical ? "bottom" : "end";
+    if (align === "center") return "center";
+    return vertical ? "top" : "start";
+}
 
 export class Menu implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -68,6 +75,7 @@ export class Menu implements ComponentFramework.ReactControl<IInputs, IOutputs> 
         this.checkedState.reseed(items);
         this.channel.process(context.parameters.InputEvent.raw);
         const p = context.parameters;
+        const position = (p.Position.raw as Position | null) ?? "below";
         return React.createElement(MenuView, {
             items,
             label: p.Label.raw ?? "",
@@ -75,6 +83,8 @@ export class Menu implements ComponentFramework.ReactControl<IInputs, IOutputs> 
             size: p.Size.raw ?? "medium",
             openOnHover: p.OpenOnHover.raw === true,
             persistOnItemClick: p.PersistOnItemClick.raw === true,
+            position,
+            align: toAlign(position, p.Align.raw),
             disabled: context.mode.isControlDisabled,
             openState: this.openState,
             checkedState: this.checkedState,

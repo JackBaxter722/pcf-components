@@ -70,6 +70,39 @@
   <data name="PersistOnItemClick_Desc_Key" xml:space="preserve">
     <value>Keep the menu open after an item is activated.</value>
   </data>
+  <data name="Position_Display_Key" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Position_Desc_Key" xml:space="preserve">
+    <value>Side of the trigger the root popover opens on. Submenus are unaffected; they keep Fluent&apos;s own cascading default.</value>
+  </data>
+  <data name="Position_above_Display_Key" xml:space="preserve">
+    <value>Above</value>
+  </data>
+  <data name="Position_below_Display_Key" xml:space="preserve">
+    <value>Below</value>
+  </data>
+  <data name="Position_before_Display_Key" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="Position_after_Display_Key" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="Align_Display_Key" xml:space="preserve">
+    <value>Align</value>
+  </data>
+  <data name="Align_Desc_Key" xml:space="preserve">
+    <value>Alignment of the root popover along the chosen side (before/after: start = top, end = bottom).</value>
+  </data>
+  <data name="Align_start_Display_Key" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Align_center_Display_Key" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Align_end_Display_Key" xml:space="preserve">
+    <value>End</value>
+  </data>
   <data name="IsOpen_Display_Key" xml:space="preserve">
     <value>IsOpen</value>
   </data>
