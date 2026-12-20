@@ -28,6 +28,8 @@ export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs>
         this.context = context;
         this.value = context.parameters.Value.raw ?? "";
         const size = context.parameters.Size.raw ?? "medium";
+        const appearance = context.parameters.Appearance.raw ?? "outline";
+        const type = context.parameters.Type.raw ?? "text";
         const validationState = context.parameters.ValidationState.raw ?? "none";
         const validationMessage = context.parameters.ValidationMessage.raw ?? undefined;
 
@@ -36,6 +38,8 @@ export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs>
             validationState: validationState === "none" ? undefined : validationState,
             validationMessage,
             size,
+            appearance,
+            type,
             value: this.value,
             placeholder: context.parameters.Placeholder.raw ?? undefined,
             disabled: context.mode.isControlDisabled,

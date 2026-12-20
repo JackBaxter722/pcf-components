@@ -97,6 +97,21 @@
   <data name="Inline_Desc_Key" xml:space="preserve">
     <value>Render toasts inside the control instead of a portal on document.body.</value>
   </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Background appearance applied to every toast shown by this control.</value>
+  </data>
+  <data name="Appearance_none_Display_Key" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Appearance_inverted_Display_Key" xml:space="preserve">
+    <value>Inverted</value>
+  </data>
+  <data name="Appearance_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
   <data name="ShowDismiss_Display_Key" xml:space="preserve">
     <value>ShowDismiss</value>
   </data>

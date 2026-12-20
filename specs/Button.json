@@ -10,7 +10,7 @@
   "description": "Wraps Fluent UI v9 Button.",
   "parityStatus": "verified",
   "verifiedAgainst": ["@fluentui/react-button@9.11.4"],
-  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index and the published react-button@9.11.4 .d.ts (ButtonProps: appearance, disabled, disabledFocusable, iconPosition, shape, size; slots root/icon). Label maps to the root slot's children; Appearance, Shape and Disabled map directly. Size, disabledFocusable and iconPosition are not exposed (see unmappedProps). Story ID confirmed live as components-button-button--default.",
+  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index and the published react-button@9.11.4 .d.ts (ButtonProps: appearance, disabled, disabledFocusable, iconPosition, shape, size; slots root/icon). Label maps to the root slot's children; Appearance, Shape, Disabled, Size and DisabledFocusable map directly. iconPosition stays unmapped, tied to the deferred icon slot. Story ID confirmed live as components-button-button--default.",
   "properties": [
     { "name": "Label", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "Button text." },
     { "name": "Appearance", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "secondary", "description": "Fluent Button appearance.", "enumValues": [
@@ -25,7 +25,13 @@
       { "name": "circular", "displayName": "Circular" },
       { "name": "square", "displayName": "Square" }
     ] },
-    { "name": "Disabled", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Maps to isControlDisabled when not otherwise bound." }
+    { "name": "Disabled", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Maps to isControlDisabled when not otherwise bound." },
+    { "name": "Size", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Fluent Button size.", "enumValues": [
+      { "name": "small", "displayName": "Small" },
+      { "name": "medium", "displayName": "Medium" },
+      { "name": "large", "displayName": "Large" }
+    ] },
+    { "name": "DisabledFocusable", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "When Disabled, keeps the button focusable for a consistent tab order (e.g. in a menu or commandbar)." }
   ],
   "events": [
     { "name": "OnSelect", "isCommonEvent": true, "description": "Raised when the button is activated." }
@@ -33,8 +39,6 @@
   "unmappedProps": [
     { "prop": "as", "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF." },
     { "prop": "icon", "reason": "Deferred to Phase 2 icon-registry pass; not in this spec's first cut." },
-    { "prop": "iconPosition", "reason": "Tied to the deferred icon slot; deferred alongside it." },
-    { "prop": "size", "reason": "small/medium/large sizing not exposed; not in this spec's first cut." },
-    { "prop": "disabledFocusable", "reason": "Keep-focusable-while-disabled a11y pattern not exposed." }
+    { "prop": "iconPosition", "reason": "Tied to the deferred icon slot; deferred alongside it." }
   ]
 }

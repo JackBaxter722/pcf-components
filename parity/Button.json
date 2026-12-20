@@ -3,23 +3,26 @@
   "status": "verified",
   "fluentDelivery": "platform",
   "sizeTier": "none",
-  "verifiedAgainst": ["@fluentui/react-button@9.11.4"],
+  "verifiedAgainst": [
+    "@fluentui/react-button@9.11.4"
+  ],
   "stories": [
     {
       "id": "components-button-button--default",
-      "status": "verified",
-      "mapsTo": [
-        "Label",
-        "Appearance",
-        "Shape",
-        "Disabled",
-        "AutoWidth",
-        "AutoHeight"
-      ],
-      "notes": "Checked against the live storybooks.fluentui.dev/react index and the published react-button@9.11.4 .d.ts. Story ID confirmed live."
+      "status": "verified"
     }
   ],
-  "notes": "Checked against the live storybooks.fluentui.dev/react index and the published react-button@9.11.4 .d.ts (ButtonProps: appearance, disabled, disabledFocusable, iconPosition, shape, size; slots root/icon). Label maps to the root slot's children; Appearance, Shape and Disabled map directly. Size, disabledFocusable and iconPosition are not exposed (see unmappedProps).",
+  "mapsTo": [
+    "Label",
+    "Appearance",
+    "Shape",
+    "Disabled",
+    "Size",
+    "DisabledFocusable",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Checked against the live storybooks.fluentui.dev/react index and the published react-button@9.11.4 .d.ts (ButtonProps: appearance, disabled, disabledFocusable, iconPosition, shape, size; slots root/icon). Label maps to the root slot's children; Appearance, Shape, Disabled, Size and DisabledFocusable map directly. iconPosition stays unmapped, tied to the deferred icon slot. Story ID confirmed live as components-button-button--default.",
   "unmappedProps": [
     {
       "prop": "as",
@@ -32,14 +35,6 @@
     {
       "prop": "iconPosition",
       "reason": "Tied to the deferred icon slot; deferred alongside it."
-    },
-    {
-      "prop": "size",
-      "reason": "small/medium/large sizing not exposed; not in this spec's first cut."
-    },
-    {
-      "prop": "disabledFocusable",
-      "reason": "Keep-focusable-while-disabled a11y pattern not exposed."
     }
   ]
 }

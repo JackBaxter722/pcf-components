@@ -4,7 +4,11 @@ import { readDatasetItems } from "../../../core/dataset";
 import { InputEventChannel } from "../../../core/inputEvent";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { InputEvents } from "./ManifestConstants";
-import { CellType, ColumnMeta, DataGridView, Row, SortDirection, pick } from "./DataGrid";
+import { CellType, ColumnMeta, DataGridView, MediaType, Row, SortDirection, pick } from "./DataGrid";
+
+function mediaType(raw: string | undefined): MediaType | undefined {
+    return raw === "icon" || raw === "image" ? raw : undefined;
+}
 
 export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -93,6 +97,8 @@ export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutpu
             badgeColorField: text(id, "ColBadgeColorField"),
             badgeColor: text(id, "ColBadgeColor"),
             badgeAppearance: text(id, "ColBadgeAppearance"),
+            mediaField: text(id, "ColMediaField"),
+            mediaType: mediaType(text(id, "ColMediaType")),
         }));
     }
 
@@ -102,7 +108,7 @@ export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutpu
         const fields = new Set<string>();
         for (const c of columns) {
             fields.add(c.id);
-            [c.secondaryField, c.hrefField, c.badgeColorField].forEach((f) => f && fields.add(f));
+            [c.secondaryField, c.hrefField, c.badgeColorField, c.mediaField].forEach((f) => f && fields.add(f));
         }
         return dataset.sortedRecordIds.map((id) => {
             const record = dataset.records[id];

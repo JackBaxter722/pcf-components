@@ -130,4 +130,10 @@
   <data name="ItemValue_Desc_Key" xml:space="preserve">
     <value>ItemValue</value>
   </data>
+  <data name="ItemDisabledFocusable_Display_Key" xml:space="preserve">
+    <value>ItemDisabledFocusable</value>
+  </data>
+  <data name="ItemDisabledFocusable_Desc_Key" xml:space="preserve">
+    <value>When the item is disabled, keeps it focusable for a consistent tab order.</value>
+  </data>
 </root>

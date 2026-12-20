@@ -29,6 +29,7 @@
       <property-set name="ItemType" display-name-key="ItemType_Display_Key" description-key="ItemType_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemChecked" display-name-key="ItemChecked_Display_Key" description-key="ItemChecked_Desc_Key" of-type="TwoOptions" usage="input" />
       <property-set name="ItemValue" display-name-key="ItemValue_Display_Key" description-key="ItemValue_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemDisabledFocusable" display-name-key="ItemDisabledFocusable_Display_Key" description-key="ItemDisabledFocusable_Desc_Key" of-type="TwoOptions" usage="input" />
     </data-set>
     <resources>
       <code path="index.ts" order="1"/>

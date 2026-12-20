@@ -28,9 +28,9 @@ Storybook parity: not yet mapped — see `parity/SectionHeader.json`.
 
 ## Parity
 
-Status: unverified · Bundle tier: none
+Status: verified · Bundle tier: none
 
-_no notes recorded_
+Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked SectionHeader.tsx against the published .d.ts: the count Badge's appearance/color/shape values are valid BadgeProps values; the action Link's as="button" + disabled usage matches LinkProps/LinkSlots (root renders as 'a' | 'button' | 'span'); ShowDivider maps straight to Divider. The title's role="heading" div and the description now use typographyStyles presets per Size (small -> body1Strong, medium -> subtitle2, large -> subtitle1; description -> caption1) instead of hardcoded px values, matching exactly what the old hardcoded numbers already rendered, so they now track the Fluent 2 type ramp.
 
 ## Unmapped Fluent props
 

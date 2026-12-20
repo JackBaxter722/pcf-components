@@ -79,6 +79,23 @@ describe("Toast", () => {
         expect(view.container.textContent).not.toContain("Dismiss");
         view.unmount();
     });
+
+    it("applies the inverted background appearance to shown toasts", () => {
+        const { send, view } = setup({ Inline: true, Appearance: "inverted" });
+        send("Show:info|Dark|here|-1");
+        const toast = view.container.querySelector(".fui-Toast");
+        expect(toast).not.toBeNull();
+        expect(toast?.className).toMatch(/f1w7i9ko/);
+        view.unmount();
+    });
+
+    it("applies no background-appearance class by default", () => {
+        const { send, view } = setup({ Inline: true });
+        send("Show:info|Default|here|-1");
+        const toast = view.container.querySelector(".fui-Toast");
+        expect(toast?.className).not.toMatch(/f1w7i9ko/);
+        view.unmount();
+    });
 });
 
 describe("Toast sizing", () => {

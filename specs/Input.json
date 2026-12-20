@@ -10,7 +10,7 @@
   "description": "Wraps Fluent UI v9 Input as a bound text field.",
   "parityStatus": "verified",
   "verifiedAgainst": ["@fluentui/react-input@9.8.10", "@fluentui/react-field@9.5.7"],
-  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index (actual story ID is components-input--default; the spec's storyIds entry components-input-input--default was wrong and is fixed here) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts. This control composites Input inside Field: Value/Placeholder/Size map to InputProps (value, placeholder via native passthrough, size); Required/ValidationMessage/ValidationState map to the wrapping FieldProps, not InputProps itself. Input's own appearance and type props, and Field's hint slot, are not exposed (see unmappedProps).",
+  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index (actual story ID is components-input--default; the spec's storyIds entry components-input-input--default was wrong and is fixed here) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts. This control composites Input inside Field: Value/Placeholder/Size/Appearance/Type map to InputProps (value, placeholder via native passthrough, size, appearance, type); Required/ValidationMessage/ValidationState map to the wrapping FieldProps, not InputProps itself. Appearance excludes InputProps' deprecated filled-darker-shadow/filled-lighter-shadow values. Field's hint slot is still not exposed (see unmappedProps).",
   "properties": [
     { "name": "Value", "ofType": "SingleLine.Text", "usage": "bound", "required": true, "description": "The field's bound text value." },
     { "name": "Placeholder", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Placeholder text." },
@@ -26,6 +26,26 @@
       { "name": "error", "displayName": "Error" },
       { "name": "warning", "displayName": "Warning" },
       { "name": "success", "displayName": "Success" }
+    ] },
+    { "name": "Appearance", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "outline", "description": "Fluent Input visual style.", "enumValues": [
+      { "name": "outline", "displayName": "Outline" },
+      { "name": "underline", "displayName": "Underline" },
+      { "name": "filled-darker", "displayName": "Filled darker" },
+      { "name": "filled-lighter", "displayName": "Filled lighter" }
+    ] },
+    { "name": "Type", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "text", "description": "Native input type.", "enumValues": [
+      { "name": "text", "displayName": "Text" },
+      { "name": "email", "displayName": "Email" },
+      { "name": "password", "displayName": "Password" },
+      { "name": "search", "displayName": "Search" },
+      { "name": "tel", "displayName": "Telephone" },
+      { "name": "url", "displayName": "URL" },
+      { "name": "number", "displayName": "Number" },
+      { "name": "date", "displayName": "Date" },
+      { "name": "datetime-local", "displayName": "Date and time" },
+      { "name": "month", "displayName": "Month" },
+      { "name": "time", "displayName": "Time" },
+      { "name": "week", "displayName": "Week" }
     ] }
   ],
   "events": [
@@ -33,8 +53,7 @@
   ],
   "unmappedProps": [
     { "prop": "contentBefore/contentAfter", "reason": "Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass." },
-    { "prop": "appearance", "reason": "outline/underline/filled-darker/filled-lighter visual style not exposed; always renders Fluent's default (outline)." },
-    { "prop": "type", "reason": "email/password/search/tel/url/number/date/etc. input types not exposed; always renders as text." },
+    { "prop": "appearance (filled-darker-shadow/filled-lighter-shadow)", "reason": "Deprecated InputProps values, excluded from the Appearance enum." },
     { "prop": "Field hint slot", "reason": "Field's hint text (below the control) is not exposed by this control." }
   ]
 }

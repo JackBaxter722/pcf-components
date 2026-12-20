@@ -1,5 +1,6 @@
 import * as React from "react";
 import {
+    Avatar,
     Badge,
     BadgeProps,
     Button,
@@ -26,6 +27,7 @@ import { DatasetItem } from "../../../core/dataset";
 import { iconElement } from "../../../core/icons";
 
 export type CellType = "text" | "link" | "badge" | "actions";
+export type MediaType = "icon" | "image";
 export type SortDirection = "ascending" | "descending";
 
 export interface Row {
@@ -46,6 +48,8 @@ export interface ColumnMeta {
     badgeColorField?: string;
     badgeColor?: string;
     badgeAppearance?: string;
+    mediaField?: string;
+    mediaType?: MediaType;
 }
 
 export interface DataGridViewProps {
@@ -137,9 +141,15 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
             );
         }
         const secondary = col.secondaryField ? row.values[col.secondaryField] : undefined;
+        const mediaValue = col.mediaField ? row.values[col.mediaField] : undefined;
+        const media = mediaValue
+            ? col.mediaType === "image"
+                ? <Avatar image={{ src: mediaValue }} name={value || mediaValue} />
+                : iconElement(mediaValue)
+            : undefined;
         return (
             <>
-                <TableCellLayout truncate description={firstNonEmpty(secondary) || undefined}>
+                <TableCellLayout truncate media={media} description={firstNonEmpty(secondary) || undefined}>
                     {value}
                 </TableCellLayout>
                 {inlineActions}

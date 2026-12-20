@@ -18,7 +18,7 @@
     "@fluentui/react-link",
     "@fluentui/react-menu"
   ],
-  "parityNotes": "Added per the Table docs request, but the Storybook (storybooks.fluentui.dev) is DNS-blocked here, so slots/props were taken from the installed react-table 9.20.0 .d.ts instead: TableProps {size, noNativeElements, sortable}, DataGridProps {selectionMode, selectedItems, onSelectionChange, resizableColumns, columnSizingOptions, subtleSelection, selectionAppearance, focusMode}, TableCellLayout {media, main, description, content, appearance, truncate}, TableCellActions {visible}, TableSelectionCell {type, checked, subtle}. Cell types: text -> TableCellLayout (truncate, optional description from ColSecondaryField); link -> Link; badge -> Badge (color from a record field or ColBadgeColor, appearance from ColBadgeAppearance); actions -> Menu trigger with MoreHorizontal icon over the RowActions dataset. Row actions are also available inline (InlineRowActions -> TableCellActions in the first column, revealed on hover/focus). Status stays partial: virtualization, custom cell/header renderers and per-row actions (actions are shared by all rows) are not expressible. Fluent 2 guidance not consulted (unreachable); see docs/adr/0007.",
+  "parityNotes": "Added per the Table docs request, but the Storybook (storybooks.fluentui.dev) is DNS-blocked here, so slots/props were taken from the installed react-table 9.20.0 .d.ts instead: TableProps {size, noNativeElements, sortable}, DataGridProps {selectionMode, selectedItems, onSelectionChange, resizableColumns, columnSizingOptions, subtleSelection, selectionAppearance, focusMode}, TableCellLayout {media, main, description, content, appearance, truncate}, TableCellActions {visible}, TableSelectionCell {type, checked, subtle}. Cell types: text -> TableCellLayout (truncate, optional description from ColSecondaryField, optional media from ColMediaField/ColMediaType); link -> Link; badge -> Badge (color from a record field or ColBadgeColor, appearance from ColBadgeAppearance); actions -> Menu trigger with MoreHorizontal icon over the RowActions dataset. Row actions are also available inline (InlineRowActions -> TableCellActions in the first column, revealed on hover/focus). Media (re-verified against the installed react-table lib, not just its .d.ts): TableCellLayout wraps its media slot in an AvatarContextProvider sized from the table's own density (medium=32px/small=24px/extra-small=20px per useTableCellLayout_unstable's tableAvatarSizeMap), so a ColMediaType=image cell renders <Avatar image={{src: ColMediaField value}} name={cell value}/> with no explicit size needed; ColMediaType=icon renders the curated icon registry (core/icons.ts) instead, same as RowActions/ItemIconName elsewhere in this repo. Status stays partial: virtualization is an intentional decision, not a gap (see its unmappedProps entry); custom cell/header renderers and per-row actions (actions are shared by all rows) remain not expressible. Fluent 2 guidance not consulted (unreachable); see docs/adr/0007.",
   "properties": [
     {
       "name": "InputEvent",
@@ -225,6 +225,18 @@
           "ofType": "SingleLine.Text",
           "usage": "input",
           "description": "filled | ghost | outline | tint."
+        },
+        {
+          "name": "ColMediaField",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Record field holding the media value for text cells: an icon name (ColMediaType=icon) or image URL (ColMediaType=image)."
+        },
+        {
+          "name": "ColMediaType",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "icon | image. Controls how ColMediaField is rendered in the TableCellLayout media slot (text cells only)."
         }
       ]
     },
@@ -278,7 +290,7 @@
   "unmappedProps": [
     {
       "prop": "DataGridBody itemSize/height (virtualization)",
-      "reason": "Virtualized rows need a render-prop container with a fixed height; not exposed yet."
+      "reason": "DECISION (not deferred): investigated @fluentui-contrib/react-data-grid-react-window, the extension package Fluent's own docs point to for this. Rejected: its 1.4.x line requires @fluentui/react-components>=9.70.0, above both our documented platform ceiling (9.4.0-9.46.2) and the actual runtime (9.68.0); even pinning to the last-compatible 1.3.0 would need a new bundled react-window dependency on top of this control's platform Fluent delivery, a required fixed per-row height and a required fixed pixel viewport height (react-window's FixedSizeList needs both up front; this control has no SizeTracker-based height input today), and would break any row whose content can wrap to two lines (ColSecondaryField, long text/badge/link values) since virtualized rows can't grow. Use the Records dataset's own page size for large record sets instead."
     },
     {
       "prop": "custom cell/header render functions",
@@ -287,10 +299,6 @@
     {
       "prop": "per-row actions",
       "reason": "RowActions is a single dataset applied to all rows; row-specific actions need a Power Fx filter."
-    },
-    {
-      "prop": "TableCellLayout media slot",
-      "reason": "Needs avatar/image mapping; not yet wired."
     },
     {
       "prop": "noNativeElements / as",

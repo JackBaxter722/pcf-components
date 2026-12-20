@@ -14,6 +14,7 @@ export interface IInputs {
     PauseOnWindowBlur: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     Politeness: ComponentFramework.PropertyTypes.EnumProperty<"auto" | "polite" | "assertive">;
     Inline: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    Appearance: ComponentFramework.PropertyTypes.EnumProperty<"none" | "inverted" | "brand">;
     ShowDismiss: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     DismissLabel: ComponentFramework.PropertyTypes.StringProperty;
 }

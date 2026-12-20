@@ -39,6 +39,7 @@ export function ToolbarView(props: ToolbarViewProps): React.ReactElement {
         const common = {
             icon: iconElement(item.iconName),
             disabled: item.disabled || props.disabled,
+            disabledFocusable: item.disabledFocusable,
             appearance,
         };
         if (item.itemType === "divider") {
@@ -59,6 +60,7 @@ export function ToolbarView(props: ToolbarViewProps): React.ReactElement {
                             key={r.key}
                             icon={iconElement(r.iconName)}
                             disabled={r.disabled || props.disabled}
+                            disabledFocusable={r.disabledFocusable}
                             appearance={appearance}
                             name={group}
                             value={r.key}
