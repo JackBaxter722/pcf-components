@@ -33,6 +33,7 @@ Storybook parity: components-drawer--inline, components-drawer--with-title, comp
 | Name | Manifest element | Description |
 |---|---|---|
 | OnDismiss | event | Raised when the header close button is pressed. IsOpen is already false; EventName = Dismiss. |
+| OnSelect | common-event | Raised when a non-disabled item is clicked. EventName = Select, EventKey = the item's key, EventValue = its text. |
 
 ## Datasets
 

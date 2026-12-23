@@ -1,6 +1,6 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { readDatasetItems } from "../../../core/dataset";
+import { DatasetItem, readDatasetItems } from "../../../core/dataset";
 import { InputEventChannel } from "../../../core/inputEvent";
 import { OpenState } from "../../../core/openState";
 import { InputEvents } from "./ManifestConstants";
@@ -47,6 +47,14 @@ export class Drawer implements ComponentFramework.ReactControl<IInputs, IOutputs
         this.context.events.OnDismiss();
     };
 
+    private select = (item: DatasetItem): void => {
+        this.eventName = "Select";
+        this.eventKey = item.key;
+        this.eventValue = item.text;
+        this.notifyOutputChanged();
+        this.context.events.OnSelect();
+    };
+
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
         this.context = context;
         const p = context.parameters;
@@ -66,6 +74,7 @@ export class Drawer implements ComponentFramework.ReactControl<IInputs, IOutputs
             unmountOnClose: p.UnmountOnClose.raw ?? false,
             items: readDatasetItems(p.Items),
             onDismiss: this.dismiss,
+            onSelect: this.select,
         }));
     }
 

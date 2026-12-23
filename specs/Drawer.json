@@ -166,6 +166,10 @@
     {
       "name": "OnDismiss",
       "description": "Raised when the header close button is pressed. IsOpen is already false; EventName = Dismiss."
+    },
+    {
+      "name": "OnSelect",
+      "description": "Raised when a non-disabled item is clicked. EventName = Select, EventKey = the item's key, EventValue = its text."
     }
   ],
   "datasets": [
