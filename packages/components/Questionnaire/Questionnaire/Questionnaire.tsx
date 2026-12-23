@@ -2,7 +2,7 @@ import * as React from "react";
 import { Button, ProgressBar } from "@fluentui/react-components";
 import { FormDef, FormValues, parseJson, answeredProgress, sectionStatus, visibleSections } from "../../../core/forms";
 import { renderStepNav } from "../../../core/stepNav";
-import { renderSection } from "../../../core/formView";
+import { focusFirstInvalidField, renderSection } from "../../../core/formView";
 import { useFormState } from "../../../core/useFormState";
 
 export interface QuestionnaireViewProps {
@@ -30,6 +30,7 @@ export interface QuestionnaireViewProps {
 }
 
 export function QuestionnaireView(p: QuestionnaireViewProps): React.ReactElement {
+    const formRef = React.useRef<HTMLFormElement>(null);
     const [page, setPage] = React.useState(0);
     const pageRef = React.useRef(0);
     pageRef.current = page;
@@ -38,6 +39,7 @@ export function QuestionnaireView(p: QuestionnaireViewProps): React.ReactElement
     const current = Math.min(page, Math.max(sections.length - 1, 0));
     const isLast = current >= sections.length - 1;
     const shown = p.paged ? sections.slice(current, current + 1) : sections;
+    const [showSummary, setShowSummary] = React.useState(false);
 
     // Number visible questions across the whole questionnaire so numbering stays stable between pages.
     let n = 0;
@@ -89,6 +91,7 @@ export function QuestionnaireView(p: QuestionnaireViewProps): React.ReactElement
     // Leaving a page surfaces its validation messages so the step icon reflects problems.
     const go = (to: number): void => {
         if (p.paged && to !== current) state.showErrorsFor(shown.flatMap((s) => s.fields.map((f) => f.key)));
+        setShowSummary(false);
         setPage(to);
         p.onPageChange(to);
     };
@@ -96,31 +99,76 @@ export function QuestionnaireView(p: QuestionnaireViewProps): React.ReactElement
         if (p.paged) go(index);
         else sectionRefs.current[key]?.scrollIntoView?.({ behavior: "smooth", block: "start" });
     };
+    // Errors the user can act on right now: the current page when paged, everything when not
+    // (validateForm already only reports visible fields, so allErrors is exactly that in that case).
+    const visibleErrorKeys = (p.paged ? shown.flatMap((s) => s.fields.map((f) => f.key)) : Object.keys(state.allErrors)).filter(
+        (k) => state.allErrors[k],
+    );
     const next = (): void => {
         const keys = shown.flatMap((s) => s.fields.map((f) => f.key));
         state.showErrorsFor(keys);
-        if (keys.every((k) => !state.allErrors[k])) go(current + 1);
+        const invalid = keys.filter((k) => state.allErrors[k]);
+        if (invalid.length === 0) return go(current + 1);
+        setShowSummary(true);
+        focusFirstInvalidField(formRef.current, invalid);
     };
+
+    const progressFraction = progress.total ? progress.answered / progress.total : 0;
+    const progressText =
+        p.paged && sections.length > 1
+            ? `Page ${current + 1} of ${sections.length} · ${progress.answered}/${progress.total} answered`
+            : `${progress.answered}/${progress.total} answered`;
 
     const formEl = (
         <form
+            ref={formRef}
             noValidate
             style={{ display: "flex", flexDirection: "column", gap: 20, flex: "1 1 320px", minWidth: 0 }}
             onSubmit={(e: React.FormEvent) => {
                 e.preventDefault();
                 if (p.paged && !isLast) return next();
                 state.markSubmitted();
-                if (Object.keys(state.allErrors).length === 0) p.onSubmit();
+                const invalid = Object.keys(state.allErrors);
+                if (invalid.length === 0) {
+                    setShowSummary(false);
+                    return p.onSubmit();
+                }
+                setShowSummary(true);
+                focusFirstInvalidField(formRef.current, invalid);
             }}
         >
+            {showSummary && visibleErrorKeys.length > 0 ? (
+                <div
+                    role="alert"
+                    style={{ padding: 12, borderRadius: 4, border: "1px solid currentColor", color: "var(--colorPaletteRedForeground1, #b10e1e)" }}
+                >
+                    <div style={{ fontWeight: 600, marginBottom: 4 }}>
+                        {visibleErrorKeys.length === 1 ? "There is 1 problem" : `There are ${visibleErrorKeys.length} problems`}
+                    </div>
+                    <ul style={{ margin: 0, paddingLeft: 20 }}>
+                        {visibleErrorKeys.map((key) => (
+                            <li key={key}>
+                                <button
+                                    type="button"
+                                    onClick={() => focusFirstInvalidField(formRef.current, [key])}
+                                    style={{ background: "none", border: "none", padding: 0, color: "inherit", textDecoration: "underline", cursor: "pointer", font: "inherit" }}
+                                >
+                                    {state.allErrors[key]}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ) : null}
             {p.showProgress ? (
                 <div>
-                    <ProgressBar value={progress.total ? progress.answered / progress.total : 0} thickness="medium" />
-                    <div style={{ fontSize: 12, opacity: 0.75, marginTop: 4 }}>
-                        {p.paged && sections.length > 1
-                            ? `Page ${current + 1} of ${sections.length} · ${progress.answered}/${progress.total} answered`
-                            : `${progress.answered}/${progress.total} answered`}
-                    </div>
+                    <ProgressBar
+                        value={progressFraction}
+                        thickness="medium"
+                        aria-label="Questionnaire progress"
+                        aria-valuetext={progressText}
+                    />
+                    <div style={{ fontSize: 12, opacity: 0.75, marginTop: 4 }}>{progressText}</div>
                 </div>
             ) : null}
             {numberedShown.map((s, i) => {

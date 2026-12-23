@@ -82,6 +82,9 @@ export interface FieldDef {
     rows?: number;
     minLength?: number;
     maxLength?: number;
+    // checkboxGroup only: minimum/maximum number of options that must be selected.
+    minItems?: number;
+    maxItems?: number;
     pattern?: string;
     patternMessage?: string;
     // 1-3 columns of the form grid; >= column count (or "full") spans the whole row.
@@ -290,6 +293,12 @@ export function validateField(f: FieldDef, values: FormValues): string | undefin
     const label = f.label ?? f.key;
     const unchecked = (type === "checkbox" || type === "switch") && v !== true;
     if (isRequired(f, values) && (isEmpty(v) || unchecked)) return `${label} is required`;
+    if (type === "checkboxGroup") {
+        const selected = Array.isArray(v) ? v : [];
+        if (f.minItems !== undefined && selected.length < f.minItems) return `${label}: choose at least ${f.minItems}`;
+        if (f.maxItems !== undefined && selected.length > f.maxItems) return `${label}: choose at most ${f.maxItems}`;
+        return undefined;
+    }
     if (isEmpty(v)) return undefined;
 
     if (typeof v === "string") {
