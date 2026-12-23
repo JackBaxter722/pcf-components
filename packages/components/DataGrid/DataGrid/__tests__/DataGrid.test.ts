@@ -79,6 +79,20 @@ describe("DataGrid", () => {
         view.unmount();
     });
 
+    it("picking an action from the overflow menu doesn't also fire the row click", () => {
+        const { control, ctx, view } = setup();
+        act(() => {
+            (view.container.querySelectorAll("button[aria-label='More actions']")[0] as HTMLElement).click();
+        });
+        act(() => {
+            (document.querySelector("[role='menuitem']") as HTMLElement).click();
+        });
+        expect(ctx.events.OnCellAction).toHaveBeenCalledTimes(1);
+        expect(ctx.events.OnSelect).not.toHaveBeenCalled();
+        expect(control.getOutputs()).toMatchObject({ EventName: "RowAction" });
+        view.unmount();
+    });
+
     it("tracks selection through SetSelection and exposes SelectedKeys", () => {
         const { control, ctx } = setup({ SelectionMode: "multiselect" });
         const next = mockContext<never>({
