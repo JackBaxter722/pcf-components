@@ -1,0 +1,57 @@
+{
+  "component": "DonutChart",
+  "status": "verified",
+  "fluentDelivery": "bundled-private",
+  "sizeTier": "charts",
+  "verifiedAgainst": [
+    "@fluentui/react-charts@9.3.30",
+    "@fluentui/react-components@9.68.0"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "InputEvent",
+    "Title",
+    "Height",
+    "Width",
+    "InnerRadius",
+    "ValueInsideDonut",
+    "ShowLabelsInPercent",
+    "HideLabels",
+    "HideLegend",
+    "HideTooltip",
+    "Culture",
+    "RoundCorners",
+    "Order",
+    "SelectedKey",
+    "SelectedLegend",
+    "SelectedValue",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts (DonutChartProps extends CartesianChartProps but its own height/width/hideLegend/hideTooltip/culture props are what actually drive rendering - the inherited axis-only members of CartesianChartProps (tickValues, xAxisTickPadding, secondaryYScaleOptions, etc) do not apply to a pie/donut chart, so this control talks to DonutChartProps' own fields directly instead of reusing readCartesianInputs/buildCartesianProps, unlike the 4 cartesian bar charts in this batch). data?: ChartProps (a single object, not an array) where ChartProps.chartData?: ChartDataPoint[] and ChartDataPoint {legend?, data?, color?, onClick?}. Same bundled-private delivery as the other charts (ADR-0004). Arcs dataset is a flat ItemCategory/ItemValue/ItemColor/ItemKey dataset reusing packages/core/chartData.ts readCategoryDataset (ItemCategory maps to legend, ItemValue to data - same helper as VerticalBarChart/HorizontalBarChartWithAxis). Events: OnSelect fires on arc click (EventName=ArcSelect, EventKey=ItemKey, EventValue=value). Outputs are set before notifyOutputChanged() and the event. ClearSelection resets the Selected* outputs.",
+  "unmappedProps": [
+    {
+      "prop": "styles / className / titleStyles",
+      "reason": "Griffel class overrides are not expressible in PCF; the control themes through the bundled FluentProvider."
+    },
+    {
+      "prop": "onRenderCalloutPerDataPoint / calloutPropsPerDataPoint / calloutProps",
+      "reason": "Render props are not expressible in PCF."
+    },
+    {
+      "prop": "legendsOverflowText / legendProps",
+      "reason": "Legend-overflow text and advanced legend configuration are not mapped in this version."
+    },
+    {
+      "prop": "href",
+      "reason": "Chart-level redirect URL is not mapped; use OnSelect + a Power Fx Navigate instead."
+    },
+    {
+      "prop": "componentRef / parentRef",
+      "reason": "Imperative refs or hosting concerns; not expressible (size comes from the host allocation)."
+    }
+  ]
+}
