@@ -18,7 +18,11 @@ App:
         {ColDisplayName: "Inspector", ColWidth: 150, ColSortable: true, ColCellType: "text"},
         {ColDisplayName: "Status", ColWidth: 120, ColSortable: true, ColCellType: "badge", ColBadgeColorField: "StatusColor"});
       ClearCollect(colMessages,
-        {Key: "m1", Text: "Boiler 1 has an open defect awaiting review.", Type: "warning", Title: "Attention", Dismissible: true})
+        {Key: "m1", Text: "Boiler 1 has an open defect awaiting review.", Type: "warning", Title: "Attention", Dismissible: true});
+      ClearCollect(colInspectionsActions,
+        {ActionKey: "new", ActionLabel: "New inspection", ActionAppearance: "primary"});
+      ClearCollect(colFormActions,
+        {ActionKey: "cancel", ActionLabel: "Cancel"})
 
 Screens:
   scrInspections:
@@ -48,12 +52,15 @@ Screens:
             Subtitle: ="North Plant"
             BadgeText: ="Live"
             BadgeColor: ="success"
-            Actions: =JSON([{key: "new", label: "New inspection", appearance: "primary"}])
+            Actions: =colInspectionsActions
+            ActionKey: =ActionKey
+            ActionLabel: =ActionLabel
+            ActionAppearance: =ActionAppearance
             X: =navMain.Width
             Y: =0
             Width: =Parent.Width - navMain.Width
             Height: =Max(hdrPage.AutoHeight, 72)
-            OnChange: |-
+            OnAction: |-
               =If(hdrPage.ActionKey = "new", Navigate(scrNewInspection, ScreenTransition.None))
       - msgBanner:
           Control: PCFControl@1.0.0
@@ -88,6 +95,7 @@ Screens:
           Control: PCFControl@1.0.0
           Variant: FluentCAT.Toast
           Properties:
+            # InputEvent commands are prefixed with their kind, e.g. "Show:<intent>|<title>|<body>|<timeoutMs>|<id>".
             InputEvent: =varToastCommand
             Position: ="bottom-end"
             X: =0
@@ -106,15 +114,20 @@ Screens:
             Title: =If(IsBlank(varSelectedId), "New inspection", "Inspection #" & varSelectedId)
             ShowBack: =true
             ShowDivider: =true
-            Actions: =JSON([{key: "cancel", label: "Cancel"}])
+            Actions: =colFormActions
+            ActionKey: =ActionKey
+            ActionLabel: =ActionLabel
             X: =0
             Y: =0
             Width: =Parent.Width
             Height: =Max(hdrForm.AutoHeight, 72)
-            OnChange: |-
-              =If(hdrForm.ActionKey = "cancel" || hdrForm.ActionKey = "back",
+            OnAction: |-
+              =If(hdrForm.ActionKey = "cancel",
                 Set(varSelectedId, Blank());
                 Navigate(scrInspections, ScreenTransition.None))
+            OnBack: |-
+              =Set(varSelectedId, Blank());
+              Navigate(scrInspections, ScreenTransition.None)
       - frmInspection:
           Control: PCFControl@1.0.0
           Variant: FluentCAT.Form
@@ -127,7 +140,7 @@ Screens:
             Y: =hdrForm.Height + 8
             Width: =Parent.Width - 32
             Height: =Parent.Height - Self.Y - 16
-            OnChange: |-
-              =If(frmInspection.IsValid && frmInspection.ChangedField = "__submit",
-                Set(varToastCommand, "success|Saved|Inspection submitted|4000|" & Text(Now(), "hhmmss"));
+            OnSubmit: |-
+              =If(frmInspection.IsValid,
+                Set(varToastCommand, "Show:success|Saved|Inspection submitted|4000|" & Text(Now(), "hhmmss"));
                 Navigate(scrInspections, ScreenTransition.None))

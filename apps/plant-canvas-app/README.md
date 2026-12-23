@@ -7,6 +7,12 @@ Power Apps source (`.pa.yaml`) for a two-screen plant inspections app using the
 here, and the control variant names and property bindings were derived from the manifests in
 `packages/components/*`, so expect to adjust them after import.
 
+Property bindings were last checked against the current specs in `specs/*.json` on 2026-12-23:
+`PageHeader.Actions` is a dataset (`ActionKey`/`ActionLabel`/`ActionAppearance`), not a JSON
+string, and action/back clicks raise `OnAction`/`OnBack`, not `OnChange`; `Form` raises a
+dedicated `OnSubmit` event rather than an `OnChange` with a sentinel `ChangedField`; `Toast`'s
+`InputEvent` commands need a `Show:`/`Dismiss:`/`DismissAll` prefix.
+
 ## Use
 1. Build and import the PCF solution containing the controls, and enable the code components feature
    in the target environment.
