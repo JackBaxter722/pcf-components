@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Charts HorizontalBarChartWithAxis as a dataset of (category, value, colour) bars drawn along a value-scaled x axis.
 
+![HorizontalBarChartWithAxis screenshot](../../../docs/screenshots/HorizontalBarChartWithAxis.png)
+
 Family: Charts · Template: dataset · Fluent delivery: bundled-private
 
 Storybook parity: not yet mapped — see `parity/HorizontalBarChartWithAxis.json`.

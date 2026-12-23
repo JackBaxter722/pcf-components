@@ -301,11 +301,16 @@ function buildReadme(spec) {
     .map((u) => `- \`${u.prop}\`: ${u.reason}`)
     .join("\n");
 
+  // Screenshots are generated once, by hand, via tools/screenshots/ (not part of this generator's
+  // own output) and committed as static PNGs; embed one only if it exists on disk.
+  const screenshotPath = path.join(ROOT, "docs", "screenshots", `${spec.name}.png`);
+  const screenshot = existsSync(screenshotPath) ? `![${spec.name} screenshot](../../../docs/screenshots/${spec.name}.png)\n\n` : "";
+
   return `# ${spec.name}
 
 ${spec.description ?? ""}
 
-Family: ${spec.family} · Template: ${spec.template} · Fluent delivery: ${spec.fluentDelivery}
+${screenshot}Family: ${spec.family} · Template: ${spec.template} · Fluent delivery: ${spec.fluentDelivery}
 
 Storybook parity: ${(spec.storyIds ?? []).join(", ") || "not yet mapped"} — see \`parity/${spec.name}.json\`.
 

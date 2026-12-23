@@ -2,6 +2,8 @@
 
 App-level top bar: menu toggle, app title, optional search box, notifications bell with count, and a user avatar/name.
 
+![AppHeader screenshot](../../../docs/screenshots/AppHeader.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: not yet mapped — see `parity/AppHeader.json`.

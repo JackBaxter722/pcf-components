@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Divider.
 
+![Divider screenshot](../../../docs/screenshots/Divider.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-divider--default — see `parity/Divider.json`.

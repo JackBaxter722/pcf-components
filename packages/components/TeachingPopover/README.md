@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 TeachingPopover (bundled, not in the platform library). Single-step mode shows Title/Body with primary/secondary footer buttons; filling the Steps dataset switches to the carousel variant.
 
+![TeachingPopover screenshot](../../../docs/screenshots/TeachingPopover.png)
+
 Family: Components · Template: dataset · Fluent delivery: bundled
 
 Storybook parity: components-teachingpopover--default, components-teachingpopover--appearance-brand, components-teachingpopover--carousel, components-teachingpopover--carousel-brand — see `parity/TeachingPopover.json`.

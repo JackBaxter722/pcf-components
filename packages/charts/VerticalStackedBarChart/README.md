@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Charts VerticalStackedBarChart as a dataset of (category, series, value, colour) rows stacked by category.
 
+![VerticalStackedBarChart screenshot](../../../docs/screenshots/VerticalStackedBarChart.png)
+
 Family: Charts · Template: dataset · Fluent delivery: bundled-private
 
 Storybook parity: not yet mapped — see `parity/VerticalStackedBarChart.json`.

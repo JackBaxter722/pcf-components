@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Breadcrumb/BreadcrumbItem/BreadcrumbButton/BreadcrumbDivider as a dataset of path segments (e.g. Plant > Area > Line > Asset).
 
+![Breadcrumb screenshot](../../../docs/screenshots/Breadcrumb.png)
+
 Family: Components · Template: dataset · Fluent delivery: platform
 
 Storybook parity: components-breadcrumb--default, components-breadcrumb--breadcrumb-size, components-breadcrumb--breadcrumb-with-overflow — see `parity/Breadcrumb.json`.

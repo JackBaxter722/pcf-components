@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 NavDrawer/NavDrawerHeader/NavDrawerBody/Hamburger/NavItem/NavCategory/NavCategoryItem/NavSubItemGroup/NavSubItem/NavSectionHeader/NavDivider as a dataset-driven inline navigation drawer with a hamburger toggle (bundled Fluent 9.68.0: Nav is absent from the 9.46.2 platform library).
 
+![Nav screenshot](../../../docs/screenshots/Nav.png)
+
 Family: Components · Template: dataset · Fluent delivery: bundled
 
 Storybook parity: components-nav--basic, components-nav--controlled, components-nav--variable-density-items — see `parity/Nav.json`.

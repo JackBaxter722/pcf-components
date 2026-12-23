@@ -2,6 +2,8 @@
 
 A configuration of the generic Fluent UI v9 TagPicker (there is no PeoplePicker/Persona picker component in Fluent v9): search a People dataset by typed text and keep the chosen people as dismissible Tags with Avatar initials. Not a separate Fluent component.
 
+![PeoplePicker screenshot](../../../docs/screenshots/PeoplePicker.png)
+
 Family: Components · Template: dataset · Fluent delivery: bundled
 
 Storybook parity: components-tagpicker--default, components-tagpicker--filtering, components-tagpicker--single-select, components-tagpicker--size, components-tagpicker--appearance, components-tagpicker--disabled, components-tagpicker--grouped — see `parity/PeoplePicker.json`.

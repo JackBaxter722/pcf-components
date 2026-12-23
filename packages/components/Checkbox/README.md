@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Checkbox.
 
+![Checkbox screenshot](../../../docs/screenshots/Checkbox.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-checkbox--default — see `parity/Checkbox.json`.

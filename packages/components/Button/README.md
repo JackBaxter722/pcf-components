@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Button.
 
+![Button screenshot](../../../docs/screenshots/Button.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-button-button--default — see `parity/Button.json`.

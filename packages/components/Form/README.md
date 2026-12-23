@@ -2,6 +2,8 @@
 
 Dynamic form rendered from a JSON definition: 1-3 columns, sections, every Fluent input/picker, conditional visibility, validation. Emits the values as JSON.
 
+![Form screenshot](../../../docs/screenshots/Form.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-field--default — see `parity/Form.json`.
