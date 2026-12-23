@@ -4,11 +4,11 @@
 
 // Define IInputs and IOutputs Type. They should match with ControlManifest.
 export interface IInputs {
-    Steps: ComponentFramework.PropertyTypes.StringProperty;
     ActiveKey: ComponentFramework.PropertyTypes.StringProperty;
     ErrorKeys: ComponentFramework.PropertyTypes.StringProperty;
     Orientation: ComponentFramework.PropertyTypes.EnumProperty<"horizontal" | "vertical">;
     AllowStepClick: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    Steps: ComponentFramework.PropertyTypes.DataSet;
 }
 export interface IOutputs {
     ActiveIndex?: number;

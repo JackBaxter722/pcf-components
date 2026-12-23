@@ -10,17 +10,11 @@
   <data name="Stepper_Desc_Key" xml:space="preserve">
     <value>Multi-step progress indicator (horizontal or vertical) for wizards and multi-step custom pages.</value>
   </data>
-  <data name="Steps_Display_Key" xml:space="preserve">
-    <value>Steps</value>
-  </data>
-  <data name="Steps_Desc_Key" xml:space="preserve">
-    <value>JSON array of { key, label, description? } steps, in display order.</value>
-  </data>
   <data name="ActiveKey_Display_Key" xml:space="preserve">
     <value>ActiveKey</value>
   </data>
   <data name="ActiveKey_Desc_Key" xml:space="preserve">
-    <value>Key of the current step. Steps earlier in the array are completed, later ones are upcoming. Empty, or a key not present in Steps, activates the first step.</value>
+    <value>Key of the current step. Steps earlier in the dataset are completed, later ones are upcoming. Empty, or a key not present in Steps, activates the first step.</value>
   </data>
   <data name="ErrorKeys_Display_Key" xml:space="preserve">
     <value>ErrorKeys</value>
@@ -57,6 +51,30 @@
   </data>
   <data name="ClickedKey_Desc_Key" xml:space="preserve">
     <value>Key of the completed step most recently clicked.</value>
+  </data>
+  <data name="Steps_Display_Key" xml:space="preserve">
+    <value>Steps</value>
+  </data>
+  <data name="Steps_Desc_Key" xml:space="preserve">
+    <value>Steps in display order.</value>
+  </data>
+  <data name="StepKey_Display_Key" xml:space="preserve">
+    <value>StepKey</value>
+  </data>
+  <data name="StepKey_Desc_Key" xml:space="preserve">
+    <value>StepKey</value>
+  </data>
+  <data name="StepLabel_Display_Key" xml:space="preserve">
+    <value>StepLabel</value>
+  </data>
+  <data name="StepLabel_Desc_Key" xml:space="preserve">
+    <value>StepLabel</value>
+  </data>
+  <data name="StepDescription_Display_Key" xml:space="preserve">
+    <value>StepDescription</value>
+  </data>
+  <data name="StepDescription_Desc_Key" xml:space="preserve">
+    <value>StepDescription</value>
   </data>
   <data name="OnStepClick_Display_Key" xml:space="preserve">
     <value>OnStepClick</value>

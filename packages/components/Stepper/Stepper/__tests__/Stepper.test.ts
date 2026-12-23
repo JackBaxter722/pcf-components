@@ -1,10 +1,10 @@
 import { Stepper } from "../index";
-import { mockContext, render, act } from "../../../../core/testing";
+import { mockContext, mockDataset, render, act } from "../../../../core/testing";
 
-const STEPS = JSON.stringify([
-    { key: "details", label: "Details" },
-    { key: "review", label: "Review", description: "Check your answers" },
-    { key: "submit", label: "Submit" },
+const STEPS = mockDataset([
+    { id: "details", StepKey: "details", StepLabel: "Details" },
+    { id: "review", StepKey: "review", StepLabel: "Review", StepDescription: "Check your answers" },
+    { id: "submit", StepKey: "submit", StepLabel: "Submit" },
 ]);
 
 function setup(params: Record<string, unknown> = {}) {
@@ -37,7 +37,7 @@ describe("Stepper", () => {
 
     it("renders empty Steps without throwing", () => {
         expect(() => {
-            const { view } = setup({ Steps: "[]" });
+            const { view } = setup({ Steps: mockDataset([]) });
             view.unmount();
         }).not.toThrow();
     });
