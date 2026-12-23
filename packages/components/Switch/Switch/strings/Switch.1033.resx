@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Switch_Display_Key" xml:space="preserve">
+    <value>Switch</value>
+  </data>
+  <data name="Switch_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Switch.</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Switch label text.</value>
+  </data>
+  <data name="Checked_Display_Key" xml:space="preserve">
+    <value>Checked</value>
+  </data>
+  <data name="Checked_Desc_Key" xml:space="preserve">
+    <value>The switch&apos;s checked (on/off) state.</value>
+  </data>
+  <data name="LabelPosition_Display_Key" xml:space="preserve">
+    <value>LabelPosition</value>
+  </data>
+  <data name="LabelPosition_Desc_Key" xml:space="preserve">
+    <value>Position of the label relative to the switch.</value>
+  </data>
+  <data name="LabelPosition_before_Display_Key" xml:space="preserve">
+    <value>Before</value>
+  </data>
+  <data name="LabelPosition_after_Display_Key" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="LabelPosition_above_Display_Key" xml:space="preserve">
+    <value>Above</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Size of the switch.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Disabled_Display_Key" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Disabled_Desc_Key" xml:space="preserve">
+    <value>Maps to isControlDisabled when not otherwise bound.</value>
+  </data>
+  <data name="DisabledFocusable_Display_Key" xml:space="preserve">
+    <value>DisabledFocusable</value>
+  </data>
+  <data name="DisabledFocusable_Desc_Key" xml:space="preserve">
+    <value>When Disabled, keeps the switch focusable for a consistent tab order.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+</root>
