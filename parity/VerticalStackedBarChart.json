@@ -1,0 +1,88 @@
+{
+  "component": "VerticalStackedBarChart",
+  "status": "verified",
+  "fluentDelivery": "bundled-private",
+  "sizeTier": "charts",
+  "verifiedAgainst": [
+    "@fluentui/react-charts@9.3.30",
+    "@fluentui/react-components@9.68.0"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "InputEvent",
+    "Title",
+    "Height",
+    "Width",
+    "YAxisTitle",
+    "HideLegend",
+    "HideTooltip",
+    "HideLabels",
+    "Culture",
+    "YMinValue",
+    "YMaxValue",
+    "YAxisTickFormat",
+    "RotateXAxisLabels",
+    "ShowXAxisLabelsTooltip",
+    "EnableGradient",
+    "RoundCorners",
+    "IsCalloutForStack",
+    "BarCornerRadius",
+    "BarGapMax",
+    "SelectedKey",
+    "SelectedCategory",
+    "SelectedSeries",
+    "SelectedValue",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts (VerticalStackedBarChartProps extends CartesianChartProps; data: VerticalStackedChartProps[] (required) where each entry is {xAxisPoint, chartData: VSChartDataPoint[]} and VSChartDataPoint {data, legend, color?, barLabel?} has no per-point onClick/key - only the chart-level onBarClick(event, data: VerticalStackedChartProps | VSChartDataPoint) callback exists). Same bundled-private delivery as GroupedVerticalBarChart/AreaChart/LineChart (ADR-0004). Items dataset is ItemCategory/ItemSeries/ItemValue/ItemColor/ItemKey rows grouped by category via packages/core/chartData.ts readGroupedCategoryDataset (shared with GroupedVerticalBarChart); each category becomes one VerticalStackedChartProps entry (xAxisPoint=category), each row within it one VSChartDataPoint (legend=series), tagged with its ItemKey on a non-standard property the control reads back out of the onBarClick callback argument (VSChartDataPoint has no native key field). Shared cartesian inputs reuse readCartesianInputs/buildCartesianProps. Events: OnSelect fires on bar segment click (EventName=BarSelect, EventKey=ItemKey, EventValue=value). Outputs are set before notifyOutputChanged() and the event. ClearSelection resets the Selected* outputs.",
+  "unmappedProps": [
+    {
+      "prop": "styles / className / titleStyles",
+      "reason": "Griffel class overrides are not expressible in PCF; the control themes through the bundled FluentProvider."
+    },
+    {
+      "prop": "onRenderCalloutPerStack / onRenderCalloutPerDataPoint",
+      "reason": "Render props are not expressible in PCF."
+    },
+    {
+      "prop": "barWidth / maxBarWidth / xAxisInnerPadding / xAxisOuterPadding / xAxisPadding",
+      "reason": "Fine bar-sizing tuning left at chart defaults; not mapped in this version."
+    },
+    {
+      "prop": "barMinimumHeight",
+      "reason": "Not mapped in this version; left at the chart default of 0."
+    },
+    {
+      "prop": "mode",
+      "reason": "Left at the chart default ('default'); 'plotly' spacing variant not mapped."
+    },
+    {
+      "prop": "yMinValue",
+      "reason": "Deprecated line-only alias of YMinValue; this control maps the shared YMinValue cartesian input instead."
+    },
+    {
+      "prop": "allowHoverOnLegend",
+      "reason": "Left at the chart default (true); not mapped in this version."
+    },
+    {
+      "prop": "lineData / lineOptions / xAxisPoint-level lineData",
+      "reason": "The optional overlay line on top of the stacked bars is a separate dataset shape; not mapped in this version."
+    },
+    {
+      "prop": "tickValues / margins / xAxisTickPadding",
+      "reason": "Advanced axis configuration (arrays/objects); not mapped, same precedent as GroupedVerticalBarChart."
+    },
+    {
+      "prop": "componentRef / parentRef / href",
+      "reason": "Imperative refs or hosting concerns; not expressible (size comes from the host allocation)."
+    },
+    {
+      "prop": "data[].chartData[].barLabel / culture / callOutAccessibilityData / stackCallOutAccessibilityData",
+      "reason": "Per-segment custom label text, per-point culture override, and accessibility overrides have no dataset column; not mapped in this version."
+    }
+  ]
+}
