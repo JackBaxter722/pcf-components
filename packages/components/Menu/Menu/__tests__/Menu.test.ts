@@ -125,6 +125,34 @@ describe("Menu", () => {
         view.unmount();
     });
 
+    it("nests a hierarchy deeper than one level as real submenus, not flattened into the first level", () => {
+        const data = [
+            { id: "1", ItemKey: "file", ItemText: "File" },
+            { id: "2", ItemKey: "export", ItemText: "Export", ItemParentKey: "file" },
+            { id: "3", ItemKey: "pdf", ItemText: "As PDF", ItemParentKey: "export" },
+            { id: "4", ItemKey: "png", ItemText: "As PNG", ItemParentKey: "export" },
+        ];
+        const { view } = setup({ InputEvent: "Open" }, data);
+        const openSubmenu = (label: string) => {
+            const trig = Array.from(document.body.querySelectorAll("[aria-haspopup]")).find((e) => text(e).includes(label)) as HTMLElement;
+            act(() => trig.click());
+        };
+        const allText = () => text(document.body);
+        // Only the first level is visible until its submenu is opened.
+        expect(allText()).not.toContain("Export");
+        openSubmenu("File");
+        // A real nested submenu, not the first level's own list: a second, separate MenuPopover appears.
+        expect(document.body.querySelectorAll(".fui-MenuPopover")).toHaveLength(2);
+        expect(allText()).toContain("Export");
+        // The second level stays a real nested submenu too, not flattened into the first.
+        expect(allText()).not.toContain("As PDF");
+        openSubmenu("Export");
+        expect(document.body.querySelectorAll(".fui-MenuPopover")).toHaveLength(3);
+        expect(allText()).toContain("As PDF");
+        expect(allText()).toContain("As PNG");
+        view.unmount();
+    });
+
     it("disables the trigger when the control is disabled and tolerates an empty dataset", () => {
         const control = new Menu();
         const ctx = mockContext<never>({ Items: mockDataset([]), Label: "x" }, { disabled: true });
