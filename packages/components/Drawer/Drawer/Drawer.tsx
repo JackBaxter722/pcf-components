@@ -22,6 +22,7 @@ export interface DrawerViewProps {
     unmountOnClose: boolean;
     items: DatasetItem[];
     onDismiss: () => void;
+    onSelect: (item: DatasetItem) => void;
 }
 
 export const DrawerView: React.FC<DrawerViewProps> = (props) => {
@@ -47,12 +48,40 @@ export const DrawerView: React.FC<DrawerViewProps> = (props) => {
                 {props.body ? <p key="body">{props.body}</p> : undefined}
                 {props.items.length ? (
                     <ul key="items" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-                        {props.items.map((item) => (
-                            <li key={item.key} style={{ padding: "4px 0" }}>
-                                <div>{item.text}</div>
-                                {item.secondaryText ? <div style={{ opacity: 0.7, fontSize: 12 }}>{item.secondaryText}</div> : undefined}
-                            </li>
-                        ))}
+                        {props.items.map((item) => {
+                            const interactive = item.itemType !== "header" && item.itemType !== "divider" && !item.disabled;
+                            const content = (
+                                <>
+                                    <div>{item.text}</div>
+                                    {item.secondaryText ? <div style={{ opacity: 0.7, fontSize: 12 }}>{item.secondaryText}</div> : undefined}
+                                </>
+                            );
+                            return (
+                                <li key={item.key} style={{ padding: 0 }}>
+                                    {interactive ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => props.onSelect(item)}
+                                            style={{
+                                                display: "block",
+                                                width: "100%",
+                                                textAlign: "left",
+                                                background: "none",
+                                                border: "none",
+                                                font: "inherit",
+                                                color: "inherit",
+                                                cursor: "pointer",
+                                                padding: "4px 0",
+                                            }}
+                                        >
+                                            {content}
+                                        </button>
+                                    ) : (
+                                        <div style={{ padding: "4px 0", opacity: item.disabled ? 0.5 : undefined }}>{content}</div>
+                                    )}
+                                </li>
+                            );
+                        })}
                     </ul>
                 ) : undefined}
             </DrawerBody>

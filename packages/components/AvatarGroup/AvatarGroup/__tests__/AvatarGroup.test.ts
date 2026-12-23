@@ -26,6 +26,8 @@ describe("AvatarGroup", () => {
         expect(items(view.container)).toHaveLength(4);
         expect(view.container.querySelector("img")?.getAttribute("src")).toBe("https://example.test/a.png");
         expect(view.container.querySelector(".fui-AvatarGroupPopover")).toBeNull();
+        // Each person is clickable/keyboard-activatable, so it must be announced as a button, not a plain focusable element.
+        expect(items(view.container).every((el) => el.getAttribute("role") === "button")).toBe(true);
         view.unmount();
     });
 
@@ -39,6 +41,7 @@ describe("AvatarGroup", () => {
             trigger.click();
         });
         expect(document.body.querySelectorAll("li.fui-AvatarGroupItem")).toHaveLength(2);
+        expect(Array.from(document.body.querySelectorAll("li.fui-AvatarGroupItem")).every((el) => el.getAttribute("role") === "button")).toBe(true);
         view.unmount();
     });
 

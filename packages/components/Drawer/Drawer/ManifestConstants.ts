@@ -5,4 +5,4 @@ export const InputEvents = {
   Toggle: "Toggle",
 } as const;
 export const OutputProperties = ["IsOpen", "EventName", "EventKey", "EventValue", "AutoWidth", "AutoHeight"] as const;
-export const Events = ["OnDismiss"] as const;
+export const Events = ["OnDismiss", "OnSelect"] as const;

@@ -45,6 +45,7 @@ export const AvatarGroupView = ({
                 color={person.color}
                 image={person.imageUrl ? { src: person.imageUrl } : undefined}
                 root={{
+                    role: "button",
                     title: person.secondary ? `${person.name} — ${person.secondary}` : person.name,
                     tabIndex: 0,
                     onClick: activate,

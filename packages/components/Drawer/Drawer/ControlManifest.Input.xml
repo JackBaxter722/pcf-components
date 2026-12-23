@@ -35,6 +35,7 @@
       <property-set name="ItemSecondaryText" display-name-key="ItemSecondaryText_Display_Key" description-key="ItemSecondaryText_Desc_Key" of-type="SingleLine.Text" usage="input" />
     </data-set>
     <event name="OnDismiss" display-name-key="OnDismiss_Display_Key" description-key="OnDismiss_Desc_Key" />
+    <common-event name="OnSelect" pfx-default-value="Notify(&quot;Selected: &quot; &amp; Self.EventKey)" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

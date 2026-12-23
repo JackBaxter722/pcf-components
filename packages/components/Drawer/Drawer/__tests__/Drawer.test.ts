@@ -80,6 +80,28 @@ describe("Drawer", () => {
         expect(view.container.querySelectorAll("li")).toHaveLength(0);
         view.unmount();
     });
+
+    it("clicking an item sets outputs before notify and raises OnSelect; disabled/header items aren't clickable", () => {
+        const { control, notify, ctx, view } = setup({
+            Open: true,
+            Items: mockDataset([
+                { id: "1", ItemKey: "a", ItemText: "Pump P-101" },
+                { id: "2", ItemKey: "b", ItemText: "Section", ItemType: "header" },
+                { id: "3", ItemKey: "c", ItemText: "Valve V-7", ItemDisabled: true },
+            ]),
+        });
+        const order: string[] = [];
+        notify.mockImplementation(() => order.push("notify"));
+        ctx.events.OnSelect.mockImplementation(() => order.push("event"));
+        const buttons = Array.from(view.container.querySelectorAll("li button"));
+        expect(buttons).toHaveLength(1);
+        act(() => {
+            (buttons[0] as HTMLButtonElement).click();
+        });
+        expect(control.getOutputs()).toMatchObject({ EventName: "Select", EventKey: "a", EventValue: "Pump P-101" });
+        expect(order).toEqual(["notify", "event"]);
+        view.unmount();
+    });
 });
 
 describe("Drawer sizing", () => {
