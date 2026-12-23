@@ -94,4 +94,22 @@ describe("Tree", () => {
         expect(control.getOutputs().SelectedKey).toBe("orphan");
         view.unmount();
     });
+
+    it("gives the tree a caller-provided accessible name, defaulting to 'Tree'", () => {
+        const { view, rerender } = setup();
+        expect(document.querySelector("[role=tree]")!.getAttribute("aria-label")).toBe("Tree");
+        rerender({ Label: "Document folders" });
+        expect(document.querySelector("[role=tree]")!.getAttribute("aria-label")).toBe("Document folders");
+        view.unmount();
+    });
+
+    it("ignores Enter/Space keyboard activation on a disabled item, same as a click", () => {
+        const { control, ctx, view } = setup({ DefaultExpandAll: true });
+        act(() => {
+            item("Line 2").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+        });
+        expect(control.getOutputs().SelectedKey).toBe("");
+        expect(ctx.events.OnSelect).not.toHaveBeenCalled();
+        view.unmount();
+    });
 });

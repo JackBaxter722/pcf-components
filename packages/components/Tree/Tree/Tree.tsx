@@ -9,6 +9,7 @@ export interface TreeViewProps {
     size: "small" | "medium";
     appearance: "subtle" | "subtle-alpha" | "transparent";
     disabled: boolean;
+    label: string;
     open: Store<ReadonlySet<string>>;
     selected: Store<string>;
     onOpenChange: (key: string, open: boolean, openItems: ReadonlySet<string>) => void;
@@ -45,7 +46,7 @@ export function TreeView(props: TreeViewProps): React.ReactElement {
     const byKey = new Map(flat.map((f) => [f.item.key, f.item]));
 
     return (
-        <FlatTree {...tree.getTreeProps()} size={props.size} appearance={props.appearance} aria-label="Tree">
+        <FlatTree {...tree.getTreeProps()} size={props.size} appearance={props.appearance} aria-label={props.label}>
             {/* items() is a lazy generator of the visible items, not an array. */}
             {Array.from(tree.items()).map((node) => {
                 const item = byKey.get(String(node.value))!;

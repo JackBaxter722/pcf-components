@@ -40,7 +40,13 @@ export const ComboboxView = (props: ComboboxViewProps): React.ReactElement => {
     const options =
         visible.length > 0
             ? renderOptions(visible)
-            : [<div key="no-results" role="presentation" style={{ padding: "6px 12px" }}>No results</div>];
+            : [
+                  // role="status" (an implicit polite live region) so a screen-reader user hears
+                  // the empty result, not silence, after typing a query that matches nothing.
+                  <div key="no-results" role="status" style={{ padding: "6px 12px" }}>
+                      No results
+                  </div>,
+              ];
 
     return (
         <Field

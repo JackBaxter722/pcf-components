@@ -16,6 +16,12 @@
   <data name="InputEvent_Desc_Key" xml:space="preserve">
     <value>Imperative commands: ExpandAll, CollapseAll, Expand:&lt;key&gt;, Collapse:&lt;key&gt;, Select:&lt;key&gt;.</value>
   </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Accessible name for the tree, read by screen readers (e.g. &apos;Document folders&apos;); the tree has no visible label of its own.</value>
+  </data>
   <data name="SelectedKey_Display_Key" xml:space="preserve">
     <value>SelectedKey</value>
   </data>

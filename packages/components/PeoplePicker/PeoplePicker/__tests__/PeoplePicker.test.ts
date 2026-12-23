@@ -69,6 +69,8 @@ describe("PeoplePicker", () => {
         typeText(input(view.container), "zzz");
         expect(optionEls(view.container)).toHaveLength(0);
         expect(view.container.textContent).toContain("No matches");
+        // The empty state must be announced to screen readers, not silently hidden (role="presentation").
+        expect(view.container.querySelector('[role="status"]')?.textContent).toBe("No matches");
         typeText(input(view.container), "engin");
         expect(optionEls(view.container)).toHaveLength(1);
         view.unmount();

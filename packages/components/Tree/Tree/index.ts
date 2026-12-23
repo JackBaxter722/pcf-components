@@ -81,6 +81,7 @@ export class Tree implements ComponentFramework.ReactControl<IInputs, IOutputs> 
             size: p.Size.raw === "small" ? "small" : "medium",
             appearance: p.Appearance.raw === "subtle-alpha" || p.Appearance.raw === "transparent" ? p.Appearance.raw : "subtle",
             disabled: context.mode.isControlDisabled,
+            label: p.Label.raw ?? "Tree",
             open: this.open,
             selected: this.selected,
             onOpenChange: this.handleOpenChange,
