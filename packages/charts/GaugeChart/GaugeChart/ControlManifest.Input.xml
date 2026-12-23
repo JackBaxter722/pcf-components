@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="GaugeChart" version="0.0.1" display-name-key="GaugeChart_Display_Key" description-key="GaugeChart_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Height" display-name-key="Height_Display_Key" description-key="Height_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="Width" display-name-key="Width_Display_Key" description-key="Width_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="ChartValue" display-name-key="ChartValue_Display_Key" description-key="ChartValue_Desc_Key" of-type="Decimal" usage="input" required="false" default-value="0" />
+    <property name="MinValue" display-name-key="MinValue_Display_Key" description-key="MinValue_Desc_Key" of-type="Decimal" usage="input" required="false" default-value="0" />
+    <property name="MaxValue" display-name-key="MaxValue_Display_Key" description-key="MaxValue_Desc_Key" of-type="Decimal" usage="input" required="false" />
+    <property name="Sublabel" display-name-key="Sublabel_Display_Key" description-key="Sublabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="HideMinMax" display-name-key="HideMinMax_Display_Key" description-key="HideMinMax_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ChartValueFormat" display-name-key="ChartValueFormat_Display_Key" description-key="ChartValueFormat_Desc_Key" of-type="Enum" usage="input" required="false" default-value="percentage">
+      <value name="percentage" display-name-key="ChartValueFormat_percentage_Display_Key">percentage</value>
+      <value name="fraction" display-name-key="ChartValueFormat_fraction_Display_Key">fraction</value>
+    </property>
+    <property name="HideLegend" display-name-key="HideLegend_Display_Key" description-key="HideLegend_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="HideTooltip" display-name-key="HideTooltip_Display_Key" description-key="HideTooltip_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Culture" display-name-key="Culture_Display_Key" description-key="Culture_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Variant" display-name-key="Variant_Display_Key" description-key="Variant_Desc_Key" of-type="Enum" usage="input" required="false" default-value="multipleSegments">
+      <value name="singleSegment" display-name-key="Variant_singleSegment_Display_Key">singleSegment</value>
+      <value name="multipleSegments" display-name-key="Variant_multipleSegments_Display_Key">multipleSegments</value>
+    </property>
+    <property name="EnableGradient" display-name-key="EnableGradient_Display_Key" description-key="EnableGradient_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="RoundCorners" display-name-key="RoundCorners_Display_Key" description-key="RoundCorners_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+
+    <data-set name="Segments" display-name-key="Segments_Display_Key" description-key="Segments_Desc_Key">
+      <property-set name="ItemCategory" display-name-key="ItemCategory_Display_Key" description-key="ItemCategory_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemValue" display-name-key="ItemValue_Display_Key" description-key="ItemValue_Desc_Key" of-type="Decimal" usage="input" />
+      <property-set name="ItemColor" display-name-key="ItemColor_Display_Key" description-key="ItemColor_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <resx path="strings/GaugeChart.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
