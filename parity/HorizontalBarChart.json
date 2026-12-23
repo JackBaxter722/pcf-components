@@ -1,0 +1,61 @@
+{
+  "component": "HorizontalBarChart",
+  "status": "verified",
+  "fluentDelivery": "bundled-private",
+  "sizeTier": "charts",
+  "verifiedAgainst": [
+    "@fluentui/react-charts@9.3.30",
+    "@fluentui/react-components@9.68.0"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "InputEvent",
+    "Width",
+    "Variant",
+    "BarHeight",
+    "HideLabels",
+    "HideTooltip",
+    "ShowLegendForSinglePointBar",
+    "Culture",
+    "SelectedKey",
+    "SelectedCategory",
+    "SelectedSeries",
+    "SelectedValue",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts (HorizontalBarChartProps extends React.RefAttributes<HTMLDivElement> only - it does NOT extend CartesianChartProps, unlike HorizontalBarChartWithAxis; data?: ChartProps[] where each entry is one row {chartTitle, chartData: ChartDataPoint[]} and ChartDataPoint {legend?, data?, color?, onClick?}). Also verified against the shipped component source (lib/components/HorizontalBarChart/HorizontalBarChart.js): the bar-width ratio is computed from chartData[].horizontalBarChartdata.{x,total} (not the plain .data field, despite the .d.ts listing .data as the documented value) so the control sets both; and the click handler is wired only once per row, at the <g> level, which always invokes chartData[0].onClick regardless of which segment's <rect> was actually clicked - so only the first segment per row is selectable by click (onClick is only set on index 0; documented as a real library limitation, not a mapping gap). Same bundled-private delivery as the other charts (ADR-0004). Items dataset is ItemCategory/ItemSeries/ItemValue/ItemColor/ItemKey rows grouped by category via packages/core/chartData.ts readGroupedCategoryDataset (same helper as GroupedVerticalBarChart/VerticalStackedBarChart - the row/segment shape is structurally identical: category=row, series=segment legend, value=segment value). Each category becomes one ChartProps row (chartTitle=category), each row within it one ChartDataPoint (legend=series), with the first segment onClick calling OnSelect (EventName=SegmentSelect, EventKey=ItemKey, EventValue=value). Outputs are set before notifyOutputChanged() and the event. ClearSelection resets the Selected* outputs. This chart has no CartesianChartProps axis inputs (no Title/Height/YAxisTitle/YMinValue/etc - unlike the other 4 bar charts in this batch), so its input surface is intentionally smaller.",
+  "unmappedProps": [
+    {
+      "prop": "styles / className",
+      "reason": "Griffel class overrides are not expressible in PCF; the control themes through the bundled FluentProvider."
+    },
+    {
+      "prop": "onRenderCalloutPerHorizontalBar / calloutPropsPerDataPoint / calloutProps",
+      "reason": "Render props are not expressible in PCF."
+    },
+    {
+      "prop": "hideRatio",
+      "reason": "Per-row boolean array; not expressible as a dataset column in this version."
+    },
+    {
+      "prop": "chartDataMode",
+      "reason": "Left at the chart default ('default'); the fraction/percentage/hidden data-text variants are not mapped."
+    },
+    {
+      "prop": "color / showTriangle / legendsOverflowText / legendProps",
+      "reason": "Benchmark-triangle and legend-overflow features are not mapped in this version."
+    },
+    {
+      "prop": "data[].chartTitleAccessibilityData / chartDataAccessibilityData / chartData[].xAxisCalloutData / yAxisCalloutData / callOutAccessibilityData / placeHolder",
+      "reason": "Accessibility and callout overrides have no dataset column; not mapped in this version."
+    },
+    {
+      "prop": "per-segment click (chartData[1+].onClick)",
+      "reason": "The chart library itself only wires a single onClick per row (always chartData[0]); clicking anywhere on a row's bar always selects that row's first segment, never a later one. This is a real limitation of the installed chart component, not an unmapped PCF property."
+    }
+  ]
+}
