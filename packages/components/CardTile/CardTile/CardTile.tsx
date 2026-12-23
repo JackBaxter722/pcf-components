@@ -1,0 +1,89 @@
+import * as React from "react";
+import { Badge, BadgeProps, Button, Card, typographyStyles } from "@fluentui/react-components";
+import { resolveIcon } from "../../../core/icons";
+
+export interface CardTileViewProps {
+    iconName: string | null;
+    title: string;
+    subtitle: string | null;
+    body: string | null;
+    badgeText: string | null;
+    badgeColor: BadgeProps["color"];
+    primaryActionLabel: string | null;
+    primaryActionDisabled: boolean;
+    secondaryActionLabel: string | null;
+    secondaryActionDisabled: boolean;
+    clickable: boolean;
+    onSelect: () => void;
+    onPrimaryAction: () => void;
+    onSecondaryAction: () => void;
+}
+
+export const CardTileView = ({
+    iconName,
+    title,
+    subtitle,
+    body,
+    badgeText,
+    badgeColor,
+    primaryActionLabel,
+    primaryActionDisabled,
+    secondaryActionLabel,
+    secondaryActionDisabled,
+    clickable,
+    onSelect,
+    onPrimaryAction,
+    onSecondaryAction,
+}: CardTileViewProps): React.ReactElement => {
+    const Icon = iconName ? (resolveIcon(iconName) as React.ComponentType<React.SVGAttributes<SVGElement>> | undefined) : undefined;
+    const hasActions = Boolean(primaryActionLabel) || Boolean(secondaryActionLabel);
+
+    return (
+        <Card
+            onClick={clickable ? onSelect : undefined}
+            style={clickable ? { cursor: "pointer" } : undefined}
+            role={clickable ? "button" : undefined}
+            tabIndex={clickable ? 0 : undefined}
+        >
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                {Icon ? <Icon style={{ width: 20, height: 20, flexShrink: 0 }} /> : null}
+                <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 2 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <span style={typographyStyles.body1Strong}>{title}</span>
+                        {badgeText ? <Badge color={badgeColor}>{badgeText}</Badge> : null}
+                    </div>
+                    {subtitle ? <span style={typographyStyles.caption1}>{subtitle}</span> : null}
+                </div>
+            </div>
+            {body ? <div style={{ ...typographyStyles.body1, whiteSpace: "pre-wrap" }}>{body}</div> : null}
+            {hasActions ? (
+                <div style={{ display: "flex", gap: 8 }}>
+                    {primaryActionLabel ? (
+                        <Button
+                            appearance="primary"
+                            disabled={primaryActionDisabled}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onPrimaryAction();
+                            }}
+                        >
+                            {primaryActionLabel}
+                        </Button>
+                    ) : null}
+                    {secondaryActionLabel ? (
+                        <Button
+                            appearance="secondary"
+                            disabled={secondaryActionDisabled}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onSecondaryAction();
+                            }}
+                        >
+                            {secondaryActionLabel}
+                        </Button>
+                    ) : null}
+                </div>
+            ) : null}
+        </Card>
+    );
+};

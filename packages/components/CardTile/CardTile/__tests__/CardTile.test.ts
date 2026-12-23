@@ -1,0 +1,71 @@
+import { CardTile } from "../index";
+import { mockContext, render, act } from "../../../../core/testing";
+
+function setup(params: Record<string, unknown> = {}) {
+    const control = new CardTile();
+    const notify = jest.fn();
+    const ctx = mockContext<never>({ Title: "Pump Station 4", ...params });
+    control.init(ctx as never, notify);
+    const view = render(control.updateView(ctx as never));
+    return { control, notify, ctx, view };
+}
+
+describe("CardTile", () => {
+    it("renders the title with no actions when both action labels are empty", () => {
+        const { view } = setup();
+        expect(view.container.textContent).toContain("Pump Station 4");
+        expect(view.container.querySelectorAll("button").length).toBe(0);
+        view.unmount();
+    });
+
+    it("renders subtitle, body and a badge when provided", () => {
+        const { view } = setup({ Subtitle: "Zone A", Body: "Last serviced 3 days ago", BadgeText: "OK", BadgeColor: "success" });
+        expect(view.container.textContent).toContain("Zone A");
+        expect(view.container.textContent).toContain("Last serviced 3 days ago");
+        expect(view.container.textContent).toContain("OK");
+        view.unmount();
+    });
+
+    it("raises OnPrimaryAction and OnSecondaryAction independently without raising OnSelect", () => {
+        const { ctx, view } = setup({ PrimaryActionLabel: "View", SecondaryActionLabel: "Dismiss", Clickable: true });
+        const buttons = view.container.querySelectorAll("button");
+        expect(buttons.length).toBe(2);
+        act(() => {
+            (buttons[0] as HTMLButtonElement).click();
+        });
+        expect(ctx.events.OnPrimaryAction).toHaveBeenCalledTimes(1);
+        expect(ctx.events.OnSecondaryAction).not.toHaveBeenCalled();
+        expect(ctx.events.OnSelect).not.toHaveBeenCalled();
+        act(() => {
+            (buttons[1] as HTMLButtonElement).click();
+        });
+        expect(ctx.events.OnSecondaryAction).toHaveBeenCalledTimes(1);
+        expect(ctx.events.OnSelect).not.toHaveBeenCalled();
+        view.unmount();
+    });
+
+    it("disables an action button via its Disabled property", () => {
+        const { view } = setup({ PrimaryActionLabel: "View", PrimaryActionDisabled: true });
+        const button = view.container.querySelector("button") as HTMLButtonElement;
+        expect(button.disabled).toBe(true);
+        view.unmount();
+    });
+
+    it("raises OnSelect when the card itself is clicked and Clickable is true", () => {
+        const { ctx, view } = setup({ Clickable: true });
+        act(() => {
+            view.container.querySelector('[role="button"]')!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        });
+        expect(ctx.events.OnSelect).toHaveBeenCalledTimes(1);
+        view.unmount();
+    });
+
+    it("never raises OnSelect when Clickable is false", () => {
+        const { ctx, view } = setup({ Clickable: false });
+        act(() => {
+            view.container.firstElementChild!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        });
+        expect(ctx.events.OnSelect).not.toHaveBeenCalled();
+        view.unmount();
+    });
+});
