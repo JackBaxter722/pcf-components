@@ -1,0 +1,31 @@
+{
+  "component": "Divider",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-divider"
+  ],
+  "stories": [
+    {
+      "id": "components-divider--default",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "Content",
+    "AlignContent",
+    "Appearance",
+    "Vertical",
+    "Inset",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Checked against the live storybooks.fluentui.dev/react index (components-divider--default confirmed live) and the installed react-divider .d.ts. Divider is purely presentational (no DividerProps callback exists), so this control declares no events. Content/AlignContent/Appearance/Vertical/Inset map directly to DividerProps; Content maps to the divider's children (the text shown inline on the line, e.g. \"OR\").",
+  "unmappedProps": [
+    {
+      "prop": "as",
+      "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Divider_Display_Key" xml:space="preserve">
+    <value>Divider</value>
+  </data>
+  <data name="Divider_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Divider.</value>
+  </data>
+  <data name="Content_Display_Key" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Content_Desc_Key" xml:space="preserve">
+    <value>Optional text shown inline on the divider line (e.g. &quot;OR&quot;).</value>
+  </data>
+  <data name="AlignContent_Display_Key" xml:space="preserve">
+    <value>AlignContent</value>
+  </data>
+  <data name="AlignContent_Desc_Key" xml:space="preserve">
+    <value>Alignment of Content within the divider.</value>
+  </data>
+  <data name="AlignContent_start_Display_Key" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="AlignContent_center_Display_Key" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="AlignContent_end_Display_Key" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Fluent Divider appearance.</value>
+  </data>
+  <data name="Appearance_default_Display_Key" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Appearance_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="Appearance_strong_Display_Key" xml:space="preserve">
+    <value>Strong</value>
+  </data>
+  <data name="Appearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Vertical_Display_Key" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Vertical_Desc_Key" xml:space="preserve">
+    <value>Renders the divider vertically instead of horizontally.</value>
+  </data>
+  <data name="Inset_Display_Key" xml:space="preserve">
+    <value>Inset</value>
+  </data>
+  <data name="Inset_Desc_Key" xml:space="preserve">
+    <value>Adds padding to the beginning and end of the divider.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+</root>
