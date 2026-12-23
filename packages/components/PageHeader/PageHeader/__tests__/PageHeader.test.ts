@@ -1,5 +1,5 @@
 import { PageHeader } from "../index";
-import { mockContext, render, act } from "../../../../core/testing";
+import { mockContext, mockDataset, render, act } from "../../../../core/testing";
 
 describe("PageHeader", () => {
     it("renders title, badge and meta, and reports the pressed action", () => {
@@ -8,8 +8,8 @@ describe("PageHeader", () => {
         const ctx = mockContext<never>({
             Title: "Inspection #42",
             BadgeText: "Open",
-            Meta: JSON.stringify([{ label: "Plant", value: "North" }]),
-            Actions: JSON.stringify([{ key: "save", label: "Save" }]),
+            Meta: mockDataset([{ id: "1", MetaLabel: "Plant", MetaValue: "North" }]),
+            Actions: mockDataset([{ id: "1", ActionKey: "save", ActionLabel: "Save" }]),
         });
         control.init(ctx as never, notify);
         const view = render(control.updateView(ctx as never));

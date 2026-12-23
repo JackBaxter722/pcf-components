@@ -6,13 +6,13 @@
 export interface IInputs {
     Title: ComponentFramework.PropertyTypes.StringProperty;
     Subtitle: ComponentFramework.PropertyTypes.StringProperty;
-    Meta: ComponentFramework.PropertyTypes.StringProperty;
-    Actions: ComponentFramework.PropertyTypes.StringProperty;
     ShowBack: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     BackLabel: ComponentFramework.PropertyTypes.StringProperty;
     BadgeText: ComponentFramework.PropertyTypes.StringProperty;
     BadgeColor: ComponentFramework.PropertyTypes.EnumProperty<"brand" | "informative" | "success" | "warning" | "danger" | "severe" | "important" | "subtle">;
     ShowDivider: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    Meta: ComponentFramework.PropertyTypes.DataSet;
+    Actions: ComponentFramework.PropertyTypes.DataSet;
 }
 export interface IOutputs {
     ActionKey?: string;
