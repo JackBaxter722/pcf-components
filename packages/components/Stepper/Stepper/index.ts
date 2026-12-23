@@ -1,7 +1,23 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { parseJson } from "../../../core/forms";
 import { resolveSteps, StepItem, StepperView } from "./Stepper";
+
+type DataSet = ComponentFramework.PropertyTypes.DataSet;
+
+function readSteps(dataset: DataSet | undefined): StepItem[] {
+    if (!dataset || dataset.loading) return [];
+    return dataset.sortedRecordIds
+        .map((id) => {
+            const r = dataset.records[id];
+            const key = (r.getValue("StepKey") as string | null) ?? id;
+            return {
+                key,
+                label: (r.getValue("StepLabel") as string | null) ?? key,
+                description: (r.getValue("StepDescription") as string | null) ?? undefined,
+            };
+        })
+        .filter((s) => s.key);
+}
 
 export class Stepper implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -21,7 +37,7 @@ export class Stepper implements ComponentFramework.ReactControl<IInputs, IOutput
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
         this.context = context;
         const p = context.parameters;
-        const steps = parseJson<StepItem[]>(p.Steps.raw, []).filter((s) => s && typeof s.key === "string" && s.key);
+        const steps = readSteps(p.Steps);
         const errorKeys = (p.ErrorKeys.raw ?? "")
             .split(",")
             .map((k) => k.trim())
