@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="DonutChart" version="0.0.1" display-name-key="DonutChart_Display_Key" description-key="DonutChart_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Height" display-name-key="Height_Display_Key" description-key="Height_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="Width" display-name-key="Width_Display_Key" description-key="Width_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="InnerRadius" display-name-key="InnerRadius_Display_Key" description-key="InnerRadius_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="ValueInsideDonut" display-name-key="ValueInsideDonut_Display_Key" description-key="ValueInsideDonut_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="ShowLabelsInPercent" display-name-key="ShowLabelsInPercent_Display_Key" description-key="ShowLabelsInPercent_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="HideLabels" display-name-key="HideLabels_Display_Key" description-key="HideLabels_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="HideLegend" display-name-key="HideLegend_Display_Key" description-key="HideLegend_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="HideTooltip" display-name-key="HideTooltip_Display_Key" description-key="HideTooltip_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Culture" display-name-key="Culture_Display_Key" description-key="Culture_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="RoundCorners" display-name-key="RoundCorners_Display_Key" description-key="RoundCorners_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Order" display-name-key="Order_Display_Key" description-key="Order_Desc_Key" of-type="Enum" usage="input" required="false" default-value="default">
+      <value name="default" display-name-key="Order_default_Display_Key">default</value>
+      <value name="sorted" display-name-key="Order_sorted_Display_Key">sorted</value>
+    </property>
+    <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedLegend" display-name-key="SelectedLegend_Display_Key" description-key="SelectedLegend_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedValue" display-name-key="SelectedValue_Display_Key" description-key="SelectedValue_Desc_Key" of-type="Decimal" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-event name="OnSelect" />
+    <data-set name="Arcs" display-name-key="Arcs_Display_Key" description-key="Arcs_Desc_Key">
+      <property-set name="ItemCategory" display-name-key="ItemCategory_Display_Key" description-key="ItemCategory_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemValue" display-name-key="ItemValue_Display_Key" description-key="ItemValue_Desc_Key" of-type="Decimal" usage="input" />
+      <property-set name="ItemColor" display-name-key="ItemColor_Display_Key" description-key="ItemColor_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <resx path="strings/DonutChart.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

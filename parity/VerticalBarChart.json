@@ -1,0 +1,76 @@
+{
+  "component": "VerticalBarChart",
+  "status": "verified",
+  "fluentDelivery": "bundled-private",
+  "sizeTier": "charts",
+  "verifiedAgainst": [
+    "@fluentui/react-charts@9.3.30",
+    "@fluentui/react-components@9.68.0"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "InputEvent",
+    "Title",
+    "Height",
+    "Width",
+    "YAxisTitle",
+    "HideLegend",
+    "HideTooltip",
+    "HideLabels",
+    "Culture",
+    "YMinValue",
+    "YMaxValue",
+    "YAxisTickFormat",
+    "RotateXAxisLabels",
+    "ShowXAxisLabelsTooltip",
+    "EnableGradient",
+    "RoundCorners",
+    "SelectedKey",
+    "SelectedCategory",
+    "SelectedValue",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts (VerticalBarChartProps extends CartesianChartProps; VerticalBarChartDataPoint {x:number|string|Date,y,legend,color,onClick}). Same bundled-private delivery as AreaChart/LineChart (ADR-0004): bundles its own @fluentui/react-components 9.68.0 + @fluentui/react-charts 9.3.30 in a disconnected FluentProvider(webLightTheme). Bars is a flat ItemCategory/ItemValue/ItemColor/ItemKey dataset (packages/core/chartData.ts readCategoryDataset, shared with HorizontalBarChartWithAxis); each row is one bar, x = ItemCategory (always treated as a string/categorical axis, never parsed as a number or date). Shared cartesian inputs (Title/Height/Width/HideLegend/HideTooltip/Culture/YMinValue/YMaxValue/YAxisTickFormat/RotateXAxisLabels/ShowXAxisLabelsTooltip) reuse the existing readCartesianInputs/buildCartesianProps helpers. Events: OnSelect fires on bar click (EventName=BarSelect, EventKey=ItemKey, EventValue=value). Outputs are set before notifyOutputChanged() and the event. ClearSelection resets the Selected* outputs (no chart-internal selection state to remount, unlike LineChart's legend).",
+  "unmappedProps": [
+    {
+      "prop": "styles / className / titleStyles",
+      "reason": "Griffel class overrides are not expressible in PCF; the control themes through the bundled FluentProvider."
+    },
+    {
+      "prop": "onRenderCalloutPerDataPoint / calloutProps",
+      "reason": "Render props are not expressible in PCF."
+    },
+    {
+      "prop": "barWidth / maxBarWidth / xAxisInnerPadding / xAxisOuterPadding / xAxisPadding",
+      "reason": "Fine bar-sizing tuning left at chart defaults; not mapped in this version."
+    },
+    {
+      "prop": "colors / useSingleColor",
+      "reason": "Per-bar ItemColor already covers per-bar colour; the chart-level palette override is not mapped."
+    },
+    {
+      "prop": "lineOptions / lineLegendText / lineLegendColor / data[].lineData",
+      "reason": "The optional overlay line (bars + trend line) is a separate dataset shape; not mapped in this version."
+    },
+    {
+      "prop": "mode",
+      "reason": "Left at the chart default ('default'); 'plotly'/'histogram' spacing variants not mapped."
+    },
+    {
+      "prop": "tickValues / margins / xAxisTickPadding",
+      "reason": "Advanced axis configuration (arrays/objects); not mapped, same precedent as LineChart/AreaChart."
+    },
+    {
+      "prop": "componentRef / parentRef / href",
+      "reason": "Imperative refs or hosting concerns; not expressible (size comes from the host allocation)."
+    },
+    {
+      "prop": "data[].barLabel",
+      "reason": "Per-bar custom label text has no dataset column; HideLabels toggles the default value label instead."
+    }
+  ]
+}
