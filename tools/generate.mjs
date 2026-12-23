@@ -42,6 +42,13 @@ function xmlEscape(s) {
     .replace(/'/g, "&apos;");
 }
 
+// A pfx-default-value is a multi-line Power Fx formula embedded in one XML attribute: escape it
+// like any attribute, then encode real newlines as character references (XML normalizes a literal
+// newline in an attribute to a space, which would corrupt a formatted Table(...)/Switch(...) call).
+function pfxEscape(s) {
+  return xmlEscape(s).replace(/\n/g, "&#xD;&#xA;");
+}
+
 function keyFor(name, kind) {
   return `${name}_${kind}_Key`;
 }
@@ -80,6 +87,27 @@ function collectResxEntries(spec) {
   return entries;
 }
 
+// Splits camel/Pascal-cased property and column names into words for an example placeholder:
+// "BackLabel" -> "Back Label". Used only to derive a pfx-default-value, never shown elsewhere.
+function humanize(name) {
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
+}
+
+// A Power Fx formula string (not a literal value) shown in Power Apps Studio's formula bar the
+// first time the property/dataset/event is bound, so a dropped control isn't blank or inert.
+// Distinct from default-value (the host-agnostic runtime fallback when nothing is bound at all):
+// pfx-default-value is canvas-only authoring convenience, and is the only way to express a
+// formula (Self.AutoHeight, Table(...), Notify(...)) rather than a static scalar. An explicit
+// spec.pfxDefaultValue always wins; otherwise this only derives one for required text/number
+// inputs — TwoOptions/Enum already get a usable Studio default from default-value alone.
+function deriveScalarPfxDefault(p) {
+  if (p.pfxDefaultValue !== undefined) return p.pfxDefaultValue;
+  if (p.usage === "output" || !p.required) return undefined;
+  if (p.ofType === "SingleLine.Text" || p.ofType === "Multiple") return `"${humanize(p.name)}"`;
+  if (["Whole.None", "Currency", "Decimal", "FP"].includes(p.ofType)) return "0";
+  return undefined;
+}
+
 function propertyXml(p) {
   const displayKey = keyFor(p.name, "Display");
   const descKey = keyFor(p.name, "Desc");
@@ -96,6 +124,8 @@ function propertyXml(p) {
   attrs.push(`usage="${p.usage}"`);
   attrs.push(`required="${p.required ? "true" : "false"}"`);
   if (p.defaultValue !== undefined) attrs.push(`default-value="${xmlEscape(p.defaultValue)}"`);
+  const pfxDefault = deriveScalarPfxDefault(p);
+  if (pfxDefault !== undefined) attrs.push(`pfx-default-value="${pfxEscape(pfxDefault)}"`);
 
   if (p.ofType === "Enum" && p.enumValues?.length) {
     const values = p.enumValues
@@ -111,17 +141,60 @@ function propertyXml(p) {
   return `    <property ${attrs.join(" ")} />`;
 }
 
-function eventXml(ev) {
+// OnSelect/OnChange are the only event names common across many controls with a consistent
+// meaning (a dataset/item selection or value change), so an example formula can only be derived
+// safely for them, and only by reading an output property the spec itself already declares —
+// never a guessed name. Every other event name is too control-specific to default mechanically;
+// give it an explicit spec.pfxDefaultValue instead if one is wanted.
+const SELECT_KEY_OUTPUTS = ["SelectedKey", "ClickedKey", "EventKey", "ActionKey"];
+const CHANGE_KEY_OUTPUTS = ["CheckedKeys", "DismissedKeys", "EventValue", "EventKey"];
+
+function deriveEventPfxDefault(spec, ev) {
+  if (ev.pfxDefaultValue !== undefined) return ev.pfxDefaultValue;
+  const outputs = new Set((spec.properties ?? []).filter((p) => p.usage === "output").map((p) => p.name));
+  if (ev.name === "OnSelect") {
+    const key = SELECT_KEY_OUTPUTS.find((n) => outputs.has(n));
+    if (key) return `Notify("Selected: " & Self.${key})`;
+  }
+  if (ev.name === "OnChange") {
+    const key = CHANGE_KEY_OUTPUTS.find((n) => outputs.has(n));
+    if (key) return `Notify("Changed: " & Self.${key})`;
+  }
+  return undefined;
+}
+
+function eventXml(spec, ev) {
   const isCommon = ev.isCommonEvent || RESERVED_COMMON_EVENTS.has(ev.name);
+  const pfxDefault = deriveEventPfxDefault(spec, ev);
+  const pfxAttr = pfxDefault !== undefined ? ` pfx-default-value="${pfxEscape(pfxDefault)}"` : "";
   if (isCommon) {
     // Verified against the live pcf-scripts manifest validator (ADR-0005): <common-event> only
     // accepts `name` (and optionally pfx-default-value) — display-name-key/description-key are
     // rejected outright ("not allowed to have the additional property").
-    return `    <common-event name="${xmlEscape(ev.name)}" />`;
+    return `    <common-event name="${xmlEscape(ev.name)}"${pfxAttr} />`;
   }
   const displayKey = keyFor(ev.name, "Display");
   const descKey = keyFor(ev.name, "Desc");
-  return `    <event name="${xmlEscape(ev.name)}" display-name-key="${displayKey}" description-key="${descKey}" />`;
+  return `    <event name="${xmlEscape(ev.name)}" display-name-key="${displayKey}" description-key="${descKey}"${pfxAttr} />`;
+}
+
+// Example value for one cell of a dataset's auto-generated Table(...) pfx-default-value, varied
+// by rowIndex (0/1) so the two sample rows are visibly distinct, the same way a maker would tell
+// real rows apart.
+function deriveColumnExample(name, ofType, rowIndex) {
+  if (ofType === "TwoOptions") return rowIndex === 0 ? "true" : "false";
+  if (["Whole.None", "Currency", "Decimal", "FP"].includes(ofType)) return String(rowIndex + 1);
+  return `"${humanize(name)} ${rowIndex + 1}"`;
+}
+
+function deriveDatasetPfxDefault(ds) {
+  if (ds.pfxDefaultValue !== undefined) return ds.pfxDefaultValue;
+  const cols = ds.propertySet ?? [];
+  if (!cols.length) return undefined;
+  const rows = [0, 1].map(
+    (i) => "{" + cols.map((c) => `${c.name}: ${deriveColumnExample(c.name, c.ofType, i)}`).join(", ") + "}",
+  );
+  return `Table(\n    ${rows.join(",\n    ")}\n)`;
 }
 
 function datasetXml(ds) {
@@ -131,7 +204,17 @@ function datasetXml(ds) {
         `      <property-set name="${xmlEscape(p.name)}" display-name-key="${p.name}_Display_Key" description-key="${p.name}_Desc_Key" of-type="${xmlEscape(p.ofType)}" usage="${p.usage ?? "input"}" />`,
     )
     .join("\n");
-  return `    <data-set name="${xmlEscape(ds.name)}" display-name-key="${ds.name}_Display_Key" description-key="${ds.name}_Desc_Key">\n${propsXml}\n    </data-set>`;
+  const pfxDefault = deriveDatasetPfxDefault(ds);
+  const pfxAttr = pfxDefault !== undefined ? ` pfx-default-value="${pfxEscape(pfxDefault)}"` : "";
+  return `    <data-set name="${xmlEscape(ds.name)}" display-name-key="${ds.name}_Display_Key" description-key="${ds.name}_Desc_Key"${pfxAttr}>\n${propsXml}\n    </data-set>`;
+}
+
+function commonPropertiesXml(spec) {
+  const width = spec.pfxWidth ?? "300";
+  const height = spec.pfxHeight ?? "40";
+  const heightAttrs = [`name="Height"`, `default-value="${xmlEscape(height)}"`];
+  if (spec.reportsSize !== false) heightAttrs.push(`pfx-default-value="Self.AutoHeight"`);
+  return `    <common-property name="Width" default-value="${xmlEscape(width)}" />\n    <common-property ${heightAttrs.join(" ")} />`;
 }
 
 function buildManifest(spec) {
@@ -141,16 +224,18 @@ function buildManifest(spec) {
       : `      <platform-library name="React" version="16.14.0" />`;
 
   const propsXml = (spec.properties ?? []).map(propertyXml).join("\n");
-  const eventsXml = (spec.events ?? []).map(eventXml).join("\n");
+  const commonPropsXml = commonPropertiesXml(spec);
   const datasetsXml = (spec.datasets ?? []).map(datasetXml).join("\n");
+  const eventsXml = (spec.events ?? []).map((ev) => eventXml(spec, ev)).join("\n");
 
   return `<?xml version="1.0" encoding="utf-8" ?>
 <manifest>
   <control namespace="${xmlEscape(spec.namespace)}" constructor="${xmlEscape(spec.name)}" version="0.0.1" display-name-key="${keyFor(spec.name, "Display")}" description-key="${keyFor(spec.name, "Desc")}" control-type="virtual">
     <external-service-usage enabled="false" />
 ${propsXml}
-${eventsXml}
+${commonPropsXml}
 ${datasetsXml}
+${eventsXml}
     <resources>
       <code path="index.ts" order="1"/>
 ${platformLibs}

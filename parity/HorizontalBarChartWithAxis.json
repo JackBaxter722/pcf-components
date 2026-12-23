@@ -1,0 +1,67 @@
+{
+  "component": "HorizontalBarChartWithAxis",
+  "status": "verified",
+  "fluentDelivery": "bundled-private",
+  "sizeTier": "charts",
+  "verifiedAgainst": [
+    "@fluentui/react-charts@9.3.30",
+    "@fluentui/react-components@9.68.0"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "InputEvent",
+    "Title",
+    "Height",
+    "Width",
+    "YAxisTitle",
+    "HideLegend",
+    "HideTooltip",
+    "HideLabels",
+    "Culture",
+    "YMinValue",
+    "YMaxValue",
+    "YAxisTickFormat",
+    "EnableGradient",
+    "RoundCorners",
+    "BarHeight",
+    "SelectedKey",
+    "SelectedCategory",
+    "SelectedValue",
+    "EventName",
+    "EventKey",
+    "EventValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts (HorizontalBarChartWithAxisProps extends CartesianChartProps; data?: HorizontalBarChartWithAxisDataPoint[] where each point is {x:number, y:number|string, legend?, color?, onClick?, barLabel?}; note x is the bar length/value and y is the category, inverted from VerticalBarChartDataPoint's naming). Same bundled-private delivery as VerticalBarChart/AreaChart/LineChart (ADR-0004). Bars is a flat ItemCategory/ItemValue/ItemColor/ItemKey dataset reusing packages/core/chartData.ts readCategoryDataset (same helper as VerticalBarChart; ItemCategory maps to y, ItemValue to x). Shared cartesian inputs reuse readCartesianInputs/buildCartesianProps. Events: OnSelect fires on bar click (EventName=BarSelect, EventKey=ItemKey, EventValue=value). Outputs are set before notifyOutputChanged() and the event. ClearSelection resets the Selected* outputs.",
+  "unmappedProps": [
+    {
+      "prop": "styles / className / titleStyles",
+      "reason": "Griffel class overrides are not expressible in PCF; the control themes through the bundled FluentProvider."
+    },
+    {
+      "prop": "onRenderCalloutPerDataPoint",
+      "reason": "Render props are not expressible in PCF."
+    },
+    {
+      "prop": "colors / useSingleColor",
+      "reason": "Per-bar ItemColor already covers per-bar colour; the chart-level palette override is not mapped."
+    },
+    {
+      "prop": "yAxisPadding",
+      "reason": "Fine bar-spacing tuning left at chart defaults; not mapped in this version."
+    },
+    {
+      "prop": "tickValues / margins / xAxisTickPadding",
+      "reason": "Advanced axis configuration (arrays/objects); not mapped, same precedent as VerticalBarChart."
+    },
+    {
+      "prop": "componentRef / parentRef / href",
+      "reason": "Imperative refs or hosting concerns; not expressible (size comes from the host allocation)."
+    },
+    {
+      "prop": "data[].barLabel / xAxisCalloutData / yAxisCalloutData / callOutAccessibilityData",
+      "reason": "Per-bar custom label text and callout/accessibility overrides have no dataset column; not mapped in this version."
+    }
+  ]
+}

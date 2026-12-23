@@ -1,0 +1,36 @@
+{
+  "name": "Switch",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": ["components-switch--default"],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "sizeTier": "none",
+  "description": "Wraps Fluent UI v9 Switch.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-switch@9.4.7"],
+  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index (components-switch--default confirmed live) and the installed react-switch .d.ts. Unlike Checkbox, SwitchProps.checked is boolean only (no tri-state), so Checked maps cleanly as a bound property. Label/LabelPosition/Size/Disabled/DisabledFocusable map directly to SwitchProps.",
+  "properties": [
+    { "name": "Label", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Switch label text." },
+    { "name": "Checked", "ofType": "TwoOptions", "usage": "bound", "required": false, "defaultValue": "false", "description": "The switch's checked (on/off) state." },
+    { "name": "LabelPosition", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "after", "description": "Position of the label relative to the switch.", "enumValues": [
+      { "name": "before", "displayName": "Before" },
+      { "name": "after", "displayName": "After" },
+      { "name": "above", "displayName": "Above" }
+    ] },
+    { "name": "Size", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Size of the switch.", "enumValues": [
+      { "name": "small", "displayName": "Small" },
+      { "name": "medium", "displayName": "Medium" }
+    ] },
+    { "name": "Disabled", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Maps to isControlDisabled when not otherwise bound." },
+    { "name": "DisabledFocusable", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "When Disabled, keeps the switch focusable for a consistent tab order." }
+  ],
+  "events": [
+    { "name": "OnChange", "isCommonEvent": true, "description": "Raised when Checked changes." }
+  ],
+  "unmappedProps": [
+    { "prop": "as", "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF." },
+    { "prop": "native input passthrough (required, name, value, aria-*)", "reason": "Only the explicitly modeled properties above are exposed; arbitrary HTML attribute passthrough isn't surfaced as PCF properties." }
+  ]
+}

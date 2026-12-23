@@ -1,0 +1,35 @@
+{
+  "component": "Badge",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-badge"
+  ],
+  "stories": [
+    {
+      "id": "components-badge-badge--default",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "Content",
+    "Appearance",
+    "Color",
+    "Shape",
+    "Size",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Checked against the live storybooks.fluentui.dev/react index (components-badge-badge--default confirmed live, nested under the Badge/Badge story group) and the installed react-badge .d.ts. Badge is purely presentational (no callback prop), so this control declares no events. Content maps to the root slot's children; Appearance/Color/Shape/Size map directly to BadgeProps. The icon slot and IconPosition are deferred (see unmappedProps), same as Button's own deferred icon slot.",
+  "unmappedProps": [
+    {
+      "prop": "as",
+      "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF."
+    },
+    {
+      "prop": "icon / iconPosition",
+      "reason": "Deferred to an icon-registry pass, same as Button's own deferred icon slot; not in this spec's first cut."
+    }
+  ]
+}

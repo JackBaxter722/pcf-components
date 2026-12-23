@@ -1,0 +1,21 @@
+{
+  "component": "Stepper",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "icons",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2 (typographyStyles)",
+    "@fluentui/react-icons (createFluentIcon.js)"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "ActiveKey",
+    "ErrorKeys",
+    "Orientation",
+    "AllowStepClick",
+    "ActiveIndex",
+    "ClickedKey"
+  ],
+  "notes": "Original composite control: there is no Stepper/step-progress export anywhere in the installed @fluentui/react-components@9.46.2 .d.ts, confirmed by grep - Fluent 2's step pattern is a design-guidance composition, not a packaged component, same situation as PageHeader/SectionHeader. Steps was originally ofType Multiple (a JSON array in a text property); it is now a real dataset (StepKey/StepLabel/StepDescription columns), following the same shared-column dataset convention as the dataset-template controls (Menu's Items, Nav's Items - see core/dataset.ts) and matching PageHeader's own Meta/Actions conversion, so a maker binds a Power Fx Table instead of hand-authoring JSON. Step state is derived, not stored per-step: a step's index relative to the dataset's sortedRecordIds position of ActiveKey decides completed/current/upcoming, and ErrorKeys (comma-joined, same convention as MessageBar's DismissedKeys) overrides a completed or current step to the error visual. Completed steps use the shared curated icon registry's Checkmark (packages/core/icons.ts, ADR-0003, already imported by Nav - this control adds zero new icon imports); error steps reuse the registry's Warning icon; current/upcoming steps show their 1-based position as a number inside the same circle, not an icon. AllowStepClick gates OnStepClick to completed steps only (clicking the current or an upcoming step never fires it), matching the common wizard convention of only letting you jump back to steps you have already finished.",
+  "unmappedProps": []
+}

@@ -37,10 +37,9 @@
     <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
-    <common-event name="OnSelect" />
-    <common-event name="OnChange" />
-    <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
-    <data-set name="Items" display-name-key="Items_Display_Key" description-key="Items_Desc_Key">
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
+    <data-set name="Items" display-name-key="Items_Display_Key" description-key="Items_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {ItemKey: &quot;Item Key 1&quot;, ItemText: &quot;Item Text 1&quot;, ItemIconName: &quot;Item Icon Name 1&quot;, ItemDisabled: true, ItemParentKey: &quot;Item Parent Key 1&quot;, ItemType: &quot;Item Type 1&quot;, ItemChecked: true, ItemValue: &quot;Item Value 1&quot;, ItemSecondaryText: &quot;Item Secondary Text 1&quot;},&#xD;&#xA;    {ItemKey: &quot;Item Key 2&quot;, ItemText: &quot;Item Text 2&quot;, ItemIconName: &quot;Item Icon Name 2&quot;, ItemDisabled: false, ItemParentKey: &quot;Item Parent Key 2&quot;, ItemType: &quot;Item Type 2&quot;, ItemChecked: false, ItemValue: &quot;Item Value 2&quot;, ItemSecondaryText: &quot;Item Secondary Text 2&quot;}&#xD;&#xA;)">
       <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemIconName" display-name-key="ItemIconName_Display_Key" description-key="ItemIconName_Desc_Key" of-type="SingleLine.Text" usage="input" />
@@ -51,6 +50,9 @@
       <property-set name="ItemValue" display-name-key="ItemValue_Display_Key" description-key="ItemValue_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemSecondaryText" display-name-key="ItemSecondaryText_Display_Key" description-key="ItemSecondaryText_Desc_Key" of-type="SingleLine.Text" usage="input" />
     </data-set>
+    <common-event name="OnSelect" pfx-default-value="Notify(&quot;Selected: &quot; &amp; Self.SelectedKey)" />
+    <common-event name="OnChange" pfx-default-value="Notify(&quot;Changed: &quot; &amp; Self.CheckedKeys)" />
+    <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

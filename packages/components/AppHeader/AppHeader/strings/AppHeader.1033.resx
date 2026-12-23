@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppHeader_Display_Key" xml:space="preserve">
+    <value>AppHeader</value>
+  </data>
+  <data name="AppHeader_Desc_Key" xml:space="preserve">
+    <value>App-level top bar: menu toggle, app title, optional search box, notifications bell with count, and a user avatar/name.</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>App/brand title.</value>
+  </data>
+  <data name="ShowMenuButton_Display_Key" xml:space="preserve">
+    <value>ShowMenuButton</value>
+  </data>
+  <data name="ShowMenuButton_Desc_Key" xml:space="preserve">
+    <value>Shows a menu-toggle button (raises OnMenuToggle; wire it to your own Nav control&apos;s visibility).</value>
+  </data>
+  <data name="ShowSearch_Display_Key" xml:space="preserve">
+    <value>ShowSearch</value>
+  </data>
+  <data name="ShowSearch_Desc_Key" xml:space="preserve">
+    <value>Shows the search box.</value>
+  </data>
+  <data name="SearchValue_Display_Key" xml:space="preserve">
+    <value>SearchValue</value>
+  </data>
+  <data name="SearchValue_Desc_Key" xml:space="preserve">
+    <value>The search box&apos;s bound text value.</value>
+  </data>
+  <data name="SearchPlaceholder_Display_Key" xml:space="preserve">
+    <value>SearchPlaceholder</value>
+  </data>
+  <data name="SearchPlaceholder_Desc_Key" xml:space="preserve">
+    <value>Search box placeholder text.</value>
+  </data>
+  <data name="ShowNotifications_Display_Key" xml:space="preserve">
+    <value>ShowNotifications</value>
+  </data>
+  <data name="ShowNotifications_Desc_Key" xml:space="preserve">
+    <value>Shows the notifications bell.</value>
+  </data>
+  <data name="NotificationCount_Display_Key" xml:space="preserve">
+    <value>NotificationCount</value>
+  </data>
+  <data name="NotificationCount_Desc_Key" xml:space="preserve">
+    <value>Badge count on the bell; 0 hides the badge (the bell itself still shows when ShowNotifications is true).</value>
+  </data>
+  <data name="ShowUser_Display_Key" xml:space="preserve">
+    <value>ShowUser</value>
+  </data>
+  <data name="ShowUser_Desc_Key" xml:space="preserve">
+    <value>Shows the user avatar and name.</value>
+  </data>
+  <data name="UserDisplayName_Display_Key" xml:space="preserve">
+    <value>UserDisplayName</value>
+  </data>
+  <data name="UserDisplayName_Desc_Key" xml:space="preserve">
+    <value>User&apos;s display name; drives both the shown text and the avatar&apos;s initials.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="OnMenuToggle_Display_Key" xml:space="preserve">
+    <value>OnMenuToggle</value>
+  </data>
+  <data name="OnMenuToggle_Desc_Key" xml:space="preserve">
+    <value>Raised when the menu-toggle button is pressed.</value>
+  </data>
+  <data name="OnSearchSubmit_Display_Key" xml:space="preserve">
+    <value>OnSearchSubmit</value>
+  </data>
+  <data name="OnSearchSubmit_Desc_Key" xml:space="preserve">
+    <value>Raised when Enter is pressed in the search box.</value>
+  </data>
+  <data name="OnNotificationsClick_Display_Key" xml:space="preserve">
+    <value>OnNotificationsClick</value>
+  </data>
+  <data name="OnNotificationsClick_Desc_Key" xml:space="preserve">
+    <value>Raised when the notifications bell is pressed.</value>
+  </data>
+  <data name="OnUserClick_Display_Key" xml:space="preserve">
+    <value>OnUserClick</value>
+  </data>
+  <data name="OnUserClick_Desc_Key" xml:space="preserve">
+    <value>Raised when the user avatar/name is pressed.</value>
+  </data>
+</root>

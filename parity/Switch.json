@@ -1,0 +1,36 @@
+{
+  "component": "Switch",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-switch@9.4.7"
+  ],
+  "stories": [
+    {
+      "id": "components-switch--default",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "Label",
+    "Checked",
+    "LabelPosition",
+    "Size",
+    "Disabled",
+    "DisabledFocusable",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Checked against the live storybooks.fluentui.dev/react index (components-switch--default confirmed live) and the installed react-switch .d.ts. Unlike Checkbox, SwitchProps.checked is boolean only (no tri-state), so Checked maps cleanly as a bound property. Label/LabelPosition/Size/Disabled/DisabledFocusable map directly to SwitchProps.",
+  "unmappedProps": [
+    {
+      "prop": "as",
+      "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF."
+    },
+    {
+      "prop": "native input passthrough (required, name, value, aria-*)",
+      "reason": "Only the explicitly modeled properties above are exposed; arbitrary HTML attribute passthrough isn't surfaced as PCF properties."
+    }
+  ]
+}

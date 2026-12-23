@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="HorizontalBarChart_Display_Key" xml:space="preserve">
+    <value>HorizontalBarChart</value>
+  </data>
+  <data name="HorizontalBarChart_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Charts HorizontalBarChart (the simple part-to-whole / absolute-scale variant, no value axis) as a dataset of rows, each made of one or more coloured segments.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: ClearSelection.</value>
+  </data>
+  <data name="Width_Display_Key" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="Width_Desc_Key" xml:space="preserve">
+    <value>Chart width in px. 0 = use the width allocated to the control by the host.</value>
+  </data>
+  <data name="Variant_Display_Key" xml:space="preserve">
+    <value>Variant</value>
+  </data>
+  <data name="Variant_Desc_Key" xml:space="preserve">
+    <value>Chart variant.</value>
+  </data>
+  <data name="Variant_partToWhole_Display_Key" xml:space="preserve">
+    <value>Part To Whole</value>
+  </data>
+  <data name="Variant_absoluteScale_Display_Key" xml:space="preserve">
+    <value>Absolute Scale</value>
+  </data>
+  <data name="BarHeight_Display_Key" xml:space="preserve">
+    <value>BarHeight</value>
+  </data>
+  <data name="BarHeight_Desc_Key" xml:space="preserve">
+    <value>Height of each bar, in px.</value>
+  </data>
+  <data name="HideLabels_Display_Key" xml:space="preserve">
+    <value>HideLabels</value>
+  </data>
+  <data name="HideLabels_Desc_Key" xml:space="preserve">
+    <value>Hides the value label drawn next to each row.</value>
+  </data>
+  <data name="HideTooltip_Display_Key" xml:space="preserve">
+    <value>HideTooltip</value>
+  </data>
+  <data name="HideTooltip_Desc_Key" xml:space="preserve">
+    <value>Hides the hover callout.</value>
+  </data>
+  <data name="ShowLegendForSinglePointBar_Display_Key" xml:space="preserve">
+    <value>ShowLegendForSinglePointBar</value>
+  </data>
+  <data name="ShowLegendForSinglePointBar_Desc_Key" xml:space="preserve">
+    <value>Shows the legend even for a row that has only one segment.</value>
+  </data>
+  <data name="Culture_Display_Key" xml:space="preserve">
+    <value>Culture</value>
+  </data>
+  <data name="Culture_Desc_Key" xml:space="preserve">
+    <value>Culture (e.g. en-GB) used to localize numbers.</value>
+  </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey (or record id) of the most recently clicked segment.</value>
+  </data>
+  <data name="SelectedCategory_Display_Key" xml:space="preserve">
+    <value>SelectedCategory</value>
+  </data>
+  <data name="SelectedCategory_Desc_Key" xml:space="preserve">
+    <value>Row (category) of the most recently clicked segment.</value>
+  </data>
+  <data name="SelectedSeries_Display_Key" xml:space="preserve">
+    <value>SelectedSeries</value>
+  </data>
+  <data name="SelectedSeries_Desc_Key" xml:space="preserve">
+    <value>Series (legend) of the most recently clicked segment.</value>
+  </data>
+  <data name="SelectedValue_Display_Key" xml:space="preserve">
+    <value>SelectedValue</value>
+  </data>
+  <data name="SelectedValue_Desc_Key" xml:space="preserve">
+    <value>Value of the most recently clicked segment.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Items_Display_Key" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Items_Desc_Key" xml:space="preserve">
+    <value>One row per bar segment; rows sharing the same ItemCategory become segments of one bar row.</value>
+  </data>
+  <data name="ItemCategory_Display_Key" xml:space="preserve">
+    <value>ItemCategory</value>
+  </data>
+  <data name="ItemCategory_Desc_Key" xml:space="preserve">
+    <value>Bar row label.</value>
+  </data>
+  <data name="ItemSeries_Display_Key" xml:space="preserve">
+    <value>ItemSeries</value>
+  </data>
+  <data name="ItemSeries_Desc_Key" xml:space="preserve">
+    <value>Segment legend within the row.</value>
+  </data>
+  <data name="ItemValue_Display_Key" xml:space="preserve">
+    <value>ItemValue</value>
+  </data>
+  <data name="ItemValue_Desc_Key" xml:space="preserve">
+    <value>Segment value.</value>
+  </data>
+  <data name="ItemColor_Display_Key" xml:space="preserve">
+    <value>ItemColor</value>
+  </data>
+  <data name="ItemColor_Desc_Key" xml:space="preserve">
+    <value>Segment colour (hex / CSS colour). Text, not TwoOptions.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>Optional segment key returned in SelectedKey/EventKey (default: record id).</value>
+  </data>
+</root>
