@@ -1,0 +1,39 @@
+{
+  "name": "Checkbox",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": ["components-checkbox--default"],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "sizeTier": "none",
+  "description": "Wraps Fluent UI v9 Checkbox.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-checkbox@9.6.7"],
+  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index (components-checkbox--default confirmed live) and the installed react-checkbox@9.6.7 .d.ts. CheckboxProps.checked is 'mixed' | boolean; PCF's TwoOptions is boolean-only, so the tri-state 'mixed' value isn't modeled (see unmappedProps). Checked is a bound property (two-way, same pattern as Input's Value) so canvas-app formulas can both read and set it. Label/LabelPosition/Shape/Size/Disabled map directly to CheckboxProps.",
+  "properties": [
+    { "name": "Label", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Checkbox label text." },
+    { "name": "Checked", "ofType": "TwoOptions", "usage": "bound", "required": false, "defaultValue": "false", "description": "The checkbox's checked state (boolean only; see unmappedProps for the tri-state 'mixed' value)." },
+    { "name": "LabelPosition", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "after", "description": "Position of the label relative to the checkbox indicator.", "enumValues": [
+      { "name": "before", "displayName": "Before" },
+      { "name": "after", "displayName": "After" }
+    ] },
+    { "name": "Shape", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "square", "description": "Shape of the checkbox indicator.", "enumValues": [
+      { "name": "square", "displayName": "Square" },
+      { "name": "circular", "displayName": "Circular" }
+    ] },
+    { "name": "Size", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Size of the checkbox indicator.", "enumValues": [
+      { "name": "medium", "displayName": "Medium" },
+      { "name": "large", "displayName": "Large" }
+    ] },
+    { "name": "Disabled", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Maps to isControlDisabled when not otherwise bound." }
+  ],
+  "events": [
+    { "name": "OnChange", "isCommonEvent": true, "description": "Raised when Checked changes." }
+  ],
+  "unmappedProps": [
+    { "prop": "as", "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF." },
+    { "prop": "checked: 'mixed' (tri-state/indeterminate)", "reason": "PCF's TwoOptions is boolean only; Checked models only true/false, not the indeterminate 'mixed' value." },
+    { "prop": "native input passthrough (required, name, value, aria-*)", "reason": "Only the explicitly modeled properties above are exposed; arbitrary HTML attribute passthrough isn't surfaced as PCF properties." }
+  ]
+}
