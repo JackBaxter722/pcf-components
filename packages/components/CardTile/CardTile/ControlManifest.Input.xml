@@ -3,7 +3,7 @@
   <control namespace="FluentCAT" constructor="CardTile" version="0.0.1" display-name-key="CardTile_Display_Key" description-key="CardTile_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
     <property name="IconName" display-name-key="IconName_Display_Key" description-key="IconName_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
-    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" pfx-default-value="&quot;Title&quot;" />
     <property name="Subtitle" display-name-key="Subtitle_Display_Key" description-key="Subtitle_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="Body" display-name-key="Body_Display_Key" description-key="Body_Desc_Key" of-type="Multiple" usage="input" required="false" />
     <property name="BadgeText" display-name-key="BadgeText_Display_Key" description-key="BadgeText_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
@@ -24,10 +24,12 @@
     <property name="Clickable" display-name-key="Clickable_Display_Key" description-key="Clickable_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
+
     <common-event name="OnSelect" />
     <event name="OnPrimaryAction" display-name-key="OnPrimaryAction_Display_Key" description-key="OnPrimaryAction_Desc_Key" />
     <event name="OnSecondaryAction" display-name-key="OnSecondaryAction_Display_Key" description-key="OnSecondaryAction_Desc_Key" />
-
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

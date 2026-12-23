@@ -2,7 +2,7 @@
 <manifest>
   <control namespace="FluentCAT" constructor="SectionHeader" version="0.0.1" display-name-key="SectionHeader_Display_Key" description-key="SectionHeader_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
-    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" pfx-default-value="&quot;Title&quot;" />
     <property name="Description" display-name-key="Description_Display_Key" description-key="Description_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
       <value name="small" display-name-key="Size_small_Display_Key">small</value>
@@ -14,8 +14,10 @@
     <property name="ShowDivider" display-name-key="ShowDivider_Display_Key" description-key="ShowDivider_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
-    <event name="OnAction" display-name-key="OnAction_Display_Key" description-key="OnAction_Desc_Key" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
 
+    <event name="OnAction" display-name-key="OnAction_Display_Key" description-key="OnAction_Desc_Key" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

@@ -3,7 +3,7 @@
   <control namespace="FluentCAT" constructor="EmptyState" version="0.0.1" display-name-key="EmptyState_Display_Key" description-key="EmptyState_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
     <property name="IconName" display-name-key="IconName_Display_Key" description-key="IconName_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
-    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" pfx-default-value="&quot;Title&quot;" />
     <property name="Description" display-name-key="Description_Display_Key" description-key="Description_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
       <value name="small" display-name-key="Size_small_Display_Key">small</value>
@@ -14,9 +14,11 @@
     <property name="PrimaryActionDisabled" display-name-key="PrimaryActionDisabled_Display_Key" description-key="PrimaryActionDisabled_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="SecondaryActionLabel" display-name-key="SecondaryActionLabel_Display_Key" description-key="SecondaryActionLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="SecondaryActionDisabled" display-name-key="SecondaryActionDisabled_Display_Key" description-key="SecondaryActionDisabled_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" />
+
     <event name="OnPrimaryAction" display-name-key="OnPrimaryAction_Display_Key" description-key="OnPrimaryAction_Desc_Key" />
     <event name="OnSecondaryAction" display-name-key="OnSecondaryAction_Display_Key" description-key="OnSecondaryAction_Desc_Key" />
-
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

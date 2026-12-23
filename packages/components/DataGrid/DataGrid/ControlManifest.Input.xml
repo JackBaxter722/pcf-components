@@ -23,14 +23,12 @@
     <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
-    <common-event name="OnSelect" />
-    <common-event name="OnChange" />
-    <event name="OnSort" display-name-key="OnSort_Display_Key" description-key="OnSort_Desc_Key" />
-    <event name="OnCellAction" display-name-key="OnCellAction_Display_Key" description-key="OnCellAction_Desc_Key" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
     <data-set name="Records" display-name-key="Records_Display_Key" description-key="Records_Desc_Key">
 
     </data-set>
-    <data-set name="Columns" display-name-key="Columns_Display_Key" description-key="Columns_Desc_Key">
+    <data-set name="Columns" display-name-key="Columns_Display_Key" description-key="Columns_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {ColDisplayName: &quot;Col Display Name 1&quot;, ColWidth: 1, ColMinWidth: 1, ColCellType: &quot;Col Cell Type 1&quot;, ColSortable: true, ColResizable: true, ColSecondaryField: &quot;Col Secondary Field 1&quot;, ColHrefField: &quot;Col Href Field 1&quot;, ColBadgeColorField: &quot;Col Badge Color Field 1&quot;, ColBadgeColor: &quot;Col Badge Color 1&quot;, ColBadgeAppearance: &quot;Col Badge Appearance 1&quot;, ColMediaField: &quot;Col Media Field 1&quot;, ColMediaType: &quot;Col Media Type 1&quot;},&#xD;&#xA;    {ColDisplayName: &quot;Col Display Name 2&quot;, ColWidth: 2, ColMinWidth: 2, ColCellType: &quot;Col Cell Type 2&quot;, ColSortable: false, ColResizable: false, ColSecondaryField: &quot;Col Secondary Field 2&quot;, ColHrefField: &quot;Col Href Field 2&quot;, ColBadgeColorField: &quot;Col Badge Color Field 2&quot;, ColBadgeColor: &quot;Col Badge Color 2&quot;, ColBadgeAppearance: &quot;Col Badge Appearance 2&quot;, ColMediaField: &quot;Col Media Field 2&quot;, ColMediaType: &quot;Col Media Type 2&quot;}&#xD;&#xA;)">
       <property-set name="ColDisplayName" display-name-key="ColDisplayName_Display_Key" description-key="ColDisplayName_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ColWidth" display-name-key="ColWidth_Display_Key" description-key="ColWidth_Desc_Key" of-type="Whole.None" usage="input" />
       <property-set name="ColMinWidth" display-name-key="ColMinWidth_Display_Key" description-key="ColMinWidth_Desc_Key" of-type="Whole.None" usage="input" />
@@ -45,12 +43,16 @@
       <property-set name="ColMediaField" display-name-key="ColMediaField_Display_Key" description-key="ColMediaField_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ColMediaType" display-name-key="ColMediaType_Display_Key" description-key="ColMediaType_Desc_Key" of-type="SingleLine.Text" usage="input" />
     </data-set>
-    <data-set name="RowActions" display-name-key="RowActions_Display_Key" description-key="RowActions_Desc_Key">
+    <data-set name="RowActions" display-name-key="RowActions_Display_Key" description-key="RowActions_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {ItemKey: &quot;Item Key 1&quot;, ItemText: &quot;Item Text 1&quot;, ItemIconName: &quot;Item Icon Name 1&quot;, ItemDisabled: true},&#xD;&#xA;    {ItemKey: &quot;Item Key 2&quot;, ItemText: &quot;Item Text 2&quot;, ItemIconName: &quot;Item Icon Name 2&quot;, ItemDisabled: false}&#xD;&#xA;)">
       <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemIconName" display-name-key="ItemIconName_Display_Key" description-key="ItemIconName_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemDisabled" display-name-key="ItemDisabled_Display_Key" description-key="ItemDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
     </data-set>
+    <common-event name="OnSelect" />
+    <common-event name="OnChange" pfx-default-value="Notify(&quot;Changed: &quot; &amp; Self.EventValue)" />
+    <event name="OnSort" display-name-key="OnSort_Display_Key" description-key="OnSort_Desc_Key" />
+    <event name="OnCellAction" display-name-key="OnCellAction_Display_Key" description-key="OnCellAction_Desc_Key" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />
