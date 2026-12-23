@@ -2,7 +2,7 @@
 <manifest>
   <control namespace="FluentCAT" constructor="PageHeader" version="0.0.1" display-name-key="PageHeader_Display_Key" description-key="PageHeader_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
-    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" pfx-default-value="&quot;Title&quot;" />
     <property name="Subtitle" display-name-key="Subtitle_Display_Key" description-key="Subtitle_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="ShowBack" display-name-key="ShowBack_Display_Key" description-key="ShowBack_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="BackLabel" display-name-key="BackLabel_Display_Key" description-key="BackLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Back" />
@@ -21,18 +21,20 @@
     <property name="ActionKey" display-name-key="ActionKey_Display_Key" description-key="ActionKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
-    <event name="OnBack" display-name-key="OnBack_Display_Key" description-key="OnBack_Desc_Key" />
-    <event name="OnAction" display-name-key="OnAction_Display_Key" description-key="OnAction_Desc_Key" />
-    <data-set name="Meta" display-name-key="Meta_Display_Key" description-key="Meta_Desc_Key">
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
+    <data-set name="Meta" display-name-key="Meta_Display_Key" description-key="Meta_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {MetaLabel: &quot;Meta Label 1&quot;, MetaValue: &quot;Meta Value 1&quot;},&#xD;&#xA;    {MetaLabel: &quot;Meta Label 2&quot;, MetaValue: &quot;Meta Value 2&quot;}&#xD;&#xA;)">
       <property-set name="MetaLabel" display-name-key="MetaLabel_Display_Key" description-key="MetaLabel_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="MetaValue" display-name-key="MetaValue_Display_Key" description-key="MetaValue_Desc_Key" of-type="SingleLine.Text" usage="input" />
     </data-set>
-    <data-set name="Actions" display-name-key="Actions_Display_Key" description-key="Actions_Desc_Key">
+    <data-set name="Actions" display-name-key="Actions_Display_Key" description-key="Actions_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {ActionKey: &quot;Action Key 1&quot;, ActionLabel: &quot;Action Label 1&quot;, ActionAppearance: &quot;Action Appearance 1&quot;, ActionDisabled: true},&#xD;&#xA;    {ActionKey: &quot;Action Key 2&quot;, ActionLabel: &quot;Action Label 2&quot;, ActionAppearance: &quot;Action Appearance 2&quot;, ActionDisabled: false}&#xD;&#xA;)">
       <property-set name="ActionKey" display-name-key="ActionKey_Display_Key" description-key="ActionKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ActionLabel" display-name-key="ActionLabel_Display_Key" description-key="ActionLabel_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ActionAppearance" display-name-key="ActionAppearance_Display_Key" description-key="ActionAppearance_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ActionDisabled" display-name-key="ActionDisabled_Display_Key" description-key="ActionDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
     </data-set>
+    <event name="OnBack" display-name-key="OnBack_Display_Key" description-key="OnBack_Desc_Key" />
+    <event name="OnAction" display-name-key="OnAction_Display_Key" description-key="OnAction_Desc_Key" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

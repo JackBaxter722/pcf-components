@@ -3,8 +3,8 @@
   <control namespace="FluentCAT" constructor="KPITile" version="0.0.1" display-name-key="KPITile_Display_Key" description-key="KPITile_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
     <property name="IconName" display-name-key="IconName_Display_Key" description-key="IconName_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
-    <property name="Label" display-name-key="Label_Display_Key" description-key="Label_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
-    <property name="Value" display-name-key="Value_Display_Key" description-key="Value_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Label" display-name-key="Label_Display_Key" description-key="Label_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" pfx-default-value="&quot;Label&quot;" />
+    <property name="Value" display-name-key="Value_Display_Key" description-key="Value_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" pfx-default-value="&quot;Value&quot;" />
     <property name="Description" display-name-key="Description_Display_Key" description-key="Description_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="TrendValue" display-name-key="TrendValue_Display_Key" description-key="TrendValue_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="TrendDirection" display-name-key="TrendDirection_Display_Key" description-key="TrendDirection_Desc_Key" of-type="Enum" usage="input" required="false" default-value="flat">
@@ -25,8 +25,10 @@
     <property name="Clickable" display-name-key="Clickable_Display_Key" description-key="Clickable_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
-    <common-event name="OnSelect" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
 
+    <common-event name="OnSelect" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

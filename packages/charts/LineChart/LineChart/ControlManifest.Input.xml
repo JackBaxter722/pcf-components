@@ -46,8 +46,9 @@
     <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
-    <common-event name="OnSelect" />
-    <data-set name="Points" display-name-key="Points_Display_Key" description-key="Points_Desc_Key">
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
+    <data-set name="Points" display-name-key="Points_Display_Key" description-key="Points_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {ItemSeries: &quot;Item Series 1&quot;, ItemX: &quot;Item X 1&quot;, ItemXLabel: &quot;Item XLabel 1&quot;, ItemY: 1, ItemColor: &quot;Item Color 1&quot;, ItemKey: &quot;Item Key 1&quot;},&#xD;&#xA;    {ItemSeries: &quot;Item Series 2&quot;, ItemX: &quot;Item X 2&quot;, ItemXLabel: &quot;Item XLabel 2&quot;, ItemY: 2, ItemColor: &quot;Item Color 2&quot;, ItemKey: &quot;Item Key 2&quot;}&#xD;&#xA;)">
       <property-set name="ItemSeries" display-name-key="ItemSeries_Display_Key" description-key="ItemSeries_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemX" display-name-key="ItemX_Display_Key" description-key="ItemX_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemXLabel" display-name-key="ItemXLabel_Display_Key" description-key="ItemXLabel_Desc_Key" of-type="SingleLine.Text" usage="input" />
@@ -55,6 +56,7 @@
       <property-set name="ItemColor" display-name-key="ItemColor_Display_Key" description-key="ItemColor_Desc_Key" of-type="SingleLine.Text" usage="input" />
       <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
     </data-set>
+    <common-event name="OnSelect" pfx-default-value="Notify(&quot;Selected: &quot; &amp; Self.SelectedKey)" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />
