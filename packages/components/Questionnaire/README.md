@@ -12,6 +12,7 @@ Storybook parity: components-field--default — see `parity/Questionnaire.json`.
 |---|---|---|---|---|
 | Definition | Multiple | input | yes | Questionnaire JSON: { title, sections: [{ title, questions|fields: [{ key, type, label, options, required, visibleWhen, requiredWhen }] }] }. |
 | Answers | Multiple | bound | no | Answers as a JSON object keyed by question key. |
+| Attachments | Multiple | input | no | Host-provided attachment thumbnails as a JSON object keyed by question key, merged with any files attached in this session. |
 | Layout | Enum | input | no | All sections on one page, or one section per page with Back/Next. |
 | Columns | Enum | input | no | Number of grid columns. |
 | Size | Enum | input | no | Size of every input. |
@@ -28,6 +29,10 @@ Storybook parity: components-field--default — see `parity/Questionnaire.json`.
 | CurrentPage | Whole.None | output | no | Zero-based page index (paged layout). |
 | Errors | Multiple | output | no | JSON object of validation messages keyed by question key. |
 | Steps | Multiple | output | no | JSON object of step status keyed by section key: notStarted | inProgress | complete | error. |
+| UploadKey | SingleLine.Text | output | no | Question key of the most recently attached file. |
+| UploadFileName | SingleLine.Text | output | no | File name of the most recently attached file. |
+| UploadFileType | SingleLine.Text | output | no | MIME type of the most recently attached file. |
+| UploadFileData | Multiple | output | no | The most recently attached file, as a data: URL. |
 | AutoWidth | Whole.None | output | no | Rendered width of the control in pixels (responsive: follows the allocated width). |
 | AutoHeight | Whole.None | output | no | Rendered content height of the control in pixels. |
 
@@ -38,6 +43,7 @@ Storybook parity: components-field--default — see `parity/Questionnaire.json`.
 | OnChange | common-event | Raised when any answer changes. |
 | OnSubmit | event | Raised when Submit is pressed and every visible question is valid. |
 | OnPageChange | event | Raised when the page changes (paged layout). |
+| OnFileUpload | event | Raised when a file is attached to a question; read it from UploadKey/UploadFileName/UploadFileType/UploadFileData. |
 
 
 ## Parity

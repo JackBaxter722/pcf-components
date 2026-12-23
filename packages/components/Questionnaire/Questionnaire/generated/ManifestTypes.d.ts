@@ -6,6 +6,7 @@
 export interface IInputs {
     Definition: ComponentFramework.PropertyTypes.StringProperty;
     Answers: ComponentFramework.PropertyTypes.StringProperty;
+    Attachments: ComponentFramework.PropertyTypes.StringProperty;
     Layout: ComponentFramework.PropertyTypes.EnumProperty<"all" | "paged">;
     Columns: ComponentFramework.PropertyTypes.EnumProperty<"1" | "2" | "3">;
     Size: ComponentFramework.PropertyTypes.EnumProperty<"small" | "medium" | "large">;
@@ -25,6 +26,10 @@ export interface IOutputs {
     CurrentPage?: number;
     Errors?: string;
     Steps?: string;
+    UploadKey?: string;
+    UploadFileName?: string;
+    UploadFileType?: string;
+    UploadFileData?: string;
     AutoWidth?: number;
     AutoHeight?: number;
 }

@@ -28,6 +28,13 @@
       "description": "Answers as a JSON object keyed by question key."
     },
     {
+      "name": "Attachments",
+      "ofType": "Multiple",
+      "usage": "input",
+      "required": false,
+      "description": "Host-provided attachment thumbnails as a JSON object keyed by question key, merged with any files attached in this session."
+    },
+    {
       "name": "Layout",
       "ofType": "Enum",
       "usage": "input",
@@ -187,6 +194,34 @@
       "usage": "output",
       "required": false,
       "description": "JSON object of step status keyed by section key: notStarted | inProgress | complete | error."
+    },
+    {
+      "name": "UploadKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Question key of the most recently attached file."
+    },
+    {
+      "name": "UploadFileName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "File name of the most recently attached file."
+    },
+    {
+      "name": "UploadFileType",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "MIME type of the most recently attached file."
+    },
+    {
+      "name": "UploadFileData",
+      "ofType": "Multiple",
+      "usage": "output",
+      "required": false,
+      "description": "The most recently attached file, as a data: URL."
     }
   ],
   "events": [
@@ -202,6 +237,10 @@
     {
       "name": "OnPageChange",
       "description": "Raised when the page changes (paged layout)."
+    },
+    {
+      "name": "OnFileUpload",
+      "description": "Raised when a file is attached to a question; read it from UploadKey/UploadFileName/UploadFileType/UploadFileData."
     }
   ],
   "unmappedProps": [],

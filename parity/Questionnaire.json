@@ -17,6 +17,7 @@
   "mapsTo": [
     "Definition",
     "Answers",
+    "Attachments",
     "Layout",
     "Columns",
     "Size",
@@ -33,6 +34,10 @@
     "CurrentPage",
     "Errors",
     "Steps",
+    "UploadKey",
+    "UploadFileName",
+    "UploadFileType",
+    "UploadFileData",
     "AutoWidth",
     "AutoHeight"
   ],
