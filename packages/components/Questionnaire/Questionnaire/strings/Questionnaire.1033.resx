@@ -22,6 +22,12 @@
   <data name="Answers_Desc_Key" xml:space="preserve">
     <value>Answers as a JSON object keyed by question key.</value>
   </data>
+  <data name="Attachments_Display_Key" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="Attachments_Desc_Key" xml:space="preserve">
+    <value>Host-provided attachment thumbnails as a JSON object keyed by question key, merged with any files attached in this session.</value>
+  </data>
   <data name="Layout_Display_Key" xml:space="preserve">
     <value>Layout</value>
   </data>
@@ -142,6 +148,30 @@
   <data name="Steps_Desc_Key" xml:space="preserve">
     <value>JSON object of step status keyed by section key: notStarted | inProgress | complete | error.</value>
   </data>
+  <data name="UploadKey_Display_Key" xml:space="preserve">
+    <value>UploadKey</value>
+  </data>
+  <data name="UploadKey_Desc_Key" xml:space="preserve">
+    <value>Question key of the most recently attached file.</value>
+  </data>
+  <data name="UploadFileName_Display_Key" xml:space="preserve">
+    <value>UploadFileName</value>
+  </data>
+  <data name="UploadFileName_Desc_Key" xml:space="preserve">
+    <value>File name of the most recently attached file.</value>
+  </data>
+  <data name="UploadFileType_Display_Key" xml:space="preserve">
+    <value>UploadFileType</value>
+  </data>
+  <data name="UploadFileType_Desc_Key" xml:space="preserve">
+    <value>MIME type of the most recently attached file.</value>
+  </data>
+  <data name="UploadFileData_Display_Key" xml:space="preserve">
+    <value>UploadFileData</value>
+  </data>
+  <data name="UploadFileData_Desc_Key" xml:space="preserve">
+    <value>The most recently attached file, as a data: URL.</value>
+  </data>
   <data name="AutoWidth_Display_Key" xml:space="preserve">
     <value>AutoWidth</value>
   </data>
@@ -165,5 +195,11 @@
   </data>
   <data name="OnPageChange_Desc_Key" xml:space="preserve">
     <value>Raised when the page changes (paged layout).</value>
+  </data>
+  <data name="OnFileUpload_Display_Key" xml:space="preserve">
+    <value>OnFileUpload</value>
+  </data>
+  <data name="OnFileUpload_Desc_Key" xml:space="preserve">
+    <value>Raised when a file is attached to a question; read it from UploadKey/UploadFileName/UploadFileType/UploadFileData.</value>
   </data>
 </root>

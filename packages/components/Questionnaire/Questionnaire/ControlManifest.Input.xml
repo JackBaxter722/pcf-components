@@ -4,6 +4,7 @@
     <external-service-usage enabled="false" />
     <property name="Definition" display-name-key="Definition_Display_Key" description-key="Definition_Desc_Key" of-type="Multiple" usage="input" required="true" pfx-default-value="&quot;Definition&quot;" />
     <property name="Answers" display-name-key="Answers_Display_Key" description-key="Answers_Desc_Key" of-type="Multiple" usage="bound" required="false" />
+    <property name="Attachments" display-name-key="Attachments_Display_Key" description-key="Attachments_Desc_Key" of-type="Multiple" usage="input" required="false" />
     <property name="Layout" display-name-key="Layout_Display_Key" description-key="Layout_Desc_Key" of-type="Enum" usage="input" required="false" default-value="all">
       <value name="all" display-name-key="Layout_all_Display_Key">all</value>
       <value name="paged" display-name-key="Layout_paged_Display_Key">paged</value>
@@ -31,6 +32,10 @@
     <property name="CurrentPage" display-name-key="CurrentPage_Display_Key" description-key="CurrentPage_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="Errors" display-name-key="Errors_Display_Key" description-key="Errors_Desc_Key" of-type="Multiple" usage="output" required="false" />
     <property name="Steps" display-name-key="Steps_Display_Key" description-key="Steps_Desc_Key" of-type="Multiple" usage="output" required="false" />
+    <property name="UploadKey" display-name-key="UploadKey_Display_Key" description-key="UploadKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="UploadFileName" display-name-key="UploadFileName_Display_Key" description-key="UploadFileName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="UploadFileType" display-name-key="UploadFileType_Display_Key" description-key="UploadFileType_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="UploadFileData" display-name-key="UploadFileData_Display_Key" description-key="UploadFileData_Desc_Key" of-type="Multiple" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-property name="Width" default-value="300" />
@@ -39,6 +44,7 @@
     <common-event name="OnChange" />
     <event name="OnSubmit" display-name-key="OnSubmit_Display_Key" description-key="OnSubmit_Desc_Key" />
     <event name="OnPageChange" display-name-key="OnPageChange_Display_Key" description-key="OnPageChange_Desc_Key" />
+    <event name="OnFileUpload" display-name-key="OnFileUpload_Display_Key" description-key="OnFileUpload_Desc_Key" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />
