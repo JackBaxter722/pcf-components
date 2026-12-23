@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CardTile_Display_Key" xml:space="preserve">
+    <value>CardTile</value>
+  </data>
+  <data name="CardTile_Desc_Key" xml:space="preserve">
+    <value>A generic content card for card-grid layouts: icon, title, subtitle, body text, a status badge and up to two action buttons.</value>
+  </data>
+  <data name="IconName_Display_Key" xml:space="preserve">
+    <value>IconName</value>
+  </data>
+  <data name="IconName_Desc_Key" xml:space="preserve">
+    <value>Icon shown next to the title, from the shared icon registry (see Nav&apos;s ItemIconName for the list of names). Empty = no icon.</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Card title.</value>
+  </data>
+  <data name="Subtitle_Display_Key" xml:space="preserve">
+    <value>Subtitle</value>
+  </data>
+  <data name="Subtitle_Desc_Key" xml:space="preserve">
+    <value>Text under the title.</value>
+  </data>
+  <data name="Body_Display_Key" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="Body_Desc_Key" xml:space="preserve">
+    <value>Multi-line body text.</value>
+  </data>
+  <data name="BadgeText_Display_Key" xml:space="preserve">
+    <value>BadgeText</value>
+  </data>
+  <data name="BadgeText_Desc_Key" xml:space="preserve">
+    <value>Status badge text; hidden when empty.</value>
+  </data>
+  <data name="BadgeColor_Display_Key" xml:space="preserve">
+    <value>BadgeColor</value>
+  </data>
+  <data name="BadgeColor_Desc_Key" xml:space="preserve">
+    <value>Status badge color.</value>
+  </data>
+  <data name="BadgeColor_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="BadgeColor_informative_Display_Key" xml:space="preserve">
+    <value>Informative</value>
+  </data>
+  <data name="BadgeColor_success_Display_Key" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="BadgeColor_warning_Display_Key" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="BadgeColor_danger_Display_Key" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="BadgeColor_severe_Display_Key" xml:space="preserve">
+    <value>Severe</value>
+  </data>
+  <data name="BadgeColor_important_Display_Key" xml:space="preserve">
+    <value>Important</value>
+  </data>
+  <data name="BadgeColor_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="PrimaryActionLabel_Display_Key" xml:space="preserve">
+    <value>PrimaryActionLabel</value>
+  </data>
+  <data name="PrimaryActionLabel_Desc_Key" xml:space="preserve">
+    <value>Primary action button text; hidden when empty.</value>
+  </data>
+  <data name="PrimaryActionDisabled_Display_Key" xml:space="preserve">
+    <value>PrimaryActionDisabled</value>
+  </data>
+  <data name="PrimaryActionDisabled_Desc_Key" xml:space="preserve">
+    <value>Disables the primary action button.</value>
+  </data>
+  <data name="SecondaryActionLabel_Display_Key" xml:space="preserve">
+    <value>SecondaryActionLabel</value>
+  </data>
+  <data name="SecondaryActionLabel_Desc_Key" xml:space="preserve">
+    <value>Secondary action button text; hidden when empty.</value>
+  </data>
+  <data name="SecondaryActionDisabled_Display_Key" xml:space="preserve">
+    <value>SecondaryActionDisabled</value>
+  </data>
+  <data name="SecondaryActionDisabled_Desc_Key" xml:space="preserve">
+    <value>Disables the secondary action button.</value>
+  </data>
+  <data name="Clickable_Display_Key" xml:space="preserve">
+    <value>Clickable</value>
+  </data>
+  <data name="Clickable_Desc_Key" xml:space="preserve">
+    <value>Makes the whole card a button that raises OnSelect; otherwise it&apos;s static.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="OnPrimaryAction_Display_Key" xml:space="preserve">
+    <value>OnPrimaryAction</value>
+  </data>
+  <data name="OnPrimaryAction_Desc_Key" xml:space="preserve">
+    <value>Raised when the primary action button is pressed.</value>
+  </data>
+  <data name="OnSecondaryAction_Display_Key" xml:space="preserve">
+    <value>OnSecondaryAction</value>
+  </data>
+  <data name="OnSecondaryAction_Desc_Key" xml:space="preserve">
+    <value>Raised when the secondary action button is pressed.</value>
+  </data>
+</root>
