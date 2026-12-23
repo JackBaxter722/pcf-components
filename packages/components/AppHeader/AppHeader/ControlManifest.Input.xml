@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="AppHeader" version="0.0.1" display-name-key="AppHeader_Display_Key" description-key="AppHeader_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="ShowMenuButton" display-name-key="ShowMenuButton_Display_Key" description-key="ShowMenuButton_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowSearch" display-name-key="ShowSearch_Display_Key" description-key="ShowSearch_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="SearchValue" display-name-key="SearchValue_Display_Key" description-key="SearchValue_Desc_Key" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="SearchPlaceholder" display-name-key="SearchPlaceholder_Display_Key" description-key="SearchPlaceholder_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Search" />
+    <property name="ShowNotifications" display-name-key="ShowNotifications_Display_Key" description-key="ShowNotifications_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="NotificationCount" display-name-key="NotificationCount_Display_Key" description-key="NotificationCount_Desc_Key" of-type="Whole.None" usage="input" required="false" default-value="0" />
+    <property name="ShowUser" display-name-key="ShowUser_Display_Key" description-key="ShowUser_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="UserDisplayName" display-name-key="UserDisplayName_Display_Key" description-key="UserDisplayName_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <event name="OnMenuToggle" display-name-key="OnMenuToggle_Display_Key" description-key="OnMenuToggle_Desc_Key" />
+    <common-event name="OnChange" />
+    <event name="OnSearchSubmit" display-name-key="OnSearchSubmit_Display_Key" description-key="OnSearchSubmit_Desc_Key" />
+    <event name="OnNotificationsClick" display-name-key="OnNotificationsClick_Display_Key" description-key="OnNotificationsClick_Desc_Key" />
+    <event name="OnUserClick" display-name-key="OnUserClick_Display_Key" description-key="OnUserClick_Desc_Key" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/AppHeader.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
