@@ -86,6 +86,8 @@ describe("Combobox", () => {
         expect(optionEls(view.container).map((o) => o.textContent)).toEqual(["Pump 1north hall"]);
         typeText(input(view.container), "zzz");
         expect(view.container.textContent).toContain("No results");
+        // The empty state must be announced to screen readers, not silently hidden (role="presentation").
+        expect(view.container.querySelector('[role="status"]')?.textContent).toBe("No results");
         view.unmount();
     });
 

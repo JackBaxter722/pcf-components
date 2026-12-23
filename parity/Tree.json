@@ -39,6 +39,7 @@
   ],
   "mapsTo": [
     "InputEvent",
+    "Label",
     "SelectedKey",
     "DefaultExpandAll",
     "Size",

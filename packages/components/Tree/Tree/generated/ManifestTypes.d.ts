@@ -5,6 +5,7 @@
 // Define IInputs and IOutputs Type. They should match with ControlManifest.
 export interface IInputs {
     InputEvent: ComponentFramework.PropertyTypes.StringProperty;
+    Label: ComponentFramework.PropertyTypes.StringProperty;
     SelectedKey: ComponentFramework.PropertyTypes.StringProperty;
     DefaultExpandAll: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     Size: ComponentFramework.PropertyTypes.EnumProperty<"medium" | "small">;

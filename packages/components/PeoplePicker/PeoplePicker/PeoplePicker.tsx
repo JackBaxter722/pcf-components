@@ -120,7 +120,13 @@ export const PeoplePickerView = (props: PeoplePickerViewProps): React.ReactEleme
                                       {person.text}
                                   </TagPickerOption>
                               ))
-                            : <div key="no-matches" role="presentation" style={{ padding: "6px 12px" }}>No matches</div>}
+                            : (
+                                  // role="status" (an implicit polite live region) so a screen-reader
+                                  // user hears the empty result, not silence, after a query matches no one.
+                                  <div key="no-matches" role="status" style={{ padding: "6px 12px" }}>
+                                      No matches
+                                  </div>
+                              )}
                     </TagPickerList>
                 </TagPicker>
             </Field>

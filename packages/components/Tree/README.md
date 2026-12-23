@@ -11,6 +11,7 @@ Storybook parity: components-tree--default, components-tree--flat-tree, componen
 | Name | Type | Usage | Required | Description |
 |---|---|---|---|---|
 | InputEvent | SingleLine.Text | input | no | Imperative commands: ExpandAll, CollapseAll, Expand:<key>, Collapse:<key>, Select:<key>. |
+| Label | SingleLine.Text | input | no | Accessible name for the tree, read by screen readers (e.g. 'Document folders'); the tree has no visible label of its own. |
 | SelectedKey | SingleLine.Text | bound | no | Key of the selected item; set from Power Fx or updated when the user selects an item. |
 | DefaultExpandAll | TwoOptions | input | no | Expand every branch when the control first loads. |
 | Size | Enum | input | no | Item size. |
