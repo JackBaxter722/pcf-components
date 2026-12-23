@@ -47,6 +47,12 @@ export interface FieldRenderOptions {
 
 const THUMB_SIZE = 64;
 
+// A data: URL carries its own MIME type; a host-supplied src (an https:// URL, say) is assumed
+// to be an image, matching this attachment feature's original (image-only) behavior.
+function isImageSrc(src: string): boolean {
+    return !src.startsWith("data:") || src.startsWith("data:image/");
+}
+
 function attachmentView(f: FieldDef, disabled: boolean, o: FieldRenderOptions): React.ReactElement | null {
     if (!f.attachment) return null;
     const def = typeof f.attachment === "object" ? f.attachment : {};
@@ -56,11 +62,24 @@ function attachmentView(f: FieldDef, disabled: boolean, o: FieldRenderOptions): 
         "div",
         { "data-attachment": f.key, style: { marginTop: 8, display: "flex", alignItems: "center", gap: 8 } },
         src
-            ? React.createElement("img", {
-                  src,
-                  alt: `${f.label ?? f.key} attachment`,
-                  style: { width: THUMB_SIZE, height: THUMB_SIZE, objectFit: "cover", borderRadius: 4, border: "1px solid rgba(128,128,128,0.4)" },
-              })
+            ? isImageSrc(src)
+                ? React.createElement("img", {
+                      src,
+                      alt: `${f.label ?? f.key} attachment`,
+                      style: { width: THUMB_SIZE, height: THUMB_SIZE, objectFit: "cover", borderRadius: 4, border: "1px solid rgba(128,128,128,0.4)" },
+                  })
+                : React.createElement(
+                      "span",
+                      {
+                          style: {
+                              fontSize: 12,
+                              padding: "4px 8px",
+                              borderRadius: 4,
+                              border: "1px solid rgba(128,128,128,0.4)",
+                          },
+                      },
+                      "File attached",
+                  )
             : o.readOnly
               ? null
               : React.createElement(
@@ -215,17 +234,34 @@ function control(f: FieldDef, value: FormValue, o: FieldRenderOptions): React.Re
         case "rating": {
             const max = f.max ?? 5;
             const current = typeof value === "number" ? value : Number(value) || 0;
+            const nums = Array.from({ length: max }, (_, i) => i + 1);
+            const active = nums.includes(current) ? current : nums[0];
+            // Roving tabindex + arrow keys per the ARIA radiogroup authoring practice: Tab enters
+            // the group once, arrow keys move the rating within it.
+            const onKeyDown = (e: React.KeyboardEvent): void => {
+                if (disabled) return;
+                const idx = nums.indexOf(active);
+                if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    set(nums[Math.min(idx + 1, nums.length - 1)]);
+                } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    set(nums[Math.max(idx - 1, 0)]);
+                }
+            };
             return React.createElement(
                 "div",
-                { role: "radiogroup", "aria-label": f.label ?? f.key, style: { display: "flex", gap: 4 } },
-                Array.from({ length: max }, (_, i) => i + 1).map((n) =>
+                { role: "radiogroup", "aria-label": f.label ?? f.key, style: { display: "flex", gap: 4 }, onKeyDown },
+                nums.map((n) =>
                     React.createElement(
                         Button,
                         {
                             key: n,
                             size: o.size,
                             role: "radio",
+                            tabIndex: n === active ? 0 : -1,
                             "aria-checked": current === n,
+                            "aria-label": `${n} of ${max}`,
                             appearance: current === n ? "primary" : "outline",
                             disabled,
                             onClick: () => set(n),
@@ -313,8 +349,31 @@ export function renderSection(s: SectionDef, columns: 1 | 2 | 3, minColumnWidth:
                 const full = f.span === "full" || (typeof f.span === "number" && f.span >= cols);
                 const style: React.CSSProperties =
                     full && cols > 1 ? { gridColumn: "1 / -1" } : typeof f.span === "number" && f.span > 1 ? { gridColumn: `span ${f.span}` } : {};
-                return React.createElement("div", { key: f.key, style }, renderField(f, o));
+                return React.createElement("div", { key: f.key, "data-field-key": f.key, style }, renderField(f, o));
             }),
         ),
     );
+}
+
+// A minimal CSS.escape (field keys are plain identifiers in practice, but this still neutralizes
+// quotes/backslashes rather than assuming it, and avoids depending on CSS.escape's own availability.
+function escapeAttrValue(s: string): string {
+    return s.replace(/[\\"]/g, "\\$&");
+}
+
+// Moves focus to (and scrolls to) the first field in `errorKeys`, in the order given, that is
+// actually rendered under `container`. Used after a blocked Next/Submit so a screen-reader or
+// keyboard user lands on the first problem instead of a silently-unmoved page.
+export function focusFirstInvalidField(container: HTMLElement | null, errorKeys: string[]): void {
+    if (!container) return;
+    for (const key of errorKeys) {
+        const field = container.querySelector(`[data-field-key="${escapeAttrValue(key)}"]`);
+        if (!field) continue;
+        const target = field.querySelector<HTMLElement>("input, textarea, select, button, [tabindex]");
+        if (target) {
+            target.focus();
+            field.scrollIntoView?.({ behavior: "smooth", block: "center" });
+            return;
+        }
+    }
 }

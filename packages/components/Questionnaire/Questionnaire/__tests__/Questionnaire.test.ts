@@ -93,4 +93,73 @@ describe("Questionnaire", () => {
         expect(buttons(view.container).some((b) => /remove|delete/i.test(b.textContent ?? ""))).toBe(false);
         view.unmount();
     });
+
+    it("shows an error summary and focuses the first invalid field when Next is blocked", () => {
+        const { view } = setup({ Layout: "paged" });
+        expect(view.container.querySelector('[role="alert"]')).toBeNull();
+        click(buttons(view.container).find((b) => b.textContent === "Next")!);
+        const alert = view.container.querySelector('[role="alert"]');
+        expect(alert).not.toBeNull();
+        expect(alert!.textContent).toContain("There is 1 problem");
+        expect(alert!.textContent).toContain("Guard fitted? is required");
+        expect(document.activeElement?.closest('[data-field-key="guard"]')).not.toBeNull();
+
+        click(view.container.querySelector('input[value="yes"]')!);
+        click(buttons(view.container).find((b) => b.textContent === "Next")!);
+        expect(view.container.querySelector('[role="alert"]')).toBeNull();
+        view.unmount();
+    });
+
+    it("gives the progress bar an accessible name and value text", () => {
+        const { view } = setup();
+        const bar = view.container.querySelector('[role="progressbar"]');
+        expect(bar).not.toBeNull();
+        expect(bar!.getAttribute("aria-label")).toBe("Questionnaire progress");
+        expect(bar!.getAttribute("aria-valuetext")).toContain("answered");
+        view.unmount();
+    });
+
+    it("validates checkboxGroup minItems/maxItems", () => {
+        const def = JSON.stringify({
+            sections: [{ questions: [{ key: "tools", type: "checkboxGroup", label: "Tools", options: ["a", "b", "c"], minItems: 2 }] }],
+        });
+        const { control, view } = setup({ Definition: def, ShowSubmit: "true" });
+        click(buttons(view.container).find((b) => b.textContent === "Submit")!);
+        expect(view.container.textContent).toContain("choose at least 2");
+        expect(control.getOutputs().IsComplete).toBe(false);
+        view.unmount();
+    });
+
+    it("shows a generic file chip instead of a broken image for a non-image attachment", async () => {
+        const def = JSON.stringify({ sections: [{ questions: [{ key: "doc", type: "text", label: "Document", attachment: { accept: "application/pdf" } }] }] });
+        const { view } = setup({ Definition: def });
+        const input = view.container.querySelector('input[type="file"]') as HTMLInputElement;
+        const file = new File(["abc"], "report.pdf", { type: "application/pdf" });
+        Object.defineProperty(input, "files", { value: [file] });
+        await act(async () => {
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+            await new Promise((r) => setTimeout(r, 20));
+        });
+        expect(view.container.querySelector("img")).toBeNull();
+        expect(view.container.textContent).toContain("File attached");
+        view.unmount();
+    });
+
+    it("renders an empty questionnaire without throwing when Definition is malformed", () => {
+        expect(() => setup({ Definition: "{not valid json" })).not.toThrow();
+        const { view } = setup({ Definition: "{not valid json" });
+        expect(view.container.querySelector("form")).not.toBeNull();
+        view.unmount();
+    });
+
+    it("moves a rating question's value with the arrow keys", () => {
+        const def = JSON.stringify({ sections: [{ questions: [{ key: "score", type: "rating", label: "Score", max: 5 }] }] });
+        const { control, view } = setup({ Definition: def });
+        const group = view.container.querySelector('[role="radiogroup"]') as HTMLElement;
+        act(() => {
+            group.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+        });
+        expect(JSON.parse(control.getOutputs().Answers as string)).toMatchObject({ score: 2 });
+        view.unmount();
+    });
 });
