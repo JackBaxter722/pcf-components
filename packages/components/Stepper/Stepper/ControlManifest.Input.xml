@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Stepper" version="0.0.1" display-name-key="Stepper_Display_Key" description-key="Stepper_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Steps" display-name-key="Steps_Display_Key" description-key="Steps_Desc_Key" of-type="Multiple" usage="input" required="true" />
+    <property name="ActiveKey" display-name-key="ActiveKey_Display_Key" description-key="ActiveKey_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="ErrorKeys" display-name-key="ErrorKeys_Display_Key" description-key="ErrorKeys_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Orientation" display-name-key="Orientation_Display_Key" description-key="Orientation_Desc_Key" of-type="Enum" usage="input" required="false" default-value="horizontal">
+      <value name="horizontal" display-name-key="Orientation_horizontal_Display_Key">horizontal</value>
+      <value name="vertical" display-name-key="Orientation_vertical_Display_Key">vertical</value>
+    </property>
+    <property name="AllowStepClick" display-name-key="AllowStepClick_Display_Key" description-key="AllowStepClick_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ActiveIndex" display-name-key="ActiveIndex_Display_Key" description-key="ActiveIndex_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="ClickedKey" display-name-key="ClickedKey_Display_Key" description-key="ClickedKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <event name="OnStepClick" display-name-key="OnStepClick_Display_Key" description-key="OnStepClick_Desc_Key" />
+
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Stepper.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
