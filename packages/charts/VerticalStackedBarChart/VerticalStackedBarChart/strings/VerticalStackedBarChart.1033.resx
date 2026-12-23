@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="VerticalStackedBarChart_Display_Key" xml:space="preserve">
+    <value>VerticalStackedBarChart</value>
+  </data>
+  <data name="VerticalStackedBarChart_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Charts VerticalStackedBarChart as a dataset of (category, series, value, colour) rows stacked by category.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: ClearSelection.</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Chart title (accessible name only; not drawn visually).</value>
+  </data>
+  <data name="Height_Display_Key" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="Height_Desc_Key" xml:space="preserve">
+    <value>Chart height in px. 0 = use the height allocated to the control by the host.</value>
+  </data>
+  <data name="Width_Display_Key" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="Width_Desc_Key" xml:space="preserve">
+    <value>Chart width in px. 0 = use the width allocated to the control by the host.</value>
+  </data>
+  <data name="YAxisTitle_Display_Key" xml:space="preserve">
+    <value>YAxisTitle</value>
+  </data>
+  <data name="YAxisTitle_Desc_Key" xml:space="preserve">
+    <value>Y axis title.</value>
+  </data>
+  <data name="HideLegend_Display_Key" xml:space="preserve">
+    <value>HideLegend</value>
+  </data>
+  <data name="HideLegend_Desc_Key" xml:space="preserve">
+    <value>Hides the legend.</value>
+  </data>
+  <data name="HideTooltip_Display_Key" xml:space="preserve">
+    <value>HideTooltip</value>
+  </data>
+  <data name="HideTooltip_Desc_Key" xml:space="preserve">
+    <value>Hides the hover callout.</value>
+  </data>
+  <data name="HideLabels_Display_Key" xml:space="preserve">
+    <value>HideLabels</value>
+  </data>
+  <data name="HideLabels_Desc_Key" xml:space="preserve">
+    <value>Hides the value label drawn on each bar segment.</value>
+  </data>
+  <data name="Culture_Display_Key" xml:space="preserve">
+    <value>Culture</value>
+  </data>
+  <data name="Culture_Desc_Key" xml:space="preserve">
+    <value>Culture (e.g. en-GB) used to localize numbers.</value>
+  </data>
+  <data name="YMinValue_Display_Key" xml:space="preserve">
+    <value>YMinValue</value>
+  </data>
+  <data name="YMinValue_Desc_Key" xml:space="preserve">
+    <value>Minimum y axis value. Empty = automatic.</value>
+  </data>
+  <data name="YMaxValue_Display_Key" xml:space="preserve">
+    <value>YMaxValue</value>
+  </data>
+  <data name="YMaxValue_Desc_Key" xml:space="preserve">
+    <value>Maximum y axis value. Empty = automatic.</value>
+  </data>
+  <data name="YAxisTickFormat_Display_Key" xml:space="preserve">
+    <value>YAxisTickFormat</value>
+  </data>
+  <data name="YAxisTickFormat_Desc_Key" xml:space="preserve">
+    <value>d3-format specifier for y tick labels (e.g. .1f). Invalid specifiers are ignored.</value>
+  </data>
+  <data name="RotateXAxisLabels_Display_Key" xml:space="preserve">
+    <value>RotateXAxisLabels</value>
+  </data>
+  <data name="RotateXAxisLabels_Desc_Key" xml:space="preserve">
+    <value>Rotates x axis (category) labels by 45 degrees.</value>
+  </data>
+  <data name="ShowXAxisLabelsTooltip_Display_Key" xml:space="preserve">
+    <value>ShowXAxisLabelsTooltip</value>
+  </data>
+  <data name="ShowXAxisLabelsTooltip_Desc_Key" xml:space="preserve">
+    <value>Ellipsizes x axis labels and shows the full label in a tooltip.</value>
+  </data>
+  <data name="EnableGradient_Display_Key" xml:space="preserve">
+    <value>EnableGradient</value>
+  </data>
+  <data name="EnableGradient_Desc_Key" xml:space="preserve">
+    <value>Enables gradient fill on the bars.</value>
+  </data>
+  <data name="RoundCorners_Display_Key" xml:space="preserve">
+    <value>RoundCorners</value>
+  </data>
+  <data name="RoundCorners_Desc_Key" xml:space="preserve">
+    <value>Rounds the top corners of the top segment in each stack.</value>
+  </data>
+  <data name="IsCalloutForStack_Display_Key" xml:space="preserve">
+    <value>IsCalloutForStack</value>
+  </data>
+  <data name="IsCalloutForStack_Desc_Key" xml:space="preserve">
+    <value>Shows one combined callout for the whole stack instead of one per segment.</value>
+  </data>
+  <data name="BarCornerRadius_Display_Key" xml:space="preserve">
+    <value>BarCornerRadius</value>
+  </data>
+  <data name="BarCornerRadius_Desc_Key" xml:space="preserve">
+    <value>Corner radius of the bar segments, in px.</value>
+  </data>
+  <data name="BarGapMax_Display_Key" xml:space="preserve">
+    <value>BarGapMax</value>
+  </data>
+  <data name="BarGapMax_Desc_Key" xml:space="preserve">
+    <value>Maximum gap between stacked segments, in px.</value>
+  </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey (or record id) of the most recently clicked bar segment.</value>
+  </data>
+  <data name="SelectedCategory_Display_Key" xml:space="preserve">
+    <value>SelectedCategory</value>
+  </data>
+  <data name="SelectedCategory_Desc_Key" xml:space="preserve">
+    <value>Category of the most recently clicked bar segment.</value>
+  </data>
+  <data name="SelectedSeries_Display_Key" xml:space="preserve">
+    <value>SelectedSeries</value>
+  </data>
+  <data name="SelectedSeries_Desc_Key" xml:space="preserve">
+    <value>Series of the most recently clicked bar segment.</value>
+  </data>
+  <data name="SelectedValue_Display_Key" xml:space="preserve">
+    <value>SelectedValue</value>
+  </data>
+  <data name="SelectedValue_Desc_Key" xml:space="preserve">
+    <value>Value of the most recently clicked bar segment.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Items_Display_Key" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Items_Desc_Key" xml:space="preserve">
+    <value>One row per stacked bar segment; rows sharing the same ItemCategory are stacked into one bar.</value>
+  </data>
+  <data name="ItemCategory_Display_Key" xml:space="preserve">
+    <value>ItemCategory</value>
+  </data>
+  <data name="ItemCategory_Desc_Key" xml:space="preserve">
+    <value>Bar stack category (x axis label).</value>
+  </data>
+  <data name="ItemSeries_Display_Key" xml:space="preserve">
+    <value>ItemSeries</value>
+  </data>
+  <data name="ItemSeries_Desc_Key" xml:space="preserve">
+    <value>Series name within the stack (legend label).</value>
+  </data>
+  <data name="ItemValue_Display_Key" xml:space="preserve">
+    <value>ItemValue</value>
+  </data>
+  <data name="ItemValue_Desc_Key" xml:space="preserve">
+    <value>Segment value (y axis).</value>
+  </data>
+  <data name="ItemColor_Display_Key" xml:space="preserve">
+    <value>ItemColor</value>
+  </data>
+  <data name="ItemColor_Desc_Key" xml:space="preserve">
+    <value>Segment colour (hex / CSS colour). Text, not TwoOptions.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>Optional segment key returned in SelectedKey/EventKey (default: record id).</value>
+  </data>
+</root>
