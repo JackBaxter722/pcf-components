@@ -1,0 +1,51 @@
+{
+  "name": "Badge",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": ["components-badge-badge--default"],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "sizeTier": "none",
+  "description": "Wraps Fluent UI v9 Badge.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-badge"],
+  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index (components-badge-badge--default confirmed live, nested under the Badge/Badge story group) and the installed react-badge .d.ts. Badge is purely presentational (no callback prop), so this control declares no events. Content maps to the root slot's children; Appearance/Color/Shape/Size map directly to BadgeProps. The icon slot and IconPosition are deferred (see unmappedProps), same as Button's own deferred icon slot.",
+  "properties": [
+    { "name": "Content", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Badge text/content." },
+    { "name": "Appearance", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "filled", "description": "Fluent Badge appearance.", "enumValues": [
+      { "name": "filled", "displayName": "Filled" },
+      { "name": "ghost", "displayName": "Ghost" },
+      { "name": "outline", "displayName": "Outline" },
+      { "name": "tint", "displayName": "Tint" }
+    ] },
+    { "name": "Color", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "brand", "description": "Fluent Badge color.", "enumValues": [
+      { "name": "brand", "displayName": "Brand" },
+      { "name": "danger", "displayName": "Danger" },
+      { "name": "important", "displayName": "Important" },
+      { "name": "informative", "displayName": "Informative" },
+      { "name": "severe", "displayName": "Severe" },
+      { "name": "subtle", "displayName": "Subtle" },
+      { "name": "success", "displayName": "Success" },
+      { "name": "warning", "displayName": "Warning" }
+    ] },
+    { "name": "Shape", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "circular", "description": "Fluent Badge shape.", "enumValues": [
+      { "name": "circular", "displayName": "Circular" },
+      { "name": "rounded", "displayName": "Rounded" },
+      { "name": "square", "displayName": "Square" }
+    ] },
+    { "name": "Size", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Fluent Badge size.", "enumValues": [
+      { "name": "tiny", "displayName": "Tiny" },
+      { "name": "extra-small", "displayName": "Extra Small" },
+      { "name": "small", "displayName": "Small" },
+      { "name": "medium", "displayName": "Medium" },
+      { "name": "large", "displayName": "Large" },
+      { "name": "extra-large", "displayName": "Extra Large" }
+    ] }
+  ],
+  "events": [],
+  "unmappedProps": [
+    { "prop": "as", "reason": "Polymorphism (rendering as a different element/component) is not expressible in PCF." },
+    { "prop": "icon / iconPosition", "reason": "Deferred to an icon-registry pass, same as Button's own deferred icon slot; not in this spec's first cut." }
+  ]
+}

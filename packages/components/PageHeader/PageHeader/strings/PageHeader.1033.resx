@@ -22,18 +22,6 @@
   <data name="Subtitle_Desc_Key" xml:space="preserve">
     <value>Text under the title.</value>
   </data>
-  <data name="Meta_Display_Key" xml:space="preserve">
-    <value>Meta</value>
-  </data>
-  <data name="Meta_Desc_Key" xml:space="preserve">
-    <value>JSON array of { label, value } shown as a metadata strip.</value>
-  </data>
-  <data name="Actions_Display_Key" xml:space="preserve">
-    <value>Actions</value>
-  </data>
-  <data name="Actions_Desc_Key" xml:space="preserve">
-    <value>JSON array of { key, label, appearance, disabled } buttons.</value>
-  </data>
   <data name="ShowBack_Display_Key" xml:space="preserve">
     <value>ShowBack</value>
   </data>
@@ -105,6 +93,54 @@
   </data>
   <data name="AutoHeight_Desc_Key" xml:space="preserve">
     <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Meta_Display_Key" xml:space="preserve">
+    <value>Meta</value>
+  </data>
+  <data name="Meta_Desc_Key" xml:space="preserve">
+    <value>Metadata strip entries (e.g. plant, inspector, date), in display order.</value>
+  </data>
+  <data name="MetaLabel_Display_Key" xml:space="preserve">
+    <value>MetaLabel</value>
+  </data>
+  <data name="MetaLabel_Desc_Key" xml:space="preserve">
+    <value>MetaLabel</value>
+  </data>
+  <data name="MetaValue_Display_Key" xml:space="preserve">
+    <value>MetaValue</value>
+  </data>
+  <data name="MetaValue_Desc_Key" xml:space="preserve">
+    <value>MetaValue</value>
+  </data>
+  <data name="Actions_Display_Key" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Actions_Desc_Key" xml:space="preserve">
+    <value>Action buttons shown on the header, in display order.</value>
+  </data>
+  <data name="ActionKey_Display_Key" xml:space="preserve">
+    <value>ActionKey</value>
+  </data>
+  <data name="ActionKey_Desc_Key" xml:space="preserve">
+    <value>ActionKey</value>
+  </data>
+  <data name="ActionLabel_Display_Key" xml:space="preserve">
+    <value>ActionLabel</value>
+  </data>
+  <data name="ActionLabel_Desc_Key" xml:space="preserve">
+    <value>ActionLabel</value>
+  </data>
+  <data name="ActionAppearance_Display_Key" xml:space="preserve">
+    <value>ActionAppearance</value>
+  </data>
+  <data name="ActionAppearance_Desc_Key" xml:space="preserve">
+    <value>ActionAppearance</value>
+  </data>
+  <data name="ActionDisabled_Display_Key" xml:space="preserve">
+    <value>ActionDisabled</value>
+  </data>
+  <data name="ActionDisabled_Desc_Key" xml:space="preserve">
+    <value>ActionDisabled</value>
   </data>
   <data name="OnBack_Display_Key" xml:space="preserve">
     <value>OnBack</value>

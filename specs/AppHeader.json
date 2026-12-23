@@ -1,0 +1,36 @@
+{
+  "name": "AppHeader",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": true,
+  "sizeTier": "icons",
+  "description": "App-level top bar: menu toggle, app title, optional search box, notifications bell with count, and a user avatar/name.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-components@9.46.2 (Avatar, Badge, Button, Input, typographyStyles)", "@fluentui/react-avatar@9.6.7 (AvatarProps)"],
+  "parityNotes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty), the app-shell counterpart to PageHeader (per-page, not app-level). Built from Avatar, Badge, Button, Input and typographyStyles against the published .d.ts (AvatarProps: name/image/color/shape/size - name drives the initials fallback when no image is provided; this control never sets image, since there is no image-upload property type in PCF, so the avatar always renders initials from UserDisplayName). Search uses Input's own contentBefore slot for the Search icon (verified in @fluentui/react-input's InputSlots) rather than a separate icon element. SearchValue is bound (same pattern as the Input control) and fires the reserved OnChange common event on every keystroke, matching Input's own behaviour; OnSearchSubmit is a separate custom event for Enter-key submission, since a search box's 'go' action is usually distinct from live-as-you-type filtering. MenuButton reuses a plain '\u2630' glyph (no Fluent hamburger icon exists in the shared curated icon registry, and adding one costs every icons-tier control per ADR-0003) - the same already-established workaround as MessageBar's '\u2715' dismiss glyph. Each of the three optional sections (search / notifications / user) is independently gated by its own Show* flag rather than inferred from empty values, so an app can show a disabled-looking empty notifications bell or a 0 count deliberately.",
+  "properties": [
+    { "name": "Title", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "App/brand title." },
+    { "name": "ShowMenuButton", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Shows a menu-toggle button (raises OnMenuToggle; wire it to your own Nav control's visibility)." },
+    { "name": "ShowSearch", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Shows the search box." },
+    { "name": "SearchValue", "ofType": "SingleLine.Text", "usage": "bound", "required": false, "description": "The search box's bound text value." },
+    { "name": "SearchPlaceholder", "ofType": "SingleLine.Text", "usage": "input", "required": false, "defaultValue": "Search", "description": "Search box placeholder text." },
+    { "name": "ShowNotifications", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Shows the notifications bell." },
+    { "name": "NotificationCount", "ofType": "Whole.None", "usage": "input", "required": false, "defaultValue": "0", "description": "Badge count on the bell; 0 hides the badge (the bell itself still shows when ShowNotifications is true)." },
+    { "name": "ShowUser", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Shows the user avatar and name." },
+    { "name": "UserDisplayName", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "User's display name; drives both the shown text and the avatar's initials." }
+  ],
+  "events": [
+    { "name": "OnMenuToggle", "description": "Raised when the menu-toggle button is pressed." },
+    { "name": "OnChange", "isCommonEvent": true, "description": "Raised on every keystroke in the search box (see SearchValue)." },
+    { "name": "OnSearchSubmit", "description": "Raised when Enter is pressed in the search box." },
+    { "name": "OnNotificationsClick", "description": "Raised when the notifications bell is pressed." },
+    { "name": "OnUserClick", "description": "Raised when the user avatar/name is pressed." }
+  ],
+  "unmappedProps": [
+    { "prop": "Avatar image", "reason": "No image-upload property type in PCF for a field-template control; the avatar always shows initials from UserDisplayName." },
+    { "prop": "Notifications panel / user menu content", "reason": "Arbitrary dropdown content is not expressible in PCF; OnNotificationsClick/OnUserClick let Power Fx open its own panel or menu instead." }
+  ]
+}

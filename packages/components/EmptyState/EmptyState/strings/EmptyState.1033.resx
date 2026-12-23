@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="EmptyState_Display_Key" xml:space="preserve">
+    <value>EmptyState</value>
+  </data>
+  <data name="EmptyState_Desc_Key" xml:space="preserve">
+    <value>Placeholder content for an empty list/grid/search result: icon, title, description and up to two action buttons.</value>
+  </data>
+  <data name="IconName_Display_Key" xml:space="preserve">
+    <value>IconName</value>
+  </data>
+  <data name="IconName_Desc_Key" xml:space="preserve">
+    <value>Icon shown above the title, from the shared icon registry (see Nav&apos;s ItemIconName for the list of names). Empty = no icon.</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Primary message, e.g. &quot;No records found&quot;.</value>
+  </data>
+  <data name="Description_Display_Key" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Description_Desc_Key" xml:space="preserve">
+    <value>Supporting text under the title.</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Scales the icon and title.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="PrimaryActionLabel_Display_Key" xml:space="preserve">
+    <value>PrimaryActionLabel</value>
+  </data>
+  <data name="PrimaryActionLabel_Desc_Key" xml:space="preserve">
+    <value>Primary action button text; hidden when empty.</value>
+  </data>
+  <data name="PrimaryActionDisabled_Display_Key" xml:space="preserve">
+    <value>PrimaryActionDisabled</value>
+  </data>
+  <data name="PrimaryActionDisabled_Desc_Key" xml:space="preserve">
+    <value>Disables the primary action button.</value>
+  </data>
+  <data name="SecondaryActionLabel_Display_Key" xml:space="preserve">
+    <value>SecondaryActionLabel</value>
+  </data>
+  <data name="SecondaryActionLabel_Desc_Key" xml:space="preserve">
+    <value>Secondary action button text; hidden when empty.</value>
+  </data>
+  <data name="SecondaryActionDisabled_Display_Key" xml:space="preserve">
+    <value>SecondaryActionDisabled</value>
+  </data>
+  <data name="SecondaryActionDisabled_Desc_Key" xml:space="preserve">
+    <value>Disables the secondary action button.</value>
+  </data>
+  <data name="OnPrimaryAction_Display_Key" xml:space="preserve">
+    <value>OnPrimaryAction</value>
+  </data>
+  <data name="OnPrimaryAction_Desc_Key" xml:space="preserve">
+    <value>Raised when the primary action button is pressed.</value>
+  </data>
+  <data name="OnSecondaryAction_Display_Key" xml:space="preserve">
+    <value>OnSecondaryAction</value>
+  </data>
+  <data name="OnSecondaryAction_Desc_Key" xml:space="preserve">
+    <value>Raised when the secondary action button is pressed.</value>
+  </data>
+</root>

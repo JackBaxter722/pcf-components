@@ -1,0 +1,32 @@
+{
+  "component": "CardTile",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "icons",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2 (Badge, Button, Card, typographyStyles)"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "IconName",
+    "Title",
+    "Subtitle",
+    "Body",
+    "BadgeText",
+    "BadgeColor",
+    "PrimaryActionLabel",
+    "PrimaryActionDisabled",
+    "SecondaryActionLabel",
+    "SecondaryActionDisabled",
+    "Clickable",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). PCF has no slot/children mechanism for a field-template control to host other, arbitrary canvas controls inside itself, so - like PageHeader/EmptyState - this exposes a fixed set of named content properties instead of a generic container. Built on Fluent's own Card primitive (@fluentui/react-components@9.46.2) for the elevated/outline surface, plus the same BadgeColor 8-value enum already verified for PageHeader's BadgeText/BadgeColor and the same PrimaryActionLabel/SecondaryActionLabel two-fixed-slot convention already verified for EmptyState. Body is ofType Multiple (the same multi-line text convention already used for JSON array properties like PageHeader's Actions/Meta, here used for plain prose instead of JSON) so a maker can enter a multi-line description in Power Apps Studio's text box. Clickable makes the whole card a button that raises the reserved OnSelect event; the two action buttons call event.stopPropagation() so pressing one does not also raise OnSelect for the card.",
+  "unmappedProps": [
+    {
+      "prop": "Arbitrary child content",
+      "reason": "PCF field-template controls have no slot/children mechanism to host other canvas controls; this control exposes fixed named content properties instead."
+    }
+  ]
+}

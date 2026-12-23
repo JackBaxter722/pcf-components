@@ -1,0 +1,57 @@
+{
+  "component": "GaugeChart",
+  "status": "verified",
+  "fluentDelivery": "bundled-private",
+  "sizeTier": "charts",
+  "verifiedAgainst": [
+    "@fluentui/react-charts@9.3.30",
+    "@fluentui/react-components@9.68.0"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "Title",
+    "Height",
+    "Width",
+    "ChartValue",
+    "MinValue",
+    "MaxValue",
+    "Sublabel",
+    "HideMinMax",
+    "ChartValueFormat",
+    "HideLegend",
+    "HideTooltip",
+    "Culture",
+    "Variant",
+    "EnableGradient",
+    "RoundCorners",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts (GaugeChartProps is a standalone interface - it does NOT extend CartesianChartProps, unlike the 5 other charts in this batch; chartValue: number and segments: GaugeChartSegment[] are both required props; GaugeChartSegment {legend, size, color?, gradient?}; there is no onClick/callback anywhere in GaugeChartProps or GaugeChartSegment). Same bundled-private delivery as the other charts (ADR-0004). Segments dataset is a flat ItemCategory/ItemValue/ItemColor dataset reusing packages/core/chartData.ts readCategoryDataset (ItemCategory maps to legend, ItemValue to size - ItemKey is read but unused since there is nothing to select). This control has zero events (same precedent as Divider/Badge): confirmed purely presentational with no click/selection capability anywhere in the real component.",
+  "unmappedProps": [
+    {
+      "prop": "styles / titleStyles",
+      "reason": "Griffel class overrides are not expressible in PCF; the control themes through the bundled FluentProvider."
+    },
+    {
+      "prop": "onRenderCallout / calloutProps",
+      "reason": "Render props are not expressible in PCF."
+    },
+    {
+      "prop": "legendProps",
+      "reason": "Advanced legend configuration is not mapped in this version."
+    },
+    {
+      "prop": "chartValueFormat as a formatter function",
+      "reason": "Only the built-in 'percentage'/'fraction' string formats are mapped; the (sweepFraction) => string custom formatter overload is a render prop and not expressible in PCF."
+    },
+    {
+      "prop": "segments[].gradient / accessibilityData",
+      "reason": "Per-segment two-colour gradient and accessibility overrides have no dataset column; ItemColor already covers per-segment colour, and the chart-level EnableGradient covers the simple gradient case."
+    },
+    {
+      "prop": "componentRef",
+      "reason": "Imperative ref; not expressible."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="HorizontalBarChart" version="0.0.1" display-name-key="HorizontalBarChart_Display_Key" description-key="HorizontalBarChart_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Width" display-name-key="Width_Display_Key" description-key="Width_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="Variant" display-name-key="Variant_Display_Key" description-key="Variant_Desc_Key" of-type="Enum" usage="input" required="false" default-value="partToWhole">
+      <value name="partToWhole" display-name-key="Variant_partToWhole_Display_Key">partToWhole</value>
+      <value name="absoluteScale" display-name-key="Variant_absoluteScale_Display_Key">absoluteScale</value>
+    </property>
+    <property name="BarHeight" display-name-key="BarHeight_Display_Key" description-key="BarHeight_Desc_Key" of-type="Whole.None" usage="input" required="false" default-value="15" />
+    <property name="HideLabels" display-name-key="HideLabels_Display_Key" description-key="HideLabels_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="HideTooltip" display-name-key="HideTooltip_Display_Key" description-key="HideTooltip_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowLegendForSinglePointBar" display-name-key="ShowLegendForSinglePointBar_Display_Key" description-key="ShowLegendForSinglePointBar_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="Culture" display-name-key="Culture_Display_Key" description-key="Culture_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedCategory" display-name-key="SelectedCategory_Display_Key" description-key="SelectedCategory_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedSeries" display-name-key="SelectedSeries_Display_Key" description-key="SelectedSeries_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedValue" display-name-key="SelectedValue_Display_Key" description-key="SelectedValue_Desc_Key" of-type="Decimal" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
+    <data-set name="Items" display-name-key="Items_Display_Key" description-key="Items_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {ItemCategory: &quot;Item Category 1&quot;, ItemSeries: &quot;Item Series 1&quot;, ItemValue: 1, ItemColor: &quot;Item Color 1&quot;, ItemKey: &quot;Item Key 1&quot;},&#xD;&#xA;    {ItemCategory: &quot;Item Category 2&quot;, ItemSeries: &quot;Item Series 2&quot;, ItemValue: 2, ItemColor: &quot;Item Color 2&quot;, ItemKey: &quot;Item Key 2&quot;}&#xD;&#xA;)">
+      <property-set name="ItemCategory" display-name-key="ItemCategory_Display_Key" description-key="ItemCategory_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemSeries" display-name-key="ItemSeries_Display_Key" description-key="ItemSeries_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemValue" display-name-key="ItemValue_Display_Key" description-key="ItemValue_Desc_Key" of-type="Decimal" usage="input" />
+      <property-set name="ItemColor" display-name-key="ItemColor_Display_Key" description-key="ItemColor_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <common-event name="OnSelect" pfx-default-value="Notify(&quot;Selected: &quot; &amp; Self.SelectedKey)" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <resx path="strings/HorizontalBarChart.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

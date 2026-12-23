@@ -1,0 +1,25 @@
+{
+  "component": "KPITile",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "icons",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2 (typographyStyles, tokens)"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "IconName",
+    "Label",
+    "Value",
+    "Description",
+    "TrendValue",
+    "TrendDirection",
+    "TrendSentiment",
+    "Size",
+    "Clickable",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Value is plain text, not a number type, so the maker formats currency/percent/locale themselves (the same text-first design already used throughout this library, e.g. PageHeader/EmptyState) rather than this control re-implementing number formatting. TrendDirection (up/down/flat) and TrendSentiment (positive/negative/neutral) are deliberately independent: a KPI's direction does not always mean the same thing (rising revenue is good, rising open-incidents is bad), so sentiment alone drives the trend's color (success/danger/neutral tokens) while direction alone drives the arrow glyph. Trend arrows use plain ▲/▼/— glyphs rather than new Fluent icon imports, the same already-established workaround as MessageBar's ✕ dismiss glyph and AppHeader's ☰ menu glyph - this keeps the control's only icon import to IconName, reusing the shared curated icon registry (packages/core/icons.ts, ADR-0003) exactly as EmptyState/Nav already do. Clickable gates both the pointer cursor/button role and the OnSelect event: a non-interactive tile should not be focusable or show a hand cursor.",
+  "unmappedProps": []
+}
