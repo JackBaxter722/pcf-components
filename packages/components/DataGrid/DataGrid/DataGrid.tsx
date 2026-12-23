@@ -92,6 +92,7 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
                     disabled={disabled}
                     aria-label="More actions"
                     icon={iconElement("MoreHorizontal")}
+                    onClick={(ev: React.MouseEvent) => ev.stopPropagation()}
                 />
             </MenuTrigger>
             <MenuPopover>
@@ -101,7 +102,10 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
                             key={a.key}
                             disabled={a.disabled}
                             icon={iconElement(a.iconName)}
-                            onClick={() => props.onCellAction("RowAction", "", row.key, a.key)}
+                            onClick={(ev: React.MouseEvent) => {
+                                ev.stopPropagation();
+                                props.onCellAction("RowAction", "", row.key, a.key);
+                            }}
                         >
                             {a.text}
                         </MenuItem>
