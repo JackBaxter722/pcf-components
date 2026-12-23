@@ -1,0 +1,60 @@
+{
+  "name": "GaugeChart",
+  "namespace": "FluentCAT",
+  "family": "Charts",
+  "template": "dataset",
+  "fluentDelivery": "bundled-private",
+  "usesIcons": false,
+  "sizeTier": "charts",
+  "description": "Wraps Fluent UI v9 Charts GaugeChart as a dataset of (legend, size, colour) segments plus a current value.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-charts@9.3.30", "@fluentui/react-components@9.68.0"],
+  "parityNotes": "Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts (GaugeChartProps is a standalone interface - it does NOT extend CartesianChartProps, unlike the 5 other charts in this batch; chartValue: number and segments: GaugeChartSegment[] are both required props; GaugeChartSegment {legend, size, color?, gradient?}; there is no onClick/callback anywhere in GaugeChartProps or GaugeChartSegment). Same bundled-private delivery as the other charts (ADR-0004). Segments dataset is a flat ItemCategory/ItemValue/ItemColor dataset reusing packages/core/chartData.ts readCategoryDataset (ItemCategory maps to legend, ItemValue to size - ItemKey is read but unused since there is nothing to select). This control has zero events (same precedent as Divider/Badge): confirmed purely presentational with no click/selection capability anywhere in the real component.",
+  "properties": [
+    { "name": "Title", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Chart title (accessible name only; not drawn visually)." },
+    { "name": "Height", "ofType": "Whole.None", "usage": "input", "required": false, "description": "Chart height in px. 0 = use the height allocated to the control by the host." },
+    { "name": "Width", "ofType": "Whole.None", "usage": "input", "required": false, "description": "Chart width in px. 0 = use the width allocated to the control by the host." },
+    { "name": "ChartValue", "ofType": "Decimal", "usage": "input", "required": false, "defaultValue": "0", "description": "Current value of the gauge." },
+    { "name": "MinValue", "ofType": "Decimal", "usage": "input", "required": false, "defaultValue": "0", "description": "Minimum value of the gauge." },
+    { "name": "MaxValue", "ofType": "Decimal", "usage": "input", "required": false, "description": "Maximum value of the gauge. Empty = sum of segment sizes." },
+    { "name": "Sublabel", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Additional text shown below the chart value." },
+    { "name": "HideMinMax", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Hides the min and max value labels." },
+    { "name": "ChartValueFormat", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "percentage", "description": "Format of the chart value.", "enumValues": [
+        { "name": "percentage", "displayName": "Percentage" },
+        { "name": "fraction", "displayName": "Fraction" }
+      ] },
+    { "name": "HideLegend", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Hides the legend." },
+    { "name": "HideTooltip", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Hides the hover callout." },
+    { "name": "Culture", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Culture (e.g. en-GB) used to localize numbers." },
+    { "name": "Variant", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "multipleSegments", "description": "Gauge chart variant.", "enumValues": [
+        { "name": "singleSegment", "displayName": "Single segment" },
+        { "name": "multipleSegments", "displayName": "Multiple segments" }
+      ] },
+    { "name": "EnableGradient", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Enables gradient fill on the gauge arc." },
+    { "name": "RoundCorners", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Rounds the ends of the gauge arc." }
+  ],
+  "events": [],
+  "datasets": [
+    {
+      "name": "Segments",
+      "description": "One row per gauge segment.",
+      "propertySet": [
+        { "name": "ItemCategory", "ofType": "SingleLine.Text", "usage": "input", "description": "Segment legend." },
+        { "name": "ItemValue", "ofType": "Decimal", "usage": "input", "description": "Segment size." },
+        { "name": "ItemColor", "ofType": "SingleLine.Text", "usage": "input", "description": "Segment colour (hex / CSS colour). Text, not TwoOptions." }
+      ]
+    }
+  ],
+  "unmappedProps": [
+    { "prop": "styles / titleStyles", "reason": "Griffel class overrides are not expressible in PCF; the control themes through the bundled FluentProvider." },
+    { "prop": "onRenderCallout / calloutProps", "reason": "Render props are not expressible in PCF." },
+    { "prop": "legendProps", "reason": "Advanced legend configuration is not mapped in this version." },
+    { "prop": "chartValueFormat as a formatter function", "reason": "Only the built-in 'percentage'/'fraction' string formats are mapped; the (sweepFraction) => string custom formatter overload is a render prop and not expressible in PCF." },
+    { "prop": "segments[].gradient / accessibilityData", "reason": "Per-segment two-colour gradient and accessibility overrides have no dataset column; ItemColor already covers per-segment colour, and the chart-level EnableGradient covers the simple gradient case." },
+    { "prop": "componentRef", "reason": "Imperative ref; not expressible." }
+  ],
+  "npmDependencies": {
+    "@fluentui/react-components": "9.68.0",
+    "@fluentui/react-charts": "9.3.30"
+  }
+}

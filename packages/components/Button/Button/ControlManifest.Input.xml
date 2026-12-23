@@ -2,7 +2,7 @@
 <manifest>
   <control namespace="FluentCAT" constructor="Button" version="0.0.1" display-name-key="Button_Display_Key" description-key="Button_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
-    <property name="Label" display-name-key="Label_Display_Key" description-key="Label_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+    <property name="Label" display-name-key="Label_Display_Key" description-key="Label_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" pfx-default-value="&quot;Label&quot;" />
     <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="secondary">
       <value name="secondary" display-name-key="Appearance_secondary_Display_Key">secondary</value>
       <value name="primary" display-name-key="Appearance_primary_Display_Key">primary</value>
@@ -24,8 +24,10 @@
     <property name="DisabledFocusable" display-name-key="DisabledFocusable_Display_Key" description-key="DisabledFocusable_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
-    <common-event name="OnSelect" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
 
+    <common-event name="OnSelect" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

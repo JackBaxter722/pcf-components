@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="GaugeChart_Display_Key" xml:space="preserve">
+    <value>GaugeChart</value>
+  </data>
+  <data name="GaugeChart_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Charts GaugeChart as a dataset of (legend, size, colour) segments plus a current value.</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Chart title (accessible name only; not drawn visually).</value>
+  </data>
+  <data name="Height_Display_Key" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="Height_Desc_Key" xml:space="preserve">
+    <value>Chart height in px. 0 = use the height allocated to the control by the host.</value>
+  </data>
+  <data name="Width_Display_Key" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="Width_Desc_Key" xml:space="preserve">
+    <value>Chart width in px. 0 = use the width allocated to the control by the host.</value>
+  </data>
+  <data name="ChartValue_Display_Key" xml:space="preserve">
+    <value>ChartValue</value>
+  </data>
+  <data name="ChartValue_Desc_Key" xml:space="preserve">
+    <value>Current value of the gauge.</value>
+  </data>
+  <data name="MinValue_Display_Key" xml:space="preserve">
+    <value>MinValue</value>
+  </data>
+  <data name="MinValue_Desc_Key" xml:space="preserve">
+    <value>Minimum value of the gauge.</value>
+  </data>
+  <data name="MaxValue_Display_Key" xml:space="preserve">
+    <value>MaxValue</value>
+  </data>
+  <data name="MaxValue_Desc_Key" xml:space="preserve">
+    <value>Maximum value of the gauge. Empty = sum of segment sizes.</value>
+  </data>
+  <data name="Sublabel_Display_Key" xml:space="preserve">
+    <value>Sublabel</value>
+  </data>
+  <data name="Sublabel_Desc_Key" xml:space="preserve">
+    <value>Additional text shown below the chart value.</value>
+  </data>
+  <data name="HideMinMax_Display_Key" xml:space="preserve">
+    <value>HideMinMax</value>
+  </data>
+  <data name="HideMinMax_Desc_Key" xml:space="preserve">
+    <value>Hides the min and max value labels.</value>
+  </data>
+  <data name="ChartValueFormat_Display_Key" xml:space="preserve">
+    <value>ChartValueFormat</value>
+  </data>
+  <data name="ChartValueFormat_Desc_Key" xml:space="preserve">
+    <value>Format of the chart value.</value>
+  </data>
+  <data name="ChartValueFormat_percentage_Display_Key" xml:space="preserve">
+    <value>Percentage</value>
+  </data>
+  <data name="ChartValueFormat_fraction_Display_Key" xml:space="preserve">
+    <value>Fraction</value>
+  </data>
+  <data name="HideLegend_Display_Key" xml:space="preserve">
+    <value>HideLegend</value>
+  </data>
+  <data name="HideLegend_Desc_Key" xml:space="preserve">
+    <value>Hides the legend.</value>
+  </data>
+  <data name="HideTooltip_Display_Key" xml:space="preserve">
+    <value>HideTooltip</value>
+  </data>
+  <data name="HideTooltip_Desc_Key" xml:space="preserve">
+    <value>Hides the hover callout.</value>
+  </data>
+  <data name="Culture_Display_Key" xml:space="preserve">
+    <value>Culture</value>
+  </data>
+  <data name="Culture_Desc_Key" xml:space="preserve">
+    <value>Culture (e.g. en-GB) used to localize numbers.</value>
+  </data>
+  <data name="Variant_Display_Key" xml:space="preserve">
+    <value>Variant</value>
+  </data>
+  <data name="Variant_Desc_Key" xml:space="preserve">
+    <value>Gauge chart variant.</value>
+  </data>
+  <data name="Variant_singleSegment_Display_Key" xml:space="preserve">
+    <value>Single segment</value>
+  </data>
+  <data name="Variant_multipleSegments_Display_Key" xml:space="preserve">
+    <value>Multiple segments</value>
+  </data>
+  <data name="EnableGradient_Display_Key" xml:space="preserve">
+    <value>EnableGradient</value>
+  </data>
+  <data name="EnableGradient_Desc_Key" xml:space="preserve">
+    <value>Enables gradient fill on the gauge arc.</value>
+  </data>
+  <data name="RoundCorners_Display_Key" xml:space="preserve">
+    <value>RoundCorners</value>
+  </data>
+  <data name="RoundCorners_Desc_Key" xml:space="preserve">
+    <value>Rounds the ends of the gauge arc.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Segments_Display_Key" xml:space="preserve">
+    <value>Segments</value>
+  </data>
+  <data name="Segments_Desc_Key" xml:space="preserve">
+    <value>One row per gauge segment.</value>
+  </data>
+  <data name="ItemCategory_Display_Key" xml:space="preserve">
+    <value>ItemCategory</value>
+  </data>
+  <data name="ItemCategory_Desc_Key" xml:space="preserve">
+    <value>Segment legend.</value>
+  </data>
+  <data name="ItemValue_Display_Key" xml:space="preserve">
+    <value>ItemValue</value>
+  </data>
+  <data name="ItemValue_Desc_Key" xml:space="preserve">
+    <value>Segment size.</value>
+  </data>
+  <data name="ItemColor_Display_Key" xml:space="preserve">
+    <value>ItemColor</value>
+  </data>
+  <data name="ItemColor_Desc_Key" xml:space="preserve">
+    <value>Segment colour (hex / CSS colour). Text, not TwoOptions.</value>
+  </data>
+</root>

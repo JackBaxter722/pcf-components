@@ -2,7 +2,7 @@
 <manifest>
   <control namespace="FluentCAT" constructor="Questionnaire" version="0.0.1" display-name-key="Questionnaire_Display_Key" description-key="Questionnaire_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
-    <property name="Definition" display-name-key="Definition_Display_Key" description-key="Definition_Desc_Key" of-type="Multiple" usage="input" required="true" />
+    <property name="Definition" display-name-key="Definition_Display_Key" description-key="Definition_Desc_Key" of-type="Multiple" usage="input" required="true" pfx-default-value="&quot;Definition&quot;" />
     <property name="Answers" display-name-key="Answers_Display_Key" description-key="Answers_Desc_Key" of-type="Multiple" usage="bound" required="false" />
     <property name="Layout" display-name-key="Layout_Display_Key" description-key="Layout_Desc_Key" of-type="Enum" usage="input" required="false" default-value="all">
       <value name="all" display-name-key="Layout_all_Display_Key">all</value>
@@ -33,10 +33,12 @@
     <property name="Steps" display-name-key="Steps_Display_Key" description-key="Steps_Desc_Key" of-type="Multiple" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
+
     <common-event name="OnChange" />
     <event name="OnSubmit" display-name-key="OnSubmit_Display_Key" description-key="OnSubmit_Desc_Key" />
     <event name="OnPageChange" display-name-key="OnPageChange_Display_Key" description-key="OnPageChange_Desc_Key" />
-
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

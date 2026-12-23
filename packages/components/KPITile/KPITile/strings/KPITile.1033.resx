@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="KPITile_Display_Key" xml:space="preserve">
+    <value>KPITile</value>
+  </data>
+  <data name="KPITile_Desc_Key" xml:space="preserve">
+    <value>A single KPI/stat tile: label, big value, optional icon and an optional up/down trend.</value>
+  </data>
+  <data name="IconName_Display_Key" xml:space="preserve">
+    <value>IconName</value>
+  </data>
+  <data name="IconName_Desc_Key" xml:space="preserve">
+    <value>Icon shown above the label, from the shared icon registry (see Nav&apos;s ItemIconName for the list of names). Empty = no icon.</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>The metric&apos;s name, e.g. &quot;Open Work Orders&quot;.</value>
+  </data>
+  <data name="Value_Display_Key" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Value_Desc_Key" xml:space="preserve">
+    <value>The metric&apos;s formatted value, e.g. &quot;128&quot; or &quot;$42.3K&quot;. Format it yourself before passing it in.</value>
+  </data>
+  <data name="Description_Display_Key" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Description_Desc_Key" xml:space="preserve">
+    <value>Small supporting text under the value, e.g. &quot;vs last week&quot;.</value>
+  </data>
+  <data name="TrendValue_Display_Key" xml:space="preserve">
+    <value>TrendValue</value>
+  </data>
+  <data name="TrendValue_Desc_Key" xml:space="preserve">
+    <value>Formatted trend delta, e.g. &quot;+12%&quot;. Empty hides the trend row.</value>
+  </data>
+  <data name="TrendDirection_Display_Key" xml:space="preserve">
+    <value>TrendDirection</value>
+  </data>
+  <data name="TrendDirection_Desc_Key" xml:space="preserve">
+    <value>Arrow shown next to TrendValue.</value>
+  </data>
+  <data name="TrendDirection_up_Display_Key" xml:space="preserve">
+    <value>Up</value>
+  </data>
+  <data name="TrendDirection_down_Display_Key" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="TrendDirection_flat_Display_Key" xml:space="preserve">
+    <value>Flat</value>
+  </data>
+  <data name="TrendSentiment_Display_Key" xml:space="preserve">
+    <value>TrendSentiment</value>
+  </data>
+  <data name="TrendSentiment_Desc_Key" xml:space="preserve">
+    <value>Color of TrendValue/arrow, independent of TrendDirection.</value>
+  </data>
+  <data name="TrendSentiment_positive_Display_Key" xml:space="preserve">
+    <value>Positive</value>
+  </data>
+  <data name="TrendSentiment_negative_Display_Key" xml:space="preserve">
+    <value>Negative</value>
+  </data>
+  <data name="TrendSentiment_neutral_Display_Key" xml:space="preserve">
+    <value>Neutral</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Scales the value&apos;s typography.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Clickable_Display_Key" xml:space="preserve">
+    <value>Clickable</value>
+  </data>
+  <data name="Clickable_Desc_Key" xml:space="preserve">
+    <value>Makes the tile a button that raises OnSelect; otherwise it&apos;s static.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+</root>

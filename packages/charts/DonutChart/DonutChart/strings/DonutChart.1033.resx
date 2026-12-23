@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DonutChart_Display_Key" xml:space="preserve">
+    <value>DonutChart</value>
+  </data>
+  <data name="DonutChart_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Charts DonutChart as a dataset of (legend, value, colour) arcs.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: ClearSelection.</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Chart title (accessible name only; not drawn visually).</value>
+  </data>
+  <data name="Height_Display_Key" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="Height_Desc_Key" xml:space="preserve">
+    <value>Chart height in px. 0 = use the height allocated to the control by the host.</value>
+  </data>
+  <data name="Width_Display_Key" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="Width_Desc_Key" xml:space="preserve">
+    <value>Chart width in px. 0 = use the width allocated to the control by the host.</value>
+  </data>
+  <data name="InnerRadius_Display_Key" xml:space="preserve">
+    <value>InnerRadius</value>
+  </data>
+  <data name="InnerRadius_Desc_Key" xml:space="preserve">
+    <value>Inner radius of the donut, in px. Empty = chart default.</value>
+  </data>
+  <data name="ValueInsideDonut_Display_Key" xml:space="preserve">
+    <value>ValueInsideDonut</value>
+  </data>
+  <data name="ValueInsideDonut_Desc_Key" xml:space="preserve">
+    <value>Text/value shown in the centre of the donut.</value>
+  </data>
+  <data name="ShowLabelsInPercent_Display_Key" xml:space="preserve">
+    <value>ShowLabelsInPercent</value>
+  </data>
+  <data name="ShowLabelsInPercent_Desc_Key" xml:space="preserve">
+    <value>Shows arc labels as a percentage of the total instead of the raw value.</value>
+  </data>
+  <data name="HideLabels_Display_Key" xml:space="preserve">
+    <value>HideLabels</value>
+  </data>
+  <data name="HideLabels_Desc_Key" xml:space="preserve">
+    <value>Hides the arc value labels.</value>
+  </data>
+  <data name="HideLegend_Display_Key" xml:space="preserve">
+    <value>HideLegend</value>
+  </data>
+  <data name="HideLegend_Desc_Key" xml:space="preserve">
+    <value>Hides the legend.</value>
+  </data>
+  <data name="HideTooltip_Display_Key" xml:space="preserve">
+    <value>HideTooltip</value>
+  </data>
+  <data name="HideTooltip_Desc_Key" xml:space="preserve">
+    <value>Hides the hover callout.</value>
+  </data>
+  <data name="Culture_Display_Key" xml:space="preserve">
+    <value>Culture</value>
+  </data>
+  <data name="Culture_Desc_Key" xml:space="preserve">
+    <value>Culture (e.g. en-GB) used to localize numbers.</value>
+  </data>
+  <data name="RoundCorners_Display_Key" xml:space="preserve">
+    <value>RoundCorners</value>
+  </data>
+  <data name="RoundCorners_Desc_Key" xml:space="preserve">
+    <value>Rounds the ends of each arc.</value>
+  </data>
+  <data name="Order_Display_Key" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="Order_Desc_Key" xml:space="preserve">
+    <value>Legend/arc rendering order.</value>
+  </data>
+  <data name="Order_default_Display_Key" xml:space="preserve">
+    <value>As provided</value>
+  </data>
+  <data name="Order_sorted_Display_Key" xml:space="preserve">
+    <value>Sorted by value, descending</value>
+  </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey (or record id) of the most recently clicked arc.</value>
+  </data>
+  <data name="SelectedLegend_Display_Key" xml:space="preserve">
+    <value>SelectedLegend</value>
+  </data>
+  <data name="SelectedLegend_Desc_Key" xml:space="preserve">
+    <value>Legend of the most recently clicked arc.</value>
+  </data>
+  <data name="SelectedValue_Display_Key" xml:space="preserve">
+    <value>SelectedValue</value>
+  </data>
+  <data name="SelectedValue_Desc_Key" xml:space="preserve">
+    <value>Value of the most recently clicked arc.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Item key involved in the most recent event.</value>
+  </data>
+  <data name="EventValue_Display_Key" xml:space="preserve">
+    <value>EventValue</value>
+  </data>
+  <data name="EventValue_Desc_Key" xml:space="preserve">
+    <value>Value involved in the most recent event.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Arcs_Display_Key" xml:space="preserve">
+    <value>Arcs</value>
+  </data>
+  <data name="Arcs_Desc_Key" xml:space="preserve">
+    <value>One row per arc.</value>
+  </data>
+  <data name="ItemCategory_Display_Key" xml:space="preserve">
+    <value>ItemCategory</value>
+  </data>
+  <data name="ItemCategory_Desc_Key" xml:space="preserve">
+    <value>Arc legend.</value>
+  </data>
+  <data name="ItemValue_Display_Key" xml:space="preserve">
+    <value>ItemValue</value>
+  </data>
+  <data name="ItemValue_Desc_Key" xml:space="preserve">
+    <value>Arc value.</value>
+  </data>
+  <data name="ItemColor_Display_Key" xml:space="preserve">
+    <value>ItemColor</value>
+  </data>
+  <data name="ItemColor_Desc_Key" xml:space="preserve">
+    <value>Arc colour (hex / CSS colour). Text, not TwoOptions.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>Optional arc key returned in SelectedKey/EventKey (default: record id).</value>
+  </data>
+</root>
