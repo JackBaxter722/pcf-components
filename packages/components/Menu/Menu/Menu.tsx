@@ -94,14 +94,9 @@ export interface MenuViewProps {
     onCheckedChange: (name: string, checkedItems: string[]) => void;
 }
 
-// Descendants beyond the first submenu level are flattened into that submenu's list.
-function flatten(nodes: ItemTreeNode[]): DatasetItem[] {
-    return nodes.flatMap((n) => [n.item, ...flatten(n.children)]);
-}
-
 interface Entry {
     item: DatasetItem;
-    sub?: DatasetItem[];
+    sub?: Entry[];
 }
 
 export function MenuView(props: MenuViewProps): React.ReactElement {
@@ -132,14 +127,13 @@ export function MenuView(props: MenuViewProps): React.ReactElement {
             secondaryContent: item.secondaryText,
         };
         if (sub) {
-            const subEntries = sub.map((i) => ({ item: i }));
             return menu(
-                { key: item.key, ...menuProps(subEntries) },
+                { key: item.key, ...menuProps(sub) },
                 <MenuTrigger disableButtonEnhancement>
                     <MenuItem {...common}>{item.text}</MenuItem>
                 </MenuTrigger>,
                 <MenuPopover>
-                    <MenuList>{renderList(subEntries)}</MenuList>
+                    <MenuList>{renderList(sub)}</MenuList>
                 </MenuPopover>,
             );
         }
@@ -178,10 +172,11 @@ export function MenuView(props: MenuViewProps): React.ReactElement {
     };
 
     // Dividers/headers never own a submenu: their children are promoted to the same level after them.
+    // Any other item with children becomes a nested Menu, recursively, so a hierarchy of any depth nests fully.
     const toEntries = (nodes: ItemTreeNode[]): Entry[] =>
         nodes.flatMap((node): Entry[] => {
             if (["divider", "header"].includes(node.item.itemType)) return [{ item: node.item }, ...toEntries(node.children)];
-            return [{ item: node.item, sub: node.children.length ? flatten(node.children) : undefined }];
+            return [{ item: node.item, sub: node.children.length ? toEntries(node.children) : undefined }];
         });
     const rootEntries = toEntries(buildItemTree(props.items));
 

@@ -8,7 +8,7 @@
     <value>Menu</value>
   </data>
   <data name="Menu_Desc_Key" xml:space="preserve">
-    <value>Wraps Fluent UI v9 Menu/MenuTrigger/MenuPopover/MenuList/MenuItem/MenuItemCheckbox/MenuItemRadio/MenuGroup/MenuDivider: a trigger button that opens a dataset-driven menu with items, checkbox/radio groups, headers, dividers and one level of submenu.</value>
+    <value>Wraps Fluent UI v9 Menu/MenuTrigger/MenuPopover/MenuList/MenuItem/MenuItemCheckbox/MenuItemRadio/MenuGroup/MenuDivider: a trigger button that opens a dataset-driven menu with items, checkbox/radio groups, headers, dividers and nested submenus of any depth.</value>
   </data>
   <data name="InputEvent_Display_Key" xml:space="preserve">
     <value>InputEvent</value>
