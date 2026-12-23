@@ -12,8 +12,6 @@ Storybook parity: not yet mapped — see `parity/PageHeader.json`.
 |---|---|---|---|---|
 | Title | SingleLine.Text | input | yes | Page title. |
 | Subtitle | SingleLine.Text | input | no | Text under the title. |
-| Meta | Multiple | input | no | JSON array of { label, value } shown as a metadata strip. |
-| Actions | Multiple | input | no | JSON array of { key, label, appearance, disabled } buttons. |
 | ShowBack | TwoOptions | input | no | Shows the back button. |
 | BackLabel | SingleLine.Text | input | no | Back button text. |
 | BadgeText | SingleLine.Text | input | no | Status badge text; hidden when empty. |
@@ -30,12 +28,25 @@ Storybook parity: not yet mapped — see `parity/PageHeader.json`.
 | OnBack | event | Raised when the back button is pressed. |
 | OnAction | event | Raised when an action button is pressed (see ActionKey). |
 
+## Datasets
+
+### Meta
+
+- `MetaLabel` (SingleLine.Text)
+- `MetaValue` (SingleLine.Text)
+
+### Actions
+
+- `ActionKey` (SingleLine.Text)
+- `ActionLabel` (SingleLine.Text)
+- `ActionAppearance` (SingleLine.Text)
+- `ActionDisabled` (TwoOptions)
 
 ## Parity
 
 Status: verified · Bundle tier: none
 
-Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked PageHeader.tsx's Fluent usage against the published .d.ts: BadgeColor's 8 enum values exactly match BadgeProps.color; the back/action buttons' appearance values match ButtonProps.appearance; ShowDivider maps straight to Divider. The title now uses typographyStyles.title3 (its old hardcoded 24px/600 matched that preset exactly) and the meta strip's label/value use typographyStyles.caption1/caption1Strong (old 12px, regular/600), so they track the Fluent 2 type ramp instead of hardcoded px values.
+Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked PageHeader.tsx's Fluent usage against the published .d.ts: BadgeColor's 8 enum values exactly match BadgeProps.color; the back/action buttons' appearance values match ButtonProps.appearance; ShowDivider maps straight to Divider. The title now uses typographyStyles.title3 (its old hardcoded 24px/600 matched that preset exactly) and the meta strip's label/value use typographyStyles.caption1/caption1Strong (old 12px, regular/600), so they track the Fluent 2 type ramp instead of hardcoded px values. Meta and Actions were originally ofType Multiple (a JSON-array-in-a-string property); they are now real datasets, following the same shared-column convention already used by the dataset-template controls (Menu's Items, Nav's Items, etc. - see core/dataset.ts) so a maker binds a Power Fx Table instead of hand-authoring JSON. This is a breaking change to the two properties' names and types; ActionAppearance stays a free SingleLine.Text column (matching ButtonProps.appearance's 5 string values) rather than an Enum, since PCF dataset columns in this codebase are never declared as Enum (see Menu.Items for precedent).
 
 ## Unmapped Fluent props
 

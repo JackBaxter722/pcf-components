@@ -1,7 +1,33 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { parseJson } from "../../../core/forms";
 import { ActionItem, MetaItem, PageHeaderView } from "./PageHeader";
+
+type DataSet = ComponentFramework.PropertyTypes.DataSet;
+
+function readMeta(dataset: DataSet | undefined): MetaItem[] {
+    if (!dataset || dataset.loading) return [];
+    return dataset.sortedRecordIds.map((id) => {
+        const r = dataset.records[id];
+        return {
+            label: (r.getValue("MetaLabel") as string | null) ?? undefined,
+            value: (r.getValue("MetaValue") as string | null) ?? undefined,
+        };
+    });
+}
+
+function readActions(dataset: DataSet | undefined): ActionItem[] {
+    if (!dataset || dataset.loading) return [];
+    return dataset.sortedRecordIds.map((id) => {
+        const r = dataset.records[id];
+        const appearance = r.getValue("ActionAppearance") as ActionItem["appearance"] | null;
+        return {
+            key: (r.getValue("ActionKey") as string | null) ?? id,
+            label: (r.getValue("ActionLabel") as string | null) ?? "",
+            appearance: appearance ?? undefined,
+            disabled: r.getValue("ActionDisabled") === true,
+        };
+    });
+}
 
 export class PageHeader implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -20,8 +46,8 @@ export class PageHeader implements ComponentFramework.ReactControl<IInputs, IOut
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
         this.context = context;
         const p = context.parameters;
-        const meta = parseJson<MetaItem[]>(p.Meta.raw, []);
-        const actions = parseJson<ActionItem[]>(p.Actions.raw, []);
+        const meta = readMeta(p.Meta);
+        const actions = readActions(p.Actions);
         const disabled = context.mode.isControlDisabled;
 
         return React.createElement(PageHeaderView, {
