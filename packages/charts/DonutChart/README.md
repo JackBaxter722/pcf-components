@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Charts DonutChart as a dataset of (legend, value, colour) arcs.
 
+![DonutChart screenshot](../../../docs/screenshots/DonutChart.png)
+
 Family: Charts · Template: dataset · Fluent delivery: bundled-private
 
 Storybook parity: not yet mapped — see `parity/DonutChart.json`.

@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Input as a bound text field.
 
+![Input screenshot](../../../docs/screenshots/Input.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-input--default — see `parity/Input.json`.

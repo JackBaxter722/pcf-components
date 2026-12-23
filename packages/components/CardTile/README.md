@@ -2,6 +2,8 @@
 
 A generic content card for card-grid layouts: icon, title, subtitle, body text, a status badge and up to two action buttons.
 
+![CardTile screenshot](../../../docs/screenshots/CardTile.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: not yet mapped — see `parity/CardTile.json`.

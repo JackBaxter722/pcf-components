@@ -1,0 +1,12 @@
+{
+    "compilerOptions": {
+        "jsx": "react",
+        "target": "es2020",
+        "module": "esnext",
+        "moduleResolution": "node",
+        "lib": ["ES2020", "DOM"],
+        "skipLibCheck": true,
+        "allowJs": true,
+        "esModuleInterop": true
+    }
+}

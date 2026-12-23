@@ -2,6 +2,8 @@
 
 Renders a Fluent UI v9 Toaster and shows toasts (Toast/ToastTitle/ToastBody/ToastTrigger) from InputEvent commands: Show:<intent>|<title>|<body>, Dismiss:<id>, DismissAll.
 
+![Toast screenshot](../../../docs/screenshots/Toast.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-toast--default, components-toast--intent, components-toast--toast-positions, components-toast--offset, components-toast--toaster-limit, components-toast--pause-on-hover, components-toast--dismiss-toast, components-toast--dismiss-all, components-toast--custom-timeout, components-toast--inline — see `parity/Toast.json`.

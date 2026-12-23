@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Switch.
 
+![Switch screenshot](../../../docs/screenshots/Switch.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-switch--default — see `parity/Switch.json`.

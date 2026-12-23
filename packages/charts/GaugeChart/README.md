@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Charts GaugeChart as a dataset of (legend, size, colour) segments plus a current value.
 
+![GaugeChart screenshot](../../../docs/screenshots/GaugeChart.png)
+
 Family: Charts · Template: dataset · Fluent delivery: bundled-private
 
 Storybook parity: not yet mapped — see `parity/GaugeChart.json`.

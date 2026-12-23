@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Drawer (inline variant) with DrawerHeader/DrawerHeaderTitle/DrawerBody. Open state is exposed as IsOpen and driven by Open/InputEvent; content is Body text and/or an Items list.
 
+![Drawer screenshot](../../../docs/screenshots/Drawer.png)
+
 Family: Components · Template: dataset · Fluent delivery: platform
 
 Storybook parity: components-drawer--inline, components-drawer--with-title, components-drawer--position, components-drawer--size, components-drawer--custom-size, components-drawer--separator — see `parity/Drawer.json`.

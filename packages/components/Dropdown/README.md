@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Dropdown (a button-triggered listbox, no typing) inside Field as a dataset-driven single/multi select (e.g. status, asset class). Distinct from Select (native <select>) and Combobox (typeable).
 
+![Dropdown screenshot](../../../docs/screenshots/Dropdown.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-dropdown--default, components-dropdown--appearance, components-dropdown--size, components-dropdown--multiselect, components-dropdown--clearable, components-dropdown--controlled, components-dropdown--controlling-open-and-close, components-dropdown--grouped, components-dropdown--complex-options, components-dropdown--disabled, components-dropdown--with-field — see `parity/Dropdown.json`.

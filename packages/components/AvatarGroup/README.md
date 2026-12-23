@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 AvatarGroup/AvatarGroupItem/AvatarGroupPopover over a People dataset (e.g. inspectors on a job); overflow people open the AvatarGroupPopover.
 
+![AvatarGroup screenshot](../../../docs/screenshots/AvatarGroup.png)
+
 Family: Components · Template: dataset · Fluent delivery: platform
 
 Storybook parity: components-avatargroup--default, components-avatargroup--layout, components-avatargroup--size-spread, components-avatargroup--size-stack, components-avatargroup--size-pie, components-avatargroup--indicator, components-avatargroup--tooltip — see `parity/AvatarGroup.json`.

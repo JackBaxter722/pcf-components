@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 MessageBar/MessageBarBody/MessageBarTitle/MessageBarActions inside a MessageBarGroup, driven by a Messages dataset (intent, title, body, optional action and dismiss).
 
+![MessageBar screenshot](../../../docs/screenshots/MessageBar.png)
+
 Family: Components · Template: dataset · Fluent delivery: platform
 
 Storybook parity: components-messagebar--default, components-messagebar--intent, components-messagebar--manual-layout, components-messagebar--shape, components-messagebar--actions, components-messagebar--dismiss, components-messagebar--animation — see `parity/MessageBar.json`.

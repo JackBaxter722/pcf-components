@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Menu/MenuTrigger/MenuPopover/MenuList/MenuItem/MenuItemCheckbox/MenuItemRadio/MenuGroup/MenuDivider: a trigger button that opens a dataset-driven menu with items, checkbox/radio groups, headers, dividers and nested submenus of any depth.
 
+![Menu screenshot](../../../docs/screenshots/Menu.png)
+
 Family: Components · Template: dataset · Fluent delivery: platform
 
 Storybook parity: components-menu-menu--default, components-menu-menu--menu-items-with-icons, components-menu-menu--checkbox-items, components-menu-menu--controlled-checkbox-items, components-menu-menu--radio-items, components-menu-menu--controlled-radio-items, components-menu-menu--grouping-items, components-menu-menu--nested-submenus, components-menu-menu--controlling-open-and-close, components-menu-menu--secondary-content-for-menu-items — see `parity/Menu.json`.

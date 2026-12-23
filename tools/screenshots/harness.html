@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  #root { display: inline-block; padding: 16px; }
+  /* Disable transitions/animations (drawer slide-in, etc.) so the first rendered frame is already
+     in its settled end-state instead of a mid-transition one. */
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="./dist/bundle.js"></script>
+</body>
+</html>

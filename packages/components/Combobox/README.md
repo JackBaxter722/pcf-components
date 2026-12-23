@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Combobox (a typeable input with an option list) inside Field; type to filter the dataset options or, with Freeform, enter text that is not in the list. Distinct from Dropdown (no typing) and Select (native <select>).
 
+![Combobox screenshot](../../../docs/screenshots/Combobox.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-combobox--default, components-combobox--appearance, components-combobox--size, components-combobox--multiselect, components-combobox--clearable, components-combobox--controlled, components-combobox--controlling-open-and-close, components-combobox--freeform, components-combobox--filtering, components-combobox--grouped, components-combobox--complex-options, components-combobox--disabled — see `parity/Combobox.json`.

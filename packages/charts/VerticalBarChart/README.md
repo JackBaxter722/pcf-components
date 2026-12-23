@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Charts VerticalBarChart as a dataset of (category, value, colour) bars.
 
+![VerticalBarChart screenshot](../../../docs/screenshots/VerticalBarChart.png)
+
 Family: Charts · Template: dataset · Fluent delivery: bundled-private
 
 Storybook parity: not yet mapped — see `parity/VerticalBarChart.json`.

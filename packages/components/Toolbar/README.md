@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Toolbar/ToolbarButton/ToolbarToggleButton/ToolbarRadioGroup/ToolbarRadioButton/ToolbarDivider: a dataset-driven command bar with buttons, toggle buttons, radio buttons and dividers.
 
+![Toolbar screenshot](../../../docs/screenshots/Toolbar.png)
+
 Family: Components · Template: dataset · Fluent delivery: platform
 
 Storybook parity: components-toolbar--default, components-toolbar--small, components-toolbar--medium, components-toolbar--large, components-toolbar--vertical, components-toolbar--controlled-toggle-button, components-toolbar--controlled-radio, components-toolbar--subtle — see `parity/Toolbar.json`.

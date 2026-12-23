@@ -2,6 +2,8 @@
 
 Section heading with description, optional count badge, optional action link and divider.
 
+![SectionHeader screenshot](../../../docs/screenshots/SectionHeader.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: not yet mapped — see `parity/SectionHeader.json`.

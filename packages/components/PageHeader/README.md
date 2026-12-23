@@ -2,6 +2,8 @@
 
 Page header with optional back button, title, subtitle, status badge, metadata strip (plant, inspector, date) and action buttons.
 
+![PageHeader screenshot](../../../docs/screenshots/PageHeader.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: not yet mapped — see `parity/PageHeader.json`.

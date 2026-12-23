@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Badge.
 
+![Badge screenshot](../../../docs/screenshots/Badge.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-badge-badge--default — see `parity/Badge.json`.

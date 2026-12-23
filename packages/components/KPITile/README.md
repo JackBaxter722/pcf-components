@@ -2,6 +2,8 @@
 
 A single KPI/stat tile: label, big value, optional icon and an optional up/down trend.
 
+![KPITile screenshot](../../../docs/screenshots/KPITile.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: not yet mapped — see `parity/KPITile.json`.

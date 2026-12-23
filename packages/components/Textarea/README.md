@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Textarea inside Field as a bound multi-line text field (e.g. inspection notes).
 
+![Textarea screenshot](../../../docs/screenshots/Textarea.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-textarea--default, components-textarea--appearance, components-textarea--controlled, components-textarea--disabled — see `parity/Textarea.json`.

@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Charts GroupedVerticalBarChart as a dataset of (category, series, value, colour) rows grouped by category.
 
+![GroupedVerticalBarChart screenshot](../../../docs/screenshots/GroupedVerticalBarChart.png)
+
 Family: Charts · Template: dataset · Fluent delivery: bundled-private
 
 Storybook parity: not yet mapped — see `parity/GroupedVerticalBarChart.json`.

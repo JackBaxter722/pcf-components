@@ -2,6 +2,8 @@
 
 Inspection questionnaire driven by JSON: questions appear or hide based on earlier answers (showIf/visibleWhen), with optional paging, progress and per-section validation. A subway-style step navigator on the left shows each section's validation/progress state with Fluent icons.
 
+![Questionnaire screenshot](../../../docs/screenshots/Questionnaire.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: components-field--default — see `parity/Questionnaire.json`.

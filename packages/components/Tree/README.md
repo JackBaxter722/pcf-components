@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 FlatTree/FlatTreeItem/TreeItemLayout (driven by useHeadlessFlatTree_unstable) as a hierarchy built from a flat dataset with ItemParentKey, with expand/collapse and single selection.
 
+![Tree screenshot](../../../docs/screenshots/Tree.png)
+
 Family: Components · Template: dataset · Fluent delivery: platform
 
 Storybook parity: components-tree--default, components-tree--flat-tree, components-tree--use-headless-flat-tree, components-tree--open-items-controlled, components-tree--size, components-tree--appearance, components-tree--icon-before-and-after — see `parity/Tree.json`.

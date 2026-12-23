@@ -2,6 +2,8 @@
 
 Multi-step progress indicator (horizontal or vertical) for wizards and multi-step custom pages.
 
+![Stepper screenshot](../../../docs/screenshots/Stepper.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: not yet mapped — see `parity/Stepper.json`.

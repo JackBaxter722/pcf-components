@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Popover/PopoverTrigger/PopoverSurface. The control renders its own trigger Button; the surface shows Title/Body text and an optional list of action buttons (Items).
 
+![Popover screenshot](../../../docs/screenshots/Popover.png)
+
 Family: Components · Template: dataset · Fluent delivery: platform
 
 Storybook parity: components-popover--default, components-popover--appearance, components-popover--with-arrow, components-popover--trapping-focus, components-popover--controlling-open-and-close, components-popover--anchor-to-custom-target — see `parity/Popover.json`.

@@ -2,6 +2,8 @@
 
 Placeholder content for an empty list/grid/search result: icon, title, description and up to two action buttons.
 
+![EmptyState screenshot](../../../docs/screenshots/EmptyState.png)
+
 Family: Components · Template: field · Fluent delivery: platform
 
 Storybook parity: not yet mapped — see `parity/EmptyState.json`.

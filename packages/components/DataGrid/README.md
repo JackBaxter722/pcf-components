@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 DataGrid, dataset-driven per the DetailsList pattern: Records + Columns datasets, typed columns (text, link, badge, actions), a shared RowActions dataset (inline hover actions and a More-horizontal menu), selection and client-side sort.
 
+![DataGrid screenshot](../../../docs/screenshots/DataGrid.png)
+
 Family: Components · Template: dataset · Fluent delivery: platform
 
 Storybook parity: components-datagrid-datagrid--default — see `parity/DataGrid.json`.

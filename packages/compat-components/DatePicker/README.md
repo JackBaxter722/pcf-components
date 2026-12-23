@@ -2,6 +2,8 @@
 
 Wraps the Fluent UI v9 DatePicker from the pre-1.0 @fluentui/react-datepicker-compat package inside Field as a date-only picker (e.g. inspection due date) with time-zone-safe SelectedDate/SelectedDateText outputs.
 
+![DatePicker screenshot](../../../docs/screenshots/DatePicker.png)
+
 Family: Compat Components · Template: field · Fluent delivery: bundled
 
 Storybook parity: compat-components-datepicker--default, compat-components-datepicker--controlled, compat-components-datepicker--custom-date-formatting, compat-components-datepicker--date-boundaries, compat-components-datepicker--date-range, compat-components-datepicker--disabled, compat-components-datepicker--error-handling, compat-components-datepicker--first-day-of-the-week, compat-components-datepicker--localized, compat-components-datepicker--required, compat-components-datepicker--text-input, compat-components-datepicker--week-numbers — see `parity/DatePicker.json`.

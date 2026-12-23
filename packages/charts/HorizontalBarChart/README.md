@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Charts HorizontalBarChart (the simple part-to-whole / absolute-scale variant, no value axis) as a dataset of rows, each made of one or more coloured segments.
 
+![HorizontalBarChart screenshot](../../../docs/screenshots/HorizontalBarChart.png)
+
 Family: Charts · Template: dataset · Fluent delivery: bundled-private
 
 Storybook parity: not yet mapped — see `parity/HorizontalBarChart.json`.

@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Charts LineChart as a dataset of (series, x, y, colour) points, e.g. plant sensor readings over time.
 
+![LineChart screenshot](../../../docs/screenshots/LineChart.png)
+
 Family: Charts · Template: dataset · Fluent delivery: bundled-private
 
 Storybook parity: not yet mapped — see `parity/LineChart.json`.

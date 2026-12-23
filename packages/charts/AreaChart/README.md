@@ -2,6 +2,8 @@
 
 Wraps Fluent UI v9 Charts AreaChart as a dataset of (series, x, y, colour) points, e.g. stacked or filled plant trends over time.
 
+![AreaChart screenshot](../../../docs/screenshots/AreaChart.png)
+
 Family: Charts · Template: dataset · Fluent delivery: bundled-private
 
 Storybook parity: not yet mapped — see `parity/AreaChart.json`.
