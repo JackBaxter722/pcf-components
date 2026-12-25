@@ -339,5 +339,6 @@
       "prop": "onOpenChange event object",
       "reason": "Only the open flag is surfaced (EventValue)."
     }
-  ]
+  ],
+  "guidanceNotes": "Found and fixed a real accessibility gap via the Fluent-docs audit (PopoverBestPractices.md, github.com/microsoft/fluentui): \"If there are no interactive items in the Popover content, set tabIndex={-1} on the PopoverSurface and give it an accessible name.\" With no Items, Title/Body render as plain text with nothing focusable and no accessible name for the surface itself. Fixed: when Items is empty, PopoverSurface now gets tabIndex={-1} and aria-label falling back through Title, then Body, then TriggerLabel. Left untouched when Items is non-empty, since the buttons it renders are already focusable and self-naming."
 }

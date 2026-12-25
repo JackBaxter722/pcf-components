@@ -98,6 +98,20 @@ describe("Popover", () => {
         expect((view.container.querySelector("button") as HTMLButtonElement).disabled).toBe(true);
         view.unmount();
     });
+
+    it("gives the surface tabIndex=-1 and an accessible name when it has no interactive items, per Fluent's guidance", () => {
+        const { view } = setup({ Open: true, Items: mockDataset([]) });
+        expect(surface()?.getAttribute("tabindex")).toBe("-1");
+        expect(surface()?.getAttribute("aria-label")).toBe("Pump P-101");
+        view.unmount();
+    });
+
+    it("does not set tabIndex/aria-label on the surface when it has interactive items", () => {
+        const { view } = setup({ Open: true });
+        expect(surface()?.hasAttribute("tabindex")).toBe(false);
+        expect(surface()?.hasAttribute("aria-label")).toBe(false);
+        view.unmount();
+    });
 });
 
 describe("Popover sizing", () => {
