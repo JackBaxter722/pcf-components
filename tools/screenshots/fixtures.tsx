@@ -27,6 +27,7 @@ import { Nav as NavCtrl } from "../../packages/components/Nav/Nav/index";
 import { PageHeader as PageHeaderCtrl } from "../../packages/components/PageHeader/PageHeader/index";
 import { PeoplePicker as PeoplePickerCtrl } from "../../packages/components/PeoplePicker/PeoplePicker/index";
 import { Popover as PopoverCtrl } from "../../packages/components/Popover/Popover/index";
+import { RadioGroup as RadioGroupCtrl } from "../../packages/components/RadioGroup/RadioGroup/index";
 import { Questionnaire as QuestionnaireCtrl } from "../../packages/components/Questionnaire/Questionnaire/index";
 import { SectionHeader as SectionHeaderCtrl } from "../../packages/components/SectionHeader/SectionHeader/index";
 import { Stepper as StepperCtrl } from "../../packages/components/Stepper/Stepper/index";
@@ -220,6 +221,20 @@ export const fixtures: Record<string, Fixture> = {
             InputEvent: "Open",
         },
         width: 260,
+    },
+
+    RadioGroup: {
+        Ctrl: RadioGroupCtrl,
+        parameters: {
+            Options: mockDataset([
+                { id: "1", ItemKey: "open", ItemText: "Open" },
+                { id: "2", ItemKey: "defect", ItemText: "Defect" },
+                { id: "3", ItemKey: "closed", ItemText: "Closed", ItemDisabled: true },
+            ]),
+            Label: "Status",
+            DefaultSelectedKey: "defect",
+        },
+        width: 200,
     },
 
     EmptyState: {
