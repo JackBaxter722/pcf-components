@@ -8,6 +8,7 @@
       <value name="large" display-name-key="Size_large_Display_Key">large</value>
     </property>
     <property name="Vertical" display-name-key="Vertical_Display_Key" description-key="Vertical_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="AriaLabel" display-name-key="AriaLabel_Display_Key" description-key="AriaLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="subtle">
       <value name="subtle" display-name-key="Appearance_subtle_Display_Key">subtle</value>
       <value name="transparent" display-name-key="Appearance_transparent_Display_Key">transparent</value>

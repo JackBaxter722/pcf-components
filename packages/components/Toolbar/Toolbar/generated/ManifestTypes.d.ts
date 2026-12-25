@@ -6,6 +6,7 @@
 export interface IInputs {
     Size: ComponentFramework.PropertyTypes.EnumProperty<"small" | "medium" | "large">;
     Vertical: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    AriaLabel: ComponentFramework.PropertyTypes.StringProperty;
     Appearance: ComponentFramework.PropertyTypes.EnumProperty<"subtle" | "transparent" | "primary">;
     Items: ComponentFramework.PropertyTypes.DataSet;
 }

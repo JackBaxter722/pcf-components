@@ -20,6 +20,7 @@ export const isChecked = (item: DatasetItem): boolean => item.itemType === "togg
 
 export interface ToolbarViewProps {
     items: DatasetItem[];
+    ariaLabel: string | undefined;
     size: "small" | "medium" | "large";
     vertical: boolean;
     appearance: "subtle" | "transparent" | "primary";
@@ -77,6 +78,7 @@ export function ToolbarView(props: ToolbarViewProps): React.ReactElement {
 
     return (
         <FluentToolbar
+            aria-label={props.ariaLabel ?? undefined}
             size={props.size}
             vertical={props.vertical}
             checkedValues={checkedValues}

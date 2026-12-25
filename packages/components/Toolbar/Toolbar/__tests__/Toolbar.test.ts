@@ -83,6 +83,12 @@ describe("Toolbar", () => {
         view.unmount();
     });
 
+    it("gives the toolbar an accessible name via AriaLabel, per Fluent's guidance to label each toolbar", () => {
+        const { view } = setup({ AriaLabel: "Formatting" });
+        expect(view.container.querySelector('[role="toolbar"]')?.getAttribute("aria-label")).toBe("Formatting");
+        view.unmount();
+    });
+
     it("keeps a disabled item focusable when ItemDisabledFocusable is set", () => {
         const { view } = setup({}, [
             ...rows,
