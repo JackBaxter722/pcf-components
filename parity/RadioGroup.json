@@ -1,0 +1,62 @@
+{
+  "component": "RadioGroup",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-radio@9.3.6"
+  ],
+  "stories": [
+    {
+      "id": "components-radiogroup--default",
+      "status": "verified"
+    },
+    {
+      "id": "components-radiogroup--horizontal",
+      "status": "verified"
+    },
+    {
+      "id": "components-radiogroup--disabled",
+      "status": "verified"
+    },
+    {
+      "id": "components-radiogroup--disabled-item",
+      "status": "verified"
+    },
+    {
+      "id": "components-radiogroup--required",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "DefaultSelectedKey",
+    "Layout",
+    "Label",
+    "Hint",
+    "Required",
+    "ValidationState",
+    "ValidationMessage",
+    "Orientation",
+    "SelectedKey",
+    "SelectedText",
+    "EventName",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against the installed react-radio .d.ts. Real exports: RadioGroup (name, value, defaultValue, onChange -> RadioGroupOnChangeData{value}, layout: 'vertical'|'horizontal'|'horizontal-stacked', disabled, required), Radio (value, disabled, labelPosition). The control is fully controlled: RadioGroup's value is driven by the live SelectedKey, same pattern as Dropdown's selection store; a Radio is rendered per Options row using the shared ItemKey/ItemText/ItemDisabled dataset fields also used by Dropdown's Options dataset, so the two datasets are interchangeable (e.g. reuse one set of option records for both a Dropdown and a RadioGroup bound to the same choice field). DefaultSelectedKey seeds the initial selection the same way Dropdown's DefaultSelectedKeys does, applied only when the bound value changes so a user pick is never overwritten by an unchanged default. The group-level disabled/required apply to every Radio; ItemDisabled additionally disables a single option. labelPosition is left at Fluent's default ('after', or 'below' under horizontal-stacked) since there is no per-item override need for a flat option list. Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed.",
+  "unmappedProps": [
+    {
+      "prop": "RadioGroup name",
+      "reason": "Generated internally per instance; not configurable."
+    },
+    {
+      "prop": "Radio labelPosition",
+      "reason": "Not exposed per item; left at Fluent's default for a flat option list."
+    },
+    {
+      "prop": "Radio label slot (rich content)",
+      "reason": "Arbitrary child content is not expressible in PCF; label is ItemText only."
+    }
+  ]
+}

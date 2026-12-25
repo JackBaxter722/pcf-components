@@ -1,0 +1,152 @@
+{
+  "name": "RadioGroup",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "components-radiogroup--default",
+    "components-radiogroup--horizontal",
+    "components-radiogroup--disabled",
+    "components-radiogroup--disabled-item",
+    "components-radiogroup--required"
+  ],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "sizeTier": "none",
+  "description": "Wraps Fluent UI v9 RadioGroup/Radio as a single-select list of options from the Options dataset, in the same Field (Label/Hint/Required/ValidationState) shape as Dropdown/Combobox/Input.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-radio@9.3.6"
+  ],
+  "parityNotes": "Verified against the installed react-radio .d.ts. Real exports: RadioGroup (name, value, defaultValue, onChange -> RadioGroupOnChangeData{value}, layout: 'vertical'|'horizontal'|'horizontal-stacked', disabled, required), Radio (value, disabled, labelPosition). The control is fully controlled: RadioGroup's value is driven by the live SelectedKey, same pattern as Dropdown's selection store; a Radio is rendered per Options row using the shared ItemKey/ItemText/ItemDisabled dataset fields also used by Dropdown's Options dataset, so the two datasets are interchangeable (e.g. reuse one set of option records for both a Dropdown and a RadioGroup bound to the same choice field). DefaultSelectedKey seeds the initial selection the same way Dropdown's DefaultSelectedKeys does, applied only when the bound value changes so a user pick is never overwritten by an unchanged default. The group-level disabled/required apply to every Radio; ItemDisabled additionally disables a single option. labelPosition is left at Fluent's default ('after', or 'below' under horizontal-stacked) since there is no per-item override need for a flat option list. Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed.",
+  "properties": [
+    {
+      "name": "DefaultSelectedKey",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Initial selection (an Options ItemKey). Applied once, and again whenever this value itself changes; a later user pick is not overwritten by an unchanged default."
+    },
+    {
+      "name": "Layout",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "vertical",
+      "description": "How the Radio items are arranged.",
+      "enumValues": [
+        { "name": "vertical", "displayName": "Vertical" },
+        { "name": "horizontal", "displayName": "Horizontal" },
+        { "name": "horizontal-stacked", "displayName": "Horizontal Stacked" }
+      ]
+    },
+    {
+      "name": "Label",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field label."
+    },
+    {
+      "name": "Hint",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field hint text below the group."
+    },
+    {
+      "name": "Required",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Marks the field as required and every Radio item as required."
+    },
+    {
+      "name": "ValidationState",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "description": "Field validation state.",
+      "enumValues": [
+        { "name": "none", "displayName": "None" },
+        { "name": "error", "displayName": "Error" },
+        { "name": "warning", "displayName": "Warning" },
+        { "name": "success", "displayName": "Success" }
+      ]
+    },
+    {
+      "name": "ValidationMessage",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Field validation message."
+    },
+    {
+      "name": "Orientation",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "vertical",
+      "description": "Field label/content orientation.",
+      "enumValues": [
+        { "name": "vertical", "displayName": "Vertical" },
+        { "name": "horizontal", "displayName": "Horizontal" }
+      ]
+    },
+    {
+      "name": "SelectedKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "ItemKey of the selected option."
+    },
+    {
+      "name": "SelectedText",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "ItemText of the selected option."
+    },
+    {
+      "name": "EventName",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Name of the most recently raised event."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnChange",
+      "isCommonEvent": true,
+      "description": "Raised when the selection changes. SelectedKey/SelectedText are updated first."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Options",
+      "description": "Options in display order, one Radio per row. Same shape as Dropdown's Options dataset.",
+      "propertySet": [
+        { "name": "ItemKey", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemText", "ofType": "SingleLine.Text", "usage": "input" },
+        { "name": "ItemDisabled", "ofType": "TwoOptions", "usage": "input" }
+      ]
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "RadioGroup name",
+      "reason": "Generated internally per instance; not configurable."
+    },
+    {
+      "prop": "Radio labelPosition",
+      "reason": "Not exposed per item; left at Fluent's default for a flat option list."
+    },
+    {
+      "prop": "Radio label slot (rich content)",
+      "reason": "Arbitrary child content is not expressible in PCF; label is ItemText only."
+    }
+  ]
+}
