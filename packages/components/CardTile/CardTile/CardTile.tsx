@@ -38,9 +38,27 @@ export const CardTileView = ({
     const Icon = iconName ? (resolveIcon(iconName) as React.ComponentType<React.SVGAttributes<SVGElement>> | undefined) : undefined;
     const hasActions = Boolean(primaryActionLabel) || Boolean(secondaryActionLabel);
 
+    // Fluent's own Card docs model a clickable card via a nested Button/Link as the real
+    // activation target (focusMode="off"), not role="button" on the Card itself -- but this
+    // control's whole-tile-click design predates that guidance and isn't being redesigned here.
+    // What was a real bug (confirmed against Card's real root, a plain <div> with no native
+    // Enter/Space handling): role="button" with no keyboard activation at all. Fixed with the
+    // standard ARIA authoring-practices recipe for a div[role=button], guarded so a key event
+    // that bubbled up from a nested action Button doesn't double-activate the card.
+    const onCardKeyDown = clickable
+        ? (e: React.KeyboardEvent<HTMLDivElement>): void => {
+              if (e.target !== e.currentTarget) return;
+              if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onSelect();
+              }
+          }
+        : undefined;
+
     return (
         <Card
             onClick={clickable ? onSelect : undefined}
+            onKeyDown={onCardKeyDown}
             style={clickable ? { cursor: "pointer" } : undefined}
             role={clickable ? "button" : undefined}
             tabIndex={clickable ? 0 : undefined}

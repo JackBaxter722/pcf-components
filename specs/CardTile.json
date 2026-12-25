@@ -40,5 +40,6 @@
   ],
   "unmappedProps": [
     { "prop": "Arbitrary child content", "reason": "PCF field-template controls have no slot/children mechanism to host other canvas controls; this control exposes fixed named content properties instead." }
-  ]
+  ],
+  "guidanceNotes": "Found and fixed a real keyboard-accessibility bug via the Fluent-docs audit: Fluent's own Card stories (CardAction.stories.tsx's WithAction pattern and CardBestPractices.md) model a clickable card through a nested Button/Link as the real activation target, with focusMode=\"off\" on the Card itself -- not role=\"button\" on the Card. This control's whole-tile-click design predates that guidance and isn't being redesigned here (it's an established, deliberate UX choice, not an oversight), but verifying against Card's real root (useCard.js: root is a plain <div>, confirmed no native keyboard semantics) showed the role=\"button\"/tabIndex=0 combination had no keyboard activation at all -- Enter/Space did nothing. Fixed with the standard ARIA authoring-practices recipe for a div[role=button] (onKeyDown for Enter/Space, guarded by e.target === e.currentTarget so a key event bubbling up from a nested action Button doesn't double-fire OnSelect)."
 }
