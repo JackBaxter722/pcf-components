@@ -64,7 +64,7 @@ describe("Tree", () => {
         act(() => item("Pump").click());
         expect(control.getOutputs()).toMatchObject({ SelectedKey: "pump", EventName: "Select", EventKey: "pump" });
         expect(ctx.events.OnSelect).toHaveBeenCalledTimes(1);
-        expect(item("Pump").getAttribute("aria-current")).toBe("true");
+        expect(item("Pump").getAttribute("aria-selected")).toBe("true");
         act(() => item("Line 2").click());
         expect(control.getOutputs().SelectedKey).toBe("pump");
         view.unmount();

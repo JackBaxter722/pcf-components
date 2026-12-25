@@ -78,5 +78,6 @@
     { "prop": "Tree/TreeItem (nested form)", "reason": "FlatTree was chosen instead; see parityNotes." },
     { "prop": "ItemDisabled", "reason": "TreeItem has no disabled prop in react-tree 9.17.2: a disabled item is dimmed, gets aria-disabled and cannot be selected, but can still be expanded and focused." },
     { "prop": "itemType (leaf|branch) per item", "reason": "Derived: an item with children is a branch, otherwise a leaf." }
-  ]
+  ],
+  "guidanceNotes": "Fixed during the Fluent-docs audit: the selected item was marked with aria-current=\"true\" instead of aria-selected. aria-current communicates the current page/step/location in a set of navigation links, not selection within a widget; the correct ARIA authoring-practices attribute for a selected treeitem is aria-selected, which TreeItem's own useTreeItem.js already wires through natively (it derives aria-selected from `checked` when Fluent's own selectionMode is used). This control manages selection itself via its own SelectedKey/onSelect rather than Fluent's selectionMode, so aria-selected is now passed explicitly instead."
 }
