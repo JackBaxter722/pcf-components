@@ -244,5 +244,6 @@
     }
   ],
   "unmappedProps": [],
-  "sizeTier": "icons"
+  "sizeTier": "icons",
+  "guidanceNotes": "Shares packages/core/formView.ts with Form, so the fix recorded in Form's guidanceNotes (suppressing a field's hint while it has a validation error, per Fluent's own Field guidance against showing both) applies here too -- see specs/Form.json."
 }

@@ -50,5 +50,6 @@
   ],
   "unmappedProps": [
     { "prop": "DatePicker/TimePicker", "reason": "Separate compat packages; native date/time Input used instead." }
-  ]
+  ],
+  "guidanceNotes": "Fluent UI v9's own source docs were pulled directly from github.com/microsoft/fluentui (FieldDescription.md/FieldBestPractices.md under packages/react-components/react-field/stories/src/Field; react.fluentui.dev's Storybook site itself is a JS-only shell with no fetchable text, but these underlying markdown files are plain static text and reachable). Found and fixed a real gap, shared with Questionnaire (both render fields through packages/core/formView.ts): Fluent's own doc says 'Avoid including both a validationMessage and hint text,' and Field's actual renderField_unstable (verified directly in the installed @fluentui/react-field source) renders both slots whenever both are populated, with no built-in precedence -- so a field with both a hint and an active validation error showed both lines stacked. Fixed: hint is now suppressed while a validation error is active, since the error is the more urgent message. Already confirmed compliant: 'Don't use the Field's label with Checkbox' -- renderField already omits Field's label for checkbox/switch fields (inline = type is checkbox or switch), relying on the control's own label instead, exactly as Fluent's doc recommends; 'Don't add multiple controls as a child of a single Field' -- each Field wraps exactly one control, with any secondary content (attachmentView) rendered as a sibling outside the Field rather than a second child."
 }
