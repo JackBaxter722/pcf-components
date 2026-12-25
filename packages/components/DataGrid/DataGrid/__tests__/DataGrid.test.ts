@@ -112,4 +112,18 @@ describe("DataGrid", () => {
         const { control } = setup();
         expect(control.getOutputs()).toMatchObject({ AutoWidth: expect.any(Number) as number, AutoHeight: expect.any(Number) as number });
     });
+
+    it("sets aria-label on the grid from AriaLabel", () => {
+        const { view } = setup({ AriaLabel: "Plant assets" });
+        expect(view.container.querySelector("[role='grid']")?.getAttribute("aria-label")).toBe("Plant assets");
+    });
+
+    it("gives single-select radios their position and the total selectable row count", () => {
+        const { view } = setup({ SelectionMode: "single" });
+        const radios = Array.from(view.container.querySelectorAll<HTMLElement>("input[type='radio']"));
+        expect(radios).toHaveLength(2);
+        expect(radios.map((r) => r.getAttribute("aria-posinset"))).toEqual(["1", "2"]);
+        expect(radios.every((r) => r.getAttribute("aria-setsize") === "2")).toBe(true);
+        view.unmount();
+    });
 });

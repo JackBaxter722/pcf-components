@@ -28,6 +28,13 @@
       "description": "Imperative command channel: SetFocus, ClearSelection, SetSelection:<keys comma-separated>, Sort:<column>."
     },
     {
+      "name": "AriaLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Accessible name for the grid. Required for screen readers when no visible heading precedes the grid on the canvas page."
+    },
+    {
       "name": "Size",
       "ofType": "Enum",
       "usage": "input",
@@ -308,5 +315,6 @@
       "prop": "focusMode",
       "reason": "Left at the Fluent default."
     }
-  ]
+  ],
+  "guidanceNotes": "Fluent UI v9's own source docs were pulled directly from github.com/microsoft/fluentui (DataGridDescription.md/DataGridBestPractices.md under packages/react-components/react-table/stories/src/DataGrid; react.fluentui.dev's Storybook site itself is a JS-only shell with no fetchable text, but these underlying markdown files are plain static text and reachable). Found two real accessibility gaps and fixed both: (1) this control had no way to give the grid an accessible name at all -- Fluent's doc says to use aria-labelledby when a visible heading precedes the grid, or aria-label when it has none; added an AriaLabel input property, wired to aria-label on the FluentDataGrid root. (2) Fluent's doc says single-selection radios must carry their position and the total selectable count through the row's selectionCell ('aria-posinset'/'aria-setsize'), using the logical row position rather than the mounted count for virtualized/paginated grids, so assistive tech can announce 'N of M'; this control passed no selectionCell at all. Fixed: when SelectionMode is single, each DataGridRow now gets selectionCell={{radioIndicator: {aria-posinset, aria-setsize}}}, computed from a counter over the one synchronous render pass (DataGridBody's render function is given no index of its own -- confirmed by reading the real renderDataGridBody.js source) against props.rows.length (this control has no virtualization, so the rendered and logical row counts are always equal; see the virtualization unmappedProps entry above). Also confirmed already satisfied or not applicable: a DataGridHeader row is always rendered; the role attribute is never overridden; the wrapping div's overflowX:auto plus the grid's own minWidth:0 achieve the same small-screen/high-zoom usability Fluent's own 'set a min-width style' guidance is aimed at, via horizontal scrolling instead of a fixed minimum width; 'don't use DataGrid for single-column content' is consumer-level usage guidance, not something one control instance can enforce."
 }

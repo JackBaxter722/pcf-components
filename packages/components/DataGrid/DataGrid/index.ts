@@ -134,6 +134,7 @@ export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutpu
                 columns,
                 rows,
                 actions,
+                ariaLabel: context.parameters.AriaLabel.raw ?? undefined,
                 disabled: context.mode.isControlDisabled,
                 clientSort: context.parameters.ClientSideSort.raw ?? true,
                 inlineActions: (context.parameters.InlineRowActions.raw ?? false) && actions.length > 0,
