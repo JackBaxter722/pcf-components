@@ -60,7 +60,12 @@ export const AppHeaderView = ({
             <div style={{ flex: 1 }} />
         )}
         {showNotifications ? (
-            <Button appearance="transparent" onClick={onNotificationsClick} aria-label="Notifications" style={{ position: "relative" }}>
+            <Button
+                appearance="transparent"
+                onClick={onNotificationsClick}
+                aria-label={notificationCount > 0 ? `Notifications, ${notificationCount} unread` : "Notifications"}
+                style={{ position: "relative" }}
+            >
                 <AlertIcon />
                 {notificationCount > 0 ? (
                     <Badge
