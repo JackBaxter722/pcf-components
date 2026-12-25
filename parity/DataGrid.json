@@ -18,6 +18,7 @@
   ],
   "mapsTo": [
     "InputEvent",
+    "AriaLabel",
     "Size",
     "SelectionMode",
     "SubtleSelection",

@@ -16,6 +16,12 @@
   <data name="InputEvent_Desc_Key" xml:space="preserve">
     <value>Imperative command channel: SetFocus, ClearSelection, SetSelection:&lt;keys comma-separated&gt;, Sort:&lt;column&gt;.</value>
   </data>
+  <data name="AriaLabel_Display_Key" xml:space="preserve">
+    <value>AriaLabel</value>
+  </data>
+  <data name="AriaLabel_Desc_Key" xml:space="preserve">
+    <value>Accessible name for the grid. Required for screen readers when no visible heading precedes the grid on the canvas page.</value>
+  </data>
   <data name="Size_Display_Key" xml:space="preserve">
     <value>Size</value>
   </data>

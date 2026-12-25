@@ -13,6 +13,7 @@ Storybook parity: components-datagrid-datagrid--default — see `parity/DataGrid
 | Name | Type | Usage | Required | Description |
 |---|---|---|---|---|
 | InputEvent | SingleLine.Text | input | no | Imperative command channel: SetFocus, ClearSelection, SetSelection:<keys comma-separated>, Sort:<column>. |
+| AriaLabel | SingleLine.Text | input | no | Accessible name for the grid. Required for screen readers when no visible heading precedes the grid on the canvas page. |
 | Size | Enum | input | no | Row density. |
 | SelectionMode | Enum | input | no | Row selection mode. |
 | SubtleSelection | TwoOptions | input | no | Selection checkboxes only appear on hover/focus. |

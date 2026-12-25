@@ -3,6 +3,7 @@
   <control namespace="FluentCAT" constructor="DataGrid" version="0.0.1" display-name-key="DataGrid_Display_Key" description-key="DataGrid_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
     <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="AriaLabel" display-name-key="AriaLabel_Display_Key" description-key="AriaLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
       <value name="extra-small" display-name-key="Size_extra-small_Display_Key">extra-small</value>
       <value name="small" display-name-key="Size_small_Display_Key">small</value>

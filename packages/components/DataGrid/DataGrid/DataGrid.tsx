@@ -56,6 +56,7 @@ export interface DataGridViewProps {
     columns: ColumnMeta[];
     rows: Row[];
     actions: DatasetItem[];
+    ariaLabel: string | undefined;
     disabled: boolean;
     clientSort: boolean;
     inlineActions: boolean;
@@ -208,6 +209,11 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
         }
     });
 
+    // Fluent's own guidance (DataGridDescription.md) says single-selection radios must carry their
+    // position/total via selectionCell so assistive tech can announce them; DataGridBody's render
+    // function gets no index, so track it ourselves across this one synchronous render pass.
+    let singleSelectIndex = 0;
+
     return (
         <div style={{ overflowX: "auto", width: "100%" }} ref={props.rootRef}>
             <FluentDataGrid
@@ -224,6 +230,7 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
                 subtleSelection={props.subtleSelection}
                 resizableColumns={anyResizable}
                 columnSizingOptions={sizing}
+                aria-label={props.ariaLabel ?? undefined}
                 style={{ width: "100%", minWidth: 0 }}
             >
                 <DataGridHeader>
@@ -235,7 +242,20 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
                 </DataGridHeader>
                 <DataGridBody>
                     {({ item, rowId }: { item: Row; rowId: TableRowId }) => (
-                        <DataGridRow key={rowId} onClick={() => props.onRowClick(String(rowId))}>
+                        <DataGridRow
+                            key={rowId}
+                            onClick={() => props.onRowClick(String(rowId))}
+                            selectionCell={
+                                props.selectionMode === "single"
+                                    ? {
+                                          radioIndicator: {
+                                              "aria-posinset": ++singleSelectIndex,
+                                              "aria-setsize": props.rows.length,
+                                          },
+                                      }
+                                    : undefined
+                            }
+                        >
                             {({ renderCell: renderRowCell }: { renderCell: (row: Row) => React.ReactNode }) => (
                                 <DataGridCell>{renderRowCell(item)}</DataGridCell>
                             )}
