@@ -19,7 +19,7 @@ Storybook parity: components-dropdown--default, components-dropdown--appearance,
 | Size | Enum | input | no | Fluent size. |
 | Multiselect | TwoOptions | input | no | Allow selecting several options. |
 | Clearable | TwoOptions | input | no | Show a clear button when something is selected. |
-| InlinePopup | TwoOptions | input | no | Render the option list inline in the DOM instead of a portal (better for touch screen readers). |
+| InlinePopup | TwoOptions | input | no | Render the option list inline in the DOM instead of a portal. Fluent's own guidance recommends setting this to true when possible: Safari does not support aria-owns, so without it, iOS VoiceOver cannot swipe-navigate between the trigger and the options. |
 | Positioning | Enum | input | no | Where the option list opens relative to the control (PositioningShorthand subset). |
 | Label | SingleLine.Text | input | no | Field label. |
 | Hint | SingleLine.Text | input | no | Field hint text shown under the control. |

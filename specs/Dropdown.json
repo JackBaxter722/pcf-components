@@ -119,7 +119,7 @@
       "usage": "input",
       "required": false,
       "defaultValue": "false",
-      "description": "Render the option list inline in the DOM instead of a portal (better for touch screen readers)."
+      "description": "Render the option list inline in the DOM instead of a portal. Fluent's own guidance recommends setting this to true when possible: Safari does not support aria-owns, so without it, iOS VoiceOver cannot swipe-navigate between the trigger and the options."
     },
     {
       "name": "Positioning",
@@ -386,5 +386,6 @@
       "prop": "as/ref",
       "reason": "Polymorphism and refs are not expressible."
     }
-  ]
+  ],
+  "guidanceNotes": "Fluent UI v9's own source docs were pulled directly from github.com/microsoft/fluentui (DropdownDescription.md/DropdownBestPractices.md/DropdownAccessibility.md under packages/react-components/react-combobox/stories/src/Dropdown; react.fluentui.dev's Storybook site itself is a JS-only shell with no fetchable text, but these underlying markdown files are plain static text and reachable). Confirmed already satisfied: a persistent Label (this control's fieldProps Label, not Placeholder, carries the accessible name -- Fluent's own doc says 'Don't use placeholder as a replacement for label text'); Option's keyboard type-ahead works off ItemText already, which is this control's equivalent of Fluent's 'set the Option value prop when content is JSX' rule. One real, actionable finding: Fluent's accessibility doc says 'Set inlinePopup={true} when possible for better VoiceOver support' because Safari does not support aria-owns, so without it iOS VoiceOver cannot swipe-navigate between the trigger and the options -- this control already exposes InlinePopup, but it defaults to false, matching Fluent's own component default; changing the default would be a behavior change for apps already built against it, so instead the property's description was updated to state the VoiceOver reasoning so app builders know to opt in explicitly. Also noted, not actioned: Fluent's own guidance says to use Select (a thin wrapper over the native <select>) instead of Dropdown for simple single-select cases, and a Checkbox group instead of multiselect Dropdown under 10 options -- this library has no Select control yet, which is a real gap worth flagging as a future component, but building it was not part of this audit."
 }
