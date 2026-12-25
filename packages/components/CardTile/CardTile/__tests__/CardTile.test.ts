@@ -60,6 +60,30 @@ describe("CardTile", () => {
         view.unmount();
     });
 
+    it("activates on Enter/Space, the ARIA authoring-practices recipe for a div[role=button]", () => {
+        const { ctx, view } = setup({ Clickable: true });
+        const card = view.container.querySelector('[role="button"]') as HTMLElement;
+        act(() => {
+            card.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+        });
+        expect(ctx.events.OnSelect).toHaveBeenCalledTimes(1);
+        act(() => {
+            card.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+        });
+        expect(ctx.events.OnSelect).toHaveBeenCalledTimes(2);
+        view.unmount();
+    });
+
+    it("does not double-activate when Enter is pressed on a nested action button", () => {
+        const { ctx, view } = setup({ Clickable: true, PrimaryActionLabel: "View" });
+        const button = view.container.querySelector("button") as HTMLButtonElement;
+        act(() => {
+            button.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+        });
+        expect(ctx.events.OnSelect).not.toHaveBeenCalled();
+        view.unmount();
+    });
+
     it("never raises OnSelect when Clickable is false", () => {
         const { ctx, view } = setup({ Clickable: false });
         act(() => {
