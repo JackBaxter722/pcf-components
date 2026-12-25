@@ -28,6 +28,7 @@ export interface IInputs {
     Mode: ComponentFramework.PropertyTypes.EnumProperty<"tonexty" | "tozeroy">;
     EnableGradient: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     EnablePerfOptimization: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    OptimizeLargeData: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     Points: ComponentFramework.PropertyTypes.DataSet;
 }
 export interface IOutputs {

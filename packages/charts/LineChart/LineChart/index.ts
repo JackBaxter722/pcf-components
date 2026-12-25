@@ -124,6 +124,7 @@ export class LineChart implements ComponentFramework.ReactControl<IInputs, IOutp
             data: { chartTitle: inputs.title ?? undefined, lineChartData },
             allowMultipleShapesForPoints: params.AllowMultipleShapes.raw === true,
             enablePerfOptimization: params.EnablePerfOptimization.raw === true,
+            optimizeLargeData: params.OptimizeLargeData.raw === true,
         };
 
         return withSizeReporting(this.size, React.createElement(LineChartView, { chartProps, remountKey: this.remountKey }));

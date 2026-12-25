@@ -184,6 +184,12 @@
   <data name="EnablePerfOptimization_Desc_Key" xml:space="preserve">
     <value>Enables the chart&apos;s performance optimization for large series.</value>
   </data>
+  <data name="OptimizeLargeData_Display_Key" xml:space="preserve">
+    <value>OptimizeLargeData</value>
+  </data>
+  <data name="OptimizeLargeData_Desc_Key" xml:space="preserve">
+    <value>Trades some rendering detail for performance on very large datasets. Distinct from EnablePerfOptimization -- a separate real prop confirmed to change rendering (including line-curve fallback and per-point aria-label suppression) in the installed react-charts source.</value>
+  </data>
   <data name="SelectedSeries_Display_Key" xml:space="preserve">
     <value>SelectedSeries</value>
   </data>

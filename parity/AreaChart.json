@@ -33,6 +33,7 @@
     "Mode",
     "EnableGradient",
     "EnablePerfOptimization",
+    "OptimizeLargeData",
     "SelectedSeries",
     "SelectedKey",
     "SelectedX",
@@ -84,10 +85,6 @@
     {
       "prop": "data.scatterChartData / chartData / SankeyChartData / pointOptions / pointLineOptions",
       "reason": "Belong to other chart types."
-    },
-    {
-      "prop": "optimizeLargeData",
-      "reason": "Not verified to change rendering for these charts; omitted."
     },
     {
       "prop": "isCalloutForStack / lineOptions (curve)",

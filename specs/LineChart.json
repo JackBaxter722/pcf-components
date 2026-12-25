@@ -236,6 +236,14 @@
       "description": "Enables the chart's performance optimization for large series."
     },
     {
+      "name": "OptimizeLargeData",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Trades some rendering detail for performance on very large datasets. Distinct from EnablePerfOptimization -- a separate real prop confirmed to change rendering (including line-curve fallback and per-point aria-label suppression) in the installed react-charts source."
+    },
+    {
       "name": "SelectedSeries",
       "ofType": "SingleLine.Text",
       "usage": "output",
@@ -384,10 +392,6 @@
       "reason": "Belong to other chart types."
     },
     {
-      "prop": "optimizeLargeData",
-      "reason": "Not verified to change rendering for these charts; omitted."
-    },
-    {
       "prop": "isCalloutForStack",
       "reason": "Left at chart default (true)."
     }
@@ -395,5 +399,6 @@
   "npmDependencies": {
     "@fluentui/react-components": "9.68.0",
     "@fluentui/react-charts": "9.3.30"
-  }
+  },
+  "guidanceNotes": "Fixed during the Fluent-docs audit: the previous unmappedProps note for optimizeLargeData said it was 'not verified to change rendering for these charts; omitted' -- re-checked directly against the installed react-charts 9.3.30 source (LineChart.js), which branches on props.optimizeLargeData in several places distinct from props.enablePerfOptimization (line-curve fallback, per-point aria-label suppression, role on data points -- all real, both props genuinely independent). Added an OptimizeLargeData input property wired through, alongside the already-mapped EnablePerfOptimization."
 }

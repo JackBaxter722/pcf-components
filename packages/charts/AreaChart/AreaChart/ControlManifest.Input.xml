@@ -29,6 +29,7 @@
     </property>
     <property name="EnableGradient" display-name-key="EnableGradient_Display_Key" description-key="EnableGradient_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="EnablePerfOptimization" display-name-key="EnablePerfOptimization_Display_Key" description-key="EnablePerfOptimization_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="OptimizeLargeData" display-name-key="OptimizeLargeData_Display_Key" description-key="OptimizeLargeData_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="SelectedSeries" display-name-key="SelectedSeries_Display_Key" description-key="SelectedSeries_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="SelectedX" display-name-key="SelectedX_Display_Key" description-key="SelectedX_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />

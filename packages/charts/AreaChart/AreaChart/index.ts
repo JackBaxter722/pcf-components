@@ -106,6 +106,7 @@ export class AreaChart implements ComponentFramework.ReactControl<IInputs, IOutp
                 onChange: (selected) => this.selectLegend(selected),
             },
             enablePerfOptimization: params.EnablePerfOptimization.raw === true,
+            optimizeLargeData: params.OptimizeLargeData.raw === true,
         };
 
         return withSizeReporting(this.size, React.createElement(AreaChartView, { chartProps, remountKey: this.remountKey }));
