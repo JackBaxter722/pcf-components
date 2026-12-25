@@ -305,7 +305,10 @@ export function renderField(f: FieldDef, o: FieldRenderOptions): React.ReactElem
         {
             key: f.key,
             label: inline ? undefined : f.label,
-            hint: f.hint,
+            // Fluent's own Field guidance: "Avoid including both a validationMessage and hint
+            // text" -- renderField_unstable renders both slots whenever both are populated, with
+            // no built-in precedence, so an active validation error takes priority over the hint.
+            hint: error ? undefined : f.hint,
             required: isRequired(f, o.values),
             orientation: o.orientation,
             validationState: error ? "error" : undefined,

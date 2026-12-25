@@ -6,7 +6,7 @@ const definition = JSON.stringify({
         {
             title: "Pump 3",
             fields: [
-                { key: "condition", type: "radio", label: "Condition", options: ["ok", "defect"], required: true },
+                { key: "condition", type: "radio", label: "Condition", hint: "Choose one", options: ["ok", "defect"], required: true },
                 { key: "defect", type: "textarea", label: "Defect", visibleWhen: { field: "condition", value: "defect" }, required: true },
                 { key: "inspector", type: "text", label: "Inspector", span: "full" },
             ],
@@ -69,6 +69,23 @@ describe("Form", () => {
             form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
         });
         expect(ctx.events.OnSubmit).toHaveBeenCalledTimes(1);
+        view.unmount();
+    });
+
+    it("shows a field's hint only while it has no validation error, per Fluent's Field guidance against showing both", () => {
+        const { view } = setup();
+        const form = view.container.querySelector("form") as HTMLFormElement;
+        expect(view.container.textContent).toContain("Choose one");
+
+        act(() => {
+            form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+        });
+        expect(view.container.textContent).toContain("Condition is required");
+        expect(view.container.textContent).not.toContain("Choose one");
+
+        check(view.container.querySelector('input[value="ok"]') as HTMLInputElement);
+        expect(view.container.textContent).not.toContain("Condition is required");
+        expect(view.container.textContent).toContain("Choose one");
         view.unmount();
     });
 });
