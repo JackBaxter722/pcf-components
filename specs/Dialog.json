@@ -174,5 +174,6 @@
       "prop": "DialogTitle action slot (built-in close button on non-modal)",
       "reason": "Fluent renders this automatically for modalType='non-modal'; not independently configurable here."
     }
-  ]
+  ],
+  "guidanceNotes": "Microsoft's WinUI 'Dialogs and flyouts' guidance (learn.microsoft.com/windows/apps/develop/ui/controls/dialogs-and-flyouts) was consulted and confirms this control's scope: dialogs are for expressing information the user must read and acknowledge before proceeding (security/destructive-action confirmations, blocking questions with well-defined choices, app-wide errors), reserved for cases worth fully interrupting the user; non-blocking supplementary content belongs in a flyout/popover instead (see Popover/TeachingPopover), which this control does not attempt to replace. No implementation changes were needed; this control's modal/non-modal/alert split and confirm/cancel shape already match the guidance."
 }
