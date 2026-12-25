@@ -53,7 +53,14 @@ export const PopoverView: React.FC<PopoverViewProps> = (props) => {
                     {props.triggerLabel}
                 </Button>
             </PopoverTrigger>
-            <PopoverSurface>
+            <PopoverSurface
+                // Fluent's own PopoverBestPractices.md: "If there are no interactive items in the Popover
+                // content, set tabIndex={-1} on the PopoverSurface and give it an accessible name." With no
+                // Items, title/body are plain text with nothing to focus or announce a name for otherwise.
+                {...(props.items.length === 0
+                    ? { tabIndex: -1, "aria-label": props.title || props.body || props.triggerLabel }
+                    : undefined)}
+            >
                 {props.title ? <div key="title" style={{ fontWeight: 600, marginBottom: 4 }}>{props.title}</div> : undefined}
                 {props.body ? <div key="body">{props.body}</div> : undefined}
                 {props.items.length ? (
