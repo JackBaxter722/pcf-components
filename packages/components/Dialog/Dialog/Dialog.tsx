@@ -34,11 +34,18 @@ export const DialogView: React.FC<DialogViewProps> = (props) => {
         if (data.type === "escapeKeyDown" || data.type === "backdropClick") props.onDismiss();
     };
 
+    // Fluent's Dialog always wires DialogSurface's aria-labelledby to a generated dialog-title id,
+    // even when no DialogTitle is rendered -- leaving the dialog unlabeled for screen readers when
+    // Title is blank. Per Fluent's own guidance ("add aria-label/aria-labelledby on DialogSurface
+    // if there is no DialogTitle"), fall back to an explicit aria-label derived from Body in that case.
+    const hasTitle = props.title.trim().length > 0;
+    const fallbackLabel = hasTitle ? undefined : props.body.trim() || props.confirmLabel;
+
     return (
         <FluentDialog open={open} modalType={props.modalType} onOpenChange={handleOpenChange}>
-            <DialogSurface>
+            <DialogSurface aria-label={fallbackLabel}>
                 <DialogBody>
-                    <DialogTitle>{props.title}</DialogTitle>
+                    {hasTitle ? <DialogTitle>{props.title}</DialogTitle> : undefined}
                     <DialogContent>{props.body}</DialogContent>
                     <DialogActions>
                         {props.showCancel ? (

@@ -63,6 +63,14 @@ describe("Dialog", () => {
         view.unmount();
     });
 
+    it("falls back to an aria-label derived from Body when Title is blank, instead of an empty DialogTitle", () => {
+        const { view } = setup({ Open: true, Title: "" });
+        const surface = document.querySelector(".fui-DialogSurface");
+        expect(surface?.getAttribute("aria-label")).toBe("This cannot be undone.");
+        expect(document.querySelector("h2")).toBeNull();
+        view.unmount();
+    });
+
     it("runs Open/Toggle/Close InputEvents once each", () => {
         const { control, send, view } = setup();
         send("Open");
