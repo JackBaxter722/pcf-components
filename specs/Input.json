@@ -10,7 +10,7 @@
   "description": "Wraps Fluent UI v9 Input as a bound text field.",
   "parityStatus": "verified",
   "verifiedAgainst": ["@fluentui/react-input@9.8.10", "@fluentui/react-field@9.5.7"],
-  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index (actual story ID is components-input--default; the spec's storyIds entry components-input-input--default was wrong and is fixed here) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts. This control composites Input inside Field: Value/Placeholder/Size/Appearance/Type map to InputProps (value, placeholder via native passthrough, size, appearance, type); Required/ValidationMessage/ValidationState map to the wrapping FieldProps, not InputProps itself. Appearance excludes InputProps' deprecated filled-darker-shadow/filled-lighter-shadow values. Field's hint slot is still not exposed (see unmappedProps).",
+  "parityNotes": "Checked against the live storybooks.fluentui.dev/react index (actual story ID is components-input--default; the spec's storyIds entry components-input-input--default was wrong and is fixed here) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts. This control composites Input inside Field: Value/Placeholder/Size/Appearance/Type map to InputProps (value, placeholder via native passthrough, size, appearance, type); Label/Hint/Required/ValidationMessage/ValidationState/Orientation map to the wrapping FieldProps, not InputProps itself. Appearance excludes InputProps' deprecated filled-darker-shadow/filled-lighter-shadow values. Fixed during the Fluent-docs audit: Input previously had no Label property at all, the only field-template control in the repo without one -- Fluent's own InputBestPractices.md says to 'keep a persistent visible label' and not treat a placeholder as a replacement for one; Label/Hint/Orientation are now wired through the same shared fieldProps() helper Textarea/Dropdown/RadioGroup use, which also fixed Input into the hint-vs-validationMessage precedence rule (packages/core/field.ts) rather than ever showing both at once.",
   "properties": [
     { "name": "Value", "ofType": "SingleLine.Text", "usage": "bound", "required": true, "description": "The field's bound text value." },
     { "name": "Placeholder", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Placeholder text." },
@@ -19,6 +19,8 @@
       { "name": "medium", "displayName": "Medium" },
       { "name": "large", "displayName": "Large" }
     ] },
+    { "name": "Label", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Field label." },
+    { "name": "Hint", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Field hint text shown under the control." },
     { "name": "Required", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Field wrapper's required indicator." },
     { "name": "ValidationMessage", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Field wrapper's validation message." },
     { "name": "ValidationState", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "none", "description": "Field wrapper's validation state.", "enumValues": [
@@ -46,6 +48,10 @@
       { "name": "month", "displayName": "Month" },
       { "name": "time", "displayName": "Time" },
       { "name": "week", "displayName": "Week" }
+    ] },
+    { "name": "Orientation", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "vertical", "description": "Label placement relative to the control.", "enumValues": [
+      { "name": "vertical", "displayName": "Vertical" },
+      { "name": "horizontal", "displayName": "Horizontal" }
     ] }
   ],
   "events": [
@@ -53,7 +59,6 @@
   ],
   "unmappedProps": [
     { "prop": "contentBefore/contentAfter", "reason": "Arbitrary React-node slots aren't expressible; deferred to icon-registry IconName props in a later pass." },
-    { "prop": "appearance (filled-darker-shadow/filled-lighter-shadow)", "reason": "Deprecated InputProps values, excluded from the Appearance enum." },
-    { "prop": "Field hint slot", "reason": "Field's hint text (below the control) is not exposed by this control." }
+    { "prop": "appearance (filled-darker-shadow/filled-lighter-shadow)", "reason": "Deprecated InputProps values, excluded from the Appearance enum." }
   ]
 }

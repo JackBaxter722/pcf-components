@@ -2,6 +2,7 @@ import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { InputView } from "./Input";
+import { fieldProps } from "../../../core/field";
 
 export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
@@ -30,13 +31,15 @@ export class Input implements ComponentFramework.ReactControl<IInputs, IOutputs>
         const size = context.parameters.Size.raw ?? "medium";
         const appearance = context.parameters.Appearance.raw ?? "outline";
         const type = context.parameters.Type.raw ?? "text";
-        const validationState = context.parameters.ValidationState.raw ?? "none";
-        const validationMessage = context.parameters.ValidationMessage.raw ?? undefined;
+        const field = fieldProps(context.parameters);
 
         return withSizeReporting(this.size, React.createElement(InputView, {
-            required: context.parameters.Required.raw === true,
-            validationState: validationState === "none" ? undefined : validationState,
-            validationMessage,
+            label: field.label,
+            hint: field.hint,
+            required: field.required,
+            validationState: field.validationState,
+            validationMessage: field.validationMessage,
+            orientation: field.orientation,
             size,
             appearance,
             type,

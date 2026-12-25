@@ -17,15 +17,18 @@
     "Value",
     "Placeholder",
     "Size",
+    "Label",
+    "Hint",
     "Required",
     "ValidationMessage",
     "ValidationState",
     "Appearance",
     "Type",
+    "Orientation",
     "AutoWidth",
     "AutoHeight"
   ],
-  "notes": "Checked against the live storybooks.fluentui.dev/react index (actual story ID is components-input--default; the spec's storyIds entry components-input-input--default was wrong and is fixed here) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts. This control composites Input inside Field: Value/Placeholder/Size/Appearance/Type map to InputProps (value, placeholder via native passthrough, size, appearance, type); Required/ValidationMessage/ValidationState map to the wrapping FieldProps, not InputProps itself. Appearance excludes InputProps' deprecated filled-darker-shadow/filled-lighter-shadow values. Field's hint slot is still not exposed (see unmappedProps).",
+  "notes": "Checked against the live storybooks.fluentui.dev/react index (actual story ID is components-input--default; the spec's storyIds entry components-input-input--default was wrong and is fixed here) and the published react-input@9.8.10 / react-field@9.5.7 .d.ts. This control composites Input inside Field: Value/Placeholder/Size/Appearance/Type map to InputProps (value, placeholder via native passthrough, size, appearance, type); Label/Hint/Required/ValidationMessage/ValidationState/Orientation map to the wrapping FieldProps, not InputProps itself. Appearance excludes InputProps' deprecated filled-darker-shadow/filled-lighter-shadow values. Fixed during the Fluent-docs audit: Input previously had no Label property at all, the only field-template control in the repo without one -- Fluent's own InputBestPractices.md says to 'keep a persistent visible label' and not treat a placeholder as a replacement for one; Label/Hint/Orientation are now wired through the same shared fieldProps() helper Textarea/Dropdown/RadioGroup use, which also fixed Input into the hint-vs-validationMessage precedence rule (packages/core/field.ts) rather than ever showing both at once.",
   "unmappedProps": [
     {
       "prop": "contentBefore/contentAfter",
@@ -34,10 +37,6 @@
     {
       "prop": "appearance (filled-darker-shadow/filled-lighter-shadow)",
       "reason": "Deprecated InputProps values, excluded from the Appearance enum."
-    },
-    {
-      "prop": "Field hint slot",
-      "reason": "Field's hint text (below the control) is not exposed by this control."
     }
   ]
 }

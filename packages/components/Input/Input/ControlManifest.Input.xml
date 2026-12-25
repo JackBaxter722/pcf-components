@@ -9,6 +9,8 @@
       <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
       <value name="large" display-name-key="Size_large_Display_Key">large</value>
     </property>
+    <property name="Label" display-name-key="Label_Display_Key" description-key="Label_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Hint" display-name-key="Hint_Display_Key" description-key="Hint_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="Required" display-name-key="Required_Display_Key" description-key="Required_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="ValidationMessage" display-name-key="ValidationMessage_Display_Key" description-key="ValidationMessage_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="ValidationState" display-name-key="ValidationState_Display_Key" description-key="ValidationState_Desc_Key" of-type="Enum" usage="input" required="false" default-value="none">
@@ -36,6 +38,10 @@
       <value name="month" display-name-key="Type_month_Display_Key">month</value>
       <value name="time" display-name-key="Type_time_Display_Key">time</value>
       <value name="week" display-name-key="Type_week_Display_Key">week</value>
+    </property>
+    <property name="Orientation" display-name-key="Orientation_Display_Key" description-key="Orientation_Desc_Key" of-type="Enum" usage="input" required="false" default-value="vertical">
+      <value name="vertical" display-name-key="Orientation_vertical_Display_Key">vertical</value>
+      <value name="horizontal" display-name-key="Orientation_horizontal_Display_Key">horizontal</value>
     </property>
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />

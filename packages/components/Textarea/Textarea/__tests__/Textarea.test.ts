@@ -26,6 +26,13 @@ describe("Textarea", () => {
         view.unmount();
     });
 
+    it("shows the hint only while there is no validation message, per Fluent's Field guidance against showing both", () => {
+        const { view } = setup({ Hint: "Describe what you saw", ValidationState: "error", ValidationMessage: "Too short" });
+        expect(view.container.textContent).toContain("Too short");
+        expect(view.container.textContent).not.toContain("Describe what you saw");
+        view.unmount();
+    });
+
     it("applies rows, maxLength, placeholder and disabled", () => {
         const { view } = setup({ Rows: 6, MaxLength: 40, Placeholder: "Notes…" }, { disabled: true });
         const ta = view.container.querySelector("textarea") as HTMLTextAreaElement;

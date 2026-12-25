@@ -2,9 +2,12 @@ import * as React from "react";
 import { Input as FluentInput, InputProps, Field, FieldProps } from "@fluentui/react-components";
 
 export interface InputViewProps {
+    label: string | undefined;
+    hint: string | undefined;
     required: boolean;
     validationState: FieldProps["validationState"];
     validationMessage: string | undefined;
+    orientation: FieldProps["orientation"];
     size: InputProps["size"];
     appearance: InputProps["appearance"];
     type: InputProps["type"];
@@ -15,9 +18,12 @@ export interface InputViewProps {
 }
 
 export const InputView = ({
+    label,
+    hint,
     required,
     validationState,
     validationMessage,
+    orientation,
     size,
     appearance,
     type,
@@ -26,7 +32,14 @@ export const InputView = ({
     disabled,
     onChange,
 }: InputViewProps): React.ReactElement => (
-    <Field required={required} validationState={validationState} validationMessage={validationMessage}>
+    <Field
+        label={label}
+        hint={hint}
+        required={required}
+        validationState={validationState}
+        validationMessage={validationMessage}
+        orientation={orientation}
+    >
         <FluentInput
             size={size}
             appearance={appearance}
