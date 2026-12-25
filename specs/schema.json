@@ -32,7 +32,7 @@
     "parityStatus": { "type": "string", "enum": ["verified", "partial", "unverified"], "description": "verified only once every mapped/unmapped prop was checked against the real installed .d.ts (see verifiedAgainst)." },
     "parityNotes": { "type": "string", "description": "Where installed Fluent v9 diverges from Fluent 2 guidance, and design/mapping decisions." },
     "verifiedAgainst": { "type": "array", "items": { "type": "string" }, "description": "npm package@version whose .d.ts was read, e.g. @fluentui/react-menu@9.14.x." },
-    "sizeTier": { "type": "string", "enum": ["none", "icons", "bundled-fluent", "charts"], "description": "Bundle budget tier (ADR-0003/0004/0007), enforced by tools/size-report.mjs." },
+    "sizeTier": { "type": "string", "enum": ["none", "icons", "bundled-fluent", "charts", "export"], "description": "Bundle budget tier (ADR-0003/0004/0007), enforced by tools/size-report.mjs." },
     "npmDependencies": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Extra dependencies for the generated package.json (bundled controls)." },
     "inputEvents": {
       "type": "array",

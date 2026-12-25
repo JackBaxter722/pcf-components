@@ -1,7 +1,7 @@
 # Plant canvas app (source skeleton)
 
 Power Apps source (`.pa.yaml`) for a two-screen plant inspections app using the
-`FluentCAT` controls: Nav, PageHeader, MessageBar, DataGrid, Form, Toast.
+`FluentCAT` controls: Nav, PageHeader, MessageBar, DataGrid, Form, Toast, Export.
 
 **Status: UNVERIFIED.** Not packed or opened in Power Apps Studio. `pac` is not installed
 here, and the control variant names and property bindings were derived from the manifests in
@@ -26,3 +26,9 @@ dedicated `OnSubmit` event rather than an `OnChange` with a sentinel `ChangedFie
 Sample data lives in collections in `OnStart`; replace them with Dataverse/SharePoint tables.
 Toasts are driven by `InputEvent` (`<intent>|<title>|<body>|<timeoutMs>|<id>`); change the id
 each time so the event fires.
+
+`exportInspections` demonstrates `Export`: it's headless (`ShowButton: false`) and triggered by
+the "Export to Excel" PageHeader action, but its `Records`/`Columns` are the exact same
+`colInspections`/`colColumns` collections already bound to `gridInspections` — any control's
+dataset output can be pointed at `Export` as-is, with no extra wiring, since it shares DataGrid's
+Records/Columns dataset shape.

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Export_Display_Key" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Export_Desc_Key" xml:space="preserve">
+    <value>Exports the Records/Columns dataset to a downloaded .xlsx, .docx, .pdf, or .pptx file. Shares the exact same Records/Columns dataset shape as DataGrid, so any collection already bound to a DataGrid, or flattened from any other dataset-driven control, can be exported as-is by pointing a second control at it.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: Export (generate and download using the Format property) or Export:&lt;format&gt; (one-off override: xlsx, docx, pdf, or pptx).</value>
+  </data>
+  <data name="Format_Display_Key" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Format_Desc_Key" xml:space="preserve">
+    <value>File format used when the button is clicked, or when InputEvent is &apos;Export&apos; with no override.</value>
+  </data>
+  <data name="Format_xlsx_Display_Key" xml:space="preserve">
+    <value>Excel (.xlsx)</value>
+  </data>
+  <data name="Format_docx_Display_Key" xml:space="preserve">
+    <value>Word (.docx)</value>
+  </data>
+  <data name="Format_pdf_Display_Key" xml:space="preserve">
+    <value>PDF (.pdf)</value>
+  </data>
+  <data name="Format_pptx_Display_Key" xml:space="preserve">
+    <value>PowerPoint (.pptx)</value>
+  </data>
+  <data name="FileName_Display_Key" xml:space="preserve">
+    <value>FileName</value>
+  </data>
+  <data name="FileName_Desc_Key" xml:space="preserve">
+    <value>Downloaded file name, without extension (the right extension is added automatically).</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Worksheet name (xlsx) or document/slide heading (docx/pdf/pptx). Defaults to FileName when empty.</value>
+  </data>
+  <data name="RowsPerSlide_Display_Key" xml:space="preserve">
+    <value>RowsPerSlide</value>
+  </data>
+  <data name="RowsPerSlide_Desc_Key" xml:space="preserve">
+    <value>pptx only: how many data rows per slide before starting a new slide (the header row repeats on each).</value>
+  </data>
+  <data name="ShowButton_Display_Key" xml:space="preserve">
+    <value>ShowButton</value>
+  </data>
+  <data name="ShowButton_Desc_Key" xml:space="preserve">
+    <value>Shows a clickable button that exports on click. Turn off to trigger export only via InputEvent, e.g. from another control&apos;s action.</value>
+  </data>
+  <data name="Label_Display_Key" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Label_Desc_Key" xml:space="preserve">
+    <value>Button text. Defaults to &apos;Export to &lt;format&gt;&apos; derived from Format.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Button appearance.</value>
+  </data>
+  <data name="Appearance_secondary_Display_Key" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="Appearance_primary_Display_Key" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Appearance_transparent_Display_Key" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="Disabled_Display_Key" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Disabled_Desc_Key" xml:space="preserve">
+    <value>Disables the button and ignores InputEvent commands.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Exported or Error, for the most recently attempted export.</value>
+  </data>
+  <data name="ErrorMessage_Display_Key" xml:space="preserve">
+    <value>ErrorMessage</value>
+  </data>
+  <data name="ErrorMessage_Desc_Key" xml:space="preserve">
+    <value>Set when EventName is Error; empty otherwise.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Records_Display_Key" xml:space="preserve">
+    <value>Records</value>
+  </data>
+  <data name="Records_Desc_Key" xml:space="preserve">
+    <value>Records</value>
+  </data>
+  <data name="Columns_Display_Key" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Columns_Desc_Key" xml:space="preserve">
+    <value>Same shape as DataGrid&apos;s Columns dataset (a collection already bound to a DataGrid&apos;s Columns can be reused here unchanged; only ColDisplayName and ColWidth are read).</value>
+  </data>
+  <data name="ColDisplayName_Display_Key" xml:space="preserve">
+    <value>ColDisplayName</value>
+  </data>
+  <data name="ColDisplayName_Desc_Key" xml:space="preserve">
+    <value>Header text; also the field read from each Records row.</value>
+  </data>
+  <data name="ColWidth_Display_Key" xml:space="preserve">
+    <value>ColWidth</value>
+  </data>
+  <data name="ColWidth_Desc_Key" xml:space="preserve">
+    <value>xlsx only: column width (characters).</value>
+  </data>
+  <data name="OnExport_Display_Key" xml:space="preserve">
+    <value>OnExport</value>
+  </data>
+  <data name="OnExport_Desc_Key" xml:space="preserve">
+    <value>Raised after a file was generated and the browser download was started.</value>
+  </data>
+  <data name="OnError_Display_Key" xml:space="preserve">
+    <value>OnError</value>
+  </data>
+  <data name="OnError_Desc_Key" xml:space="preserve">
+    <value>Raised when generation failed; see ErrorMessage.</value>
+  </data>
+</root>

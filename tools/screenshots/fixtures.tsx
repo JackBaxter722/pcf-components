@@ -13,6 +13,7 @@ import { Checkbox as CheckboxCtrl } from "../../packages/components/Checkbox/Che
 import { Combobox as ComboboxCtrl } from "../../packages/components/Combobox/Combobox/index";
 import { DataGrid as DataGridCtrl } from "../../packages/components/DataGrid/DataGrid/index";
 import { Divider as DividerCtrl } from "../../packages/components/Divider/Divider/index";
+import { Export as ExportCtrl } from "../../packages/components/Export/Export/index";
 import { Drawer as DrawerCtrl } from "../../packages/components/Drawer/Drawer/index";
 import { Dropdown as DropdownCtrl } from "../../packages/components/Dropdown/Dropdown/index";
 import { EmptyState as EmptyStateCtrl } from "../../packages/components/EmptyState/EmptyState/index";
@@ -171,6 +172,13 @@ export const fixtures: Record<string, Fixture> = {
         Ctrl: DividerCtrl,
         parameters: { Content: "OR" },
         width: 240,
+    },
+
+    Export: {
+        Ctrl: ExportCtrl,
+        parameters: { Format: "xlsx", Label: "Export to Excel", Appearance: "primary" },
+        width: 200,
+        height: 40,
     },
 
     Drawer: {

@@ -20,7 +20,8 @@ App:
       ClearCollect(colMessages,
         {Key: "m1", Text: "Boiler 1 has an open defect awaiting review.", Type: "warning", Title: "Attention", Dismissible: true});
       ClearCollect(colInspectionsActions,
-        {ActionKey: "new", ActionLabel: "New inspection", ActionAppearance: "primary"});
+        {ActionKey: "new", ActionLabel: "New inspection", ActionAppearance: "primary"},
+        {ActionKey: "export", ActionLabel: "Export to Excel"});
       ClearCollect(colFormActions,
         {ActionKey: "cancel", ActionLabel: "Cancel"})
 
@@ -61,7 +62,8 @@ Screens:
             Width: =Parent.Width - navMain.Width
             Height: =Max(hdrPage.AutoHeight, 72)
             OnAction: |-
-              =If(hdrPage.ActionKey = "new", Navigate(scrNewInspection, ScreenTransition.None))
+              =If(hdrPage.ActionKey = "new", Navigate(scrNewInspection, ScreenTransition.None));
+              If(hdrPage.ActionKey = "export", Set(varExportCommand, "Export:" & Text(Now(), "hhmmss")))
       - msgBanner:
           Control: PCFControl@1.0.0
           Variant: FluentCAT.MessageBar
@@ -91,6 +93,26 @@ Screens:
               =If(!IsBlank(gridInspections.SelectedKeys),
                 Set(varSelectedId, gridInspections.SelectedKeys);
                 Navigate(scrNewInspection, ScreenTransition.None))
+      - exportInspections:
+          Control: PCFControl@1.0.0
+          Variant: FluentCAT.Export
+          Properties:
+            # Reuses the exact same Records/Columns collections already bound to gridInspections:
+            # any control's dataset output can be exported as-is, with no extra wiring.
+            Records: =colInspections
+            Columns: =colColumns
+            FileName: ="Inspections"
+            Title: ="Plant inspections"
+            ShowButton: =false
+            InputEvent: =varExportCommand
+            X: =0
+            Y: =0
+            Width: =0
+            Height: =0
+            OnExport: |-
+              =Set(varToastCommand, "Show:success|Exported|Inspections.xlsx downloaded|3000|" & Text(Now(), "hhmmss"))
+            OnError: |-
+              =Set(varToastCommand, "Show:error|Export failed|" & exportInspections.ErrorMessage & "|5000|" & Text(Now(), "hhmmss"))
       - toastHost:
           Control: PCFControl@1.0.0
           Variant: FluentCAT.Toast

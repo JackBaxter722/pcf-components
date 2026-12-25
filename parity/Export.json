@@ -1,0 +1,40 @@
+{
+  "component": "Export",
+  "status": "unverified",
+  "fluentDelivery": "platform",
+  "sizeTier": "export",
+  "verifiedAgainst": [
+    "exceljs@4.4.0",
+    "docx@9.1.1",
+    "jspdf@2.5.2",
+    "jspdf-autotable@3.8.4",
+    "pptxgenjs@3.12.0"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "InputEvent",
+    "Format",
+    "FileName",
+    "Title",
+    "RowsPerSlide",
+    "ShowButton",
+    "Label",
+    "Appearance",
+    "Disabled",
+    "EventName",
+    "ErrorMessage",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Not a Fluent UI control wrapper (no Storybook story): a utility control that generates a file client-side from tabular data and triggers a browser download. Tabular only, by design: a worksheet (xlsx), a single table in a one-page document (docx/pdf), or a table split across slides in groups of RowsPerSlide (pptx). No charts, images, or free-form layout in the exported file. Large datasets: xlsx and docx hold the whole table in memory and have no practical row limit for typical PCF use; pdf paginates automatically (jspdf-autotable); pptx splits every RowsPerSlide rows onto a new slide, repeating the header row.",
+  "unmappedProps": [
+    {
+      "prop": "charts, images, rich formatting",
+      "reason": "Tabular export only, by design: one table per file, no free-form document layout."
+    },
+    {
+      "prop": "multi-sheet/multi-table export",
+      "reason": "One Records/Columns pair per control instance; use several Export controls (and Power Fx conditions on InputEvent) for multiple tables."
+    }
+  ]
+}
