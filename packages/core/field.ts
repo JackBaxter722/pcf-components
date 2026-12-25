@@ -19,12 +19,17 @@ export function fieldProps(p: FieldParams): {
     orientation: "vertical" | "horizontal";
 } {
     const state = p.ValidationState?.raw;
+    const validationMessage = p.ValidationMessage?.raw || undefined;
     return {
         label: p.Label?.raw || undefined,
-        hint: p.Hint?.raw || undefined,
+        // Fluent's own Field guidance: "Avoid including both a validationMessage and hint text."
+        // Field renders both slots whenever both are populated, with no built-in precedence (same
+        // gap fixed for Form/Questionnaire in packages/core/formView.ts), so the more urgent
+        // validation message takes priority here too.
+        hint: validationMessage ? undefined : p.Hint?.raw || undefined,
         required: p.Required?.raw === true,
         validationState: state === "error" || state === "warning" || state === "success" ? state : undefined,
-        validationMessage: p.ValidationMessage?.raw || undefined,
+        validationMessage,
         orientation: p.Orientation?.raw === "horizontal" ? "horizontal" : "vertical",
     };
 }
