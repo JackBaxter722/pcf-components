@@ -56,7 +56,7 @@ export function TreeView(props: TreeViewProps): React.ReactElement {
                     <FlatTreeItem
                         {...(node.getTreeItemProps() as FlatTreeItemProps)}
                         key={item.key}
-                        aria-current={selected ? "true" : undefined}
+                        aria-selected={selected ? true : undefined}
                         aria-disabled={disabled ? true : undefined}
                         onClick={() => {
                             if (!disabled) props.onSelect(item);
