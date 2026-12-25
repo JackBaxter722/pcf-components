@@ -89,7 +89,7 @@
     <value>InlinePopup</value>
   </data>
   <data name="InlinePopup_Desc_Key" xml:space="preserve">
-    <value>Render the option list inline in the DOM instead of a portal (better for touch screen readers).</value>
+    <value>Render the option list inline in the DOM instead of a portal. Fluent&apos;s own guidance recommends setting this to true when possible: Safari does not support aria-owns, so without it, iOS VoiceOver cannot swipe-navigate between the trigger and the options.</value>
   </data>
   <data name="Positioning_Display_Key" xml:space="preserve">
     <value>Positioning</value>

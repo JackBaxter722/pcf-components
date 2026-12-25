@@ -135,7 +135,7 @@
       "usage": "input",
       "required": false,
       "defaultValue": "false",
-      "description": "Render the option list inline in the DOM instead of a portal (better for touch screen readers)."
+      "description": "Render the option list inline in the DOM instead of a portal. Fluent's own guidance recommends setting this to true when possible: Safari does not support aria-owns, so without it, iOS VoiceOver cannot swipe-navigate between the trigger and the options."
     },
     {
       "name": "Positioning",
@@ -415,5 +415,6 @@
       "prop": "input-level props (onChange/onBlur/maxLength/...)",
       "reason": "Native input props other than the handled ones are not exposed."
     }
-  ]
+  ],
+  "guidanceNotes": "Fluent UI v9's own source docs were pulled directly from github.com/microsoft/fluentui (ComboboxDescription.md/ComboboxBestPractices.md under packages/react-components/react-combobox/stories/src/Combobox; react.fluentui.dev's Storybook site itself is a JS-only shell with no fetchable text, but these underlying markdown files are plain static text and reachable). Confirmed already satisfied: a persistent Label via fieldProps and a Placeholder property (Fluent's doc: 'make filled controls visually identifiable... provide a descriptive placeholder when empty or a displayed value when populated'); outline/underline as the Appearance default (Fluent's doc: 'consider using Combobox with outline or underline appearances -- these are the preferred appearances'). Same finding as Dropdown's audit: Fluent recommends setting inlinePopup={true} when possible for iOS VoiceOver swipe navigation (Safari lacks aria-owns support); this control already exposes InlinePopup (default false, matching Fluent's own component default), so rather than changing the default and risking a behavior change for existing apps, the property's description was updated to explain the VoiceOver reasoning so app builders know to opt in. No implementation changes were needed otherwise."
 }
