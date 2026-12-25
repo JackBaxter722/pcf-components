@@ -1,0 +1,71 @@
+{
+  "component": "Dialog",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2",
+    "@fluentui/react-dialog@9.18.7"
+  ],
+  "stories": [
+    {
+      "id": "components-dialog--default",
+      "status": "verified"
+    },
+    {
+      "id": "components-dialog--non-modal",
+      "status": "verified"
+    },
+    {
+      "id": "components-dialog--alert",
+      "status": "verified"
+    },
+    {
+      "id": "components-dialog--controlled-dialog",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "InputEvent",
+    "Open",
+    "ModalType",
+    "Title",
+    "Body",
+    "ConfirmLabel",
+    "ShowCancel",
+    "CancelLabel",
+    "ConfirmAppearance",
+    "IsOpen",
+    "EventName",
+    "EventKey",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified against the installed react-dialog .d.ts. Real exports used: Dialog (open, onOpenChange, modalType: 'modal'|'non-modal'|'alert'), DialogSurface, DialogBody, DialogTitle, DialogContent, DialogActions, plus Button for the confirm/cancel actions. DialogSurface renders via a Portal on document.body (DialogSurfaceProps picks PortalProps.mountNode) same as Toast, so like Toast it is positioned against the browser viewport, not the control rectangle - this is expected/correct for a modal, unlike Drawer where OverlayDrawer was excluded for the same reason. modalType='alert' cannot be dismissed via Escape or a backdrop click (Fluent enforces this), so OnDismiss only fires for modal/non-modal; Confirm/Cancel buttons always work regardless of modalType. DialogTrigger is not used: the control is always in the 'children is only DialogSurface, state fully controlled' shape documented on DialogProps, matching how Power Fx drives Open from outside rather than from a trigger child. Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed.",
+  "unmappedProps": [
+    {
+      "prop": "DialogTrigger",
+      "reason": "Not used; the control is always state-controlled from Open/InputEvent instead of an in-canvas trigger child."
+    },
+    {
+      "prop": "DialogBody/DialogContent/DialogActions children",
+      "reason": "Arbitrary child slots are not expressible in PCF; content is Title + Body text plus the two fixed confirm/cancel actions."
+    },
+    {
+      "prop": "DialogSurface backdrop slot / DialogSurfaceSlots.backdropMotion / DialogSlots.surfaceMotion",
+      "reason": "Custom backdrop elements and motion slot props are not expressible in PCF."
+    },
+    {
+      "prop": "DialogSurface mountNode",
+      "reason": "A DOM node cannot be passed from Power Apps; the dialog always portals to document.body, same as Toast."
+    },
+    {
+      "prop": "inertTrapFocus / unmountOnClose",
+      "reason": "Not exposed; kept at Fluent's defaults (false / true)."
+    },
+    {
+      "prop": "DialogTitle action slot (built-in close button on non-modal)",
+      "reason": "Fluent renders this automatically for modalType='non-modal'; not independently configurable here."
+    }
+  ]
+}

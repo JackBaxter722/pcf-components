@@ -12,6 +12,7 @@ import { CardTile as CardTileCtrl } from "../../packages/components/CardTile/Car
 import { Checkbox as CheckboxCtrl } from "../../packages/components/Checkbox/Checkbox/index";
 import { Combobox as ComboboxCtrl } from "../../packages/components/Combobox/Combobox/index";
 import { DataGrid as DataGridCtrl } from "../../packages/components/DataGrid/DataGrid/index";
+import { Dialog as DialogCtrl } from "../../packages/components/Dialog/Dialog/index";
 import { Divider as DividerCtrl } from "../../packages/components/Divider/Divider/index";
 import { Export as ExportCtrl } from "../../packages/components/Export/Export/index";
 import { Drawer as DrawerCtrl } from "../../packages/components/Drawer/Drawer/index";
@@ -179,6 +180,17 @@ export const fixtures: Record<string, Fixture> = {
         parameters: { Format: "xlsx", Label: "Export to Excel", Appearance: "primary" },
         width: 200,
         height: 40,
+    },
+
+    Dialog: {
+        Ctrl: DialogCtrl,
+        parameters: {
+            Open: true,
+            Title: "Delete asset?",
+            Body: "This cannot be undone.",
+            ConfirmLabel: "Delete",
+            ConfirmAppearance: "primary",
+        },
     },
 
     Drawer: {

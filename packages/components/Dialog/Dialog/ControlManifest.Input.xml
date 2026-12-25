@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="Dialog" version="0.0.1" display-name-key="Dialog_Display_Key" description-key="Dialog_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Open" display-name-key="Open_Display_Key" description-key="Open_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ModalType" display-name-key="ModalType_Display_Key" description-key="ModalType_Desc_Key" of-type="Enum" usage="input" required="false" default-value="modal">
+      <value name="modal" display-name-key="ModalType_modal_Display_Key">modal</value>
+      <value name="non-modal" display-name-key="ModalType_non-modal_Display_Key">non-modal</value>
+      <value name="alert" display-name-key="ModalType_alert_Display_Key">alert</value>
+    </property>
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Body" display-name-key="Body_Display_Key" description-key="Body_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="ConfirmLabel" display-name-key="ConfirmLabel_Display_Key" description-key="ConfirmLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="ShowCancel" display-name-key="ShowCancel_Display_Key" description-key="ShowCancel_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="CancelLabel" display-name-key="CancelLabel_Display_Key" description-key="CancelLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="ConfirmAppearance" display-name-key="ConfirmAppearance_Display_Key" description-key="ConfirmAppearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="primary">
+      <value name="secondary" display-name-key="ConfirmAppearance_secondary_Display_Key">secondary</value>
+      <value name="primary" display-name-key="ConfirmAppearance_primary_Display_Key">primary</value>
+      <value name="outline" display-name-key="ConfirmAppearance_outline_Display_Key">outline</value>
+      <value name="subtle" display-name-key="ConfirmAppearance_subtle_Display_Key">subtle</value>
+      <value name="transparent" display-name-key="ConfirmAppearance_transparent_Display_Key">transparent</value>
+    </property>
+    <property name="IsOpen" display-name-key="IsOpen_Display_Key" description-key="IsOpen_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
+    <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
+
+    <event name="OnConfirm" display-name-key="OnConfirm_Display_Key" description-key="OnConfirm_Desc_Key" />
+    <event name="OnCancel" display-name-key="OnCancel_Display_Key" description-key="OnCancel_Desc_Key" />
+    <event name="OnDismiss" display-name-key="OnDismiss_Display_Key" description-key="OnDismiss_Desc_Key" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/Dialog.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
