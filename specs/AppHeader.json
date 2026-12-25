@@ -32,5 +32,6 @@
   "unmappedProps": [
     { "prop": "Avatar image", "reason": "No image-upload property type in PCF for a field-template control; the avatar always shows initials from UserDisplayName." },
     { "prop": "Notifications panel / user menu content", "reason": "Arbitrary dropdown content is not expressible in PCF; OnNotificationsClick/OnUserClick let Power Fx open its own panel or menu instead." }
-  ]
+  ],
+  "guidanceNotes": "Found and fixed a real accessibility gap via the Fluent-docs audit (BadgeBestPractices.md, github.com/microsoft/fluentui): \"Badges themselves do not receive focus, meaning they are not directly accessible by screen readers... If the text of the badge itself is not sufficient to convey its meaning... the parent element [should be given] an explicit label\" -- giving the doc's own example verbatim: `<button aria-label=\"Inbox, 6 unread messages\"><Badge>6</Badge></button>`. The notifications button's aria-label was a static \"Notifications\" that never included the unread count carried by its CounterBadge, so a screen reader user had no way to hear the count. Fixed: aria-label is now \"Notifications, N unread\" when NotificationCount > 0, falling back to plain \"Notifications\" at zero."
 }

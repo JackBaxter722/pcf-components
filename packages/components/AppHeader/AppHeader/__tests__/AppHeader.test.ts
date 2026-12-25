@@ -54,6 +54,16 @@ describe("AppHeader", () => {
         withCount.unmount();
     });
 
+    it("includes the unread count in the notifications button's accessible name, per Badge's own guidance", () => {
+        const { view, control } = setup({ ShowNotifications: true, NotificationCount: 0 });
+        expect(view.container.querySelector("button")?.getAttribute("aria-label")).toBe("Notifications");
+        view.unmount();
+
+        const withCount = render(control.updateView(mockContext<never>({ Title: "Plant Ops", ShowNotifications: true, NotificationCount: 5 }) as never));
+        expect(withCount.container.querySelector("button")?.getAttribute("aria-label")).toBe("Notifications, 5 unread");
+        withCount.unmount();
+    });
+
     it("shows the user's initials-based avatar and name, and raises OnUserClick", () => {
         const { ctx, view } = setup({ ShowUser: true, UserDisplayName: "Jamie Lee" });
         expect(view.container.textContent).toContain("Jamie Lee");
