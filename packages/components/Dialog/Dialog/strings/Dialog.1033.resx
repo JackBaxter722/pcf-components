@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Dialog_Display_Key" xml:space="preserve">
+    <value>Dialog</value>
+  </data>
+  <data name="Dialog_Desc_Key" xml:space="preserve">
+    <value>Wraps Fluent UI v9 Dialog (DialogSurface/DialogBody/DialogTitle/DialogContent/DialogActions) as a controlled modal/non-modal/alert confirm dialog. Open state is exposed as IsOpen and driven by Open/InputEvent, same pattern as Drawer/Popover/TeachingPopover.</value>
+  </data>
+  <data name="InputEvent_Display_Key" xml:space="preserve">
+    <value>InputEvent</value>
+  </data>
+  <data name="InputEvent_Desc_Key" xml:space="preserve">
+    <value>Imperative command channel: Open, Close, Toggle.</value>
+  </data>
+  <data name="Open_Display_Key" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Open_Desc_Key" xml:space="preserve">
+    <value>Controlled open state. Applied when the value changes; IsOpen reflects the live state.</value>
+  </data>
+  <data name="ModalType_Display_Key" xml:space="preserve">
+    <value>ModalType</value>
+  </data>
+  <data name="ModalType_Desc_Key" xml:space="preserve">
+    <value>modal: rest of the page dimmed and inert. non-modal: rest of the page stays interactive. alert: like modal, but cannot be dismissed by Escape or a backdrop click.</value>
+  </data>
+  <data name="ModalType_modal_Display_Key" xml:space="preserve">
+    <value>Modal</value>
+  </data>
+  <data name="ModalType_non-modal_Display_Key" xml:space="preserve">
+    <value>Non-modal</value>
+  </data>
+  <data name="ModalType_alert_Display_Key" xml:space="preserve">
+    <value>Alert</value>
+  </data>
+  <data name="Title_Display_Key" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Title_Desc_Key" xml:space="preserve">
+    <value>Dialog title.</value>
+  </data>
+  <data name="Body_Display_Key" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="Body_Desc_Key" xml:space="preserve">
+    <value>Dialog message body.</value>
+  </data>
+  <data name="ConfirmLabel_Display_Key" xml:space="preserve">
+    <value>ConfirmLabel</value>
+  </data>
+  <data name="ConfirmLabel_Desc_Key" xml:space="preserve">
+    <value>Label of the confirm action (default &apos;OK&apos;).</value>
+  </data>
+  <data name="ShowCancel_Display_Key" xml:space="preserve">
+    <value>ShowCancel</value>
+  </data>
+  <data name="ShowCancel_Desc_Key" xml:space="preserve">
+    <value>Shows a secondary cancel action next to confirm.</value>
+  </data>
+  <data name="CancelLabel_Display_Key" xml:space="preserve">
+    <value>CancelLabel</value>
+  </data>
+  <data name="CancelLabel_Desc_Key" xml:space="preserve">
+    <value>Label of the cancel action (default &apos;Cancel&apos;).</value>
+  </data>
+  <data name="ConfirmAppearance_Display_Key" xml:space="preserve">
+    <value>ConfirmAppearance</value>
+  </data>
+  <data name="ConfirmAppearance_Desc_Key" xml:space="preserve">
+    <value>Fluent Button appearance applied to the confirm action.</value>
+  </data>
+  <data name="ConfirmAppearance_secondary_Display_Key" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="ConfirmAppearance_primary_Display_Key" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="ConfirmAppearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="ConfirmAppearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="ConfirmAppearance_transparent_Display_Key" xml:space="preserve">
+    <value>Transparent</value>
+  </data>
+  <data name="IsOpen_Display_Key" xml:space="preserve">
+    <value>IsOpen</value>
+  </data>
+  <data name="IsOpen_Desc_Key" xml:space="preserve">
+    <value>True while the dialog is open.</value>
+  </data>
+  <data name="EventName_Display_Key" xml:space="preserve">
+    <value>EventName</value>
+  </data>
+  <data name="EventName_Desc_Key" xml:space="preserve">
+    <value>Name of the most recently raised event.</value>
+  </data>
+  <data name="EventKey_Display_Key" xml:space="preserve">
+    <value>EventKey</value>
+  </data>
+  <data name="EventKey_Desc_Key" xml:space="preserve">
+    <value>Short key for the most recent event: confirm, cancel, or dismiss.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="OnConfirm_Display_Key" xml:space="preserve">
+    <value>OnConfirm</value>
+  </data>
+  <data name="OnConfirm_Desc_Key" xml:space="preserve">
+    <value>Raised when the confirm action is pressed. The dialog closes; EventKey = &apos;confirm&apos;.</value>
+  </data>
+  <data name="OnCancel_Display_Key" xml:space="preserve">
+    <value>OnCancel</value>
+  </data>
+  <data name="OnCancel_Desc_Key" xml:space="preserve">
+    <value>Raised when the cancel action is pressed. The dialog closes; EventKey = &apos;cancel&apos;.</value>
+  </data>
+  <data name="OnDismiss_Display_Key" xml:space="preserve">
+    <value>OnDismiss</value>
+  </data>
+  <data name="OnDismiss_Desc_Key" xml:space="preserve">
+    <value>Raised when the dialog is dismissed via Escape or a backdrop click (not available when ModalType is alert). The dialog closes; EventKey = &apos;dismiss&apos;.</value>
+  </data>
+</root>
