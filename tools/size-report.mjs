@@ -12,6 +12,7 @@ export const BUDGETS = {
   icons: 500 * KIB,
   "bundled-fluent": 2048 * KIB, // own react-components copy; TeachingPopover (prod) is the largest
   charts: 1024 * KIB,
+  export: 6144 * KIB, // exceljs + docx + jspdf/jspdf-autotable + pptxgenjs, all bundled together
 };
 
 const specs = readdirSync(path.join(ROOT, "specs")).filter((f) => f.endsWith(".json") && f !== "schema.json");
