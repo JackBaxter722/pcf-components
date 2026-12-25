@@ -36,6 +36,7 @@ Storybook parity: not yet mapped — see `parity/AreaChart.json`.
 | Mode | Enum | input | no | Area fill mode: stacked on the previous series (tonexty) or down to zero (tozeroy). |
 | EnableGradient | TwoOptions | input | no | Fills areas with a gradient. |
 | EnablePerfOptimization | TwoOptions | input | no | Enables the chart's performance optimization for large series. |
+| OptimizeLargeData | TwoOptions | input | no | Trades some rendering detail for performance on very large datasets. Distinct from EnablePerfOptimization -- a separate real prop confirmed to change rendering in the installed react-charts source. |
 | SelectedSeries | SingleLine.Text | output | no | Series (legend) of the most recently selected point or legend; empty after a legend is deselected. |
 | SelectedKey | SingleLine.Text | output | no | ItemKey (or record id) of the most recently clicked point; empty for legend selections. |
 | SelectedX | SingleLine.Text | output | no | X value of the most recently clicked point (ISO 8601 for date axes). |
@@ -85,7 +86,6 @@ Verified against the installed @fluentui/react-charts@9.3.30 dist/index.d.ts and
 - `svgProps / componentRef / parentRef / href / dateLocalizeOptions / timeFormatLocale / customDateTimeFormatter / enableReflow / reflowProps`: Imperative refs, functions or hosting concerns; not expressible or not needed (size comes from the host allocation).
 - `data.lineChartData[].legendShape / opacity / gaps / hideNonActiveDots / lineOptions.strokeDasharray etc.`: Per-series styling beyond colour has no dataset column; not mapped.
 - `data.scatterChartData / chartData / SankeyChartData / pointOptions / pointLineOptions`: Belong to other chart types.
-- `optimizeLargeData`: Not verified to change rendering for these charts; omitted.
 - `isCalloutForStack / lineOptions (curve)`: AreaChartProps does not declare them in 9.3.30; not mapped.
 
 ---

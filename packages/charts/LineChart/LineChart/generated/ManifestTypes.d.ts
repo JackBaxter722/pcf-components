@@ -29,6 +29,7 @@ export interface IInputs {
     LineMode: ComponentFramework.PropertyTypes.EnumProperty<"lines" | "linesandmarkers" | "markers">;
     AllowMultipleShapes: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     EnablePerfOptimization: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    OptimizeLargeData: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     Points: ComponentFramework.PropertyTypes.DataSet;
 }
 export interface IOutputs {

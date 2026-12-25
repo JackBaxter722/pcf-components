@@ -75,6 +75,12 @@ describe("AreaChart", () => {
         view.unmount();
     });
 
+    it("renders with OptimizeLargeData, a real react-charts prop distinct from EnablePerfOptimization", () => {
+        const { view } = setup({ OptimizeLargeData: true });
+        expect(view.container.querySelector("svg")).not.toBeNull();
+        view.unmount();
+    });
+
     it("reports its measured size through AutoWidth/AutoHeight and fills the allocated width", () => {
         const spy = jest.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(640);
         const spyH = jest.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(320);
