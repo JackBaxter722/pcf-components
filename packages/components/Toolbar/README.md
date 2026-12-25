@@ -14,6 +14,7 @@ Storybook parity: components-toolbar--default, components-toolbar--small, compon
 |---|---|---|---|---|
 | Size | Enum | input | no | Toolbar size. |
 | Vertical | TwoOptions | input | no | Stack the items vertically. |
+| AriaLabel | SingleLine.Text | input | no | Accessible name for the toolbar. Fluent's own guidance requires a label (aria-label or aria-labelledby) whenever an app has more than one toolbar. |
 | Appearance | Enum | input | no | Appearance of the buttons. |
 | CheckedKeys | SingleLine.Text | output | no | Comma-joined keys of the checked toggle/radio items. |
 | EventName | SingleLine.Text | output | no | Name of the most recently raised event (Select or Change). |

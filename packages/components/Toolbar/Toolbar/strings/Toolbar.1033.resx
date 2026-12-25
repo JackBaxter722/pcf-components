@@ -31,6 +31,12 @@
   <data name="Vertical_Desc_Key" xml:space="preserve">
     <value>Stack the items vertically.</value>
   </data>
+  <data name="AriaLabel_Display_Key" xml:space="preserve">
+    <value>AriaLabel</value>
+  </data>
+  <data name="AriaLabel_Desc_Key" xml:space="preserve">
+    <value>Accessible name for the toolbar. Fluent&apos;s own guidance requires a label (aria-label or aria-labelledby) whenever an app has more than one toolbar.</value>
+  </data>
   <data name="Appearance_Display_Key" xml:space="preserve">
     <value>Appearance</value>
   </data>

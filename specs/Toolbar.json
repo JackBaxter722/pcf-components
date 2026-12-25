@@ -33,6 +33,7 @@
       ]
     },
     { "name": "Vertical", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Stack the items vertically." },
+    { "name": "AriaLabel", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Accessible name for the toolbar. Fluent's own guidance requires a label (aria-label or aria-labelledby) whenever an app has more than one toolbar." },
     {
       "name": "Appearance", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "subtle", "description": "Appearance of the buttons.",
       "enumValues": [
@@ -72,5 +73,6 @@
     { "prop": "ToolbarButton appearance per item", "reason": "Appearance is one control-level property, not per item." },
     { "prop": "ToolbarButton/ToolbarToggleButton/ToolbarRadioButton iconPosition / tooltip", "reason": "iconPosition is not in those types' Partial<Pick<...>> of Button/ToggleButton props (re-verified against the live .d.ts, not a deferral); tooltip needs an arbitrary slot, not expressible in PCF." },
     { "prop": "ItemIconName", "reason": "Only names in the curated icon registry (core/icons.ts, ADR-0003) render; unknown names render no icon." }
-  ]
+  ],
+  "guidanceNotes": "Found and fixed a real accessibility gap via the Fluent-docs audit (ToolbarBestPractices.md, github.com/microsoft/fluentui): Fluent's own guidance says to 'label each toolbar when the application contains more than one toolbar (using aria-label or aria-labelledby props)' -- toolbar's ARIA role requires an accessible name. This control had no way to supply one at all. Added an AriaLabel input property, wired to aria-label on the Toolbar root."
 }

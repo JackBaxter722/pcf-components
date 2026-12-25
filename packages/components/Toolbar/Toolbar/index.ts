@@ -67,6 +67,7 @@ export class Toolbar implements ComponentFramework.ReactControl<IInputs, IOutput
         this.reseed(items);
         return React.createElement(ToolbarView, {
             items,
+            ariaLabel: p.AriaLabel.raw ?? undefined,
             size: p.Size.raw === "small" || p.Size.raw === "large" ? p.Size.raw : "medium",
             vertical: p.Vertical.raw === true,
             appearance: p.Appearance.raw === "transparent" || p.Appearance.raw === "primary" ? p.Appearance.raw : "subtle",
