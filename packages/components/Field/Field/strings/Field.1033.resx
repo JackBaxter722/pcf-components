@@ -65,7 +65,7 @@
     <value>Size</value>
   </data>
   <data name="Size_Desc_Key" xml:space="preserve">
-    <value>Fluent control size (ignored by radiogroup, which has no size prop).</value>
+    <value>Fluent control size, also applied to the Field wrapper&apos;s own label size (ignored by radiogroup, which has no size prop).</value>
   </data>
   <data name="Size_small_Display_Key" xml:space="preserve">
     <value>Small</value>
