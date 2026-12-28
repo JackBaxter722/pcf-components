@@ -6,7 +6,14 @@
   "verifiedAgainst": [
     "@fluentui/react-field@9.5.7",
     "@fluentui/react-input@9.8.10",
-    "@fluentui/react-infolabel@0.4.1"
+    "@fluentui/react-textarea@9.5.10",
+    "@fluentui/react-checkbox@9.3.10",
+    "@fluentui/react-switch@9.3.10",
+    "@fluentui/react-dropdown@9.8.10",
+    "@fluentui/react-combobox@9.9.10",
+    "@fluentui/react-radio@9.3.10",
+    "@fluentui/react-infolabel@0.4.1",
+    "FieldComponentExamples.stories.tsx"
   ],
   "stories": [
     {
@@ -16,10 +23,17 @@
     {
       "id": "components-field--info",
       "status": "verified"
+    },
+    {
+      "id": "components-field--component-examples",
+      "status": "verified"
     }
   ],
   "mapsTo": [
+    "ControlType",
     "Value",
+    "Checked",
+    "DefaultSelectedKey",
     "Placeholder",
     "Size",
     "Label",
@@ -31,17 +45,43 @@
     "Appearance",
     "Type",
     "Orientation",
+    "SelectedKey",
+    "SelectedText",
     "AutoWidth",
     "AutoHeight"
   ],
-  "notes": "docs/adr/0007 and packages/core/field.ts record a deliberate prior decision not to build a standalone Field control, reasoning that PCF has no children slot so Field only makes sense composed into a real control (Input, Textarea, Dropdown, ...). That reasoning still holds for Field's generic 'wrap any control' shape (FieldRenderFunction.stories.tsx, FieldComponentExamples.stories.tsx - arbitrary children are still not expressible in PCF). What was missing was a single real, reusable feature none of the existing field-template controls exposed: FieldInfo.stories.tsx shows Fluent's own real pattern for an info button next to a label - replacing Field's label slot with InfoLabel (@fluentui/react-infolabel), passing it an info tooltip. This control is Input's own, already-verified shape (Field wraps a plain Input; Value/Placeholder/Size/Appearance/Type map to InputProps, Label/Hint/Required/ValidationMessage/ValidationState/Orientation map to FieldProps, same as specs/Input.json) plus one new property, Info: when non-blank, the label slot is swapped for InfoLabel with that text as its popover content; when blank, Field's own plain Label slot renders exactly as it does for every other field-template control, so this is purely additive. FieldHorizontal/FieldRequired/FieldSize/FieldValidationMessage/FieldHint/FieldDisabled were all already covered via the shared fieldProps() helper (the same checks already done for Input/Textarea/Dropdown/RadioGroup).",
+  "notes": "FieldComponentExamples.stories.tsx is Fluent's own documented proof that 'Field can be used with any input components in this library' (Input, Textarea, Combobox, SpinButton, Checkbox, Slider, Switch, RadioGroup all shown wrapped in one Field each). This control narrows that real list to the 7 kinds that take a single text/boolean value or a single-select dataset - Input, Textarea, Checkbox, Switch, Dropdown, Combobox, RadioGroup - leaving SpinButton/Slider (numeric drag controls, a different interaction model, better served by a future dedicated control) unmapped, same reasoning as every other deliberately-excluded prop in this repo. ControlType switches which Fluent control renders inside the same Field wrapper. Crucially, that same story shows Field's own label slot is NOT used for Checkbox/Switch ('Checkboxes use their own label instead of the Field label') - Checkbox and Switch already have their own built-in label prop next to the check mark, so for those two ControlType values, Label is passed to the inner control's own label instead of Field's wrapper label slot (Field's wrapper still supplies Hint/Required/ValidationState/ValidationMessage around it); every other ControlType uses Field's label slot normally (RadioGroup's own real stories label the whole group this way, matching this control's existing RadioGroup control). Value (bound text) is used for input/textarea/combobox (the closed box's text once selected); Checked (bound boolean, new) is used for checkbox/switch; Options (new dataset, same ItemKey/ItemText/ItemDisabled shape as the existing Dropdown/Combobox/RadioGroup controls' own Options datasets) plus DefaultSelectedKey (new input) and SelectedKey/SelectedText (new outputs) are used for dropdown/combobox/radiogroup, single-select only (see unmappedProps for Multiselect). Appearance/Size/Placeholder/Type keep exactly the same meaning as every other field-template control already verified in this repo (Input/Textarea/Dropdown/Combobox); each is simply ignored by the Fluent sub-components that have no such prop (Checkbox/Switch/RadioGroup have no appearance; RadioGroup has no size).",
   "unmappedProps": [
     {
       "prop": "children as a render function / arbitrary control composition",
-      "reason": "PCF has no children slot (docs/adr/0007); this control hosts a fixed Input, the one shape Field can take in PCF."
+      "reason": "PCF has no children slot (docs/adr/0007); ControlType covers the 7 real Fluent controls that take a single text/boolean value or single-select dataset, the shapes PCF can express."
     },
     {
-      "prop": "contentBefore/contentAfter",
+      "prop": "SpinButton / Slider as ControlType values",
+      "reason": "Both are real controls FieldComponentExamples.stories.tsx shows wrapped in Field, but both are numeric drag/stepper interactions, a genuinely different input model from text/boolean/single-select - better served by a future dedicated control (as DatePicker, Checkbox, Switch etc. already are) than squeezed into this switch."
+    },
+    {
+      "prop": "Multiselect / Freeform / Clearable / Positioning / open-close InputEvent (dropdown, combobox)",
+      "reason": "Already fully available on the dedicated Dropdown/Combobox controls; Field's dropdown/combobox modes stay single-select to keep one bound SelectedKey/SelectedText pair meaningful for every ControlType, not just these two."
+    },
+    {
+      "prop": "Resize / Rows / MaxLength (textarea)",
+      "reason": "Already available on the dedicated Textarea control; Field's textarea mode is the plain multi-line box."
+    },
+    {
+      "prop": "Layout (radiogroup)",
+      "reason": "Already available on the dedicated RadioGroup control."
+    },
+    {
+      "prop": "Appearance \"underline\" when ControlType is textarea",
+      "reason": "Textarea has no underline appearance (same exclusion already made in the dedicated Textarea control's own spec); Field falls back to outline for that one combination."
+    },
+    {
+      "prop": "Option grouping / secondary text (ItemType header/divider, ItemSecondaryText)",
+      "reason": "Already available via the dedicated Dropdown/Combobox controls' own, larger Options dataset; Field's Options dataset is the plain flat list every ControlType can use the same way."
+    },
+    {
+      "prop": "contentBefore/contentAfter (input)",
       "reason": "Arbitrary React-node slots aren't expressible; same exclusion already made for Input."
     },
     {

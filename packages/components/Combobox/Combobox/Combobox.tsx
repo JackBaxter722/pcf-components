@@ -4,7 +4,7 @@ import { IInputs } from "./generated/ManifestTypes";
 import { DatasetItem } from "../../../core/dataset";
 import { fieldProps } from "../../../core/field";
 import { Store, useStore } from "../../../core/store";
-import { normaliseSelection, renderOptions } from "../../../core/options";
+import { matchesQuery, normaliseSelection, renderOptions } from "../../../core/options";
 
 export interface ComboboxState {
     selected: string[];
@@ -23,11 +23,6 @@ export interface ComboboxViewProps {
     onSelect: (keys: string[], key: string, cleared: boolean, ev: Event) => void;
     onOpen: (open: boolean) => void;
     onBlur: () => void;
-}
-
-function matchesQuery(item: DatasetItem, query: string): boolean {
-    const q = query.trim().toLowerCase();
-    return item.text.toLowerCase().includes(q) || (item.secondaryText ?? "").toLowerCase().includes(q);
 }
 
 export const ComboboxView = (props: ComboboxViewProps): React.ReactElement => {
