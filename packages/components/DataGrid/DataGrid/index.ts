@@ -138,6 +138,7 @@ export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutpu
                 disabled: context.mode.isControlDisabled,
                 clientSort: context.parameters.ClientSideSort.raw ?? true,
                 inlineActions: (context.parameters.InlineRowActions.raw ?? false) && actions.length > 0,
+                rowContextMenu: context.parameters.RowContextMenu.raw ?? false,
                 selectionMode: context.parameters.SelectionMode.raw ?? "none",
                 selected: this.selected,
                 sortColumn: this.sortColumn,

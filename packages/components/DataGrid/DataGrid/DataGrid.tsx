@@ -63,6 +63,7 @@ export interface DataGridViewProps {
     disabled: boolean;
     clientSort: boolean;
     inlineActions: boolean;
+    rowContextMenu: boolean;
     selectionMode: string;
     selected: Set<string>;
     sortColumn: string | undefined;
@@ -302,26 +303,53 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
                     </DataGridRow>
                 </DataGridHeader>
                 <DataGridBody>
-                    {({ item, rowId }: { item: Row; rowId: TableRowId }) => (
-                        <DataGridRow
-                            key={rowId}
-                            onClick={() => props.onRowClick(String(rowId))}
-                            selectionCell={
-                                props.selectionMode === "single"
-                                    ? {
-                                          radioIndicator: {
-                                              "aria-posinset": ++singleSelectIndex,
-                                              "aria-setsize": props.rows.length,
-                                          },
-                                      }
-                                    : undefined
-                            }
-                        >
-                            {({ renderCell: renderRowCell, columnId }: { renderCell: (row: Row) => React.ReactNode; columnId: TableColumnId }) => (
-                                <DataGridCell focusMode={focusModeById.get(columnId)}>{renderRowCell(item)}</DataGridCell>
-                            )}
-                        </DataGridRow>
-                    )}
+                    {({ item, rowId }: { item: Row; rowId: TableRowId }) => {
+                        const row = (
+                            <DataGridRow
+                                key={rowId}
+                                onClick={() => props.onRowClick(String(rowId))}
+                                selectionCell={
+                                    props.selectionMode === "single"
+                                        ? {
+                                              radioIndicator: {
+                                                  "aria-posinset": ++singleSelectIndex,
+                                                  "aria-setsize": props.rows.length,
+                                              },
+                                          }
+                                        : undefined
+                                }
+                            >
+                                {({ renderCell: renderRowCell, columnId }: { renderCell: (row: Row) => React.ReactNode; columnId: TableColumnId }) => (
+                                    <DataGridCell focusMode={focusModeById.get(columnId)}>{renderRowCell(item)}</DataGridCell>
+                                )}
+                            </DataGridRow>
+                        );
+                        // openOnContext only merges onContextMenu/onMouseEnter/onMouseLeave/onMouseMove/onMouseOver
+                        // onto the row (confirmed in react-menu's useMenuTrigger.js); the row's own onClick/
+                        // onKeyDown selection-toggle handling above is untouched either way.
+                        if (!props.rowContextMenu || props.actions.length === 0) {
+                            return row;
+                        }
+                        return (
+                            <Menu key={rowId} openOnContext>
+                                <MenuTrigger disableButtonEnhancement>{row}</MenuTrigger>
+                                <MenuPopover>
+                                    <MenuList>
+                                        {props.actions.map((a) => (
+                                            <MenuItem
+                                                key={a.key}
+                                                disabled={a.disabled}
+                                                icon={iconElement(a.iconName)}
+                                                onClick={() => props.onCellAction("RowAction", "", String(rowId), a.key)}
+                                            >
+                                                {a.text}
+                                            </MenuItem>
+                                        ))}
+                                    </MenuList>
+                                </MenuPopover>
+                            </Menu>
+                        );
+                    }}
                 </DataGridBody>
             </FluentDataGrid>
         </div>

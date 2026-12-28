@@ -64,6 +64,12 @@
   <data name="InlineRowActions_Desc_Key" xml:space="preserve">
     <value>Show the RowActions as hover-revealed buttons in the first column (TableCellActions).</value>
   </data>
+  <data name="RowContextMenu_Display_Key" xml:space="preserve">
+    <value>RowContextMenu</value>
+  </data>
+  <data name="RowContextMenu_Desc_Key" xml:space="preserve">
+    <value>Right-click (or Shift+F10/the keyboard menu key on a focused row) opens the RowActions as a context menu. Independent of InlineRowActions and the actions column; needs a non-empty RowActions dataset.</value>
+  </data>
   <data name="ClientSideSort_Display_Key" xml:space="preserve">
     <value>ClientSideSort</value>
   </data>
