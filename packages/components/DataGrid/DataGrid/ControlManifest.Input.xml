@@ -16,6 +16,7 @@
     </property>
     <property name="SubtleSelection" display-name-key="SubtleSelection_Display_Key" description-key="SubtleSelection_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="InlineRowActions" display-name-key="InlineRowActions_Display_Key" description-key="InlineRowActions_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="RowContextMenu" display-name-key="RowContextMenu_Display_Key" description-key="RowContextMenu_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="ClientSideSort" display-name-key="ClientSideSort_Display_Key" description-key="ClientSideSort_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
     <property name="SelectedKeys" display-name-key="SelectedKeys_Display_Key" description-key="SelectedKeys_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />

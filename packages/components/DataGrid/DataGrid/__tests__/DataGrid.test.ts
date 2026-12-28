@@ -195,4 +195,50 @@ describe("DataGrid", () => {
         expect(control.getOutputs()).toMatchObject({ EventName: "RowAction", EventRowKey: "r1", EventValue: "edit" });
         view.unmount();
     });
+
+    it("opens a right-click context menu of RowActions on a row when RowContextMenu is on", () => {
+        const { control, ctx, view } = setup({ RowContextMenu: true });
+        const row = view.container.querySelectorAll("[role='row']")[1] as HTMLElement;
+        act(() => {
+            row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+        });
+        const item = Array.from(document.querySelectorAll<HTMLElement>("[role='menuitem']")).find((e) => e.textContent === "Edit");
+        expect(item).toBeTruthy();
+        act(() => {
+            item?.click();
+        });
+        expect(ctx.events.OnCellAction).toHaveBeenCalled();
+        expect(control.getOutputs()).toMatchObject({ EventName: "RowAction", EventValue: "edit" });
+        view.unmount();
+    });
+
+    it("does not wrap rows in a context menu when RowContextMenu is off", () => {
+        const { view } = setup();
+        const row = view.container.querySelectorAll("[role='row']")[1] as HTMLElement;
+        act(() => {
+            row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+        });
+        expect(document.querySelector("[role='menuitem']")).toBeNull();
+        view.unmount();
+    });
+
+    it("does not add a row context menu when there are no RowActions, even with RowContextMenu on", () => {
+        const { view } = setup({ RowContextMenu: true, RowActions: mockDataset([]) });
+        const row = view.container.querySelectorAll("[role='row']")[1] as HTMLElement;
+        act(() => {
+            row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+        });
+        expect(document.querySelector("[role='menuitem']")).toBeNull();
+        view.unmount();
+    });
+
+    it("right-clicking a row for its context menu does not also toggle row selection", () => {
+        const { ctx, view } = setup({ RowContextMenu: true, SelectionMode: "multiselect" });
+        const row = view.container.querySelectorAll("[role='row']")[1] as HTMLElement;
+        act(() => {
+            row.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+        });
+        expect(ctx.events.OnChange).not.toHaveBeenCalled();
+        view.unmount();
+    });
 });
