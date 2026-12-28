@@ -10,6 +10,7 @@ export interface IInputs {
     SelectionMode: ComponentFramework.PropertyTypes.EnumProperty<"none" | "single" | "multiselect">;
     SubtleSelection: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     InlineRowActions: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    CompositeFocusMode: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     RowContextMenu: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     ClientSideSort: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     Records: ComponentFramework.PropertyTypes.DataSet;
