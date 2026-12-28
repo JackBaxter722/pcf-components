@@ -146,6 +146,8 @@ export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutpu
                 sortDirection: this.sortDirection,
                 size: context.parameters.Size.raw ?? "medium",
                 subtleSelection: context.parameters.SubtleSelection.raw ?? false,
+                selectionAppearance: context.parameters.SelectionAppearance.raw === "neutral" ? "neutral" : "brand",
+                resizableColumnsAutoFit: context.parameters.ResizableColumnsAutoFit.raw ?? true,
                 rootRef: (el) => {
                     this.root = el ?? undefined;
                 },

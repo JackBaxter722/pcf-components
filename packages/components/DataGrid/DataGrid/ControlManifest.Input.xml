@@ -15,6 +15,11 @@
       <value name="multiselect" display-name-key="SelectionMode_multiselect_Display_Key">multiselect</value>
     </property>
     <property name="SubtleSelection" display-name-key="SubtleSelection_Display_Key" description-key="SubtleSelection_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="SelectionAppearance" display-name-key="SelectionAppearance_Display_Key" description-key="SelectionAppearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="brand">
+      <value name="brand" display-name-key="SelectionAppearance_brand_Display_Key">brand</value>
+      <value name="neutral" display-name-key="SelectionAppearance_neutral_Display_Key">neutral</value>
+    </property>
+    <property name="ResizableColumnsAutoFit" display-name-key="ResizableColumnsAutoFit_Display_Key" description-key="ResizableColumnsAutoFit_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
     <property name="InlineRowActions" display-name-key="InlineRowActions_Display_Key" description-key="InlineRowActions_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="CompositeFocusMode" display-name-key="CompositeFocusMode_Display_Key" description-key="CompositeFocusMode_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="RowContextMenu" display-name-key="RowContextMenu_Display_Key" description-key="RowContextMenu_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
