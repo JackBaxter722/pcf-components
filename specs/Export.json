@@ -23,7 +23,7 @@
     "jspdf-autotable@3.8.4",
     "pptxgenjs@3.12.0"
   ],
-  "parityNotes": "Not a Fluent UI control wrapper (no Storybook story): a utility control that generates a file client-side from tabular data and triggers a browser download. Tabular only, by design: a worksheet (xlsx), a single table in a one-page document (docx/pdf), or a table split across slides in groups of RowsPerSlide (pptx). No charts, images, or free-form layout in the exported file. Large datasets: xlsx and docx hold the whole table in memory and have no practical row limit for typical PCF use; pdf paginates automatically (jspdf-autotable); pptx splits every RowsPerSlide rows onto a new slide, repeating the header row.",
+  "parityNotes": "Not a Fluent UI control wrapper (no Storybook story): a utility control that generates a file client-side from tabular data and triggers a browser download. Tabular only, by design: a worksheet (xlsx), a single table in a one-page document (docx/pdf), or a table split across slides in groups of RowsPerSlide (pptx). No charts, images, or free-form layout in the exported file. Large datasets: xlsx and docx hold the whole table in memory and have no practical row limit for typical PCF use; pdf paginates automatically (jspdf-autotable); pptx splits every RowsPerSlide rows onto a new slide, repeating the header row. Per ADR-0008, the export button shows a branded file-type icon (from @fluentui/react-file-type-icons, a CDN-hosted image, not the usual @fluentui/react-icons registry) matching the selected Format.",
   "properties": [
     {
       "name": "InputEvent",
@@ -40,10 +40,22 @@
       "defaultValue": "xlsx",
       "description": "File format used when the button is clicked, or when InputEvent is 'Export' with no override.",
       "enumValues": [
-        { "name": "xlsx", "displayName": "Excel (.xlsx)" },
-        { "name": "docx", "displayName": "Word (.docx)" },
-        { "name": "pdf", "displayName": "PDF (.pdf)" },
-        { "name": "pptx", "displayName": "PowerPoint (.pptx)" }
+        {
+          "name": "xlsx",
+          "displayName": "Excel (.xlsx)"
+        },
+        {
+          "name": "docx",
+          "displayName": "Word (.docx)"
+        },
+        {
+          "name": "pdf",
+          "displayName": "PDF (.pdf)"
+        },
+        {
+          "name": "pptx",
+          "displayName": "PowerPoint (.pptx)"
+        }
       ]
     },
     {
@@ -92,11 +104,26 @@
       "defaultValue": "secondary",
       "description": "Button appearance.",
       "enumValues": [
-        { "name": "secondary", "displayName": "Secondary" },
-        { "name": "primary", "displayName": "Primary" },
-        { "name": "outline", "displayName": "Outline" },
-        { "name": "subtle", "displayName": "Subtle" },
-        { "name": "transparent", "displayName": "Transparent" }
+        {
+          "name": "secondary",
+          "displayName": "Secondary"
+        },
+        {
+          "name": "primary",
+          "displayName": "Primary"
+        },
+        {
+          "name": "outline",
+          "displayName": "Outline"
+        },
+        {
+          "name": "subtle",
+          "displayName": "Subtle"
+        },
+        {
+          "name": "transparent",
+          "displayName": "Transparent"
+        }
       ]
     },
     {
@@ -123,25 +150,56 @@
     }
   ],
   "events": [
-    { "name": "OnExport", "isCommonEvent": false, "description": "Raised after a file was generated and the browser download was started." },
-    { "name": "OnError", "isCommonEvent": false, "description": "Raised when generation failed; see ErrorMessage." }
+    {
+      "name": "OnExport",
+      "isCommonEvent": false,
+      "description": "Raised after a file was generated and the browser download was started."
+    },
+    {
+      "name": "OnError",
+      "isCommonEvent": false,
+      "description": "Raised when generation failed; see ErrorMessage."
+    }
   ],
   "datasets": [
-    { "name": "Records", "propertySet": [] },
+    {
+      "name": "Records",
+      "propertySet": []
+    },
     {
       "name": "Columns",
       "description": "Same shape as DataGrid's Columns dataset (a collection already bound to a DataGrid's Columns can be reused here unchanged; only ColDisplayName and ColWidth are read).",
       "propertySet": [
-        { "name": "ColDisplayName", "ofType": "SingleLine.Text", "usage": "input", "description": "Header text; also the field read from each Records row." },
-        { "name": "ColWidth", "ofType": "Whole.None", "usage": "input", "description": "xlsx only: column width (characters)." }
+        {
+          "name": "ColDisplayName",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Header text; also the field read from each Records row."
+        },
+        {
+          "name": "ColWidth",
+          "ofType": "Whole.None",
+          "usage": "input",
+          "description": "xlsx only: column width (characters)."
+        }
       ]
     }
   ],
   "inputEvents": [
-    { "name": "Export", "arg": "[format]", "description": "Generates and downloads the file, using the Format property, or a one-off override (xlsx, docx, pdf, pptx) when an argument is given." }
+    {
+      "name": "Export",
+      "arg": "[format]",
+      "description": "Generates and downloads the file, using the Format property, or a one-off override (xlsx, docx, pdf, pptx) when an argument is given."
+    }
   ],
   "unmappedProps": [
-    { "prop": "charts, images, rich formatting", "reason": "Tabular export only, by design: one table per file, no free-form document layout." },
-    { "prop": "multi-sheet/multi-table export", "reason": "One Records/Columns pair per control instance; use several Export controls (and Power Fx conditions on InputEvent) for multiple tables." }
+    {
+      "prop": "charts, images, rich formatting",
+      "reason": "Tabular export only, by design: one table per file, no free-form document layout."
+    },
+    {
+      "prop": "multi-sheet/multi-table export",
+      "reason": "One Records/Columns pair per control instance; use several Export controls (and Power Fx conditions on InputEvent) for multiple tables."
+    }
   ]
 }

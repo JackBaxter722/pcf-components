@@ -52,7 +52,7 @@ Storybook parity: not yet mapped — see `parity/Export.json`.
 
 Status: unverified · Bundle tier: export
 
-Not a Fluent UI control wrapper (no Storybook story): a utility control that generates a file client-side from tabular data and triggers a browser download. Tabular only, by design: a worksheet (xlsx), a single table in a one-page document (docx/pdf), or a table split across slides in groups of RowsPerSlide (pptx). No charts, images, or free-form layout in the exported file. Large datasets: xlsx and docx hold the whole table in memory and have no practical row limit for typical PCF use; pdf paginates automatically (jspdf-autotable); pptx splits every RowsPerSlide rows onto a new slide, repeating the header row.
+Not a Fluent UI control wrapper (no Storybook story): a utility control that generates a file client-side from tabular data and triggers a browser download. Tabular only, by design: a worksheet (xlsx), a single table in a one-page document (docx/pdf), or a table split across slides in groups of RowsPerSlide (pptx). No charts, images, or free-form layout in the exported file. Large datasets: xlsx and docx hold the whole table in memory and have no practical row limit for typical PCF use; pdf paginates automatically (jspdf-autotable); pptx splits every RowsPerSlide rows onto a new slide, repeating the header row. Per ADR-0008, the export button shows a branded file-type icon (from @fluentui/react-file-type-icons, a CDN-hosted image, not the usual @fluentui/react-icons registry) matching the selected Format.
 
 ## Unmapped Fluent props
 

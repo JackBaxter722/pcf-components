@@ -53,6 +53,13 @@ describe('Export', () => {
         expect(view.container.querySelector('button')?.textContent).toBe('Download report');
     });
 
+    it('shows a branded file-type icon matching the selected Format', () => {
+        const { view, rerender } = setup({ Format: 'docx' });
+        expect((view.container.querySelector('button img') as HTMLImageElement).src).toContain('/docx.svg');
+        rerender({ Format: 'pptx' });
+        expect((view.container.querySelector('button img') as HTMLImageElement).src).toContain('/pptx.svg');
+    });
+
     it('hides the button when ShowButton is false', () => {
         const { view } = setup({ ShowButton: false });
         expect(view.container.querySelector('button')).toBeNull();

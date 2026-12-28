@@ -154,7 +154,7 @@ describe("Questionnaire", () => {
         view.unmount();
     });
 
-    it("shows a generic file chip instead of a broken image for a non-image attachment", async () => {
+    it("shows a branded file-type icon instead of a broken image thumbnail for a non-image attachment", async () => {
         const def = JSON.stringify({ sections: [{ questions: [{ key: "doc", type: "text", label: "Document", attachment: { accept: "application/pdf" } }] }] });
         const { view } = setup({ Definition: def });
         const input = view.container.querySelector('input[type="file"]') as HTMLInputElement;
@@ -164,8 +164,17 @@ describe("Questionnaire", () => {
             input.dispatchEvent(new Event("change", { bubbles: true }));
             await new Promise((r) => setTimeout(r, 20));
         });
-        expect(view.container.querySelector("img")).toBeNull();
+        const icon = view.container.querySelector("img") as HTMLImageElement;
+        expect(icon.src).toContain("/pdf.svg");
         expect(view.container.textContent).toContain("File attached");
+        view.unmount();
+    });
+
+    it("falls back to the generic file icon for a host-supplied attachment with no known extension", () => {
+        const def = JSON.stringify({ sections: [{ questions: [{ key: "doc", type: "text", label: "Document", attachment: { accept: "application/pdf" } }] }] });
+        const { view } = setup({ Definition: def, Attachments: JSON.stringify({ doc: "data:application/pdf;base64,AAAA" }) });
+        const icon = view.container.querySelector("img") as HTMLImageElement;
+        expect(icon.src).toContain("/genericfile.svg");
         view.unmount();
     });
 

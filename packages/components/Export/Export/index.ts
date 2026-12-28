@@ -120,6 +120,7 @@ export class Export implements ComponentFramework.ReactControl<IInputs, IOutputs
                 label: context.parameters.Label.raw ?? DEFAULT_LABELS[format],
                 appearance: context.parameters.Appearance.raw ?? 'secondary',
                 disabled,
+                extension: EXTENSIONS[format],
                 onClick: () => {
                     void this.runExport();
                 },

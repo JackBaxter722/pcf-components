@@ -4,6 +4,7 @@ import { FormDef, FormValues, parseJson, answeredProgress, sectionStatus, visibl
 import { renderStepNav } from "../../../core/stepNav";
 import { focusFirstInvalidField, renderSection } from "../../../core/formView";
 import { useFormState } from "../../../core/useFormState";
+import { fileTypeIconElement } from "../../../core/fileTypeIcon";
 
 export interface QuestionnaireViewProps {
     def: FormDef;
@@ -50,13 +51,13 @@ export function QuestionnaireView(p: QuestionnaireViewProps): React.ReactElement
     }));
     const numberedShown = p.paged ? numbered.slice(current, current + 1) : numbered;
 
-    const [localThumbs, setLocalThumbs] = React.useState<Record<string, string>>({});
+    const [localThumbs, setLocalThumbs] = React.useState<Record<string, { src: string; name: string }>>({});
     const hostThumbs = parseJson<Record<string, string>>(p.attachmentsJson, {});
     const attach = (key: string, file: File): void => {
         const reader = new FileReader();
         reader.onload = () => {
             const data = typeof reader.result === "string" ? reader.result : "";
-            setLocalThumbs((t) => ({ ...t, [key]: data }));
+            setLocalThumbs((t) => ({ ...t, [key]: { src: data, name: file.name } }));
             p.onFileUpload(key, { name: file.name, type: file.type, data });
         };
         reader.readAsDataURL(file);
@@ -65,6 +66,7 @@ export function QuestionnaireView(p: QuestionnaireViewProps): React.ReactElement
     const options = {
         attachments: { ...localThumbs, ...hostThumbs },
         onAttach: attach,
+        fileTypeIcon: (extension: string | undefined) => fileTypeIconElement({ extension, size: 16 }),
         size: p.size,
         orientation: "vertical" as const,
         readOnly: p.readOnly,

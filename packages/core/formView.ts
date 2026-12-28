@@ -17,6 +17,7 @@ import {
     Textarea,
 } from "@fluentui/react-components";
 import type { CheckboxProps, ComboboxProps, DropdownProps, FieldProps, InputProps, OptionProps, RadioGroupProps, RadioProps, SliderProps, SpinButtonProps, SwitchProps, TextareaProps } from "@fluentui/react-components";
+import { extensionFromName, extensionFromUrl } from "./fileExtension";
 import {
     FieldDef,
     FormErrors,
@@ -40,9 +41,15 @@ export interface FieldRenderOptions {
     errors: FormErrors;
     onChange: (key: string, value: FormValue) => void;
     onBlur?: (key: string) => void;
-    // Image URL (or data URL) per field key; an existing image is shown as a thumbnail with no remove action.
-    attachments?: Record<string, string>;
+    // An existing attachment, per field key: either a bare URL/data URL (host-supplied, no file
+    // name available), or a {src, name} pair (set when this session attached the file itself, so
+    // its original name is known). An image is shown as a thumbnail; anything else gets a
+    // file-type icon derived from `name`'s extension, falling back to `src`'s.
+    attachments?: Record<string, string | { src: string; name?: string }>;
     onAttach?: (key: string, file: File) => void;
+    // Renders a file-type icon for a non-image attachment's extension (undefined = unknown type).
+    // Omitted (as Form does) falls back to plain "File attached" text with no icon.
+    fileTypeIcon?: (extension: string | undefined) => React.ReactElement;
 }
 
 const THUMB_SIZE = 64;
@@ -57,7 +64,9 @@ function attachmentView(f: FieldDef, disabled: boolean, o: FieldRenderOptions): 
     if (!f.attachment) return null;
     const def = typeof f.attachment === "object" ? f.attachment : {};
     const label = def.label ?? "Add image";
-    const src = o.attachments?.[f.key];
+    const attachment = o.attachments?.[f.key];
+    const src = typeof attachment === "string" ? attachment : attachment?.src;
+    const name = typeof attachment === "string" ? undefined : attachment?.name;
     return React.createElement(
         "div",
         { "data-attachment": f.key, style: { marginTop: 8, display: "flex", alignItems: "center", gap: 8 } },
@@ -72,12 +81,16 @@ function attachmentView(f: FieldDef, disabled: boolean, o: FieldRenderOptions): 
                       "span",
                       {
                           style: {
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 4,
                               fontSize: 12,
                               padding: "4px 8px",
                               borderRadius: 4,
                               border: "1px solid rgba(128,128,128,0.4)",
                           },
                       },
+                      o.fileTypeIcon?.(extensionFromName(name) ?? extensionFromUrl(src)),
                       "File attached",
                   )
             : o.readOnly

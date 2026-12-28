@@ -10,6 +10,7 @@ const KIB = 1024;
 export const BUDGETS = {
   none: 25 * KIB,
   icons: 500 * KIB,
+  "icons-and-file-types": 900 * KIB, // icons tier + @fluentui/react-file-type-icons (ADR-0008)
   "bundled-fluent": 2048 * KIB, // own react-components copy; TeachingPopover (prod) is the largest
   charts: 1024 * KIB,
   export: 6144 * KIB, // exceljs + docx + jspdf/jspdf-autotable + pptxgenjs, all bundled together
