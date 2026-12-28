@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ProfileCard_Display_Key" xml:space="preserve">
+    <value>ProfileCard</value>
+  </data>
+  <data name="ProfileCard_Desc_Key" xml:space="preserve">
+    <value>A person summary card: Avatar (name/image/color/size, optional presence dot), name, secondary text, a status badge and a row of action buttons (icon and/or label), for assignees, contacts, authors and similar &quot;who&quot; summaries.</value>
+  </data>
+  <data name="Name_Display_Key" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Name_Desc_Key" xml:space="preserve">
+    <value>Person&apos;s name; also used to derive Avatar initials and (with Color=colorful) its color.</value>
+  </data>
+  <data name="Secondary_Display_Key" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="Secondary_Desc_Key" xml:space="preserve">
+    <value>Text under the name (e.g. title or role).</value>
+  </data>
+  <data name="ImageUrl_Display_Key" xml:space="preserve">
+    <value>ImageUrl</value>
+  </data>
+  <data name="ImageUrl_Desc_Key" xml:space="preserve">
+    <value>Avatar photo URL; falls back to initials when empty or failing to load.</value>
+  </data>
+  <data name="Color_Display_Key" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Color_Desc_Key" xml:space="preserve">
+    <value>Avatar color.</value>
+  </data>
+  <data name="Color_neutral_Display_Key" xml:space="preserve">
+    <value>Neutral</value>
+  </data>
+  <data name="Color_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="Color_colorful_Display_Key" xml:space="preserve">
+    <value>Colorful</value>
+  </data>
+  <data name="Color_dark-red_Display_Key" xml:space="preserve">
+    <value>Dark Red</value>
+  </data>
+  <data name="Color_cranberry_Display_Key" xml:space="preserve">
+    <value>Cranberry</value>
+  </data>
+  <data name="Color_red_Display_Key" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Color_pumpkin_Display_Key" xml:space="preserve">
+    <value>Pumpkin</value>
+  </data>
+  <data name="Color_peach_Display_Key" xml:space="preserve">
+    <value>Peach</value>
+  </data>
+  <data name="Color_marigold_Display_Key" xml:space="preserve">
+    <value>Marigold</value>
+  </data>
+  <data name="Color_gold_Display_Key" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="Color_brass_Display_Key" xml:space="preserve">
+    <value>Brass</value>
+  </data>
+  <data name="Color_brown_Display_Key" xml:space="preserve">
+    <value>Brown</value>
+  </data>
+  <data name="Color_forest_Display_Key" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="Color_seafoam_Display_Key" xml:space="preserve">
+    <value>Seafoam</value>
+  </data>
+  <data name="Color_dark-green_Display_Key" xml:space="preserve">
+    <value>Dark Green</value>
+  </data>
+  <data name="Color_light-teal_Display_Key" xml:space="preserve">
+    <value>Light Teal</value>
+  </data>
+  <data name="Color_teal_Display_Key" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="Color_steel_Display_Key" xml:space="preserve">
+    <value>Steel</value>
+  </data>
+  <data name="Color_blue_Display_Key" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Color_royal-blue_Display_Key" xml:space="preserve">
+    <value>Royal Blue</value>
+  </data>
+  <data name="Color_cornflower_Display_Key" xml:space="preserve">
+    <value>Cornflower</value>
+  </data>
+  <data name="Color_navy_Display_Key" xml:space="preserve">
+    <value>Navy</value>
+  </data>
+  <data name="Color_lavender_Display_Key" xml:space="preserve">
+    <value>Lavender</value>
+  </data>
+  <data name="Color_purple_Display_Key" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Color_grape_Display_Key" xml:space="preserve">
+    <value>Grape</value>
+  </data>
+  <data name="Color_lilac_Display_Key" xml:space="preserve">
+    <value>Lilac</value>
+  </data>
+  <data name="Color_pink_Display_Key" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="Color_magenta_Display_Key" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="Color_plum_Display_Key" xml:space="preserve">
+    <value>Plum</value>
+  </data>
+  <data name="Color_beige_Display_Key" xml:space="preserve">
+    <value>Beige</value>
+  </data>
+  <data name="Color_mink_Display_Key" xml:space="preserve">
+    <value>Mink</value>
+  </data>
+  <data name="Color_platinum_Display_Key" xml:space="preserve">
+    <value>Platinum</value>
+  </data>
+  <data name="Color_anchor_Display_Key" xml:space="preserve">
+    <value>Anchor</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Avatar size in px: 16, 20, 24, 28, 32, 36, 40, 48, 56, 64, 72, 96, 120 or 128.</value>
+  </data>
+  <data name="PresenceStatus_Display_Key" xml:space="preserve">
+    <value>PresenceStatus</value>
+  </data>
+  <data name="PresenceStatus_Desc_Key" xml:space="preserve">
+    <value>Presence dot on the avatar; &apos;none&apos; hides it.</value>
+  </data>
+  <data name="PresenceStatus_none_Display_Key" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="PresenceStatus_available_Display_Key" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="PresenceStatus_busy_Display_Key" xml:space="preserve">
+    <value>Busy</value>
+  </data>
+  <data name="PresenceStatus_away_Display_Key" xml:space="preserve">
+    <value>Away</value>
+  </data>
+  <data name="PresenceStatus_offline_Display_Key" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="PresenceStatus_do-not-disturb_Display_Key" xml:space="preserve">
+    <value>Do Not Disturb</value>
+  </data>
+  <data name="PresenceStatus_out-of-office_Display_Key" xml:space="preserve">
+    <value>Out of Office</value>
+  </data>
+  <data name="PresenceStatus_unknown_Display_Key" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="PresenceStatus_blocked_Display_Key" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="BadgeText_Display_Key" xml:space="preserve">
+    <value>BadgeText</value>
+  </data>
+  <data name="BadgeText_Desc_Key" xml:space="preserve">
+    <value>Status badge text; hidden when empty.</value>
+  </data>
+  <data name="BadgeColor_Display_Key" xml:space="preserve">
+    <value>BadgeColor</value>
+  </data>
+  <data name="BadgeColor_Desc_Key" xml:space="preserve">
+    <value>Status badge color.</value>
+  </data>
+  <data name="BadgeColor_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="BadgeColor_informative_Display_Key" xml:space="preserve">
+    <value>Informative</value>
+  </data>
+  <data name="BadgeColor_success_Display_Key" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="BadgeColor_warning_Display_Key" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="BadgeColor_danger_Display_Key" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="BadgeColor_severe_Display_Key" xml:space="preserve">
+    <value>Severe</value>
+  </data>
+  <data name="BadgeColor_important_Display_Key" xml:space="preserve">
+    <value>Important</value>
+  </data>
+  <data name="BadgeColor_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Clickable_Display_Key" xml:space="preserve">
+    <value>Clickable</value>
+  </data>
+  <data name="Clickable_Desc_Key" xml:space="preserve">
+    <value>Makes the whole card a button that raises OnSelect; otherwise it&apos;s static.</value>
+  </data>
+  <data name="ActionKey_Display_Key" xml:space="preserve">
+    <value>ActionKey</value>
+  </data>
+  <data name="ActionKey_Desc_Key" xml:space="preserve">
+    <value>Key of the action button pressed last.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Actions_Display_Key" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Actions_Desc_Key" xml:space="preserve">
+    <value>Action buttons shown on the card, in display order.</value>
+  </data>
+  <data name="ActionKey_Display_Key" xml:space="preserve">
+    <value>ActionKey</value>
+  </data>
+  <data name="ActionKey_Desc_Key" xml:space="preserve">
+    <value>ActionKey</value>
+  </data>
+  <data name="ActionLabel_Display_Key" xml:space="preserve">
+    <value>ActionLabel</value>
+  </data>
+  <data name="ActionLabel_Desc_Key" xml:space="preserve">
+    <value>Button text, or its accessible name when ActionIconName is set (icon-only).</value>
+  </data>
+  <data name="ActionIconName_Display_Key" xml:space="preserve">
+    <value>ActionIconName</value>
+  </data>
+  <data name="ActionIconName_Desc_Key" xml:space="preserve">
+    <value>Icon from the shared icon registry (see Nav&apos;s ItemIconName for the list of names); renders an icon-only button when set.</value>
+  </data>
+  <data name="ActionDisabled_Display_Key" xml:space="preserve">
+    <value>ActionDisabled</value>
+  </data>
+  <data name="ActionDisabled_Desc_Key" xml:space="preserve">
+    <value>ActionDisabled</value>
+  </data>
+  <data name="OnAction_Display_Key" xml:space="preserve">
+    <value>OnAction</value>
+  </data>
+  <data name="OnAction_Desc_Key" xml:space="preserve">
+    <value>Raised when an action button is pressed (see ActionKey).</value>
+  </data>
+</root>
