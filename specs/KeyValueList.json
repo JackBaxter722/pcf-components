@@ -1,0 +1,109 @@
+{
+  "name": "KeyValueList",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [],
+  "template": "dataset",
+  "fluentDelivery": "platform",
+  "usesIcons": true,
+  "sizeTier": "icons",
+  "description": "A list of label/value rows (e.g. a details or properties panel) with a per-row copy-to-clipboard button.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2 (Button, typographyStyles)"
+  ],
+  "parityNotes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Orientation reuses the exact vertical|horizontal enum and label-placement semantics already verified for Textarea's own Orientation (vertical = label above value, horizontal = label beside value); default is horizontal here since a details/properties panel is conventionally label-left/value-right, unlike a form field. The copy button calls navigator.clipboard.writeText (Clipboard API; MDN confirms it needs a secure context and a user gesture, both satisfied by a click handler in an https-served control) and raises OnCopy immediately after initiating the write rather than waiting on its Promise, since the write essentially always succeeds from a direct user gesture and the control has no good UI for a rare async failure; CopiedKey/CopiedValue mirror PageHeader's ActionKey-style 'last thing that happened' output convention. The button swaps from the shared icon registry's Copy20Regular to Checkmark20Regular and its accessible name to CopiedLabel for 1.5s after a click (plain component-local React state, not a PCF output), confirmed against Fluent's own icon-only-button-needs-an-accessible-name pattern already used for Drawer's close button and ProfileCard's icon actions.",
+  "properties": [
+    {
+      "name": "Orientation",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "horizontal",
+      "description": "Label placement relative to the value.",
+      "enumValues": [
+        {
+          "name": "vertical",
+          "displayName": "Vertical"
+        },
+        {
+          "name": "horizontal",
+          "displayName": "Horizontal"
+        }
+      ]
+    },
+    {
+      "name": "ShowCopyButtons",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows a copy-to-clipboard button on each row."
+    },
+    {
+      "name": "CopyButtonLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "Copy",
+      "description": "Accessible name for a row's copy button."
+    },
+    {
+      "name": "CopiedLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "Copied",
+      "description": "Accessible name shown briefly on a row's copy button right after it's pressed."
+    },
+    {
+      "name": "CopiedKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "RowKey of the row whose value was last copied."
+    },
+    {
+      "name": "CopiedValue",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Value that was last copied."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnCopy",
+      "description": "Raised after a row's copy button is pressed (see CopiedKey/CopiedValue)."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Rows",
+      "description": "One row per label/value pair, in display order.",
+      "propertySet": [
+        {
+          "name": "RowKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "RowLabel",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "RowValue",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        }
+      ]
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "Per-row copy override",
+      "reason": "ShowCopyButtons is a single control-wide toggle; a per-row RowCopyable column was left out to keep the dataset small until a real need for it shows up."
+    }
+  ]
+}
