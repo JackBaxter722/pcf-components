@@ -76,6 +76,18 @@
   <data name="ShowProgress_Desc_Key" xml:space="preserve">
     <value>Shows the answered-questions progress bar.</value>
   </data>
+  <data name="ProgressBarShape_Display_Key" xml:space="preserve">
+    <value>ProgressBarShape</value>
+  </data>
+  <data name="ProgressBarShape_Desc_Key" xml:space="preserve">
+    <value>Corner shape of the progress bar.</value>
+  </data>
+  <data name="ProgressBarShape_rounded_Display_Key" xml:space="preserve">
+    <value>Rounded</value>
+  </data>
+  <data name="ProgressBarShape_square_Display_Key" xml:space="preserve">
+    <value>Square</value>
+  </data>
   <data name="ShowStepNav_Display_Key" xml:space="preserve">
     <value>ShowStepNav</value>
   </data>

@@ -62,6 +62,7 @@ export class Questionnaire implements ComponentFramework.ReactControl<IInputs, I
             columns: columns === 2 || columns === 3 ? columns : 1,
             size: p.Size.raw ?? "medium",
             showProgress: p.ShowProgress.raw !== false,
+            progressBarShape: p.ProgressBarShape.raw === "square" ? "square" : "rounded",
             showStepNav: p.ShowStepNav.raw !== false,
             reportedSteps: this.outputs.Steps ?? "",
             showNumbers: p.ShowQuestionNumbers.raw !== false,

@@ -11,6 +11,7 @@ export interface IInputs {
     Columns: ComponentFramework.PropertyTypes.EnumProperty<"1" | "2" | "3">;
     Size: ComponentFramework.PropertyTypes.EnumProperty<"small" | "medium" | "large">;
     ShowProgress: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    ProgressBarShape: ComponentFramework.PropertyTypes.EnumProperty<"rounded" | "square">;
     ShowStepNav: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     ShowQuestionNumbers: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     ReadOnly: ComponentFramework.PropertyTypes.TwoOptionsProperty;

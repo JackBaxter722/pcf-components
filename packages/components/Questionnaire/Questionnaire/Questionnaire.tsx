@@ -12,6 +12,7 @@ export interface QuestionnaireViewProps {
     columns: 1 | 2 | 3;
     size: "small" | "medium" | "large";
     showProgress: boolean;
+    progressBarShape: "rounded" | "square";
     showStepNav: boolean;
     reportedSteps: string;
     showNumbers: boolean;
@@ -114,6 +115,14 @@ export function QuestionnaireView(p: QuestionnaireViewProps): React.ReactElement
     };
 
     const progressFraction = progress.total ? progress.answered / progress.total : 0;
+    // Mirrors the per-section status already tracked for the step navigator (steps, above),
+    // so the progress bar reflects the same error/complete signal instead of always sitting at
+    // Fluent's brand default.
+    const progressColor: "brand" | "success" | "error" | undefined = steps.some((s) => s.status === "error")
+        ? "error"
+        : progress.total > 0 && progress.answered === progress.total
+          ? "success"
+          : undefined;
     const progressText =
         p.paged && sections.length > 1
             ? `Page ${current + 1} of ${sections.length} · ${progress.answered}/${progress.total} answered`
@@ -165,6 +174,8 @@ export function QuestionnaireView(p: QuestionnaireViewProps): React.ReactElement
                     <ProgressBar
                         value={progressFraction}
                         thickness="medium"
+                        shape={p.progressBarShape}
+                        color={progressColor}
                         aria-label="Questionnaire progress"
                         aria-valuetext={progressText}
                     />
