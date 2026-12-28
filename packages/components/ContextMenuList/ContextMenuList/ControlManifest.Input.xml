@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="ContextMenuList" version="0.0.1" display-name-key="ContextMenuList_Display_Key" description-key="ContextMenuList_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="ActionKey" display-name-key="ActionKey_Display_Key" description-key="ActionKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="ActionItemKey" display-name-key="ActionItemKey_Display_Key" description-key="ActionItemKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
+    <data-set name="Items" display-name-key="Items_Display_Key" description-key="Items_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {ItemKey: &quot;Item Key 1&quot;, ItemText: &quot;Item Text 1&quot;, ItemSecondaryText: &quot;Item Secondary Text 1&quot;, ItemIconName: &quot;Item Icon Name 1&quot;, ItemDisabled: true},&#xD;&#xA;    {ItemKey: &quot;Item Key 2&quot;, ItemText: &quot;Item Text 2&quot;, ItemSecondaryText: &quot;Item Secondary Text 2&quot;, ItemIconName: &quot;Item Icon Name 2&quot;, ItemDisabled: false}&#xD;&#xA;)">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemSecondaryText" display-name-key="ItemSecondaryText_Display_Key" description-key="ItemSecondaryText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemIconName" display-name-key="ItemIconName_Display_Key" description-key="ItemIconName_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemDisabled" display-name-key="ItemDisabled_Display_Key" description-key="ItemDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
+    </data-set>
+    <data-set name="Actions" display-name-key="Actions_Display_Key" description-key="Actions_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {ActionKey: &quot;Action Key 1&quot;, ActionLabel: &quot;Action Label 1&quot;, ActionIconName: &quot;Action Icon Name 1&quot;, ActionDisabled: true},&#xD;&#xA;    {ActionKey: &quot;Action Key 2&quot;, ActionLabel: &quot;Action Label 2&quot;, ActionIconName: &quot;Action Icon Name 2&quot;, ActionDisabled: false}&#xD;&#xA;)">
+      <property-set name="ActionKey" display-name-key="ActionKey_Display_Key" description-key="ActionKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ActionLabel" display-name-key="ActionLabel_Display_Key" description-key="ActionLabel_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ActionIconName" display-name-key="ActionIconName_Display_Key" description-key="ActionIconName_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ActionDisabled" display-name-key="ActionDisabled_Display_Key" description-key="ActionDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
+    </data-set>
+    <common-event name="OnSelect" pfx-default-value="Notify(&quot;Selected: &quot; &amp; Self.ActionKey)" />
+    <event name="OnAction" display-name-key="OnAction_Display_Key" description-key="OnAction_Desc_Key" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/ContextMenuList.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
