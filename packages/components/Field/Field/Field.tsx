@@ -184,6 +184,7 @@ export const FieldView = (props: FieldViewProps): React.ReactElement => {
             validationState={props.validationState}
             validationMessage={props.validationMessage}
             orientation={props.orientation}
+            size={props.size}
         >
             {control}
         </FluentField>

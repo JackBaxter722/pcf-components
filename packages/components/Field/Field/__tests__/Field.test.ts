@@ -63,6 +63,20 @@ describe("Field", () => {
         view.unmount();
     });
 
+    it("applies Size to the Field wrapper's own label, not just the inner control", () => {
+        const small = mockContext<never>({ Value: "", Label: "Email", Size: "small", Options: mockDataset([]) });
+        const smallControl = new Field();
+        smallControl.init(small as never, jest.fn());
+        const smallRender = render(smallControl.updateView(small as never));
+        const large = mockContext<never>({ Value: "", Label: "Email", Size: "large", Options: mockDataset([]) });
+        const largeControl = new Field();
+        largeControl.init(large as never, jest.fn());
+        const largeRender = render(largeControl.updateView(large as never));
+        expect(smallRender.container.querySelector("label")!.className).not.toBe(largeRender.container.querySelector("label")!.className);
+        smallRender.unmount();
+        largeRender.unmount();
+    });
+
     it("swaps in an InfoLabel info button next to the label when Info is set, keeping the label text", () => {
         const control = new Field();
         const ctx = mockContext<never>({ Value: "", Label: "Email", Info: "We use this to send receipts", Options: mockDataset([]) });
