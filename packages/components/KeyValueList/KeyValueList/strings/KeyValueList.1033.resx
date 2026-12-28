@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="KeyValueList_Display_Key" xml:space="preserve">
+    <value>KeyValueList</value>
+  </data>
+  <data name="KeyValueList_Desc_Key" xml:space="preserve">
+    <value>A list of label/value rows (e.g. a details or properties panel) with a per-row copy-to-clipboard button.</value>
+  </data>
+  <data name="Orientation_Display_Key" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="Orientation_Desc_Key" xml:space="preserve">
+    <value>Label placement relative to the value.</value>
+  </data>
+  <data name="Orientation_vertical_Display_Key" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Orientation_horizontal_Display_Key" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="ShowCopyButtons_Display_Key" xml:space="preserve">
+    <value>ShowCopyButtons</value>
+  </data>
+  <data name="ShowCopyButtons_Desc_Key" xml:space="preserve">
+    <value>Shows a copy-to-clipboard button on each row.</value>
+  </data>
+  <data name="CopyButtonLabel_Display_Key" xml:space="preserve">
+    <value>CopyButtonLabel</value>
+  </data>
+  <data name="CopyButtonLabel_Desc_Key" xml:space="preserve">
+    <value>Accessible name for a row&apos;s copy button.</value>
+  </data>
+  <data name="CopiedLabel_Display_Key" xml:space="preserve">
+    <value>CopiedLabel</value>
+  </data>
+  <data name="CopiedLabel_Desc_Key" xml:space="preserve">
+    <value>Accessible name shown briefly on a row&apos;s copy button right after it&apos;s pressed.</value>
+  </data>
+  <data name="CopiedKey_Display_Key" xml:space="preserve">
+    <value>CopiedKey</value>
+  </data>
+  <data name="CopiedKey_Desc_Key" xml:space="preserve">
+    <value>RowKey of the row whose value was last copied.</value>
+  </data>
+  <data name="CopiedValue_Display_Key" xml:space="preserve">
+    <value>CopiedValue</value>
+  </data>
+  <data name="CopiedValue_Desc_Key" xml:space="preserve">
+    <value>Value that was last copied.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Rows_Display_Key" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="Rows_Desc_Key" xml:space="preserve">
+    <value>One row per label/value pair, in display order.</value>
+  </data>
+  <data name="RowKey_Display_Key" xml:space="preserve">
+    <value>RowKey</value>
+  </data>
+  <data name="RowKey_Desc_Key" xml:space="preserve">
+    <value>RowKey</value>
+  </data>
+  <data name="RowLabel_Display_Key" xml:space="preserve">
+    <value>RowLabel</value>
+  </data>
+  <data name="RowLabel_Desc_Key" xml:space="preserve">
+    <value>RowLabel</value>
+  </data>
+  <data name="RowValue_Display_Key" xml:space="preserve">
+    <value>RowValue</value>
+  </data>
+  <data name="RowValue_Desc_Key" xml:space="preserve">
+    <value>RowValue</value>
+  </data>
+  <data name="OnCopy_Display_Key" xml:space="preserve">
+    <value>OnCopy</value>
+  </data>
+  <data name="OnCopy_Desc_Key" xml:space="preserve">
+    <value>Raised after a row&apos;s copy button is pressed (see CopiedKey/CopiedValue).</value>
+  </data>
+</root>

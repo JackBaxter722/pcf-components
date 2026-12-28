@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="KeyValueList" version="0.0.1" display-name-key="KeyValueList_Display_Key" description-key="KeyValueList_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="Orientation" display-name-key="Orientation_Display_Key" description-key="Orientation_Desc_Key" of-type="Enum" usage="input" required="false" default-value="horizontal">
+      <value name="vertical" display-name-key="Orientation_vertical_Display_Key">vertical</value>
+      <value name="horizontal" display-name-key="Orientation_horizontal_Display_Key">horizontal</value>
+    </property>
+    <property name="ShowCopyButtons" display-name-key="ShowCopyButtons_Display_Key" description-key="ShowCopyButtons_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="CopyButtonLabel" display-name-key="CopyButtonLabel_Display_Key" description-key="CopyButtonLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Copy" />
+    <property name="CopiedLabel" display-name-key="CopiedLabel_Display_Key" description-key="CopiedLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Copied" />
+    <property name="CopiedKey" display-name-key="CopiedKey_Display_Key" description-key="CopiedKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="CopiedValue" display-name-key="CopiedValue_Display_Key" description-key="CopiedValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
+    <data-set name="Rows" display-name-key="Rows_Display_Key" description-key="Rows_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {RowKey: &quot;Row Key 1&quot;, RowLabel: &quot;Row Label 1&quot;, RowValue: &quot;Row Value 1&quot;},&#xD;&#xA;    {RowKey: &quot;Row Key 2&quot;, RowLabel: &quot;Row Label 2&quot;, RowValue: &quot;Row Value 2&quot;}&#xD;&#xA;)">
+      <property-set name="RowKey" display-name-key="RowKey_Display_Key" description-key="RowKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="RowLabel" display-name-key="RowLabel_Display_Key" description-key="RowLabel_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="RowValue" display-name-key="RowValue_Display_Key" description-key="RowValue_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <event name="OnCopy" display-name-key="OnCopy_Display_Key" description-key="OnCopy_Desc_Key" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
+      <resx path="strings/KeyValueList.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>

@@ -1,0 +1,27 @@
+{
+  "component": "KeyValueList",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "icons",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2 (Button, typographyStyles)"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "Orientation",
+    "ShowCopyButtons",
+    "CopyButtonLabel",
+    "CopiedLabel",
+    "CopiedKey",
+    "CopiedValue",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Orientation reuses the exact vertical|horizontal enum and label-placement semantics already verified for Textarea's own Orientation (vertical = label above value, horizontal = label beside value); default is horizontal here since a details/properties panel is conventionally label-left/value-right, unlike a form field. The copy button calls navigator.clipboard.writeText (Clipboard API; MDN confirms it needs a secure context and a user gesture, both satisfied by a click handler in an https-served control) and raises OnCopy immediately after initiating the write rather than waiting on its Promise, since the write essentially always succeeds from a direct user gesture and the control has no good UI for a rare async failure; CopiedKey/CopiedValue mirror PageHeader's ActionKey-style 'last thing that happened' output convention. The button swaps from the shared icon registry's Copy20Regular to Checkmark20Regular and its accessible name to CopiedLabel for 1.5s after a click (plain component-local React state, not a PCF output), confirmed against Fluent's own icon-only-button-needs-an-accessible-name pattern already used for Drawer's close button and ProfileCard's icon actions.",
+  "unmappedProps": [
+    {
+      "prop": "Per-row copy override",
+      "reason": "ShowCopyButtons is a single control-wide toggle; a per-row RowCopyable column was left out to keep the dataset small until a real need for it shows up."
+    }
+  ]
+}
