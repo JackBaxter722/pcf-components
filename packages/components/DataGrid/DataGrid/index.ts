@@ -15,6 +15,7 @@ export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutpu
     private context: ComponentFramework.Context<IInputs>;
     private root: HTMLElement | undefined;
     private selected = new Set<string>();
+    private readonly columnWidths: Record<string, number> = {};
     private sortColumn: string | undefined;
     private sortDirection: SortDirection = "ascending";
     private eventName = "";
@@ -46,7 +47,7 @@ export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutpu
     }
 
     private raise(
-        event: "OnSort" | "OnSelect" | "OnChange" | "OnCellAction",
+        event: "OnSort" | "OnSelect" | "OnChange" | "OnCellAction" | "OnColumnResize",
         name: string,
         column: string,
         rowKey: string,
@@ -148,6 +149,7 @@ export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutpu
                 subtleSelection: context.parameters.SubtleSelection.raw ?? false,
                 selectionAppearance: context.parameters.SelectionAppearance.raw === "neutral" ? "neutral" : "brand",
                 resizableColumnsAutoFit: context.parameters.ResizableColumnsAutoFit.raw ?? true,
+                columnWidths: this.columnWidths,
                 rootRef: (el) => {
                     this.root = el ?? undefined;
                 },
@@ -162,6 +164,10 @@ export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutpu
                 },
                 onRowClick: (rowKey) => this.raise("OnSelect", "Select", "", rowKey, ""),
                 onCellAction: (name, column, rowKey, value) => this.raise("OnCellAction", name, column, rowKey, value),
+                onColumnResize: (columnId, width) => {
+                    this.columnWidths[columnId] = width;
+                    this.raise("OnColumnResize", "ColumnResize", columnId, "", String(width));
+                },
             }),
         );
     }
@@ -173,6 +179,7 @@ export class DataGrid implements ComponentFramework.ReactControl<IInputs, IOutpu
             EventColumn: this.eventColumn,
             EventRowKey: this.eventRowKey,
             EventValue: this.eventValue,
+            ColumnWidths: JSON.stringify(this.columnWidths),
             ...this.size.outputs(),
         };
     }

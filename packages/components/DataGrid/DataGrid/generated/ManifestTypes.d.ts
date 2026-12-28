@@ -25,6 +25,7 @@ export interface IOutputs {
     EventColumn?: string;
     EventRowKey?: string;
     EventValue?: string;
+    ColumnWidths?: string;
     AutoWidth?: number;
     AutoHeight?: number;
 }
