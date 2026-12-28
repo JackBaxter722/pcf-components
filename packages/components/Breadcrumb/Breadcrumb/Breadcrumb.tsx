@@ -18,6 +18,7 @@ import { DatasetItem } from "../../../core/dataset";
 export interface BreadcrumbViewProps {
     items: DatasetItem[];
     maxDisplayedItems: number;
+    overflowIndex: number | undefined;
     size: BreadcrumbProps["size"];
     focusMode: BreadcrumbProps["focusMode"];
     disabled: boolean;
@@ -28,6 +29,7 @@ export interface BreadcrumbViewProps {
 export const BreadcrumbView = ({
     items,
     maxDisplayedItems,
+    overflowIndex,
     size,
     focusMode,
     disabled,
@@ -37,6 +39,7 @@ export const BreadcrumbView = ({
     const parts = partitionBreadcrumbItems({
         items,
         maxDisplayedItems: maxDisplayedItems > 0 ? Math.max(maxDisplayedItems, 2) : items.length,
+        overflowIndex,
     });
     const lastKey = items.length ? items[items.length - 1].key : undefined;
 
