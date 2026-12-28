@@ -255,4 +255,24 @@ describe("DataGrid", () => {
         expect(row.hasAttribute("data-tabster")).toBe(false);
         view.unmount();
     });
+
+    it("changes the selected row's class when SelectionAppearance is neutral instead of the brand default", () => {
+        const brand = setup({ SelectionMode: "multiselect", InputEvent: "SetSelection:r1" });
+        const brandRow = brand.view.container.querySelectorAll("[role='row']")[1] as HTMLElement;
+        const brandClass = brandRow.className;
+        brand.view.unmount();
+
+        const neutral = setup({ SelectionMode: "multiselect", SelectionAppearance: "neutral", InputEvent: "SetSelection:r1" });
+        const neutralRow = neutral.view.container.querySelectorAll("[role='row']")[1] as HTMLElement;
+        expect(neutralRow.className).not.toBe(brandClass);
+        neutral.view.unmount();
+    });
+
+    it("still renders a resizable grid when ResizableColumnsAutoFit is off", () => {
+        const resizableColumns = columns.map((c) => (c.id === "name" ? { ...c, ColResizable: true } : c));
+        const { view } = setup({ Columns: mockDataset(resizableColumns), ResizableColumnsAutoFit: false });
+        expect(view.container.querySelector("[role='grid']")).not.toBeNull();
+        expect(view.container.querySelectorAll("[role='columnheader']")).toHaveLength(columns.length);
+        view.unmount();
+    });
 });

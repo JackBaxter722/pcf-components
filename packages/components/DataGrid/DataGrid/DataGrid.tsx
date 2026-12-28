@@ -71,6 +71,8 @@ export interface DataGridViewProps {
     sortDirection: SortDirection;
     size: "small" | "medium" | "extra-small";
     subtleSelection: boolean;
+    selectionAppearance: "brand" | "neutral";
+    resizableColumnsAutoFit: boolean;
     rootRef: (el: HTMLElement | null) => void;
     onSortChange: (column: string, direction: SortDirection) => void;
     onSelectionChange: (keys: string[]) => void;
@@ -270,9 +272,11 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
                 selectedItems={props.selected}
                 onSelectionChange={(_ev, data) => props.onSelectionChange(Array.from(data.selectedItems).map(String))}
                 subtleSelection={props.subtleSelection}
+                selectionAppearance={props.selectionAppearance}
                 focusMode={props.compositeFocusMode ? "composite" : "cell"}
                 resizableColumns={anyResizable}
                 columnSizingOptions={sizing}
+                resizableColumnsOptions={{ autoFitColumns: props.resizableColumnsAutoFit }}
                 aria-label={props.ariaLabel ?? undefined}
                 style={{ width: "100%", minWidth: 0 }}
             >
