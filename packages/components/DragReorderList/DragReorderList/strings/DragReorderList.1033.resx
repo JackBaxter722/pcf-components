@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="DragReorderList_Display_Key" xml:space="preserve">
+    <value>DragReorderList</value>
+  </data>
+  <data name="DragReorderList_Desc_Key" xml:space="preserve">
+    <value>A dataset list whose rows can be reordered by dragging a grip handle with the mouse, or by pressing Alt+Up/Alt+Down on a focused row.</value>
+  </data>
+  <data name="OrderedKeys_Display_Key" xml:space="preserve">
+    <value>OrderedKeys</value>
+  </data>
+  <data name="OrderedKeys_Desc_Key" xml:space="preserve">
+    <value>The current display order as a comma-separated list of ItemKey values.</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Items_Display_Key" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Items_Desc_Key" xml:space="preserve">
+    <value>One row per item, in initial display order. Reordering only changes OrderedKeys/the on-screen order - it does not write back to the dataset&apos;s own records.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemSecondaryText_Display_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="ItemSecondaryText_Desc_Key" xml:space="preserve">
+    <value>ItemSecondaryText</value>
+  </data>
+  <data name="ItemIconName_Display_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemIconName_Desc_Key" xml:space="preserve">
+    <value>ItemIconName</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="OnReorder_Display_Key" xml:space="preserve">
+    <value>OnReorder</value>
+  </data>
+  <data name="OnReorder_Desc_Key" xml:space="preserve">
+    <value>Raised after a row is moved, by drag or by keyboard; see OrderedKeys.</value>
+  </data>
+</root>
