@@ -3,6 +3,19 @@
   <control namespace="FluentCAT" constructor="MessageBar" version="0.0.1" display-name-key="MessageBar_Display_Key" description-key="MessageBar_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
     <property name="InputEvent" display-name-key="InputEvent_Display_Key" description-key="InputEvent_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Visible" display-name-key="Visible_Display_Key" description-key="Visible_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="Intent" display-name-key="Intent_Display_Key" description-key="Intent_Desc_Key" of-type="Enum" usage="input" required="false" default-value="info">
+      <value name="info" display-name-key="Intent_info_Display_Key">info</value>
+      <value name="success" display-name-key="Intent_success_Display_Key">success</value>
+      <value name="warning" display-name-key="Intent_warning_Display_Key">warning</value>
+      <value name="error" display-name-key="Intent_error_Display_Key">error</value>
+    </property>
+    <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Text" display-name-key="Text_Display_Key" description-key="Text_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" pfx-default-value="&quot;Text&quot;" />
+    <property name="ActionLabel" display-name-key="ActionLabel_Display_Key" description-key="ActionLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Href" display-name-key="Href_Display_Key" description-key="Href_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="Dismissible" display-name-key="Dismissible_Display_Key" description-key="Dismissible_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="DismissLabel" display-name-key="DismissLabel_Display_Key" description-key="DismissLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="Layout" display-name-key="Layout_Display_Key" description-key="Layout_Desc_Key" of-type="Enum" usage="input" required="false" default-value="auto">
       <value name="auto" display-name-key="Layout_auto_Display_Key">auto</value>
       <value name="multiline" display-name-key="Layout_multiline_Display_Key">multiline</value>
@@ -17,29 +30,15 @@
       <value name="polite" display-name-key="Politeness_polite_Display_Key">polite</value>
       <value name="assertive" display-name-key="Politeness_assertive_Display_Key">assertive</value>
     </property>
-    <property name="Animate" display-name-key="Animate_Display_Key" description-key="Animate_Desc_Key" of-type="Enum" usage="input" required="false" default-value="exit-only">
-      <value name="exit-only" display-name-key="Animate_exit-only_Display_Key">exit-only</value>
-      <value name="both" display-name-key="Animate_both_Display_Key">both</value>
-    </property>
-    <property name="DismissLabel" display-name-key="DismissLabel_Display_Key" description-key="DismissLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
-    <property name="DismissedKeys" display-name-key="DismissedKeys_Display_Key" description-key="DismissedKeys_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="IsVisible" display-name-key="IsVisible_Display_Key" description-key="IsVisible_Desc_Key" of-type="TwoOptions" usage="output" required="false" />
     <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
-    <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-property name="Width" default-value="300" />
     <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
-    <data-set name="Messages" display-name-key="Messages_Display_Key" description-key="Messages_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {ItemKey: &quot;Item Key 1&quot;, ItemText: &quot;Item Text 1&quot;, ItemType: &quot;Item Type 1&quot;, ItemHref: &quot;Item Href 1&quot;, ItemTitle: &quot;Item Title 1&quot;, ItemActionLabel: &quot;Item Action Label 1&quot;, ItemDismissible: true},&#xD;&#xA;    {ItemKey: &quot;Item Key 2&quot;, ItemText: &quot;Item Text 2&quot;, ItemType: &quot;Item Type 2&quot;, ItemHref: &quot;Item Href 2&quot;, ItemTitle: &quot;Item Title 2&quot;, ItemActionLabel: &quot;Item Action Label 2&quot;, ItemDismissible: false}&#xD;&#xA;)">
-      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
-      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
-      <property-set name="ItemType" display-name-key="ItemType_Display_Key" description-key="ItemType_Desc_Key" of-type="SingleLine.Text" usage="input" />
-      <property-set name="ItemHref" display-name-key="ItemHref_Display_Key" description-key="ItemHref_Desc_Key" of-type="SingleLine.Text" usage="input" />
-      <property-set name="ItemTitle" display-name-key="ItemTitle_Display_Key" description-key="ItemTitle_Desc_Key" of-type="SingleLine.Text" usage="input" />
-      <property-set name="ItemActionLabel" display-name-key="ItemActionLabel_Display_Key" description-key="ItemActionLabel_Desc_Key" of-type="SingleLine.Text" usage="input" />
-      <property-set name="ItemDismissible" display-name-key="ItemDismissible_Display_Key" description-key="ItemDismissible_Desc_Key" of-type="TwoOptions" usage="input" />
-    </data-set>
-    <common-event name="OnSelect" pfx-default-value="Notify(&quot;Selected: &quot; &amp; Self.EventKey)" />
+
+    <common-event name="OnSelect" />
     <event name="OnDismiss" display-name-key="OnDismiss_Display_Key" description-key="OnDismiss_Desc_Key" />
     <resources>
       <code path="index.ts" order="1"/>

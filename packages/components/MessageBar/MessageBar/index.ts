@@ -1,42 +1,30 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { DatasetItem, readDatasetItems } from "../../../core/dataset";
 import { InputEventChannel } from "../../../core/inputEvent";
-import { Store } from "../../../core/store";
+import { OpenState } from "../../../core/openState";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { InputEvents } from "./ManifestConstants";
-import { MessageBarView, MessageBarViewProps, MessageRow } from "./MessageBar";
+import { MessageBarView } from "./MessageBar";
+import type { MessageBarIntent } from "@fluentui/react-components";
 
-function readRows(dataset: ComponentFramework.PropertyTypes.DataSet | undefined): MessageRow[] {
-    const items = readDatasetItems(dataset);
-    return items.map((item, i) => {
-        const record = dataset?.records[dataset.sortedRecordIds[i]];
-        const title = record?.getValue("ItemTitle");
-        const action = record?.getValue("ItemActionLabel");
-        const dismissible = record?.getValue("ItemDismissible");
-        return {
-            item,
-            title: typeof title === "string" && title !== "" ? title : undefined,
-            actionLabel: typeof action === "string" && action !== "" ? action : undefined,
-            dismissible: dismissible === true || dismissible === 1 || dismissible === "true" || dismissible === "1",
-        };
-    });
+const INTENTS: MessageBarIntent[] = ["info", "success", "warning", "error"];
+
+function toIntent(raw: string | null): MessageBarIntent {
+    const value = (raw ?? "").toLowerCase();
+    return INTENTS.find((i) => i === value) ?? "info";
 }
 
 export class MessageBar implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
-    private readonly size = new SizeTracker(() => this.notifyOutputChanged());
     private context: ComponentFramework.Context<IInputs>;
-    private readonly dismissed = new Store<string[]>([]);
+    private readonly size = new SizeTracker(() => this.notifyOutputChanged());
+    private readonly state = new OpenState(true);
     private eventName = "";
-    private eventKey = "";
     private eventValue = "";
     private readonly channel = new InputEventChannel({
-        [InputEvents.ResetDismissed]: () => {
-            if (this.dismissed.get().length === 0) return;
-            this.dismissed.set([]);
-            this.notifyOutputChanged();
-        },
+        [InputEvents.Show]: () => this.setVisible(true),
+        [InputEvents.Hide]: () => this.setVisible(false),
+        [InputEvents.Toggle]: () => this.setVisible(!this.state.open),
     });
 
     constructor() {
@@ -52,49 +40,51 @@ export class MessageBar implements ComponentFramework.ReactControl<IInputs, IOut
         this.context = context;
     }
 
-    private action = (item: DatasetItem): void => {
-        this.eventName = "Select";
-        this.eventKey = item.key;
-        this.eventValue = item.href ?? "";
-        this.notifyOutputChanged();
-        this.context.events.OnSelect();
-    };
-
-    private dismiss = (item: DatasetItem): void => {
-        const current = this.dismissed.get();
-        if (!current.includes(item.key)) this.dismissed.set([...current, item.key]);
-        this.eventName = "Dismiss";
-        this.eventKey = item.key;
-        this.eventValue = "";
-        this.notifyOutputChanged();
-        this.context.events.OnDismiss();
-    };
+    private setVisible(visible: boolean): void {
+        if (this.state.set(visible)) this.notifyOutputChanged();
+    }
 
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
         this.context = context;
         const p = context.parameters;
+        if (this.state.syncInput(p.Visible.raw)) this.notifyOutputChanged();
         this.channel.process(p.InputEvent.raw);
 
-        const politeness = p.Politeness.raw;
+        const politeness = p.Politeness.raw === "polite" || p.Politeness.raw === "assertive" ? p.Politeness.raw : undefined;
+        const href = p.Href.raw ?? "";
+
         return withSizeReporting(this.size, React.createElement(MessageBarView, {
-            rows: readRows(p.Messages),
-            dismissed: this.dismissed,
-            layout: (p.Layout.raw as MessageBarViewProps["layout"] | null) ?? "auto",
+            state: this.state,
+            intent: toIntent(p.Intent.raw),
+            title: p.Title.raw ?? "",
+            text: p.Text.raw ?? "",
+            actionLabel: p.ActionLabel.raw ?? "",
+            dismissible: p.Dismissible.raw === true,
+            layout: p.Layout.raw === "multiline" || p.Layout.raw === "singleline" ? p.Layout.raw : "auto",
             shape: p.Shape.raw === "square" ? "square" : "rounded",
-            politeness: politeness === "polite" || politeness === "assertive" ? politeness : undefined,
-            animate: p.Animate.raw === "both" ? "both" : "exit-only",
+            politeness,
             dismissLabel: (p.DismissLabel.raw ?? "").trim() || "Dismiss",
-            onAction: this.action,
-            onDismiss: this.dismiss,
+            onAction: () => {
+                this.eventName = "Select";
+                this.eventValue = href;
+                this.notifyOutputChanged();
+                this.context.events.OnSelect();
+            },
+            onDismiss: () => {
+                this.state.set(false);
+                this.eventName = "Dismiss";
+                this.eventValue = "";
+                this.notifyOutputChanged();
+                this.context.events.OnDismiss();
+            },
         }));
     }
 
     public getOutputs(): IOutputs {
         return {
             ...this.size.outputs(),
-            DismissedKeys: this.dismissed.get().join(","),
+            IsVisible: this.state.open,
             EventName: this.eventName,
-            EventKey: this.eventKey,
             EventValue: this.eventValue,
         };
     }

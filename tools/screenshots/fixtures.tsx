@@ -306,10 +306,11 @@ export const fixtures: Record<string, Fixture> = {
     MessageBar: {
         Ctrl: MessageBarCtrl,
         parameters: {
-            Messages: mockDataset([
-                { id: "1", ItemKey: "m1", ItemText: "Pump tripped", ItemTitle: "Alarm", ItemType: "error", ItemDismissible: true, ItemActionLabel: "Open" },
-                { id: "2", ItemKey: "m2", ItemText: "Inspection saved", ItemType: "success" },
-            ]),
+            Title: "Alarm",
+            Text: "Pump tripped",
+            Intent: "error",
+            Dismissible: true,
+            ActionLabel: "Open",
         },
         width: 480,
     },
