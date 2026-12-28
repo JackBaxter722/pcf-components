@@ -13,6 +13,7 @@
       <value name="arrow" display-name-key="FocusMode_arrow_Display_Key">arrow</value>
     </property>
     <property name="MaxDisplayedItems" display-name-key="MaxDisplayedItems_Display_Key" description-key="MaxDisplayedItems_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+    <property name="OverflowIndex" display-name-key="OverflowIndex_Display_Key" description-key="OverflowIndex_Desc_Key" of-type="Whole.None" usage="input" required="false" />
     <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />

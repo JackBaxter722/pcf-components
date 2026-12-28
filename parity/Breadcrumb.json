@@ -27,6 +27,7 @@
     "Size",
     "FocusMode",
     "MaxDisplayedItems",
+    "OverflowIndex",
     "SelectedKey",
     "EventName",
     "EventKey",
@@ -34,7 +35,7 @@
     "AutoWidth",
     "AutoHeight"
   ],
-  "notes": "Verified against installed react-breadcrumb .d.ts: BreadcrumbProps {size, focusMode}, BreadcrumbButtonProps {current, disabled, disabledFocusable}, partitionBreadcrumbItems {items, maxDisplayedItems, overflowIndex}. Dividers are emitted by the control between items (BreadcrumbDivider takes no props). The last segment is marked current. Overflow (MaxDisplayedItems) collapses middle segments into a Menu with a text '…' trigger instead of the story's MoreHorizontal icon, to stay in the zero-bundled-dependency size tier (ADR-0003). Fluent 2 guidance site was unreachable (DNS-blocked) — divergence vs. guidance not assessed; see docs/adr/0007.",
+  "notes": "Verified against installed react-breadcrumb .d.ts: BreadcrumbProps {size, focusMode}, BreadcrumbButtonProps {current, disabled, disabledFocusable}, partitionBreadcrumbItems {items, maxDisplayedItems, overflowIndex}. Dividers are emitted by the control between items (BreadcrumbDivider takes no props). The last segment is marked current. Overflow (MaxDisplayedItems) collapses middle segments into a Menu with a text '…' trigger instead of the story's MoreHorizontal icon, to stay in the zero-bundled-dependency size tier (ADR-0003). OverflowIndex maps directly to partitionBreadcrumbItems's own overflowIndex (how many leading segments stay outside the collapse; Fluent default 1) - previously read but not wired through. Fluent 2 guidance site was unreachable (DNS-blocked) — divergence vs. guidance not assessed; see docs/adr/0007.",
   "unmappedProps": [
     {
       "prop": "BreadcrumbButton icon slot",

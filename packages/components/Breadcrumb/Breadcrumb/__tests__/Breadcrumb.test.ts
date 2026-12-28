@@ -57,6 +57,13 @@ describe("Breadcrumb", () => {
         view.unmount();
     });
 
+    it("keeps OverflowIndex leading segments visible outside the collapse", () => {
+        const { view } = setup({ MaxDisplayedItems: 3, OverflowIndex: 2 });
+        const labels = Array.from(view.container.querySelectorAll("button")).map((b) => b.textContent);
+        expect(labels).toEqual(["Plant", "Area 2", "…", "Pump P-101"]);
+        view.unmount();
+    });
+
     it("moves focus on the SetFocus input event and ignores repeats", () => {
         const { control, ctx, view } = setup();
         const first = view.container.querySelector("button") as HTMLButtonElement;

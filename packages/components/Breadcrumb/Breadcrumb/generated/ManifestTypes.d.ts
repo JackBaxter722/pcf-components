@@ -8,6 +8,7 @@ export interface IInputs {
     Size: ComponentFramework.PropertyTypes.EnumProperty<"small" | "medium" | "large">;
     FocusMode: ComponentFramework.PropertyTypes.EnumProperty<"tab" | "arrow">;
     MaxDisplayedItems: ComponentFramework.PropertyTypes.WholeNumberProperty;
+    OverflowIndex: ComponentFramework.PropertyTypes.WholeNumberProperty;
     Items: ComponentFramework.PropertyTypes.DataSet;
 }
 export interface IOutputs {

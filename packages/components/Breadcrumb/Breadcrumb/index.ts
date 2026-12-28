@@ -51,6 +51,9 @@ export class Breadcrumb implements ComponentFramework.ReactControl<IInputs, IOut
         return withSizeReporting(this.size, React.createElement(BreadcrumbView, {
             items: readDatasetItems(context.parameters.Items),
             maxDisplayedItems: context.parameters.MaxDisplayedItems.raw ?? 0,
+            overflowIndex: context.parameters.OverflowIndex.raw != null && context.parameters.OverflowIndex.raw >= 0
+                ? context.parameters.OverflowIndex.raw
+                : undefined,
             size: context.parameters.Size.raw ?? "medium",
             focusMode: context.parameters.FocusMode.raw ?? "tab",
             disabled: context.mode.isControlDisabled,

@@ -49,6 +49,12 @@
   <data name="MaxDisplayedItems_Desc_Key" xml:space="preserve">
     <value>Maximum segments shown before the middle collapses into an overflow menu. 0 = show all.</value>
   </data>
+  <data name="OverflowIndex_Display_Key" xml:space="preserve">
+    <value>OverflowIndex</value>
+  </data>
+  <data name="OverflowIndex_Desc_Key" xml:space="preserve">
+    <value>How many leading segments always stay visible before the overflow menu, when the trail is too long to fit. Empty = Fluent&apos;s own default of 1 (the first segment).</value>
+  </data>
   <data name="SelectedKey_Display_Key" xml:space="preserve">
     <value>SelectedKey</value>
   </data>

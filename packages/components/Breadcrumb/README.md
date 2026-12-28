@@ -16,6 +16,7 @@ Storybook parity: components-breadcrumb--default, components-breadcrumb--breadcr
 | Size | Enum | input | no | Breadcrumb size. |
 | FocusMode | Enum | input | no | Keyboard focus mode between items. |
 | MaxDisplayedItems | Whole.None | input | no | Maximum segments shown before the middle collapses into an overflow menu. 0 = show all. |
+| OverflowIndex | Whole.None | input | no | How many leading segments always stay visible before the overflow menu, when the trail is too long to fit. Empty = Fluent's own default of 1 (the first segment). |
 | SelectedKey | SingleLine.Text | output | no | Key of the most recently activated segment. |
 | EventName | SingleLine.Text | output | no | Name of the most recently raised event. |
 | EventKey | SingleLine.Text | output | no | Item key involved in the most recent event. |
@@ -46,7 +47,7 @@ Storybook parity: components-breadcrumb--default, components-breadcrumb--breadcr
 
 Status: verified · Bundle tier: none
 
-Verified against installed react-breadcrumb .d.ts: BreadcrumbProps {size, focusMode}, BreadcrumbButtonProps {current, disabled, disabledFocusable}, partitionBreadcrumbItems {items, maxDisplayedItems, overflowIndex}. Dividers are emitted by the control between items (BreadcrumbDivider takes no props). The last segment is marked current. Overflow (MaxDisplayedItems) collapses middle segments into a Menu with a text '…' trigger instead of the story's MoreHorizontal icon, to stay in the zero-bundled-dependency size tier (ADR-0003). Fluent 2 guidance site was unreachable (DNS-blocked) — divergence vs. guidance not assessed; see docs/adr/0007.
+Verified against installed react-breadcrumb .d.ts: BreadcrumbProps {size, focusMode}, BreadcrumbButtonProps {current, disabled, disabledFocusable}, partitionBreadcrumbItems {items, maxDisplayedItems, overflowIndex}. Dividers are emitted by the control between items (BreadcrumbDivider takes no props). The last segment is marked current. Overflow (MaxDisplayedItems) collapses middle segments into a Menu with a text '…' trigger instead of the story's MoreHorizontal icon, to stay in the zero-bundled-dependency size tier (ADR-0003). OverflowIndex maps directly to partitionBreadcrumbItems's own overflowIndex (how many leading segments stay outside the collapse; Fluent default 1) - previously read but not wired through. Fluent 2 guidance site was unreachable (DNS-blocked) — divergence vs. guidance not assessed; see docs/adr/0007.
 
 ## Unmapped Fluent props
 
