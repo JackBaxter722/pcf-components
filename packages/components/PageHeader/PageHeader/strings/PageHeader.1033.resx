@@ -70,6 +70,63 @@
   <data name="BadgeColor_subtle_Display_Key" xml:space="preserve">
     <value>Subtle</value>
   </data>
+  <data name="BadgeAppearance_Display_Key" xml:space="preserve">
+    <value>BadgeAppearance</value>
+  </data>
+  <data name="BadgeAppearance_Desc_Key" xml:space="preserve">
+    <value>Status badge surface appearance.</value>
+  </data>
+  <data name="BadgeAppearance_filled_Display_Key" xml:space="preserve">
+    <value>Filled</value>
+  </data>
+  <data name="BadgeAppearance_ghost_Display_Key" xml:space="preserve">
+    <value>Ghost</value>
+  </data>
+  <data name="BadgeAppearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="BadgeAppearance_tint_Display_Key" xml:space="preserve">
+    <value>Tint</value>
+  </data>
+  <data name="BadgeShape_Display_Key" xml:space="preserve">
+    <value>BadgeShape</value>
+  </data>
+  <data name="BadgeShape_Desc_Key" xml:space="preserve">
+    <value>Status badge corner shape.</value>
+  </data>
+  <data name="BadgeShape_circular_Display_Key" xml:space="preserve">
+    <value>Circular</value>
+  </data>
+  <data name="BadgeShape_rounded_Display_Key" xml:space="preserve">
+    <value>Rounded</value>
+  </data>
+  <data name="BadgeShape_square_Display_Key" xml:space="preserve">
+    <value>Square</value>
+  </data>
+  <data name="BadgeSize_Display_Key" xml:space="preserve">
+    <value>BadgeSize</value>
+  </data>
+  <data name="BadgeSize_Desc_Key" xml:space="preserve">
+    <value>Status badge size.</value>
+  </data>
+  <data name="BadgeSize_tiny_Display_Key" xml:space="preserve">
+    <value>Tiny</value>
+  </data>
+  <data name="BadgeSize_extra-small_Display_Key" xml:space="preserve">
+    <value>Extra small</value>
+  </data>
+  <data name="BadgeSize_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="BadgeSize_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="BadgeSize_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="BadgeSize_extra-large_Display_Key" xml:space="preserve">
+    <value>Extra large</value>
+  </data>
   <data name="ShowDivider_Display_Key" xml:space="preserve">
     <value>ShowDivider</value>
   </data>

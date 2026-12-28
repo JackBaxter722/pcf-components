@@ -12,6 +12,9 @@ export interface IInputs {
     PresenceStatus: ComponentFramework.PropertyTypes.EnumProperty<"none" | "available" | "busy" | "away" | "offline" | "do-not-disturb" | "out-of-office" | "unknown" | "blocked">;
     BadgeText: ComponentFramework.PropertyTypes.StringProperty;
     BadgeColor: ComponentFramework.PropertyTypes.EnumProperty<"brand" | "informative" | "success" | "warning" | "danger" | "severe" | "important" | "subtle">;
+    BadgeAppearance: ComponentFramework.PropertyTypes.EnumProperty<"filled" | "ghost" | "outline" | "tint">;
+    BadgeShape: ComponentFramework.PropertyTypes.EnumProperty<"circular" | "rounded" | "square">;
+    BadgeSize: ComponentFramework.PropertyTypes.EnumProperty<"tiny" | "extra-small" | "small" | "medium" | "large" | "extra-large">;
     Clickable: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     Actions: ComponentFramework.PropertyTypes.DataSet;
 }

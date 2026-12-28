@@ -105,4 +105,14 @@ describe("ProfileCard", () => {
         expect(ctx.events.OnSelect).not.toHaveBeenCalled();
         view.unmount();
     });
+
+    it("gives the status badge a visibly different class per BadgeAppearance/BadgeShape/BadgeSize", () => {
+        const { view: base } = setup({ BadgeText: "On Shift" });
+        const baseBadge = base.container.querySelector(".fui-Badge") as HTMLElement;
+        const { view: styled } = setup({ BadgeText: "On Shift", BadgeAppearance: "outline", BadgeShape: "square", BadgeSize: "large" });
+        const styledBadge = styled.container.querySelector(".fui-Badge") as HTMLElement;
+        expect(styledBadge.className).not.toBe(baseBadge.className);
+        base.unmount();
+        styled.unmount();
+    });
 });
