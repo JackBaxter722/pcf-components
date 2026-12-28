@@ -11,25 +11,53 @@
     "components-messagebar--dismiss",
     "components-messagebar--animation"
   ],
-  "template": "dataset",
+  "template": "field",
   "fluentDelivery": "platform",
   "usesIcons": false,
   "sizeTier": "none",
-  "description": "Wraps Fluent UI v9 MessageBar/MessageBarBody/MessageBarTitle/MessageBarActions inside a MessageBarGroup, driven by a Messages dataset (intent, title, body, optional action and dismiss).",
+  "description": "Wraps a single Fluent UI v9 MessageBar/MessageBarBody/MessageBarTitle/MessageBarActions as a bound notification, driven by plain Text/Title/Intent properties instead of a dataset. Place one control instance per message; Visible/InputEvent control it the same way Open/InputEvent control Dialog, Drawer and Popover.",
   "parityStatus": "verified",
   "verifiedAgainst": [
     "@fluentui/react-components@9.46.2",
     "@fluentui/react-message-bar@9.7.10"
   ],
-  "parityNotes": "Verified against installed react-message-bar .d.ts: MessageBarProps {intent: info|success|warning|error (default info), layout: auto|multiline|singleline (default auto), shape: rounded|square (default rounded), politeness: assertive|polite}, MessageBarGroupProps {animate: 'exit-only'|'both' (default exit-only), children keyed ReactElement[]}, MessageBarActions has a containerAction slot (used for the dismiss button) and MessageBarTitle/MessageBarBody take text. useMessageBar defaults politeness to 'polite' for info and 'assertive' for the other intents (read from useMessageBar.js) and delivers it through useAnnounce (a screen-reader announcement, not an aria-live attribute on the element, so it is not DOM-testable in jsdom); Politeness=auto keeps that. ItemDismissible defaults to false when the column is unmapped or empty. Each dataset row is one keyed MessageBar so MessageBarGroup can stack and animate them. Unknown/empty ItemType falls back to info. Dismiss hides the row locally (so the exit animation runs), appends its key to DismissedKeys (comma-joined, accumulating for the control lifetime) and raises OnDismiss with EventKey; Power Fx is expected to remove the row from its source table. A key that is dismissed stays hidden even if the source later re-adds it until the ResetDismissed InputEvent is sent; keys containing commas make DismissedKeys ambiguous (use EventKey instead). The action button is a text Button in MessageBarActions: it only renders when ItemActionLabel is set, raises OnSelect (EventKey = row key, EventValue = ItemHref or empty) and never navigates the host page. The dismiss button uses a text '✕' glyph instead of an icon import (ADR-0003 size tier none). Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed.",
+  "parityNotes": "Changed from a Messages dataset (one control instance stacking many rows) to a single bound message (one control instance per message), at explicit request - a message bar is conceptually one piece of status for one place in a layout, not a repeating list, and every other Fluent control in this repo that models a single transient/stateful thing (Dialog, Drawer, Popover, TeachingPopover) already uses the same controlled Open/InputEvent + core/openState.ts pattern used here as Visible/InputEvent, rather than a dataset. A canvas maker who wants several messages stacked places several control instances (each still wrapped in its own single-item MessageBarGroup, so the exit-only animate transition on dismiss is unchanged) rather than rows of one dataset control. Re-verified against installed react-message-bar .d.ts: MessageBarProps {intent: info|success|warning|error (default info), layout: auto|multiline|singleline (default auto), shape: rounded|square (default rounded), politeness: assertive|polite}, MessageBarGroupProps {animate: 'exit-only'|'both' (default exit-only)}, MessageBarActions' containerAction slot (used for the dismiss button) and MessageBarTitle/MessageBarBody taking text are all unchanged from the prior dataset-shaped verification. useMessageBar defaults politeness to 'polite' for info and 'assertive' for the other intents (read from useMessageBar.js); Politeness=auto keeps that. Dismiss hides the message locally (so the exit animation runs) and raises OnDismiss; Power Fx is expected to set Visible=false (the same contract Dialog's OnDismiss/OnCancel already has for Open). The action button is a text Button in MessageBarActions: it only renders when ActionLabel is set, raises OnSelect (EventValue = Href or empty) and never navigates the host page. The dismiss button uses a text '\u2715' glyph instead of an icon import (ADR-0003 size tier none).",
   "properties": [
     {
       "name": "InputEvent",
       "ofType": "SingleLine.Text",
       "usage": "input",
       "required": false,
-      "description": "Imperative command channel: ResetDismissed."
+      "description": "Imperative command channel: Show, Hide, Toggle."
     },
+    {
+      "name": "Visible",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Controlled visible state. Applied when the value changes; IsVisible reflects the live state."
+    },
+    {
+      "name": "Intent",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "info",
+      "description": "Message intent (color/icon).",
+      "enumValues": [
+        { "name": "info", "displayName": "Info" },
+        { "name": "success", "displayName": "Success" },
+        { "name": "warning", "displayName": "Warning" },
+        { "name": "error", "displayName": "Error" }
+      ]
+    },
+    { "name": "Title", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Message title." },
+    { "name": "Text", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "Message body text." },
+    { "name": "ActionLabel", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Action button text; hidden when empty." },
+    { "name": "Href", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Value passed through EventValue when the action button is pressed; the control never navigates the host page itself." },
+    { "name": "Dismissible", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Shows a dismiss button that raises OnDismiss and hides the message." },
+    { "name": "DismissLabel", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Accessible label of the dismiss button (default 'Dismiss')." },
     {
       "name": "Layout",
       "ofType": "Enum",
@@ -38,18 +66,9 @@
       "defaultValue": "auto",
       "description": "Message layout (auto reflows between single and multi line).",
       "enumValues": [
-        {
-          "name": "auto",
-          "displayName": "Auto"
-        },
-        {
-          "name": "multiline",
-          "displayName": "Multiline"
-        },
-        {
-          "name": "singleline",
-          "displayName": "Singleline"
-        }
+        { "name": "auto", "displayName": "Auto" },
+        { "name": "multiline", "displayName": "Multiline" },
+        { "name": "singleline", "displayName": "Singleline" }
       ]
     },
     {
@@ -58,16 +77,10 @@
       "usage": "input",
       "required": false,
       "defaultValue": "rounded",
-      "description": "Corner shape of each message.",
+      "description": "Corner shape of the message.",
       "enumValues": [
-        {
-          "name": "rounded",
-          "displayName": "Rounded"
-        },
-        {
-          "name": "square",
-          "displayName": "Square"
-        }
+        { "name": "rounded", "displayName": "Rounded" },
+        { "name": "square", "displayName": "Square" }
       ]
     },
     {
@@ -78,154 +91,30 @@
       "defaultValue": "auto",
       "description": "ARIA live politeness; auto = polite for info, assertive for other intents.",
       "enumValues": [
-        {
-          "name": "auto",
-          "displayName": "Auto"
-        },
-        {
-          "name": "polite",
-          "displayName": "Polite"
-        },
-        {
-          "name": "assertive",
-          "displayName": "Assertive"
-        }
+        { "name": "auto", "displayName": "Auto" },
+        { "name": "polite", "displayName": "Polite" },
+        { "name": "assertive", "displayName": "Assertive" }
       ]
     },
-    {
-      "name": "Animate",
-      "ofType": "Enum",
-      "usage": "input",
-      "required": false,
-      "defaultValue": "exit-only",
-      "description": "Which transitions MessageBarGroup animates.",
-      "enumValues": [
-        {
-          "name": "exit-only",
-          "displayName": "Exit Only"
-        },
-        {
-          "name": "both",
-          "displayName": "Both"
-        }
-      ]
-    },
-    {
-      "name": "DismissLabel",
-      "ofType": "SingleLine.Text",
-      "usage": "input",
-      "required": false,
-      "description": "Accessible label of the dismiss button (default 'Dismiss')."
-    },
-    {
-      "name": "DismissedKeys",
-      "ofType": "SingleLine.Text",
-      "usage": "output",
-      "required": false,
-      "description": "Comma-joined keys dismissed by the user since load or the last ResetDismissed."
-    },
-    {
-      "name": "EventName",
-      "ofType": "SingleLine.Text",
-      "usage": "output",
-      "required": false,
-      "description": "Name of the most recently raised event."
-    },
-    {
-      "name": "EventKey",
-      "ofType": "SingleLine.Text",
-      "usage": "output",
-      "required": false,
-      "description": "Item key involved in the most recent event."
-    },
-    {
-      "name": "EventValue",
-      "ofType": "SingleLine.Text",
-      "usage": "output",
-      "required": false,
-      "description": "Value involved in the most recent event."
-    }
+    { "name": "IsVisible", "ofType": "TwoOptions", "usage": "output", "required": false, "description": "True while the message is visible." },
+    { "name": "EventName", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Name of the most recently raised event." },
+    { "name": "EventValue", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Value involved in the most recent event (Href on OnSelect)." }
   ],
   "events": [
-    {
-      "name": "OnSelect",
-      "isCommonEvent": true,
-      "description": "Raised when a message's action button is pressed; EventKey = message key, EventValue = ItemHref."
-    },
-    {
-      "name": "OnDismiss",
-      "description": "Raised when a message is dismissed; DismissedKeys already includes EventKey."
-    }
-  ],
-  "datasets": [
-    {
-      "name": "Messages",
-      "description": "One row per message, shown stacked in order.",
-      "propertySet": [
-        {
-          "name": "ItemKey",
-          "ofType": "SingleLine.Text",
-          "usage": "input"
-        },
-        {
-          "name": "ItemText",
-          "ofType": "SingleLine.Text",
-          "usage": "input"
-        },
-        {
-          "name": "ItemType",
-          "ofType": "SingleLine.Text",
-          "usage": "input"
-        },
-        {
-          "name": "ItemHref",
-          "ofType": "SingleLine.Text",
-          "usage": "input"
-        },
-        {
-          "name": "ItemTitle",
-          "ofType": "SingleLine.Text",
-          "usage": "input"
-        },
-        {
-          "name": "ItemActionLabel",
-          "ofType": "SingleLine.Text",
-          "usage": "input"
-        },
-        {
-          "name": "ItemDismissible",
-          "ofType": "TwoOptions",
-          "usage": "input"
-        }
-      ]
-    }
+    { "name": "OnSelect", "isCommonEvent": true, "description": "Raised when the action button is pressed; EventValue = Href." },
+    { "name": "OnDismiss", "description": "Raised when the dismiss button is pressed. The message hides; IsVisible becomes false." }
   ],
   "inputEvents": [
-    {
-      "name": "ResetDismissed",
-      "description": "Clears the dismissed-keys list so previously dismissed rows show again."
-    }
+    { "name": "Show", "description": "Shows the message." },
+    { "name": "Hide", "description": "Hides the message (does not raise OnDismiss)." },
+    { "name": "Toggle", "description": "Toggles the message's visibility." }
   ],
   "unmappedProps": [
-    {
-      "prop": "MessageBar icon slot",
-      "reason": "Intent icon is rendered by Fluent itself; custom icon override needs a slot element."
-    },
-    {
-      "prop": "MessageBar bottomReflowSpacer slot",
-      "reason": "Internal layout slot; not expressible in PCF."
-    },
-    {
-      "prop": "MessageBarBody/Title/Actions arbitrary children",
-      "reason": "Free-form children (links, multiple buttons) are not expressible; one action button + optional dismiss only."
-    },
-    {
-      "prop": "MessageBarActions containerAction slot (custom)",
-      "reason": "Used internally for the dismiss button only."
-    },
-    {
-      "prop": "Link inside MessageBarBody",
-      "reason": "Inline links in body text are not supported; use the action button (ItemActionLabel/ItemHref)."
-    }
+    { "prop": "MessageBar icon slot", "reason": "Intent icon is rendered by Fluent itself; custom icon override needs a slot element." },
+    { "prop": "MessageBar bottomReflowSpacer slot", "reason": "Internal layout slot; not expressible in PCF." },
+    { "prop": "MessageBarBody/Title/Actions arbitrary children", "reason": "Free-form children (links, multiple buttons) are not expressible; one action button + optional dismiss only." },
+    { "prop": "MessageBarActions containerAction slot (custom)", "reason": "Used internally for the dismiss button only." },
+    { "prop": "Link inside MessageBarBody", "reason": "Inline links in body text are not supported; use the action button (ActionLabel/Href)." },
+    { "prop": "MessageBarGroup stacking several distinct messages in one control instance", "reason": "Replaced by placing one control instance per message (see parityNotes); MessageBarGroup still wraps each instance's single message so the exit-only animate transition on dismiss is unchanged." }
   ]
 }
