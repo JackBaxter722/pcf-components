@@ -26,6 +26,11 @@ export function textsForKeys(keys: string[], items: DatasetItem[]): string[] {
     return keys.map((k) => items.find((i) => i.key === k)?.text ?? k);
 }
 
+export function matchesQuery(item: DatasetItem, query: string): boolean {
+    const q = query.trim().toLowerCase();
+    return item.text.toLowerCase().includes(q) || (item.secondaryText ?? "").toLowerCase().includes(q);
+}
+
 function isStructural(item: DatasetItem): boolean {
     return item.itemType === "header" || item.itemType === "divider";
 }

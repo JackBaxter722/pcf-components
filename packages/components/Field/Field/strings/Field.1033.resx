@@ -8,25 +8,64 @@
     <value>Field</value>
   </data>
   <data name="Field_Desc_Key" xml:space="preserve">
-    <value>A bound text field, built like Input, that also supports an info button next to its label (via InfoLabel) - the one feature none of the other field-template controls expose.</value>
+    <value>A single Field wrapper that switches between Fluent UI v9&apos;s own most common form controls (Input, Textarea, Checkbox, Switch, Dropdown, Combobox, RadioGroup) via ControlType, plus the InfoLabel info button next to its label.</value>
+  </data>
+  <data name="ControlType_Display_Key" xml:space="preserve">
+    <value>ControlType</value>
+  </data>
+  <data name="ControlType_Desc_Key" xml:space="preserve">
+    <value>Which Fluent control this Field renders.</value>
+  </data>
+  <data name="ControlType_input_Display_Key" xml:space="preserve">
+    <value>Input</value>
+  </data>
+  <data name="ControlType_textarea_Display_Key" xml:space="preserve">
+    <value>Textarea</value>
+  </data>
+  <data name="ControlType_checkbox_Display_Key" xml:space="preserve">
+    <value>Checkbox</value>
+  </data>
+  <data name="ControlType_switch_Display_Key" xml:space="preserve">
+    <value>Switch</value>
+  </data>
+  <data name="ControlType_dropdown_Display_Key" xml:space="preserve">
+    <value>Dropdown</value>
+  </data>
+  <data name="ControlType_combobox_Display_Key" xml:space="preserve">
+    <value>Combobox</value>
+  </data>
+  <data name="ControlType_radiogroup_Display_Key" xml:space="preserve">
+    <value>Radio group</value>
   </data>
   <data name="Value_Display_Key" xml:space="preserve">
     <value>Value</value>
   </data>
   <data name="Value_Desc_Key" xml:space="preserve">
-    <value>The field&apos;s bound text value.</value>
+    <value>Bound text value, used when ControlType is input, textarea or combobox.</value>
+  </data>
+  <data name="Checked_Display_Key" xml:space="preserve">
+    <value>Checked</value>
+  </data>
+  <data name="Checked_Desc_Key" xml:space="preserve">
+    <value>Bound checked state, used when ControlType is checkbox or switch.</value>
+  </data>
+  <data name="DefaultSelectedKey_Display_Key" xml:space="preserve">
+    <value>DefaultSelectedKey</value>
+  </data>
+  <data name="DefaultSelectedKey_Desc_Key" xml:space="preserve">
+    <value>Initial selected Options key, used when ControlType is dropdown, combobox or radiogroup (applied once, then the maker drives selection by reading SelectedKey/OnChange).</value>
   </data>
   <data name="Placeholder_Display_Key" xml:space="preserve">
     <value>Placeholder</value>
   </data>
   <data name="Placeholder_Desc_Key" xml:space="preserve">
-    <value>Placeholder text.</value>
+    <value>Placeholder text, used when ControlType is input, textarea, dropdown or combobox.</value>
   </data>
   <data name="Size_Display_Key" xml:space="preserve">
     <value>Size</value>
   </data>
   <data name="Size_Desc_Key" xml:space="preserve">
-    <value>Fluent Input size.</value>
+    <value>Fluent control size (ignored by radiogroup, which has no size prop).</value>
   </data>
   <data name="Size_small_Display_Key" xml:space="preserve">
     <value>Small</value>
@@ -41,13 +80,13 @@
     <value>Label</value>
   </data>
   <data name="Label_Desc_Key" xml:space="preserve">
-    <value>Field label.</value>
+    <value>Field label; for ControlType checkbox/switch this becomes the checkbox/switch&apos;s own label instead (Fluent&apos;s own documented pattern - Field&apos;s wrapper label slot is left unused for those two).</value>
   </data>
   <data name="Info_Display_Key" xml:space="preserve">
     <value>Info</value>
   </data>
   <data name="Info_Desc_Key" xml:space="preserve">
-    <value>Tooltip text shown via an info button next to the label; the label renders as plain text when this is empty.</value>
+    <value>Tooltip text shown via an info button next to the label; the label renders as plain text when this is empty. Not used when ControlType is checkbox/switch (there is no Field-level label to attach it to).</value>
   </data>
   <data name="Hint_Display_Key" xml:space="preserve">
     <value>Hint</value>
@@ -89,7 +128,7 @@
     <value>Appearance</value>
   </data>
   <data name="Appearance_Desc_Key" xml:space="preserve">
-    <value>Fluent Input visual style.</value>
+    <value>Fluent visual style, used when ControlType is input, textarea, dropdown or combobox.</value>
   </data>
   <data name="Appearance_outline_Display_Key" xml:space="preserve">
     <value>Outline</value>
@@ -107,7 +146,7 @@
     <value>Type</value>
   </data>
   <data name="Type_Desc_Key" xml:space="preserve">
-    <value>Native input type.</value>
+    <value>Native input type, used only when ControlType is input.</value>
   </data>
   <data name="Type_text_Display_Key" xml:space="preserve">
     <value>Text</value>
@@ -157,6 +196,18 @@
   <data name="Orientation_horizontal_Display_Key" xml:space="preserve">
     <value>Horizontal</value>
   </data>
+  <data name="SelectedKey_Display_Key" xml:space="preserve">
+    <value>SelectedKey</value>
+  </data>
+  <data name="SelectedKey_Desc_Key" xml:space="preserve">
+    <value>Selected Options key, set when ControlType is dropdown, combobox or radiogroup.</value>
+  </data>
+  <data name="SelectedText_Display_Key" xml:space="preserve">
+    <value>SelectedText</value>
+  </data>
+  <data name="SelectedText_Desc_Key" xml:space="preserve">
+    <value>Selected Options display text, set when ControlType is dropdown, combobox or radiogroup.</value>
+  </data>
   <data name="AutoWidth_Display_Key" xml:space="preserve">
     <value>AutoWidth</value>
   </data>
@@ -168,5 +219,29 @@
   </data>
   <data name="AutoHeight_Desc_Key" xml:space="preserve">
     <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Options_Display_Key" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Options_Desc_Key" xml:space="preserve">
+    <value>Single-select options, used when ControlType is dropdown, combobox or radiogroup. Same shape as the existing Dropdown/Combobox/RadioGroup controls&apos; own Options dataset.</value>
+  </data>
+  <data name="ItemKey_Display_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemKey_Desc_Key" xml:space="preserve">
+    <value>ItemKey</value>
+  </data>
+  <data name="ItemText_Display_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemText_Desc_Key" xml:space="preserve">
+    <value>ItemText</value>
+  </data>
+  <data name="ItemDisabled_Display_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
+  </data>
+  <data name="ItemDisabled_Desc_Key" xml:space="preserve">
+    <value>ItemDisabled</value>
   </data>
 </root>

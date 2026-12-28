@@ -2,7 +2,18 @@
 <manifest>
   <control namespace="FluentCAT" constructor="Field" version="0.0.1" display-name-key="Field_Display_Key" description-key="Field_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
-    <property name="Value" display-name-key="Value_Display_Key" description-key="Value_Desc_Key" of-type="SingleLine.Text" usage="bound" required="true" pfx-default-value="&quot;Value&quot;" />
+    <property name="ControlType" display-name-key="ControlType_Display_Key" description-key="ControlType_Desc_Key" of-type="Enum" usage="input" required="false" default-value="input">
+      <value name="input" display-name-key="ControlType_input_Display_Key">input</value>
+      <value name="textarea" display-name-key="ControlType_textarea_Display_Key">textarea</value>
+      <value name="checkbox" display-name-key="ControlType_checkbox_Display_Key">checkbox</value>
+      <value name="switch" display-name-key="ControlType_switch_Display_Key">switch</value>
+      <value name="dropdown" display-name-key="ControlType_dropdown_Display_Key">dropdown</value>
+      <value name="combobox" display-name-key="ControlType_combobox_Display_Key">combobox</value>
+      <value name="radiogroup" display-name-key="ControlType_radiogroup_Display_Key">radiogroup</value>
+    </property>
+    <property name="Value" display-name-key="Value_Display_Key" description-key="Value_Desc_Key" of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="Checked" display-name-key="Checked_Display_Key" description-key="Checked_Desc_Key" of-type="TwoOptions" usage="bound" required="false" default-value="false" />
+    <property name="DefaultSelectedKey" display-name-key="DefaultSelectedKey_Display_Key" description-key="DefaultSelectedKey_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="Placeholder" display-name-key="Placeholder_Display_Key" description-key="Placeholder_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
       <value name="small" display-name-key="Size_small_Display_Key">small</value>
@@ -44,11 +55,17 @@
       <value name="vertical" display-name-key="Orientation_vertical_Display_Key">vertical</value>
       <value name="horizontal" display-name-key="Orientation_horizontal_Display_Key">horizontal</value>
     </property>
+    <property name="SelectedKey" display-name-key="SelectedKey_Display_Key" description-key="SelectedKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="SelectedText" display-name-key="SelectedText_Display_Key" description-key="SelectedText_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-property name="Width" default-value="300" />
     <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
-
+    <data-set name="Options" display-name-key="Options_Display_Key" description-key="Options_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {ItemKey: &quot;Item Key 1&quot;, ItemText: &quot;Item Text 1&quot;, ItemDisabled: true},&#xD;&#xA;    {ItemKey: &quot;Item Key 2&quot;, ItemText: &quot;Item Text 2&quot;, ItemDisabled: false}&#xD;&#xA;)">
+      <property-set name="ItemKey" display-name-key="ItemKey_Display_Key" description-key="ItemKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemText" display-name-key="ItemText_Display_Key" description-key="ItemText_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="ItemDisabled" display-name-key="ItemDisabled_Display_Key" description-key="ItemDisabled_Desc_Key" of-type="TwoOptions" usage="input" />
+    </data-set>
     <common-event name="OnChange" />
     <resources>
       <code path="index.ts" order="1"/>
