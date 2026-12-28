@@ -4,11 +4,56 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
-  <data name="CardTile_Display_Key" xml:space="preserve">
-    <value>CardTile</value>
+  <data name="Card_Display_Key" xml:space="preserve">
+    <value>Card</value>
   </data>
-  <data name="CardTile_Desc_Key" xml:space="preserve">
+  <data name="Card_Desc_Key" xml:space="preserve">
     <value>A generic content card for card-grid layouts: icon, title, subtitle, body text, a status badge and up to two action buttons.</value>
+  </data>
+  <data name="Appearance_Display_Key" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Appearance_Desc_Key" xml:space="preserve">
+    <value>Card surface appearance.</value>
+  </data>
+  <data name="Appearance_filled_Display_Key" xml:space="preserve">
+    <value>Filled</value>
+  </data>
+  <data name="Appearance_filled-alternative_Display_Key" xml:space="preserve">
+    <value>Filled alternative</value>
+  </data>
+  <data name="Appearance_outline_Display_Key" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Appearance_subtle_Display_Key" xml:space="preserve">
+    <value>Subtle</value>
+  </data>
+  <data name="Orientation_Display_Key" xml:space="preserve">
+    <value>Orientation</value>
+  </data>
+  <data name="Orientation_Desc_Key" xml:space="preserve">
+    <value>Card layout direction.</value>
+  </data>
+  <data name="Orientation_vertical_Display_Key" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="Orientation_horizontal_Display_Key" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Size_Desc_Key" xml:space="preserve">
+    <value>Card padding/gap size.</value>
+  </data>
+  <data name="Size_small_Display_Key" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Size_medium_Display_Key" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Size_large_Display_Key" xml:space="preserve">
+    <value>Large</value>
   </data>
   <data name="IconName_Display_Key" xml:space="preserve">
     <value>IconName</value>

@@ -2,7 +2,11 @@ import * as React from "react";
 import { Badge, BadgeProps, Button, Card, typographyStyles } from "@fluentui/react-components";
 import { resolveIcon } from "../../../core/icons";
 
-export interface CardTileViewProps {
+export interface CardViewProps {
+    appearance: "filled" | "filled-alternative" | "outline" | "subtle";
+    orientation: "vertical" | "horizontal";
+    size: "small" | "medium" | "large";
+    disabled: boolean;
     iconName: string | null;
     title: string;
     subtitle: string | null;
@@ -19,7 +23,11 @@ export interface CardTileViewProps {
     onSecondaryAction: () => void;
 }
 
-export const CardTileView = ({
+export const CardView = ({
+    appearance,
+    orientation,
+    size,
+    disabled,
     iconName,
     title,
     subtitle,
@@ -34,9 +42,10 @@ export const CardTileView = ({
     onSelect,
     onPrimaryAction,
     onSecondaryAction,
-}: CardTileViewProps): React.ReactElement => {
+}: CardViewProps): React.ReactElement => {
     const Icon = iconName ? (resolveIcon(iconName) as React.ComponentType<React.SVGAttributes<SVGElement>> | undefined) : undefined;
     const hasActions = Boolean(primaryActionLabel) || Boolean(secondaryActionLabel);
+    const interactive = clickable && !disabled;
 
     // Fluent's own Card docs model a clickable card via a nested Button/Link as the real
     // activation target (focusMode="off"), not role="button" on the Card itself -- but this
@@ -45,7 +54,7 @@ export const CardTileView = ({
     // Enter/Space handling): role="button" with no keyboard activation at all. Fixed with the
     // standard ARIA authoring-practices recipe for a div[role=button], guarded so a key event
     // that bubbled up from a nested action Button doesn't double-activate the card.
-    const onCardKeyDown = clickable
+    const onCardKeyDown = interactive
         ? (e: React.KeyboardEvent<HTMLDivElement>): void => {
               if (e.target !== e.currentTarget) return;
               if (e.key === "Enter" || e.key === " ") {
@@ -57,11 +66,15 @@ export const CardTileView = ({
 
     return (
         <Card
-            onClick={clickable ? onSelect : undefined}
+            appearance={appearance}
+            orientation={orientation}
+            size={size}
+            disabled={disabled}
+            onClick={interactive ? onSelect : undefined}
             onKeyDown={onCardKeyDown}
-            style={clickable ? { cursor: "pointer" } : undefined}
-            role={clickable ? "button" : undefined}
-            tabIndex={clickable ? 0 : undefined}
+            style={interactive ? { cursor: "pointer" } : undefined}
+            role={interactive ? "button" : undefined}
+            tabIndex={interactive ? 0 : undefined}
         >
             <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
                 {Icon ? <Icon style={{ width: 20, height: 20, flexShrink: 0 }} /> : null}

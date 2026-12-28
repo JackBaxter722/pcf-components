@@ -1,16 +1,16 @@
-import { CardTile } from "../index";
+import { Card } from "../index";
 import { mockContext, render, act } from "../../../../core/testing";
 
-function setup(params: Record<string, unknown> = {}) {
-    const control = new CardTile();
+function setup(params: Record<string, unknown> = {}, opts: { disabled?: boolean } = {}) {
+    const control = new Card();
     const notify = jest.fn();
-    const ctx = mockContext<never>({ Title: "Pump Station 4", ...params });
+    const ctx = mockContext<never>({ Title: "Pump Station 4", ...params }, opts);
     control.init(ctx as never, notify);
     const view = render(control.updateView(ctx as never));
     return { control, notify, ctx, view };
 }
 
-describe("CardTile", () => {
+describe("Card", () => {
     it("renders the title with no actions when both action labels are empty", () => {
         const { view } = setup();
         expect(view.container.textContent).toContain("Pump Station 4");
@@ -88,6 +88,42 @@ describe("CardTile", () => {
         const { ctx, view } = setup({ Clickable: false });
         act(() => {
             view.container.firstElementChild!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        });
+        expect(ctx.events.OnSelect).not.toHaveBeenCalled();
+        view.unmount();
+    });
+
+    const cardRoot = (view: ReturnType<typeof setup>["view"]) => view.container.querySelector(".fui-Card") as HTMLElement;
+
+    it("gives Appearance a visibly different class per value", () => {
+        const { view: filled } = setup({ Appearance: "filled" });
+        const { view: outline } = setup({ Appearance: "outline" });
+        expect(cardRoot(filled).className).not.toBe(cardRoot(outline).className);
+        filled.unmount();
+        outline.unmount();
+    });
+
+    it("gives Orientation and Size a visibly different class per value", () => {
+        const { view: vertical } = setup({ Orientation: "vertical" });
+        const { view: horizontal } = setup({ Orientation: "horizontal" });
+        expect(cardRoot(vertical).className).not.toBe(cardRoot(horizontal).className);
+        vertical.unmount();
+        horizontal.unmount();
+
+        const { view: medium } = setup({ Size: "medium" });
+        const { view: large } = setup({ Size: "large" });
+        expect(cardRoot(medium).className).not.toBe(cardRoot(large).className);
+        medium.unmount();
+        large.unmount();
+    });
+
+    it("marks the card aria-disabled and drops click activation when the canvas control is disabled", () => {
+        const { ctx, view } = setup({ Clickable: true }, { disabled: true });
+        const card = cardRoot(view);
+        expect(card.getAttribute("aria-disabled")).toBe("true");
+        expect(card.getAttribute("role")).not.toBe("button");
+        act(() => {
+            card.dispatchEvent(new MouseEvent("click", { bubbles: true }));
         });
         expect(ctx.events.OnSelect).not.toHaveBeenCalled();
         view.unmount();

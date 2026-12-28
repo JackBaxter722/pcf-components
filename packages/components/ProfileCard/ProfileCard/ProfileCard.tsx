@@ -39,7 +39,7 @@ export const ProfileCardView = ({
     onSelect,
     onAction,
 }: ProfileCardViewProps): React.ReactElement => {
-    // Same keyboard-accessible div[role=button] recipe already fixed for CardTile: Card/this
+    // Same keyboard-accessible div[role=button] recipe already fixed for Card: Card/this
     // root is a plain div with no native Enter/Space handling, so a bare role="button" would be
     // unreachable by keyboard without this. Guarded by e.target === e.currentTarget so a key
     // event bubbling up from an action Button doesn't also fire OnSelect.

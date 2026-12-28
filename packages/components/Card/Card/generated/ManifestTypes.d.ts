@@ -4,6 +4,9 @@
 
 // Define IInputs and IOutputs Type. They should match with ControlManifest.
 export interface IInputs {
+    Appearance: ComponentFramework.PropertyTypes.EnumProperty<"filled" | "filled-alternative" | "outline" | "subtle">;
+    Orientation: ComponentFramework.PropertyTypes.EnumProperty<"vertical" | "horizontal">;
+    Size: ComponentFramework.PropertyTypes.EnumProperty<"small" | "medium" | "large">;
     IconName: ComponentFramework.PropertyTypes.StringProperty;
     Title: ComponentFramework.PropertyTypes.StringProperty;
     Subtitle: ComponentFramework.PropertyTypes.StringProperty;
