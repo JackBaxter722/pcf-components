@@ -58,6 +58,24 @@
   <data name="SubtleSelection_Desc_Key" xml:space="preserve">
     <value>Selection checkboxes only appear on hover/focus.</value>
   </data>
+  <data name="SelectionAppearance_Display_Key" xml:space="preserve">
+    <value>SelectionAppearance</value>
+  </data>
+  <data name="SelectionAppearance_Desc_Key" xml:space="preserve">
+    <value>Background color of a selected row.</value>
+  </data>
+  <data name="SelectionAppearance_brand_Display_Key" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="SelectionAppearance_neutral_Display_Key" xml:space="preserve">
+    <value>Neutral</value>
+  </data>
+  <data name="ResizableColumnsAutoFit_Display_Key" xml:space="preserve">
+    <value>ResizableColumnsAutoFit</value>
+  </data>
+  <data name="ResizableColumnsAutoFit_Desc_Key" xml:space="preserve">
+    <value>When a column is resizable: squeeze other columns to fit the container (Fluent&apos;s default) vs. let the grid overflow and allow the last column to be resized too (resizableColumnsOptions.autoFitColumns).</value>
+  </data>
   <data name="InlineRowActions_Display_Key" xml:space="preserve">
     <value>InlineRowActions</value>
   </data>

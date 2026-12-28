@@ -9,6 +9,8 @@ export interface IInputs {
     Size: ComponentFramework.PropertyTypes.EnumProperty<"extra-small" | "small" | "medium">;
     SelectionMode: ComponentFramework.PropertyTypes.EnumProperty<"none" | "single" | "multiselect">;
     SubtleSelection: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    SelectionAppearance: ComponentFramework.PropertyTypes.EnumProperty<"brand" | "neutral">;
+    ResizableColumnsAutoFit: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     InlineRowActions: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     CompositeFocusMode: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     RowContextMenu: ComponentFramework.PropertyTypes.TwoOptionsProperty;
