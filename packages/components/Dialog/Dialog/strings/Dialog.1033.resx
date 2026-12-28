@@ -88,6 +88,12 @@
   <data name="ConfirmAppearance_transparent_Display_Key" xml:space="preserve">
     <value>Transparent</value>
   </data>
+  <data name="FluidActions_Display_Key" xml:space="preserve">
+    <value>FluidActions</value>
+  </data>
+  <data name="FluidActions_Desc_Key" xml:space="preserve">
+    <value>Stretches the confirm/cancel actions to fill the dialog&apos;s width, stacked on narrow screens.</value>
+  </data>
   <data name="IsOpen_Display_Key" xml:space="preserve">
     <value>IsOpen</value>
   </data>

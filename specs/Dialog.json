@@ -16,9 +16,10 @@
   "parityStatus": "verified",
   "verifiedAgainst": [
     "@fluentui/react-components@9.46.2",
-    "@fluentui/react-dialog@9.18.7"
+    "@fluentui/react-dialog@9.18.7",
+    "github.com/microsoft/fluentui packages/react-components/react-dialog/stories/src/Dialog/*.stories.tsx (BackdropAppearance, ScrollingLongContent, KeepRenderedInTheDOM, Actions, FluidActions, NoFocusableElement, ControllingOpenAndClose, ChangeFocus, TriggerOutsideDialog, CustomTrigger, WithForm, TitleCustomAction, TitleNoAction, Confirmation, MotionCustom)"
   ],
-  "parityNotes": "Verified against the installed react-dialog .d.ts. Real exports used: Dialog (open, onOpenChange, modalType: 'modal'|'non-modal'|'alert'), DialogSurface, DialogBody, DialogTitle, DialogContent, DialogActions, plus Button for the confirm/cancel actions. DialogSurface renders via a Portal on document.body (DialogSurfaceProps picks PortalProps.mountNode) same as Toast, so like Toast it is positioned against the browser viewport, not the control rectangle - this is expected/correct for a modal, unlike Drawer where OverlayDrawer was excluded for the same reason. modalType='alert' cannot be dismissed via Escape or a backdrop click (Fluent enforces this), so OnDismiss only fires for modal/non-modal; Confirm/Cancel buttons always work regardless of modalType. DialogTrigger is not used: the control is always in the 'children is only DialogSurface, state fully controlled' shape documented on DialogProps, matching how Power Fx drives Open from outside rather than from a trigger child. Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed.",
+  "parityNotes": "Verified against the installed react-dialog .d.ts. Real exports used: Dialog (open, onOpenChange, modalType: 'modal'|'non-modal'|'alert'), DialogSurface, DialogBody, DialogTitle, DialogContent, DialogActions, plus Button for the confirm/cancel actions. DialogSurface renders via a Portal on document.body (DialogSurfaceProps picks PortalProps.mountNode) same as Toast, so like Toast it is positioned against the browser viewport, not the control rectangle - this is expected/correct for a modal, unlike Drawer where OverlayDrawer was excluded for the same reason. modalType='alert' cannot be dismissed via Escape or a backdrop click (Fluent enforces this), so OnDismiss only fires for modal/non-modal; Confirm/Cancel buttons always work regardless of modalType. DialogTrigger is not used: the control is always in the 'children is only DialogSurface, state fully controlled' shape documented on DialogProps, matching how Power Fx drives Open from outside rather than from a trigger child. Fluent 2 guidance site was not consultable (DNS-blocked), so divergence vs. guidance was not assessed. Follow-up pass re-checking Dialog against every real story in the current index.stories.tsx barrel (several were added since the prior audit). FluidActions.stories.tsx confirmed DialogActions has a real fluid prop (default false, per useDialogActions.js) that stretches the confirm/cancel buttons to fill the dialog's width and stacks them on narrow screens - added as a plain FluidActions boolean. DialogActions also has a real position ('start'|'end', default 'end') prop; left unmapped since this control's actions are always a fixed confirm+cancel footer and 'start' would place them oddly above the content, not a case Power Fx callers need. BackdropAppearance/ScrollingLongContent/KeepRenderedInTheDOM/ NoFocusableElement/ChangeFocus/TriggerOutsideDialog/CustomTrigger/WithForm/TitleCustomAction/TitleNoAction/Confirmation/MotionCustom were all checked and are either already-documented unmapped slot/trigger/motion concerns (see unmappedProps) or guidance already covered (NoFocusableElement, Confirmation's 'at most one confirm action' pattern - already how this control always renders).",
   "properties": [
     {
       "name": "InputEvent",
@@ -43,9 +44,18 @@
       "defaultValue": "modal",
       "description": "modal: rest of the page dimmed and inert. non-modal: rest of the page stays interactive. alert: like modal, but cannot be dismissed by Escape or a backdrop click.",
       "enumValues": [
-        { "name": "modal", "displayName": "Modal" },
-        { "name": "non-modal", "displayName": "Non-modal" },
-        { "name": "alert", "displayName": "Alert" }
+        {
+          "name": "modal",
+          "displayName": "Modal"
+        },
+        {
+          "name": "non-modal",
+          "displayName": "Non-modal"
+        },
+        {
+          "name": "alert",
+          "displayName": "Alert"
+        }
       ]
     },
     {
@@ -92,12 +102,35 @@
       "defaultValue": "primary",
       "description": "Fluent Button appearance applied to the confirm action.",
       "enumValues": [
-        { "name": "secondary", "displayName": "Secondary" },
-        { "name": "primary", "displayName": "Primary" },
-        { "name": "outline", "displayName": "Outline" },
-        { "name": "subtle", "displayName": "Subtle" },
-        { "name": "transparent", "displayName": "Transparent" }
+        {
+          "name": "secondary",
+          "displayName": "Secondary"
+        },
+        {
+          "name": "primary",
+          "displayName": "Primary"
+        },
+        {
+          "name": "outline",
+          "displayName": "Outline"
+        },
+        {
+          "name": "subtle",
+          "displayName": "Subtle"
+        },
+        {
+          "name": "transparent",
+          "displayName": "Transparent"
+        }
       ]
+    },
+    {
+      "name": "FluidActions",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Stretches the confirm/cancel actions to fill the dialog's width, stacked on narrow screens."
     },
     {
       "name": "IsOpen",
@@ -173,6 +206,10 @@
     {
       "prop": "DialogTitle action slot (built-in close button on non-modal)",
       "reason": "Fluent renders this automatically for modalType='non-modal'; not independently configurable here."
+    },
+    {
+      "prop": "DialogActions position ('start'|'end')",
+      "reason": "Real prop, but this control's fixed confirm+cancel footer has no case where 'start' (above the content) reads better than Fluent's own default 'end'."
     }
   ],
   "guidanceNotes": "Microsoft's WinUI 'Dialogs and flyouts' guidance (learn.microsoft.com/windows/apps/develop/ui/controls/dialogs-and-flyouts) was consulted and confirms this control's scope: dialogs are for expressing information the user must read and acknowledge before proceeding (security/destructive-action confirmations, blocking questions with well-defined choices, app-wide errors), reserved for cases worth fully interrupting the user; non-blocking supplementary content belongs in a flyout/popover instead (see Popover/TeachingPopover), which this control does not attempt to replace. Fluent UI v9's own source docs were also pulled directly (react.fluentui.dev's Storybook site is a JS-only shell with no fetchable text, but the underlying DialogDescription.md/DialogBestPractices.md/DialogA11y.md files in github.com/microsoft/fluentui are plain static markdown and are reachable): 'Don't use more than three buttons between DialogActions' (this control only ever renders confirm+cancel, so always compliant); 'Don't open nested Dialogs' (a consumer-level rule, not enforceable by one control instance); 'Don't use a Dialog with no focusable elements' (this control always renders at least the confirm button, so always compliant); and, found to be a real gap and fixed, 'Add an aria-label or aria-labelledby attribute on DialogSurface if there is no DialogTitle' -- Fluent's own Dialog unconditionally generates a dialogTitleId and wires DialogSurface's aria-labelledby to it regardless of whether a DialogTitle is actually rendered (verified in @fluentui/react-dialog's useDialog.js/useDialogSurface.js), so an empty Title left the dialog unlabeled for screen readers. Fixed: when Title is blank, DialogTitle is omitted and DialogSurface gets an explicit aria-label derived from Body (falling back to ConfirmLabel if Body is also blank)."

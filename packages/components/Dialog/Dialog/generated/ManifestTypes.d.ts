@@ -13,6 +13,7 @@ export interface IInputs {
     ShowCancel: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     CancelLabel: ComponentFramework.PropertyTypes.StringProperty;
     ConfirmAppearance: ComponentFramework.PropertyTypes.EnumProperty<"secondary" | "primary" | "outline" | "subtle" | "transparent">;
+    FluidActions: ComponentFramework.PropertyTypes.TwoOptionsProperty;
 }
 export interface IOutputs {
     IsOpen?: boolean;
