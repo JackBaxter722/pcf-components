@@ -36,6 +36,12 @@
     <property name="PrimaryActionDisabled" display-name-key="PrimaryActionDisabled_Display_Key" description-key="PrimaryActionDisabled_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="SecondaryActionLabel" display-name-key="SecondaryActionLabel_Display_Key" description-key="SecondaryActionLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="SecondaryActionDisabled" display-name-key="SecondaryActionDisabled_Display_Key" description-key="SecondaryActionDisabled_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="FocusMode" display-name-key="FocusMode_Display_Key" description-key="FocusMode_Desc_Key" of-type="Enum" usage="input" required="false" default-value="off">
+      <value name="off" display-name-key="FocusMode_off_Display_Key">off</value>
+      <value name="no-tab" display-name-key="FocusMode_no-tab_Display_Key">no-tab</value>
+      <value name="tab-exit" display-name-key="FocusMode_tab-exit_Display_Key">tab-exit</value>
+      <value name="tab-only" display-name-key="FocusMode_tab-only_Display_Key">tab-only</value>
+    </property>
     <property name="Clickable" display-name-key="Clickable_Display_Key" description-key="Clickable_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />

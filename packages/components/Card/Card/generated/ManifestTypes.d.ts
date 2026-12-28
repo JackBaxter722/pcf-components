@@ -17,6 +17,7 @@ export interface IInputs {
     PrimaryActionDisabled: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     SecondaryActionLabel: ComponentFramework.PropertyTypes.StringProperty;
     SecondaryActionDisabled: ComponentFramework.PropertyTypes.TwoOptionsProperty;
+    FocusMode: ComponentFramework.PropertyTypes.EnumProperty<"off" | "no-tab" | "tab-exit" | "tab-only">;
     Clickable: ComponentFramework.PropertyTypes.TwoOptionsProperty;
 }
 export interface IOutputs {

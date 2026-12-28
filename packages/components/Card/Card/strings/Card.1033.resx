@@ -139,6 +139,24 @@
   <data name="SecondaryActionDisabled_Desc_Key" xml:space="preserve">
     <value>Disables the secondary action button.</value>
   </data>
+  <data name="FocusMode_Display_Key" xml:space="preserve">
+    <value>FocusMode</value>
+  </data>
+  <data name="FocusMode_Desc_Key" xml:space="preserve">
+    <value>Keyboard focus/tab behavior for the card and its nested action buttons.</value>
+  </data>
+  <data name="FocusMode_off_Display_Key" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="FocusMode_no-tab_Display_Key" xml:space="preserve">
+    <value>No tab</value>
+  </data>
+  <data name="FocusMode_tab-exit_Display_Key" xml:space="preserve">
+    <value>Tab exit</value>
+  </data>
+  <data name="FocusMode_tab-only_Display_Key" xml:space="preserve">
+    <value>Tab only</value>
+  </data>
   <data name="Clickable_Display_Key" xml:space="preserve">
     <value>Clickable</value>
   </data>

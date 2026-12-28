@@ -128,4 +128,14 @@ describe("Card", () => {
         expect(ctx.events.OnSelect).not.toHaveBeenCalled();
         view.unmount();
     });
+
+    it("applies tabster focusable-group attributes only when FocusMode is not off", () => {
+        const { view: off } = setup({ FocusMode: "off", PrimaryActionLabel: "View" });
+        expect(cardRoot(off).hasAttribute("data-tabster")).toBe(false);
+        off.unmount();
+
+        const { view: tabExit } = setup({ FocusMode: "tab-exit", PrimaryActionLabel: "View" });
+        expect(cardRoot(tabExit).hasAttribute("data-tabster")).toBe(true);
+        tabExit.unmount();
+    });
 });
