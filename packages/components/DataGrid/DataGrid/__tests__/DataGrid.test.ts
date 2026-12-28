@@ -241,4 +241,18 @@ describe("DataGrid", () => {
         expect(ctx.events.OnChange).not.toHaveBeenCalled();
         view.unmount();
     });
+
+    it("adds the composite-navigation tabster attribute to rows when CompositeFocusMode is on", () => {
+        const { view } = setup({ CompositeFocusMode: true });
+        const row = view.container.querySelectorAll("[role='row']")[1] as HTMLElement;
+        expect(row.hasAttribute("data-tabster")).toBe(true);
+        view.unmount();
+    });
+
+    it("does not add the composite-navigation tabster attribute to rows by default", () => {
+        const { view } = setup();
+        const row = view.container.querySelectorAll("[role='row']")[1] as HTMLElement;
+        expect(row.hasAttribute("data-tabster")).toBe(false);
+        view.unmount();
+    });
 });

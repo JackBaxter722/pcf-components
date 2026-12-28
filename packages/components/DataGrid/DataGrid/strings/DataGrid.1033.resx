@@ -64,6 +64,12 @@
   <data name="InlineRowActions_Desc_Key" xml:space="preserve">
     <value>Show the RowActions as hover-revealed buttons in the first column (TableCellActions).</value>
   </data>
+  <data name="CompositeFocusMode_Display_Key" xml:space="preserve">
+    <value>CompositeFocusMode</value>
+  </data>
+  <data name="CompositeFocusMode_Desc_Key" xml:space="preserve">
+    <value>Switches keyboard navigation from Tab-per-cell to Fluent&apos;s composite mode (CompositeNavigation story): arrow keys move between cells within a focused row, Tab moves between rows.</value>
+  </data>
   <data name="RowContextMenu_Display_Key" xml:space="preserve">
     <value>RowContextMenu</value>
   </data>

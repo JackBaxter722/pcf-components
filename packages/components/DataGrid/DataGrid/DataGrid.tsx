@@ -64,6 +64,7 @@ export interface DataGridViewProps {
     clientSort: boolean;
     inlineActions: boolean;
     rowContextMenu: boolean;
+    compositeFocusMode: boolean;
     selectionMode: string;
     selected: Set<string>;
     sortColumn: string | undefined;
@@ -269,6 +270,7 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
                 selectedItems={props.selected}
                 onSelectionChange={(_ev, data) => props.onSelectionChange(Array.from(data.selectedItems).map(String))}
                 subtleSelection={props.subtleSelection}
+                focusMode={props.compositeFocusMode ? "composite" : "cell"}
                 resizableColumns={anyResizable}
                 columnSizingOptions={sizing}
                 aria-label={props.ariaLabel ?? undefined}
