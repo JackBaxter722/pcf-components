@@ -122,6 +122,20 @@ describe("DatePicker", () => {
         view.unmount();
     });
 
+    it("shows 'Go to today' by default, matching Fluent's own showGoToToday default", () => {
+        const { view, update } = setup();
+        update({ InputEvent: "Open" });
+        expect(view.container.textContent).toContain("Go to today");
+        view.unmount();
+    });
+
+    it("hides 'Go to today' when ShowGoToToday is explicitly false", () => {
+        const { view, update } = setup({ ShowGoToToday: false });
+        update({ InputEvent: "Open" });
+        expect(view.container.textContent).not.toContain("Go to today");
+        view.unmount();
+    });
+
     it("applies a SelectedDate written by Power Fx but ignores its own echo", () => {
         const { control, view, update, events } = setup();
         update({ SelectedDate: new Date(2026, 5, 1) });

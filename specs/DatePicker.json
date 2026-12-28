@@ -223,8 +223,8 @@
       "ofType": "TwoOptions",
       "usage": "input",
       "required": false,
-      "defaultValue": "false",
-      "description": "Show the 'Go to today' link."
+      "defaultValue": "true",
+      "description": "Show the 'Go to today' link. Defaults to true, matching Fluent's own DatePicker default (confirmed in the installed useDatePicker.js: showGoToToday = true)."
     },
     {
       "name": "IsMonthPickerVisible",
@@ -428,5 +428,6 @@
   "npmDependencies": {
     "@fluentui/react-components": "9.68.0",
     "@fluentui/react-datepicker-compat": "0.6.42"
-  }
+  },
+  "guidanceNotes": "Fixed during the Fluent-docs audit: ShowGoToToday previously defaulted to false, diverging from Fluent's own DatePicker default with no documented reason (confirmed in the installed useDatePicker.js: showGoToToday = true). Changed the spec default to true and the implementation's fallback from === true to !== false (matching the same already-established pattern used for IsMonthPickerVisible, whose Fluent default is also true)."
 }

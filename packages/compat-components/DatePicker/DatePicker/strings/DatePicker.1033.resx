@@ -155,7 +155,7 @@
     <value>ShowGoToToday</value>
   </data>
   <data name="ShowGoToToday_Desc_Key" xml:space="preserve">
-    <value>Show the &apos;Go to today&apos; link.</value>
+    <value>Show the &apos;Go to today&apos; link. Defaults to true, matching Fluent&apos;s own DatePicker default (confirmed in the installed useDatePicker.js: showGoToToday = true).</value>
   </data>
   <data name="IsMonthPickerVisible_Display_Key" xml:space="preserve">
     <value>IsMonthPickerVisible</value>

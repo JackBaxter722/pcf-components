@@ -51,7 +51,7 @@ export const DatePickerView = (props: DatePickerViewProps): React.ReactElement =
                     firstDayOfWeek={Math.max(0, DAYS.indexOf(p.FirstDayOfWeek.raw ?? "sunday")) as DatePickerProps["firstDayOfWeek"]}
                     showWeekNumbers={p.ShowWeekNumbers.raw === true}
                     allowTextInput={p.AllowTextInput.raw === true}
-                    showGoToToday={p.ShowGoToToday.raw === true}
+                    showGoToToday={p.ShowGoToToday.raw !== false}
                     isMonthPickerVisible={p.IsMonthPickerVisible.raw !== false}
                     highlightCurrentMonth={p.HighlightCurrentMonth.raw === true}
                     highlightSelectedMonth={p.HighlightSelectedMonth.raw === true}
