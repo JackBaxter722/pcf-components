@@ -7,6 +7,8 @@ import {
     DataGrid as FluentDataGrid,
     DataGridBody,
     DataGridCell,
+    DataGridCellFocusMode,
+    DataGridContextValue,
     DataGridHeader,
     DataGridHeaderCell,
     DataGridRow,
@@ -19,6 +21,7 @@ import {
     TableCellActions,
     TableCellLayout,
     TableColumnDefinition,
+    TableColumnId,
     TableColumnSizingOptions,
     TableRowId,
     createTableColumn,
@@ -81,133 +84,170 @@ const firstNonEmpty = (...values: (string | undefined)[]): string => values.find
 export const pick = <T extends string>(allowed: string[], value: string | undefined, fallback: T): T =>
     (value && allowed.includes(value.toLowerCase()) ? value.toLowerCase() : fallback) as T;
 
+/** A cell's own content has at most one focusable element (the action menu trigger, or the
+ * link) except the first text column when InlineRowActions is on, which can carry several
+ * (one per RowActions entry) - see Fluent's own FocusableElementsInCells guidance. */
+function cellFocusMode(col: ColumnMeta, inlineActionsHere: boolean): DataGridCellFocusMode | undefined {
+    if (inlineActionsHere) return "group";
+    if (col.cellType === "actions" || col.cellType === "link") return "none";
+    return undefined;
+}
+
 export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
-    const { columns, actions, disabled } = props;
+    const { columns } = props;
 
-    const renderActionsMenu = (row: Row): React.ReactElement => (
-        <Menu>
-            <MenuTrigger disableButtonEnhancement>
-                <Button
-                    appearance="subtle"
-                    size="small"
-                    disabled={disabled}
-                    aria-label="More actions"
-                    icon={iconElement("MoreHorizontal")}
-                    onClick={(ev: React.MouseEvent) => ev.stopPropagation()}
-                />
-            </MenuTrigger>
-            <MenuPopover>
-                <MenuList>
-                    {actions.map((a) => (
-                        <MenuItem
-                            key={a.key}
-                            disabled={a.disabled}
-                            icon={iconElement(a.iconName)}
-                            onClick={(ev: React.MouseEvent) => {
-                                ev.stopPropagation();
-                                props.onCellAction("RowAction", "", row.key, a.key);
-                            }}
-                        >
-                            {a.text}
-                        </MenuItem>
-                    ))}
-                </MenuList>
-            </MenuPopover>
-        </Menu>
-    );
+    // Column/row definitions are rebuilt only when their own content actually changes (not on
+    // every PCF updateView call, which passes fresh array instances every time even when nothing
+    // relevant changed) - callbacks are read through this ref instead of being closed over
+    // directly, so a new callback identity alone never forces a rebuild. Matches the real
+    // Memoization story's goal (avoid re-rendering cells that didn't actually change) adapted to
+    // this control's use of DataGridBody's own row/cell abstraction rather than a hand-rolled Table.
+    const latestProps = React.useRef(props);
+    latestProps.current = props;
 
-    const renderCell = (col: ColumnMeta, row: Row, inlineActions: React.ReactElement | undefined): React.ReactElement => {
-        const value = row.values[col.id] ?? "";
-        if (col.cellType === "actions") {
-            return renderActionsMenu(row);
-        }
-        if (col.cellType === "badge") {
-            const color = pick<NonNullable<BadgeProps["color"]>>(
-                BADGE_COLORS,
-                firstNonEmpty(col.badgeColorField ? row.values[col.badgeColorField] : undefined, col.badgeColor),
-                "brand",
-            );
-            const appearance = pick<NonNullable<BadgeProps["appearance"]>>(BADGE_APPEARANCES, col.badgeAppearance, "tint");
-            return <Badge color={color} appearance={appearance}>{value}</Badge>;
-        }
-        if (col.cellType === "link") {
-            const href = firstNonEmpty(col.hrefField ? row.values[col.hrefField] : undefined, value);
-            return (
-                <Link
-                    href={href || undefined}
-                    disabled={disabled}
-                    onClick={(ev: React.MouseEvent) => {
-                        ev.stopPropagation();
-                        props.onCellAction("LinkClick", col.id, row.key, href);
-                    }}
-                >
-                    {value}
-                </Link>
-            );
-        }
-        const secondary = col.secondaryField ? row.values[col.secondaryField] : undefined;
-        const mediaValue = col.mediaField ? row.values[col.mediaField] : undefined;
-        const media = mediaValue
-            ? col.mediaType === "image"
-                ? <Avatar image={{ src: mediaValue }} name={value || mediaValue} />
-                : iconElement(mediaValue)
-            : undefined;
+    const renderActionsMenu = React.useCallback((row: Row): React.ReactElement => {
+        const p = latestProps.current;
         return (
-            <>
-                <TableCellLayout truncate media={media} description={firstNonEmpty(secondary) || undefined}>
-                    {value}
-                </TableCellLayout>
-                {inlineActions}
-            </>
+            <Menu>
+                <MenuTrigger disableButtonEnhancement>
+                    <Button
+                        appearance="subtle"
+                        size="small"
+                        disabled={p.disabled}
+                        aria-label="More actions"
+                        icon={iconElement("MoreHorizontal")}
+                        onClick={(ev: React.MouseEvent) => ev.stopPropagation()}
+                    />
+                </MenuTrigger>
+                <MenuPopover>
+                    <MenuList>
+                        {p.actions.map((a) => (
+                            <MenuItem
+                                key={a.key}
+                                disabled={a.disabled}
+                                icon={iconElement(a.iconName)}
+                                onClick={(ev: React.MouseEvent) => {
+                                    ev.stopPropagation();
+                                    p.onCellAction("RowAction", "", row.key, a.key);
+                                }}
+                            >
+                                {a.text}
+                            </MenuItem>
+                        ))}
+                    </MenuList>
+                </MenuPopover>
+            </Menu>
         );
-    };
+    }, []);
+
+    const renderCell = React.useCallback(
+        (col: ColumnMeta, row: Row, inlineActions: React.ReactElement | undefined): React.ReactElement => {
+            const p = latestProps.current;
+            const value = row.values[col.id] ?? "";
+            if (col.cellType === "actions") {
+                return renderActionsMenu(row);
+            }
+            if (col.cellType === "badge") {
+                const color = pick<NonNullable<BadgeProps["color"]>>(
+                    BADGE_COLORS,
+                    firstNonEmpty(col.badgeColorField ? row.values[col.badgeColorField] : undefined, col.badgeColor),
+                    "brand",
+                );
+                const appearance = pick<NonNullable<BadgeProps["appearance"]>>(BADGE_APPEARANCES, col.badgeAppearance, "tint");
+                return <Badge color={color} appearance={appearance}>{value}</Badge>;
+            }
+            if (col.cellType === "link") {
+                const href = firstNonEmpty(col.hrefField ? row.values[col.hrefField] : undefined, value);
+                return (
+                    <Link
+                        href={href || undefined}
+                        disabled={p.disabled}
+                        onClick={(ev: React.MouseEvent) => {
+                            ev.stopPropagation();
+                            p.onCellAction("LinkClick", col.id, row.key, href);
+                        }}
+                    >
+                        {value}
+                    </Link>
+                );
+            }
+            const secondary = col.secondaryField ? row.values[col.secondaryField] : undefined;
+            const mediaValue = col.mediaField ? row.values[col.mediaField] : undefined;
+            const media = mediaValue
+                ? col.mediaType === "image"
+                    ? <Avatar image={{ src: mediaValue }} name={value || mediaValue} />
+                    : iconElement(mediaValue)
+                : undefined;
+            return (
+                <>
+                    <TableCellLayout truncate media={media} description={firstNonEmpty(secondary) || undefined}>
+                        {value}
+                    </TableCellLayout>
+                    {inlineActions}
+                </>
+            );
+        },
+        [renderActionsMenu],
+    );
 
     const firstTextId = columns.find((c) => c.cellType === "text")?.id;
     const anySortable = columns.some((c) => c.sortable);
     const anyResizable = columns.some((c) => c.resizable);
 
-    const defs: TableColumnDefinition<Row>[] = columns.map((col) =>
-        createTableColumn<Row>({
-            columnId: col.id,
-            compare:
-                props.clientSort && col.sortable
-                    ? (a, b) => (a.values[col.id] ?? "").localeCompare(b.values[col.id] ?? "", undefined, { numeric: true })
-                    : undefined,
-            renderHeaderCell: () => (col.cellType === "actions" ? "" : col.name),
-            renderCell: (row) =>
-                renderCell(
-                    col,
-                    row,
-                    props.inlineActions && col.id === firstTextId ? (
-                        <TableCellActions>
-                            {actions.map((a) => (
-                                <Button
-                                    key={a.key}
-                                    appearance="subtle"
-                                    size="small"
-                                    disabled={disabled || a.disabled}
-                                    aria-label={a.text}
-                                    icon={iconElement(a.iconName)}
-                                    onClick={(ev: React.MouseEvent) => {
-                                        ev.stopPropagation();
-                                        props.onCellAction("RowAction", "", row.key, a.key);
-                                    }}
-                                >
-                                    {a.iconName ? undefined : a.text}
-                                </Button>
-                            ))}
-                        </TableCellActions>
-                    ) : undefined,
-                ),
-        }),
-    );
+    const columnsKey = JSON.stringify(columns);
+    const actionsKey = JSON.stringify(props.actions);
 
-    const sizing: TableColumnSizingOptions = {};
-    columns.forEach((c) => {
-        if (c.width || c.minWidth) {
-            sizing[c.id] = { idealWidth: c.width, defaultWidth: c.width, minWidth: c.minWidth ?? 40 };
-        }
-    });
+    const { defs, sizing, focusModeById } = React.useMemo(() => {
+        const p = latestProps.current;
+        const nextDefs: TableColumnDefinition<Row>[] = columns.map((col) =>
+            createTableColumn<Row>({
+                columnId: col.id,
+                compare:
+                    p.clientSort && col.sortable
+                        ? (a, b) => (a.values[col.id] ?? "").localeCompare(b.values[col.id] ?? "", undefined, { numeric: true })
+                        : undefined,
+                renderHeaderCell: () => (col.cellType === "actions" ? "" : col.name),
+                renderCell: (row) =>
+                    renderCell(
+                        col,
+                        row,
+                        p.inlineActions && col.id === firstTextId ? (
+                            <TableCellActions>
+                                {p.actions.map((a) => (
+                                    <Button
+                                        key={a.key}
+                                        appearance="subtle"
+                                        size="small"
+                                        disabled={p.disabled || a.disabled}
+                                        aria-label={a.text}
+                                        icon={iconElement(a.iconName)}
+                                        onClick={(ev: React.MouseEvent) => {
+                                            ev.stopPropagation();
+                                            p.onCellAction("RowAction", "", row.key, a.key);
+                                        }}
+                                    >
+                                        {a.iconName ? undefined : a.text}
+                                    </Button>
+                                ))}
+                            </TableCellActions>
+                        ) : undefined,
+                    ),
+            }),
+        );
+
+        const nextSizing: TableColumnSizingOptions = {};
+        const nextFocusModeById = new Map<TableColumnId, DataGridCellFocusMode | undefined>();
+        columns.forEach((c) => {
+            if (c.width || c.minWidth) {
+                nextSizing[c.id] = { idealWidth: c.width, defaultWidth: c.width, minWidth: c.minWidth ?? 40 };
+            }
+            nextFocusModeById.set(c.id, cellFocusMode(c, p.inlineActions && c.id === firstTextId));
+        });
+
+        return { defs: nextDefs, sizing: nextSizing, focusModeById: nextFocusModeById };
+        // columnsKey/actionsKey stand in for columns/props.actions (new array instances every
+        // render); clientSort/inlineActions/disabled are cheap booleans compared directly.
+    }, [columnsKey, actionsKey, props.clientSort, props.inlineActions, props.disabled, firstTextId, renderCell]);
 
     // Fluent's own guidance (DataGridDescription.md) says single-selection radios must carry their
     // position/total via selectionCell so assistive tech can announce them; DataGridBody's render
@@ -235,9 +275,30 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
             >
                 <DataGridHeader>
                     <DataGridRow>
-                        {({ renderHeaderCell }: { renderHeaderCell: () => React.ReactNode }) => (
-                            <DataGridHeaderCell>{renderHeaderCell()}</DataGridHeaderCell>
-                        )}
+                        {(
+                            { renderHeaderCell, columnId }: { renderHeaderCell: () => React.ReactNode; columnId: TableColumnId },
+                            dataGrid: DataGridContextValue,
+                        ) =>
+                            // Fluent's own ResizableColumns docs: mouse-only resizing has no keyboard path on its
+                            // own, so a context menu on the header cell offers "Keyboard Column Resizing", which
+                            // calls columnSizing_unstable.enableKeyboardMode to let arrow keys resize instead.
+                            dataGrid.resizableColumns ? (
+                                <Menu openOnContext>
+                                    <MenuTrigger>
+                                        <DataGridHeaderCell>{renderHeaderCell()}</DataGridHeaderCell>
+                                    </MenuTrigger>
+                                    <MenuPopover>
+                                        <MenuList>
+                                            <MenuItem onClick={dataGrid.columnSizing_unstable.enableKeyboardMode(columnId)}>
+                                                Keyboard Column Resizing
+                                            </MenuItem>
+                                        </MenuList>
+                                    </MenuPopover>
+                                </Menu>
+                            ) : (
+                                <DataGridHeaderCell>{renderHeaderCell()}</DataGridHeaderCell>
+                            )
+                        }
                     </DataGridRow>
                 </DataGridHeader>
                 <DataGridBody>
@@ -256,8 +317,8 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
                                     : undefined
                             }
                         >
-                            {({ renderCell: renderRowCell }: { renderCell: (row: Row) => React.ReactNode }) => (
-                                <DataGridCell>{renderRowCell(item)}</DataGridCell>
+                            {({ renderCell: renderRowCell, columnId }: { renderCell: (row: Row) => React.ReactNode; columnId: TableColumnId }) => (
+                                <DataGridCell focusMode={focusModeById.get(columnId)}>{renderRowCell(item)}</DataGridCell>
                             )}
                         </DataGridRow>
                     )}

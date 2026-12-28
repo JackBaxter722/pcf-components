@@ -126,4 +126,73 @@ describe("DataGrid", () => {
         expect(radios.every((r) => r.getAttribute("aria-setsize") === "2")).toBe(true);
         view.unmount();
     });
+
+    it("offers keyboard column resizing via a right-click context menu on a resizable column's header", () => {
+        const resizableColumns = columns.map((c) => (c.id === "name" ? { ...c, ColResizable: true } : c));
+        const { view } = setup({ Columns: mockDataset(resizableColumns) });
+        const header = view.container.querySelector("[role='columnheader']") as HTMLElement;
+        act(() => {
+            header.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+        });
+        const item = Array.from(document.querySelectorAll<HTMLElement>("[role='menuitem']")).find(
+            (e) => e.textContent === "Keyboard Column Resizing",
+        );
+        expect(item).toBeTruthy();
+        view.unmount();
+    });
+
+    it("does not offer a resize context menu when no column is resizable", () => {
+        const { view } = setup();
+        const header = view.container.querySelector("[role='columnheader']") as HTMLElement;
+        act(() => {
+            header.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
+        });
+        expect(document.querySelector("[role='menuitem']")).toBeNull();
+        view.unmount();
+    });
+
+    it("sets focusMode=none (no cell-level tab stop) on single-focusable-element cells (actions, link)", () => {
+        const { view } = setup();
+        const cells = Array.from(view.container.querySelectorAll<HTMLElement>("[role='gridcell']"));
+        const linkCell = cells.find((c) => c.querySelector("a"));
+        const actionsCell = cells.find((c) => c.querySelector("button[aria-label='More actions']"));
+        expect(linkCell?.hasAttribute("tabindex")).toBe(false);
+        expect(actionsCell?.hasAttribute("tabindex")).toBe(false);
+        view.unmount();
+    });
+
+    it("sets focusMode=cell (tabindex=0) on a plain cell with no focusable content", () => {
+        const { view } = setup();
+        const badgeCell = Array.from(view.container.querySelectorAll<HTMLElement>("[role='gridcell']")).find((c) =>
+            c.querySelector(".fui-Badge"),
+        );
+        expect(badgeCell?.getAttribute("tabindex")).toBe("0");
+        view.unmount();
+    });
+
+    it("sets focusMode=group (tabster focus trap) on the first text column's cells when InlineRowActions is on", () => {
+        const { view } = setup({ InlineRowActions: true });
+        const editCell = view.container.querySelector("button[aria-label='Edit']")?.closest("[role='gridcell']");
+        expect(editCell?.hasAttribute("data-tabster")).toBe(true);
+        view.unmount();
+    });
+
+    it("still raises RowAction with the correct keys after a second render with fresh dataset array instances", () => {
+        const { control, ctx, view } = setup({ InlineRowActions: true });
+        const next = mockContext<never>({
+            Columns: mockDataset(columns.map((c) => ({ ...c }))),
+            Records: mockDataset(records.map((r) => ({ ...r }))),
+            RowActions: mockDataset(actions.map((a) => ({ ...a }))),
+            InlineRowActions: true,
+        });
+        view.rerender(control.updateView(next as never));
+        const edit = view.container.querySelector("button[aria-label='Edit']") as HTMLElement;
+        act(() => {
+            edit.click();
+        });
+        expect(next.events.OnCellAction).toHaveBeenCalled();
+        expect(ctx.events.OnCellAction).not.toHaveBeenCalled();
+        expect(control.getOutputs()).toMatchObject({ EventName: "RowAction", EventRowKey: "r1", EventValue: "edit" });
+        view.unmount();
+    });
 });
