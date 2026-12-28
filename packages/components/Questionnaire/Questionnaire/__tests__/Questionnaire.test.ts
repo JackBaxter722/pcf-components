@@ -119,6 +119,30 @@ describe("Questionnaire", () => {
         view.unmount();
     });
 
+    it("colors the progress bar by the same status it already tracks for the step navigator", () => {
+        // The color class lands on the inner .fui-ProgressBar__bar element, not the
+        // role="progressbar" root (which only carries the shape/thickness classes).
+        const { view } = setup({ Layout: "paged" });
+        const bar = () => (view.container.querySelector(".fui-ProgressBar__bar") as HTMLElement).className;
+        const freshClass = bar();
+
+        click(buttons(view.container).find((b) => b.textContent === "Next")!);
+        const erroredClass = bar();
+        expect(erroredClass).not.toBe(freshClass);
+
+        view.unmount();
+    });
+
+    it("gives the progress bar a visibly different class per ProgressBarShape", () => {
+        const { view: rounded } = setup({ ProgressBarShape: "rounded" });
+        const { view: square } = setup({ ProgressBarShape: "square" });
+        const roundedBar = rounded.container.querySelector('[role="progressbar"]') as HTMLElement;
+        const squareBar = square.container.querySelector('[role="progressbar"]') as HTMLElement;
+        expect(roundedBar.className).not.toBe(squareBar.className);
+        rounded.unmount();
+        square.unmount();
+    });
+
     it("validates checkboxGroup minItems/maxItems", () => {
         const def = JSON.stringify({
             sections: [{ questions: [{ key: "tools", type: "checkboxGroup", label: "Tools", options: ["a", "b", "c"], minItems: 2 }] }],

@@ -19,6 +19,7 @@ Storybook parity: components-field--default — see `parity/Questionnaire.json`.
 | Columns | Enum | input | no | Number of grid columns. |
 | Size | Enum | input | no | Size of every input. |
 | ShowProgress | TwoOptions | input | no | Shows the answered-questions progress bar. |
+| ProgressBarShape | Enum | input | no | Corner shape of the progress bar. |
 | ShowStepNav | TwoOptions | input | no | Shows the subway-style step navigator (one step per visible section) to the left of the questions. |
 | ShowQuestionNumbers | TwoOptions | input | no | Prefixes visible questions with a running number. |
 | ReadOnly | TwoOptions | input | no | Makes every answer read-only. |
@@ -52,7 +53,7 @@ Storybook parity: components-field--default — see `parity/Questionnaire.json`.
 
 Status: verified · Bundle tier: icons
 
-Shares the Form engine and field renderer (packages/core/forms.ts, formView.ts), already verified against react-field@9.5.7 for the Form spec; same mapping applies here (LabelOrientation/Size/Required/ValidationState/ValidationMessage -> Field props). Checked Questionnaire.tsx's own Fluent usage against the published .d.ts: ProgressBar's value (0-1 decimal) and thickness="medium" are valid ProgressBarProps; the step navigator (packages/core/stepNav.ts) renders a FluentIcon per step status, matching sizeTier "icons". Each section is a page in paged layout.
+Shares the Form engine and field renderer (packages/core/forms.ts, formView.ts), already verified against react-field@9.5.7 for the Form spec; same mapping applies here (LabelOrientation/Size/Required/ValidationState/ValidationMessage -> Field props). Checked Questionnaire.tsx's own Fluent usage against the published .d.ts: ProgressBar's value (0-1 decimal) and thickness="medium" are valid ProgressBarProps; the step navigator (packages/core/stepNav.ts) renders a FluentIcon per step status, matching sizeTier "icons". Each section is a page in paged layout. Added ProgressBarShape (react-progress .d.ts: shape rounded/square), previously left at thickness="medium" with no shape set. Also derive ProgressBar.color (brand/success/error) from the already-computed per-section status instead of leaving it at the Fluent brand default: error when any shown section has a validation error, success once every visible question is answered with none, otherwise the default. This is computed, not exposed as a settable property, since it mirrors a signal the control already tracks for its own step navigator.
 
 ## Unmapped Fluent props
 
