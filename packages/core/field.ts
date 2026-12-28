@@ -1,6 +1,8 @@
 // Field-derived properties shared by every field-template control (Input, Textarea, Dropdown,
-// Combobox, DatePicker, PeoplePicker). A standalone Field control is intentionally not built
-// (docs/adr/0007) — PCF has no children slot, so Field only makes sense composed into these.
+// Combobox, DatePicker, PeoplePicker, Field). docs/adr/0007 records a deliberate decision not to
+// build a generic "wrap any control" Field (PCF has no children slot), but the Field control
+// itself is real: it is Input's own shape plus Info, the one Field feature (an info button next
+// to the label, via InfoLabel) none of these controls exposed yet.
 export interface FieldParams {
     Label?: { raw: string | null };
     Hint?: { raw: string | null };
