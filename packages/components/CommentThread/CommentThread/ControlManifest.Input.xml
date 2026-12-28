@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="FluentCAT" constructor="CommentThread" version="0.0.1" display-name-key="CommentThread_Display_Key" description-key="CommentThread_Desc_Key" control-type="virtual">
+    <external-service-usage enabled="false" />
+    <property name="NewComment" display-name-key="NewComment_Display_Key" description-key="NewComment_Desc_Key" of-type="Multiple" usage="bound" required="false" />
+    <property name="Placeholder" display-name-key="Placeholder_Display_Key" description-key="Placeholder_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Write a comment…" />
+    <property name="SubmitLabel" display-name-key="SubmitLabel_Display_Key" description-key="SubmitLabel_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" default-value="Send" />
+    <property name="SubmitDisabled" display-name-key="SubmitDisabled_Display_Key" description-key="SubmitDisabled_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowComposer" display-name-key="ShowComposer_Display_Key" description-key="ShowComposer_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
+    <property name="SubmittedComment" display-name-key="SubmittedComment_Display_Key" description-key="SubmittedComment_Desc_Key" of-type="Multiple" usage="output" required="false" />
+    <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
+    <common-property name="Width" default-value="300" />
+    <common-property name="Height" default-value="40" pfx-default-value="Self.AutoHeight" />
+    <data-set name="Comments" display-name-key="Comments_Display_Key" description-key="Comments_Desc_Key" pfx-default-value="Table(&#xD;&#xA;    {CommentKey: &quot;Comment Key 1&quot;, CommentAuthor: &quot;Comment Author 1&quot;, CommentBody: &quot;Comment Body 1&quot;, CommentTimestamp: &quot;Comment Timestamp 1&quot;, CommentImageUrl: &quot;Comment Image Url 1&quot;, CommentColor: &quot;Comment Color 1&quot;, IsMine: true, Decoration: &quot;Decoration 1&quot;, Status: &quot;Status 1&quot;},&#xD;&#xA;    {CommentKey: &quot;Comment Key 2&quot;, CommentAuthor: &quot;Comment Author 2&quot;, CommentBody: &quot;Comment Body 2&quot;, CommentTimestamp: &quot;Comment Timestamp 2&quot;, CommentImageUrl: &quot;Comment Image Url 2&quot;, CommentColor: &quot;Comment Color 2&quot;, IsMine: false, Decoration: &quot;Decoration 2&quot;, Status: &quot;Status 2&quot;}&#xD;&#xA;)">
+      <property-set name="CommentKey" display-name-key="CommentKey_Display_Key" description-key="CommentKey_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="CommentAuthor" display-name-key="CommentAuthor_Display_Key" description-key="CommentAuthor_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="CommentBody" display-name-key="CommentBody_Display_Key" description-key="CommentBody_Desc_Key" of-type="Multiple" usage="input" />
+      <property-set name="CommentTimestamp" display-name-key="CommentTimestamp_Display_Key" description-key="CommentTimestamp_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="CommentImageUrl" display-name-key="CommentImageUrl_Display_Key" description-key="CommentImageUrl_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="CommentColor" display-name-key="CommentColor_Display_Key" description-key="CommentColor_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="IsMine" display-name-key="IsMine_Display_Key" description-key="IsMine_Desc_Key" of-type="TwoOptions" usage="input" />
+      <property-set name="Decoration" display-name-key="Decoration_Display_Key" description-key="Decoration_Desc_Key" of-type="SingleLine.Text" usage="input" />
+      <property-set name="Status" display-name-key="Status_Display_Key" description-key="Status_Desc_Key" of-type="SingleLine.Text" usage="input" />
+    </data-set>
+    <event name="OnSubmit" display-name-key="OnSubmit_Display_Key" description-key="OnSubmit_Desc_Key" />
+    <resources>
+      <code path="index.ts" order="1"/>
+      <platform-library name="React" version="16.14.0" />
+      <resx path="strings/CommentThread.1033.resx" version="1.0.0" />
+    </resources>
+  </control>
+</manifest>
