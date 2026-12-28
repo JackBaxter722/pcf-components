@@ -10,6 +10,9 @@ export interface IInputs {
     BackLabel: ComponentFramework.PropertyTypes.StringProperty;
     BadgeText: ComponentFramework.PropertyTypes.StringProperty;
     BadgeColor: ComponentFramework.PropertyTypes.EnumProperty<"brand" | "informative" | "success" | "warning" | "danger" | "severe" | "important" | "subtle">;
+    BadgeAppearance: ComponentFramework.PropertyTypes.EnumProperty<"filled" | "ghost" | "outline" | "tint">;
+    BadgeShape: ComponentFramework.PropertyTypes.EnumProperty<"circular" | "rounded" | "square">;
+    BadgeSize: ComponentFramework.PropertyTypes.EnumProperty<"tiny" | "extra-small" | "small" | "medium" | "large" | "extra-large">;
     ShowDivider: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     Meta: ComponentFramework.PropertyTypes.DataSet;
     Actions: ComponentFramework.PropertyTypes.DataSet;

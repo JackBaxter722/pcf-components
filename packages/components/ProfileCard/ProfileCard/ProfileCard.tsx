@@ -19,6 +19,9 @@ export interface ProfileCardViewProps {
     presenceStatus: PresenceBadgeStatus | "none";
     badgeText: string | null;
     badgeColor: BadgeProps["color"];
+    badgeAppearance: BadgeProps["appearance"];
+    badgeShape: BadgeProps["shape"];
+    badgeSize: BadgeProps["size"];
     clickable: boolean;
     actions: ActionItem[];
     onSelect: () => void;
@@ -34,6 +37,9 @@ export const ProfileCardView = ({
     presenceStatus,
     badgeText,
     badgeColor,
+    badgeAppearance,
+    badgeShape,
+    badgeSize,
     clickable,
     actions,
     onSelect,
@@ -72,7 +78,11 @@ export const ProfileCardView = ({
                 <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                         <span style={{ fontWeight: 600 }}>{name}</span>
-                        {badgeText ? <Badge color={badgeColor}>{badgeText}</Badge> : null}
+                        {badgeText ? (
+                            <Badge appearance={badgeAppearance} color={badgeColor} shape={badgeShape} size={badgeSize}>
+                                {badgeText}
+                            </Badge>
+                        ) : null}
                     </div>
                     {secondary ? <span style={{ opacity: 0.75, fontSize: 12 }}>{secondary}</span> : null}
                 </div>

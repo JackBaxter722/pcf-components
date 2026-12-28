@@ -63,6 +63,25 @@
       <value name="important" display-name-key="BadgeColor_important_Display_Key">important</value>
       <value name="subtle" display-name-key="BadgeColor_subtle_Display_Key">subtle</value>
     </property>
+    <property name="BadgeAppearance" display-name-key="BadgeAppearance_Display_Key" description-key="BadgeAppearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="filled">
+      <value name="filled" display-name-key="BadgeAppearance_filled_Display_Key">filled</value>
+      <value name="ghost" display-name-key="BadgeAppearance_ghost_Display_Key">ghost</value>
+      <value name="outline" display-name-key="BadgeAppearance_outline_Display_Key">outline</value>
+      <value name="tint" display-name-key="BadgeAppearance_tint_Display_Key">tint</value>
+    </property>
+    <property name="BadgeShape" display-name-key="BadgeShape_Display_Key" description-key="BadgeShape_Desc_Key" of-type="Enum" usage="input" required="false" default-value="circular">
+      <value name="circular" display-name-key="BadgeShape_circular_Display_Key">circular</value>
+      <value name="rounded" display-name-key="BadgeShape_rounded_Display_Key">rounded</value>
+      <value name="square" display-name-key="BadgeShape_square_Display_Key">square</value>
+    </property>
+    <property name="BadgeSize" display-name-key="BadgeSize_Display_Key" description-key="BadgeSize_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="tiny" display-name-key="BadgeSize_tiny_Display_Key">tiny</value>
+      <value name="extra-small" display-name-key="BadgeSize_extra-small_Display_Key">extra-small</value>
+      <value name="small" display-name-key="BadgeSize_small_Display_Key">small</value>
+      <value name="medium" display-name-key="BadgeSize_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="BadgeSize_large_Display_Key">large</value>
+      <value name="extra-large" display-name-key="BadgeSize_extra-large_Display_Key">extra-large</value>
+    </property>
     <property name="Clickable" display-name-key="Clickable_Display_Key" description-key="Clickable_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="ActionKey" display-name-key="ActionKey_Display_Key" description-key="ActionKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />

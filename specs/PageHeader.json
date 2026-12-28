@@ -9,48 +9,241 @@
   "sizeTier": "none",
   "description": "Page header with optional back button, title, subtitle, status badge, metadata strip (plant, inspector, date) and action buttons.",
   "parityStatus": "verified",
-  "verifiedAgainst": ["@fluentui/react-badge@9.5.9", "@fluentui/react-divider@9.7.7", "@fluentui/react-components@9.46.2 (Button, typographyStyles)"],
-  "parityNotes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked PageHeader.tsx's Fluent usage against the published .d.ts: BadgeColor's 8 enum values exactly match BadgeProps.color; the back/action buttons' appearance values match ButtonProps.appearance; ShowDivider maps straight to Divider. The title now uses typographyStyles.title3 (its old hardcoded 24px/600 matched that preset exactly) and the meta strip's label/value use typographyStyles.caption1/caption1Strong (old 12px, regular/600), so they track the Fluent 2 type ramp instead of hardcoded px values. Meta and Actions were originally ofType Multiple (a JSON-array-in-a-string property); they are now real datasets, following the same shared-column convention already used by the dataset-template controls (Menu's Items, Nav's Items, etc. - see core/dataset.ts) so a maker binds a Power Fx Table instead of hand-authoring JSON. This is a breaking change to the two properties' names and types; ActionAppearance stays a free SingleLine.Text column (matching ButtonProps.appearance's 5 string values) rather than an Enum, since PCF dataset columns in this codebase are never declared as Enum (see Menu.Items for precedent).",
+  "verifiedAgainst": [
+    "@fluentui/react-badge@9.5.9",
+    "@fluentui/react-divider@9.7.7",
+    "@fluentui/react-components@9.46.2 (Button, typographyStyles)"
+  ],
+  "parityNotes": "Original composite control (no single Fluent Storybook story to verify against; storyIds is correctly empty). Checked PageHeader.tsx's Fluent usage against the published .d.ts: BadgeColor's 8 enum values exactly match BadgeProps.color; the back/action buttons' appearance values match ButtonProps.appearance; ShowDivider maps straight to Divider. The title now uses typographyStyles.title3 (its old hardcoded 24px/600 matched that preset exactly) and the meta strip's label/value use typographyStyles.caption1/caption1Strong (old 12px, regular/600), so they track the Fluent 2 type ramp instead of hardcoded px values. Meta and Actions were originally ofType Multiple (a JSON-array-in-a-string property); they are now real datasets, following the same shared-column convention already used by the dataset-template controls (Menu's Items, Nav's Items, etc. - see core/dataset.ts) so a maker binds a Power Fx Table instead of hand-authoring JSON. This is a breaking change to the two properties' names and types; ActionAppearance stays a free SingleLine.Text column (matching ButtonProps.appearance's 5 string values) rather than an Enum, since PCF dataset columns in this codebase are never declared as Enum (see Menu.Items for precedent). Added BadgeAppearance/BadgeShape/BadgeSize (react-badge .d.ts), previously hardcoded to appearance=\"filled\" with Badge's own shape/size defaults; same enum values already verified for the standalone Badge control.",
   "properties": [
-    { "name": "Title", "ofType": "SingleLine.Text", "usage": "input", "required": true, "description": "Page title." },
-    { "name": "Subtitle", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Text under the title." },
-    { "name": "ShowBack", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Shows the back button." },
-    { "name": "BackLabel", "ofType": "SingleLine.Text", "usage": "input", "required": false, "defaultValue": "Back", "description": "Back button text." },
-    { "name": "BadgeText", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Status badge text; hidden when empty." },
-    { "name": "BadgeColor", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "informative", "description": "Status badge color.", "enumValues": [
-      { "name": "brand", "displayName": "Brand" },
-      { "name": "informative", "displayName": "Informative" },
-      { "name": "success", "displayName": "Success" },
-      { "name": "warning", "displayName": "Warning" },
-      { "name": "danger", "displayName": "Danger" },
-      { "name": "severe", "displayName": "Severe" },
-      { "name": "important", "displayName": "Important" },
-      { "name": "subtle", "displayName": "Subtle" }
-    ] },
-    { "name": "ShowDivider", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "true", "description": "Shows a divider under the header." },
-    { "name": "ActionKey", "ofType": "SingleLine.Text", "usage": "output", "required": false, "description": "Key of the action button pressed last." }
+    {
+      "name": "Title",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": true,
+      "description": "Page title."
+    },
+    {
+      "name": "Subtitle",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Text under the title."
+    },
+    {
+      "name": "ShowBack",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Shows the back button."
+    },
+    {
+      "name": "BackLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "Back",
+      "description": "Back button text."
+    },
+    {
+      "name": "BadgeText",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "description": "Status badge text; hidden when empty."
+    },
+    {
+      "name": "BadgeColor",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "informative",
+      "description": "Status badge color.",
+      "enumValues": [
+        {
+          "name": "brand",
+          "displayName": "Brand"
+        },
+        {
+          "name": "informative",
+          "displayName": "Informative"
+        },
+        {
+          "name": "success",
+          "displayName": "Success"
+        },
+        {
+          "name": "warning",
+          "displayName": "Warning"
+        },
+        {
+          "name": "danger",
+          "displayName": "Danger"
+        },
+        {
+          "name": "severe",
+          "displayName": "Severe"
+        },
+        {
+          "name": "important",
+          "displayName": "Important"
+        },
+        {
+          "name": "subtle",
+          "displayName": "Subtle"
+        }
+      ]
+    },
+    {
+      "name": "BadgeAppearance",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "filled",
+      "description": "Status badge surface appearance.",
+      "enumValues": [
+        {
+          "name": "filled",
+          "displayName": "Filled"
+        },
+        {
+          "name": "ghost",
+          "displayName": "Ghost"
+        },
+        {
+          "name": "outline",
+          "displayName": "Outline"
+        },
+        {
+          "name": "tint",
+          "displayName": "Tint"
+        }
+      ]
+    },
+    {
+      "name": "BadgeShape",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "circular",
+      "description": "Status badge corner shape.",
+      "enumValues": [
+        {
+          "name": "circular",
+          "displayName": "Circular"
+        },
+        {
+          "name": "rounded",
+          "displayName": "Rounded"
+        },
+        {
+          "name": "square",
+          "displayName": "Square"
+        }
+      ]
+    },
+    {
+      "name": "BadgeSize",
+      "ofType": "Enum",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "medium",
+      "description": "Status badge size.",
+      "enumValues": [
+        {
+          "name": "tiny",
+          "displayName": "Tiny"
+        },
+        {
+          "name": "extra-small",
+          "displayName": "Extra small"
+        },
+        {
+          "name": "small",
+          "displayName": "Small"
+        },
+        {
+          "name": "medium",
+          "displayName": "Medium"
+        },
+        {
+          "name": "large",
+          "displayName": "Large"
+        },
+        {
+          "name": "extra-large",
+          "displayName": "Extra large"
+        }
+      ]
+    },
+    {
+      "name": "ShowDivider",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows a divider under the header."
+    },
+    {
+      "name": "ActionKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Key of the action button pressed last."
+    }
   ],
   "events": [
-    { "name": "OnBack", "description": "Raised when the back button is pressed." },
-    { "name": "OnAction", "description": "Raised when an action button is pressed (see ActionKey)." }
+    {
+      "name": "OnBack",
+      "description": "Raised when the back button is pressed."
+    },
+    {
+      "name": "OnAction",
+      "description": "Raised when an action button is pressed (see ActionKey)."
+    }
   ],
   "datasets": [
     {
       "name": "Meta",
       "description": "Metadata strip entries (e.g. plant, inspector, date), in display order.",
       "propertySet": [
-        { "name": "MetaLabel", "ofType": "SingleLine.Text", "usage": "input" },
-        { "name": "MetaValue", "ofType": "SingleLine.Text", "usage": "input" }
+        {
+          "name": "MetaLabel",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "MetaValue",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        }
       ]
     },
     {
       "name": "Actions",
       "description": "Action buttons shown on the header, in display order.",
       "propertySet": [
-        { "name": "ActionKey", "ofType": "SingleLine.Text", "usage": "input" },
-        { "name": "ActionLabel", "ofType": "SingleLine.Text", "usage": "input" },
-        { "name": "ActionAppearance", "ofType": "SingleLine.Text", "usage": "input" },
-        { "name": "ActionDisabled", "ofType": "TwoOptions", "usage": "input" }
+        {
+          "name": "ActionKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ActionLabel",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ActionAppearance",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ActionDisabled",
+          "ofType": "TwoOptions",
+          "usage": "input"
+        }
       ]
     }
   ],

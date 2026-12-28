@@ -19,6 +19,9 @@ export interface PageHeaderViewProps {
     title: string;
     badgeText: string | null;
     badgeColor: BadgeProps["color"];
+    badgeAppearance: BadgeProps["appearance"];
+    badgeShape: BadgeProps["shape"];
+    badgeSize: BadgeProps["size"];
     subtitle: string | null;
     actions: ActionItem[];
     meta: MetaItem[];
@@ -34,6 +37,9 @@ export const PageHeaderView = ({
     title,
     badgeText,
     badgeColor,
+    badgeAppearance,
+    badgeShape,
+    badgeSize,
     subtitle,
     actions,
     meta,
@@ -55,7 +61,7 @@ export const PageHeaderView = ({
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <h1 style={{ margin: 0, ...typographyStyles.title3 }}>{title}</h1>
                     {badgeText ? (
-                        <Badge appearance="filled" color={badgeColor}>
+                        <Badge appearance={badgeAppearance} color={badgeColor} shape={badgeShape} size={badgeSize}>
                             {badgeText}
                         </Badge>
                     ) : null}

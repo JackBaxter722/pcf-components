@@ -78,6 +78,9 @@ export class ProfileCard implements ComponentFramework.ReactControl<IInputs, IOu
         const size = toSize(p.Size.raw);
         const presenceStatus = toPresenceStatus(p.PresenceStatus.raw);
         const badgeColor: BadgeProps["color"] = p.BadgeColor.raw ?? "informative";
+        const badgeAppearance: BadgeProps["appearance"] = p.BadgeAppearance.raw ?? "filled";
+        const badgeShape: BadgeProps["shape"] = p.BadgeShape.raw ?? "circular";
+        const badgeSize: BadgeProps["size"] = p.BadgeSize.raw ?? "medium";
         const actions = readActions(p.Actions);
 
         return withSizeReporting(
@@ -91,6 +94,9 @@ export class ProfileCard implements ComponentFramework.ReactControl<IInputs, IOu
                 presenceStatus,
                 badgeText: p.BadgeText.raw,
                 badgeColor,
+                badgeAppearance,
+                badgeShape,
+                badgeSize,
                 clickable: p.Clickable.raw === true,
                 actions,
                 onSelect: () => this.context.events.OnSelect(),
