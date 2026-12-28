@@ -21,6 +21,7 @@ export interface DialogViewProps {
     showCancel: boolean;
     cancelLabel: string;
     confirmAppearance: ButtonProps["appearance"];
+    fluidActions: boolean;
     onConfirm: () => void;
     onCancel: () => void;
     onDismiss: () => void;
@@ -47,7 +48,7 @@ export const DialogView: React.FC<DialogViewProps> = (props) => {
                 <DialogBody>
                     {hasTitle ? <DialogTitle>{props.title}</DialogTitle> : undefined}
                     <DialogContent>{props.body}</DialogContent>
-                    <DialogActions>
+                    <DialogActions fluid={props.fluidActions}>
                         {props.showCancel ? (
                             <Button appearance="secondary" onClick={props.onCancel}>
                                 {props.cancelLabel}

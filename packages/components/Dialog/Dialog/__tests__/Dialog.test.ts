@@ -92,4 +92,15 @@ describe("Dialog", () => {
         expect(control.getOutputs().IsOpen).toBe(false);
         view.unmount();
     });
+
+    it("gives DialogActions a different class when FluidActions is true", () => {
+        const plain = setup({ Open: true });
+        const plainClass = document.querySelector(".fui-DialogActions")!.className;
+        plain.view.unmount();
+
+        const fluid = setup({ Open: true, FluidActions: true });
+        const fluidClass = document.querySelector(".fui-DialogActions")!.className;
+        expect(fluidClass).not.toBe(plainClass);
+        fluid.view.unmount();
+    });
 });

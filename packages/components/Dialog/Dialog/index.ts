@@ -61,6 +61,7 @@ export class Dialog implements ComponentFramework.ReactControl<IInputs, IOutputs
             showCancel: p.ShowCancel.raw ?? true,
             cancelLabel: (p.CancelLabel.raw ?? "").trim() || "Cancel",
             confirmAppearance: (p.ConfirmAppearance.raw as DialogViewProps["confirmAppearance"] | null) ?? "primary",
+            fluidActions: p.FluidActions.raw ?? false,
             onConfirm: () => this.raise("Confirm", "confirm"),
             onCancel: () => this.raise("Cancel", "cancel"),
             onDismiss: () => this.raise("Dismiss", "dismiss"),
