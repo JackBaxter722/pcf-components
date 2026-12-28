@@ -130,6 +130,12 @@
   <data name="EventValue_Desc_Key" xml:space="preserve">
     <value>Value involved in the most recent event (link URL, action key).</value>
   </data>
+  <data name="ColumnWidths_Display_Key" xml:space="preserve">
+    <value>ColumnWidths</value>
+  </data>
+  <data name="ColumnWidths_Desc_Key" xml:space="preserve">
+    <value>JSON object of current column widths in px, keyed by column id, for columns the user has resized.</value>
+  </data>
   <data name="AutoWidth_Display_Key" xml:space="preserve">
     <value>AutoWidth</value>
   </data>
@@ -273,5 +279,11 @@
   </data>
   <data name="OnCellAction_Desc_Key" xml:space="preserve">
     <value>Raised for a link click (EventName=LinkClick) or a row action (EventName=RowAction, EventValue=action key).</value>
+  </data>
+  <data name="OnColumnResize_Display_Key" xml:space="preserve">
+    <value>OnColumnResize</value>
+  </data>
+  <data name="OnColumnResize_Desc_Key" xml:space="preserve">
+    <value>Raised after a user resizes a column; EventColumn=column id, ColumnWidths holds every known width.</value>
   </data>
 </root>

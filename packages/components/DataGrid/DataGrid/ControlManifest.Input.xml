@@ -29,6 +29,7 @@
     <property name="EventColumn" display-name-key="EventColumn_Display_Key" description-key="EventColumn_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventRowKey" display-name-key="EventRowKey_Display_Key" description-key="EventRowKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventValue" display-name-key="EventValue_Display_Key" description-key="EventValue_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="ColumnWidths" display-name-key="ColumnWidths_Display_Key" description-key="ColumnWidths_Desc_Key" of-type="Multiple" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <property name="AutoHeight" display-name-key="AutoHeight_Display_Key" description-key="AutoHeight_Desc_Key" of-type="Whole.None" usage="output" required="false" />
     <common-property name="Width" default-value="300" />
@@ -61,6 +62,7 @@
     <common-event name="OnChange" pfx-default-value="Notify(&quot;Changed: &quot; &amp; Self.EventValue)" />
     <event name="OnSort" display-name-key="OnSort_Display_Key" description-key="OnSort_Desc_Key" />
     <event name="OnCellAction" display-name-key="OnCellAction_Display_Key" description-key="OnCellAction_Desc_Key" />
+    <event name="OnColumnResize" display-name-key="OnColumnResize_Display_Key" description-key="OnColumnResize_Desc_Key" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

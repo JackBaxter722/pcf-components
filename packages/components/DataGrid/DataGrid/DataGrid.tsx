@@ -73,11 +73,13 @@ export interface DataGridViewProps {
     subtleSelection: boolean;
     selectionAppearance: "brand" | "neutral";
     resizableColumnsAutoFit: boolean;
+    columnWidths: Record<string, number>;
     rootRef: (el: HTMLElement | null) => void;
     onSortChange: (column: string, direction: SortDirection) => void;
     onSelectionChange: (keys: string[]) => void;
     onRowClick: (rowKey: string) => void;
     onCellAction: (name: "RowAction" | "LinkClick", column: string, rowKey: string, value: string) => void;
+    onColumnResize: (columnId: string, width: number) => void;
 }
 
 const BADGE_COLORS = ["brand", "danger", "important", "informative", "severe", "subtle", "success", "warning"];
@@ -258,6 +260,17 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
     // function gets no index, so track it ourselves across this one synchronous render pass.
     let singleSelectIndex = 0;
 
+    // User-resized widths (props.columnWidths, tracked by the host control across renders) take
+    // priority over the column-definition defaults computed above, so a resize sticks instead of
+    // reverting to its Columns-dataset width on the next render.
+    const effectiveSizing = React.useMemo(() => {
+        const merged: TableColumnSizingOptions = { ...sizing };
+        Object.entries(props.columnWidths).forEach(([id, width]) => {
+            merged[id] = { ...merged[id], idealWidth: width, defaultWidth: width };
+        });
+        return merged;
+    }, [sizing, props.columnWidths]);
+
     return (
         <div style={{ overflowX: "auto", width: "100%" }} ref={props.rootRef}>
             <FluentDataGrid
@@ -275,7 +288,8 @@ export const DataGridView = (props: DataGridViewProps): React.ReactElement => {
                 selectionAppearance={props.selectionAppearance}
                 focusMode={props.compositeFocusMode ? "composite" : "cell"}
                 resizableColumns={anyResizable}
-                columnSizingOptions={sizing}
+                columnSizingOptions={effectiveSizing}
+                onColumnResize={(_ev, data) => props.onColumnResize(String(data.columnId), data.width)}
                 resizableColumnsOptions={{ autoFitColumns: props.resizableColumnsAutoFit }}
                 aria-label={props.ariaLabel ?? undefined}
                 style={{ width: "100%", minWidth: 0 }}
