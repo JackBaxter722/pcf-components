@@ -26,6 +26,32 @@ describe("Drawer", () => {
         view.unmount();
     });
 
+    it("renders Fluent's Dismiss icon on the close button, not a literal character", () => {
+        const { view } = setup({ Open: true });
+        const closeButton = view.container.querySelector("button[aria-label='Close']") as HTMLButtonElement;
+        expect(closeButton.querySelector("svg")).not.toBeNull();
+        expect(closeButton.textContent).toBe("");
+        view.unmount();
+    });
+
+    it("gives the drawer a region role and labelledby pointing at the title, per Fluent's own InlineDrawer accessibility guidance", () => {
+        const { view } = setup({ Open: true });
+        const root = view.container.querySelector(".fui-InlineDrawer") as HTMLElement;
+        expect(root.getAttribute("role")).toBe("region");
+        const titleId = root.getAttribute("aria-labelledby");
+        expect(titleId).toBeTruthy();
+        expect(document.getElementById(titleId as string)?.textContent).toBe("Asset");
+        view.unmount();
+    });
+
+    it("omits role and aria-labelledby when there is no title", () => {
+        const { view } = setup({ Open: true, Title: "" });
+        const root = view.container.querySelector(".fui-InlineDrawer") as HTMLElement;
+        expect(root.getAttribute("role")).toBeNull();
+        expect(root.getAttribute("aria-labelledby")).toBeNull();
+        view.unmount();
+    });
+
     it("is closed by default, unmounts content on close when asked, and applies the custom size variable when open", () => {
         const closed = setup({ UnmountOnClose: true });
         expect(closed.control.getOutputs().IsOpen).toBe(false);

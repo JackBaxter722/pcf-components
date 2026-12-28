@@ -7,6 +7,7 @@ import {
     InlineDrawer,
 } from "@fluentui/react-components";
 import { DatasetItem } from "../../../core/dataset";
+import { iconElement } from "../../../core/icons";
 import { OpenState, useOpenState } from "../../../core/openState";
 
 export interface DrawerViewProps {
@@ -25,15 +26,24 @@ export interface DrawerViewProps {
     onSelect: (item: DatasetItem) => void;
 }
 
+let drawerTitleCounter = 0;
+
 export const DrawerView: React.FC<DrawerViewProps> = (props) => {
     const open = useOpenState(props.state);
+    const titleIdRef = React.useRef<string>();
+    titleIdRef.current ??= `drawer-title-${++drawerTitleCounter}`;
+    const titleId = titleIdRef.current;
     const closeButton = props.showClose ? (
-        <Button appearance="subtle" aria-label={props.closeLabel} onClick={props.onDismiss}>
-            ✕
-        </Button>
+        <Button appearance="subtle" aria-label={props.closeLabel} icon={iconElement("Dismiss")} onClick={props.onDismiss} />
     ) : undefined;
     return (
         <InlineDrawer
+            // Fluent's own DrawerBestPractices.md: InlineDrawer "renders a plain div and does not
+            // imply any accessibility semantics by default... consider using role='region' for
+            // large page-level drawers." With a visible title and no role/name at all otherwise,
+            // this gives assistive tech a landmark pointing at that title.
+            role={props.title ? "region" : undefined}
+            aria-labelledby={props.title ? titleId : undefined}
             open={open}
             position={props.position}
             size={props.size}
@@ -42,7 +52,7 @@ export const DrawerView: React.FC<DrawerViewProps> = (props) => {
             style={props.customSize > 0 ? ({ "--fui-Drawer--size": `${props.customSize}px` } as React.CSSProperties) : undefined}
         >
             <DrawerHeader>
-                <DrawerHeaderTitle action={closeButton}>{props.title}</DrawerHeaderTitle>
+                <DrawerHeaderTitle id={titleId} action={closeButton}>{props.title}</DrawerHeaderTitle>
             </DrawerHeader>
             <DrawerBody>
                 {props.body ? <p key="body">{props.body}</p> : undefined}
