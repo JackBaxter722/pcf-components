@@ -1,0 +1,119 @@
+{
+  "name": "ContextMenuList",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [],
+  "template": "dataset",
+  "fluentDelivery": "platform",
+  "usesIcons": true,
+  "sizeTier": "icons",
+  "description": "A list of items where right-clicking (or pressing the keyboard context-menu key/Shift+F10 on a focused row) opens a Fluent Menu of actions positioned at the cursor/row.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2 (Menu, MenuTrigger, MenuPopover, MenuList, MenuItem)"
+  ],
+  "parityNotes": "Verified by reading @fluentui/react-menu's own useMenu.js/useMenuTrigger.js directly (not just the .d.ts). openOnContext is a real, documented Menu prop (MenuProps.openOnContext/contextTarget in react-menu's index.d.ts): when set, useMenuOpenState captures the triggering event's coordinates via usePositioningMouseTarget on a native 'contextmenu' event and positions the popover there; useMenuTrigger's contextMenuProps spreads the child's own existing props first and only adds onContextMenu/onMouseEnter/onMouseLeave/onMouseMove/onMouseOver - it does NOT touch onClick/onKeyDown/tabIndex, so this control's own row-level onClick (OnSelect) and onKeyDown (Enter/Space activation) are preserved untouched inside <MenuTrigger disableButtonEnhancement>. The keyboard path is the browser's own: focusing a row (tabIndex=0) and pressing the OS context-menu key or Shift+F10 makes the browser itself dispatch a native 'contextmenu' event at the focused element, which Menu's own listener picks up identically to a real right-click - no separate keyboard-context-menu handling was written, because none is needed. Each row gets its own independent Menu/MenuTrigger/MenuPopover/MenuList instance (Fluent's Menu has no concept of 'one popup shared across many triggers' - the per-row Items dataset entries share one fixed Actions list, but each row's popup is its own Menu). Items reuses the exact ItemKey/ItemText/ItemIconName/ItemDisabled/ItemSecondaryText property-set and the common EventKey/EventValue-less SelectedKey/OnSelect convention already verified for Nav's own Items dataset and bound SelectedKey (Nav.tsx/index.ts); Actions reuses PageHeader's own ActionKey/ActionLabel/ActionIconName/ActionDisabled dataset convention (here ActionIconName from the shared icon registry, as Toolbar's Items already does, rather than PageHeader's plain SingleLine.Text-only actions).",
+  "properties": [
+    {
+      "name": "SelectedKey",
+      "ofType": "SingleLine.Text",
+      "usage": "bound",
+      "required": false,
+      "description": "Key of the selected/last-activated row."
+    },
+    {
+      "name": "ActionKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Key of the context-menu action last picked."
+    },
+    {
+      "name": "ActionItemKey",
+      "ofType": "SingleLine.Text",
+      "usage": "output",
+      "required": false,
+      "description": "Key of the row whose context menu the action was picked from."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnSelect",
+      "isCommonEvent": true,
+      "description": "Raised when a row is clicked or activated with Enter/Space; see SelectedKey."
+    },
+    {
+      "name": "OnAction",
+      "description": "Raised when a context-menu action is picked; see ActionKey/ActionItemKey."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Items",
+      "description": "One row per item, in display order. Right-click (or the keyboard context-menu key on a focused row) opens the Actions menu for that row.",
+      "propertySet": [
+        {
+          "name": "ItemKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemSecondaryText",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemIconName",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ItemDisabled",
+          "ofType": "TwoOptions",
+          "usage": "input"
+        }
+      ]
+    },
+    {
+      "name": "Actions",
+      "description": "Context-menu entries shown for every row, in display order.",
+      "propertySet": [
+        {
+          "name": "ActionKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ActionLabel",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ActionIconName",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "ActionDisabled",
+          "ofType": "TwoOptions",
+          "usage": "input"
+        }
+      ]
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "Per-row Actions customization",
+      "reason": "Actions is one shared list for every row to keep the dataset shape simple; a dataset-of-datasets for per-row actions was left out until a real need shows up (same call as ProfileCard's Actions)."
+    },
+    {
+      "prop": "Menu checkmarks/radio items, submenus",
+      "reason": "The Actions dataset models flat action items only, matching PageHeader/ProfileCard's own Actions convention; richer MenuItemCheckbox/MenuItemRadio/nested MenuList are out of scope for a first version."
+    }
+  ]
+}

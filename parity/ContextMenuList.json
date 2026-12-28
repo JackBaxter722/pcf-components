@@ -1,0 +1,28 @@
+{
+  "component": "ContextMenuList",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "icons",
+  "verifiedAgainst": [
+    "@fluentui/react-components@9.46.2 (Menu, MenuTrigger, MenuPopover, MenuList, MenuItem)"
+  ],
+  "stories": [],
+  "mapsTo": [
+    "SelectedKey",
+    "ActionKey",
+    "ActionItemKey",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "Verified by reading @fluentui/react-menu's own useMenu.js/useMenuTrigger.js directly (not just the .d.ts). openOnContext is a real, documented Menu prop (MenuProps.openOnContext/contextTarget in react-menu's index.d.ts): when set, useMenuOpenState captures the triggering event's coordinates via usePositioningMouseTarget on a native 'contextmenu' event and positions the popover there; useMenuTrigger's contextMenuProps spreads the child's own existing props first and only adds onContextMenu/onMouseEnter/onMouseLeave/onMouseMove/onMouseOver - it does NOT touch onClick/onKeyDown/tabIndex, so this control's own row-level onClick (OnSelect) and onKeyDown (Enter/Space activation) are preserved untouched inside <MenuTrigger disableButtonEnhancement>. The keyboard path is the browser's own: focusing a row (tabIndex=0) and pressing the OS context-menu key or Shift+F10 makes the browser itself dispatch a native 'contextmenu' event at the focused element, which Menu's own listener picks up identically to a real right-click - no separate keyboard-context-menu handling was written, because none is needed. Each row gets its own independent Menu/MenuTrigger/MenuPopover/MenuList instance (Fluent's Menu has no concept of 'one popup shared across many triggers' - the per-row Items dataset entries share one fixed Actions list, but each row's popup is its own Menu). Items reuses the exact ItemKey/ItemText/ItemIconName/ItemDisabled/ItemSecondaryText property-set and the common EventKey/EventValue-less SelectedKey/OnSelect convention already verified for Nav's own Items dataset and bound SelectedKey (Nav.tsx/index.ts); Actions reuses PageHeader's own ActionKey/ActionLabel/ActionIconName/ActionDisabled dataset convention (here ActionIconName from the shared icon registry, as Toolbar's Items already does, rather than PageHeader's plain SingleLine.Text-only actions).",
+  "unmappedProps": [
+    {
+      "prop": "Per-row Actions customization",
+      "reason": "Actions is one shared list for every row to keep the dataset shape simple; a dataset-of-datasets for per-row actions was left out until a real need shows up (same call as ProfileCard's Actions)."
+    },
+    {
+      "prop": "Menu checkmarks/radio items, submenus",
+      "reason": "The Actions dataset models flat action items only, matching PageHeader/ProfileCard's own Actions convention; richer MenuItemCheckbox/MenuItemRadio/nested MenuList are out of scope for a first version."
+    }
+  ]
+}
