@@ -11,6 +11,7 @@ export class Tree implements ComponentFramework.ReactControl<IInputs, IOutputs> 
     private context: ComponentFramework.Context<IInputs>;
     private readonly open = new Store<ReadonlySet<string>>(new Set());
     private readonly selected = new Store<string>("");
+    private readonly checked = new Store<ReadonlySet<string>>(new Set());
     private items: DatasetItem[] = [];
     private expandedInitially = false;
     private lastSelectedInput: string | null | undefined;
@@ -62,6 +63,14 @@ export class Tree implements ComponentFramework.ReactControl<IInputs, IOutputs> 
         this.context.events.OnSelect();
     };
 
+    private handleCheckedChange = (key: string, checkedItems: ReadonlySet<string>): void => {
+        this.checked.set(checkedItems);
+        this.eventName = "Check";
+        this.eventKey = key;
+        this.notifyOutputChanged();
+        this.context.events.OnCheckedChange();
+    };
+
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
         this.context = context;
         const p = context.parameters;
@@ -80,12 +89,15 @@ export class Tree implements ComponentFramework.ReactControl<IInputs, IOutputs> 
             items: this.items,
             size: p.Size.raw === "small" ? "small" : "medium",
             appearance: p.Appearance.raw === "subtle-alpha" || p.Appearance.raw === "transparent" ? p.Appearance.raw : "subtle",
+            selectionType: p.SelectionType.raw === "single" || p.SelectionType.raw === "multiselect" ? p.SelectionType.raw : "none",
             disabled: context.mode.isControlDisabled,
             label: p.Label.raw ?? "Tree",
             open: this.open,
             selected: this.selected,
+            checked: this.checked,
             onOpenChange: this.handleOpenChange,
             onSelect: this.handleSelect,
+            onCheckedChange: this.handleCheckedChange,
         });
     }
 
@@ -93,6 +105,7 @@ export class Tree implements ComponentFramework.ReactControl<IInputs, IOutputs> 
         return {
             SelectedKey: this.selected.get(),
             ExpandedKeys: Array.from(this.open.get()).join(","),
+            CheckedKeys: Array.from(this.checked.get()).join(","),
             EventName: this.eventName,
             EventKey: this.eventKey,
         };

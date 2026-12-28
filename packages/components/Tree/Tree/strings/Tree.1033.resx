@@ -61,11 +61,32 @@
   <data name="Appearance_transparent_Display_Key" xml:space="preserve">
     <value>Transparent</value>
   </data>
+  <data name="SelectionType_Display_Key" xml:space="preserve">
+    <value>SelectionType</value>
+  </data>
+  <data name="SelectionType_Desc_Key" xml:space="preserve">
+    <value>Adds Fluent&apos;s own checkbox/radio selection (independent of SelectedKey, which tracks the current/highlighted item).</value>
+  </data>
+  <data name="SelectionType_none_Display_Key" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="SelectionType_single_Display_Key" xml:space="preserve">
+    <value>Single</value>
+  </data>
+  <data name="SelectionType_multiselect_Display_Key" xml:space="preserve">
+    <value>Multiselect</value>
+  </data>
   <data name="ExpandedKeys_Display_Key" xml:space="preserve">
     <value>ExpandedKeys</value>
   </data>
   <data name="ExpandedKeys_Desc_Key" xml:space="preserve">
     <value>Comma-joined keys of the expanded items.</value>
+  </data>
+  <data name="CheckedKeys_Display_Key" xml:space="preserve">
+    <value>CheckedKeys</value>
+  </data>
+  <data name="CheckedKeys_Desc_Key" xml:space="preserve">
+    <value>Comma-joined keys of the fully-checked items when SelectionType is single or multiselect (a parent with only some children checked is not included).</value>
   </data>
   <data name="EventName_Display_Key" xml:space="preserve">
     <value>EventName</value>
@@ -132,5 +153,11 @@
   </data>
   <data name="OnOpenChange_Desc_Key" xml:space="preserve">
     <value>Raised when the user expands or collapses an item; EventName is Expand or Collapse and EventKey the item.</value>
+  </data>
+  <data name="OnCheckedChange_Display_Key" xml:space="preserve">
+    <value>OnCheckedChange</value>
+  </data>
+  <data name="OnCheckedChange_Desc_Key" xml:space="preserve">
+    <value>Raised when the user checks or unchecks an item under SelectionType single/multiselect; CheckedKeys holds the result and EventKey the item that changed.</value>
   </data>
 </root>

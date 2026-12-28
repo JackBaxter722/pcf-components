@@ -8,12 +8,15 @@ export interface TreeViewProps {
     items: DatasetItem[];
     size: "small" | "medium";
     appearance: "subtle" | "subtle-alpha" | "transparent";
+    selectionType: "none" | "single" | "multiselect";
     disabled: boolean;
     label: string;
     open: Store<ReadonlySet<string>>;
     selected: Store<string>;
+    checked: Store<ReadonlySet<string>>;
     onOpenChange: (key: string, open: boolean, openItems: ReadonlySet<string>) => void;
     onSelect: (item: DatasetItem) => void;
+    onCheckedChange: (key: string, checkedItems: ReadonlySet<string>) => void;
 }
 
 // FlatTree expects every parent before its children; buildItemTree also turns orphans and cycles into roots.
@@ -27,6 +30,7 @@ export function ordered(nodes: ItemTreeNode[], parent: string | undefined, out: 
 export function TreeView(props: TreeViewProps): React.ReactElement {
     const openItems = useStore(props.open);
     const selectedKey = useStore(props.selected);
+    const checkedKeys = useStore(props.checked);
     const flat = React.useMemo(() => {
         const out: { item: DatasetItem; parent?: string; branch: boolean }[] = [];
         ordered(buildItemTree(props.items), undefined, out);
@@ -41,6 +45,16 @@ export function TreeView(props: TreeViewProps): React.ReactElement {
         {
             openItems,
             onOpenChange: (_e, data) => props.onOpenChange(String(data.value), data.open, new Set(Array.from(data.openItems).map(String))),
+            selectionMode: props.selectionType === "none" ? undefined : props.selectionType,
+            checkedItems: props.selectionType === "none" ? undefined : Array.from(checkedKeys).map((k) => [k, true] as const),
+            onCheckedChange: (_e, data) => {
+                const next = new Set(
+                    Array.from(data.checkedItems)
+                        .filter(([, v]) => v === true)
+                        .map(([k]) => String(k)),
+                );
+                props.onCheckedChange(String(data.value), next);
+            },
         },
     );
     const byKey = new Map(flat.map((f) => [f.item.key, f.item]));

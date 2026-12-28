@@ -6,5 +6,5 @@ export const InputEvents = {
   Collapse: "Collapse",
   Select: "Select",
 } as const;
-export const OutputProperties = ["ExpandedKeys", "EventName", "EventKey", "AutoWidth", "AutoHeight"] as const;
-export const Events = ["OnSelect", "OnOpenChange"] as const;
+export const OutputProperties = ["ExpandedKeys", "CheckedKeys", "EventName", "EventKey", "AutoWidth", "AutoHeight"] as const;
+export const Events = ["OnSelect", "OnOpenChange", "OnCheckedChange"] as const;
