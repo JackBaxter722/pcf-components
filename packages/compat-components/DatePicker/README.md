@@ -27,7 +27,7 @@ Storybook parity: compat-components-datepicker--default, compat-components-datep
 | FirstDayOfWeek | Enum | input | no | First day of the week in the calendar. |
 | ShowWeekNumbers | TwoOptions | input | no | Show week numbers in the calendar. |
 | AllowTextInput | TwoOptions | input | no | Allow typing a date instead of only picking it. |
-| ShowGoToToday | TwoOptions | input | no | Show the 'Go to today' link. |
+| ShowGoToToday | TwoOptions | input | no | Show the 'Go to today' link. Defaults to true, matching Fluent's own DatePicker default (confirmed in the installed useDatePicker.js: showGoToToday = true). |
 | IsMonthPickerVisible | TwoOptions | input | no | Show the month picker beside the day picker. |
 | HighlightCurrentMonth | TwoOptions | input | no | Highlight the current month in the month picker. |
 | HighlightSelectedMonth | TwoOptions | input | no | Highlight the selected month in the month picker. |

@@ -38,7 +38,7 @@
     </property>
     <property name="ShowWeekNumbers" display-name-key="ShowWeekNumbers_Display_Key" description-key="ShowWeekNumbers_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="AllowTextInput" display-name-key="AllowTextInput_Display_Key" description-key="AllowTextInput_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
-    <property name="ShowGoToToday" display-name-key="ShowGoToToday_Display_Key" description-key="ShowGoToToday_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
+    <property name="ShowGoToToday" display-name-key="ShowGoToToday_Display_Key" description-key="ShowGoToToday_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
     <property name="IsMonthPickerVisible" display-name-key="IsMonthPickerVisible_Display_Key" description-key="IsMonthPickerVisible_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="true" />
     <property name="HighlightCurrentMonth" display-name-key="HighlightCurrentMonth_Display_Key" description-key="HighlightCurrentMonth_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
     <property name="HighlightSelectedMonth" display-name-key="HighlightSelectedMonth_Display_Key" description-key="HighlightSelectedMonth_Desc_Key" of-type="TwoOptions" usage="input" required="false" default-value="false" />
