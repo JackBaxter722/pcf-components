@@ -1,11 +1,12 @@
 import * as React from "react";
-import { Badge, BadgeProps, Button, Card, typographyStyles } from "@fluentui/react-components";
+import { Badge, BadgeProps, Button, Card, CardProps, typographyStyles } from "@fluentui/react-components";
 import { resolveIcon } from "../../../core/icons";
 
 export interface CardViewProps {
     appearance: "filled" | "filled-alternative" | "outline" | "subtle";
     orientation: "vertical" | "horizontal";
     size: "small" | "medium" | "large";
+    focusMode: CardProps["focusMode"];
     disabled: boolean;
     iconName: string | null;
     title: string;
@@ -27,6 +28,7 @@ export const CardView = ({
     appearance,
     orientation,
     size,
+    focusMode,
     disabled,
     iconName,
     title,
@@ -69,6 +71,7 @@ export const CardView = ({
             appearance={appearance}
             orientation={orientation}
             size={size}
+            focusMode={focusMode}
             disabled={disabled}
             onClick={interactive ? onSelect : undefined}
             onKeyDown={onCardKeyDown}

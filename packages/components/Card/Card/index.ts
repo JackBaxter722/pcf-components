@@ -1,6 +1,6 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { BadgeProps } from "@fluentui/react-components";
+import { BadgeProps, CardProps } from "@fluentui/react-components";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
 import { CardView } from "./Card";
 
@@ -23,6 +23,8 @@ export class Card implements ComponentFramework.ReactControl<IInputs, IOutputs> 
         this.context = context;
         const p = context.parameters;
         const badgeColor: BadgeProps["color"] = p.BadgeColor.raw ?? "informative";
+        const focusModeValues: CardProps["focusMode"][] = ["off", "no-tab", "tab-exit", "tab-only"];
+        const focusMode = focusModeValues.find((v) => v === p.FocusMode.raw) ?? "off";
 
         return withSizeReporting(
             this.size,
@@ -30,6 +32,7 @@ export class Card implements ComponentFramework.ReactControl<IInputs, IOutputs> 
                 appearance: p.Appearance.raw === "filled-alternative" || p.Appearance.raw === "outline" || p.Appearance.raw === "subtle" ? p.Appearance.raw : "filled",
                 orientation: p.Orientation.raw === "horizontal" ? "horizontal" : "vertical",
                 size: p.Size.raw === "small" || p.Size.raw === "large" ? p.Size.raw : "medium",
+                focusMode,
                 disabled: context.mode.isControlDisabled,
                 iconName: p.IconName.raw,
                 title: p.Title.raw ?? "",
