@@ -15,7 +15,13 @@
       <value name="subtle-alpha" display-name-key="Appearance_subtle-alpha_Display_Key">subtle-alpha</value>
       <value name="transparent" display-name-key="Appearance_transparent_Display_Key">transparent</value>
     </property>
+    <property name="SelectionType" display-name-key="SelectionType_Display_Key" description-key="SelectionType_Desc_Key" of-type="Enum" usage="input" required="false" default-value="none">
+      <value name="none" display-name-key="SelectionType_none_Display_Key">none</value>
+      <value name="single" display-name-key="SelectionType_single_Display_Key">single</value>
+      <value name="multiselect" display-name-key="SelectionType_multiselect_Display_Key">multiselect</value>
+    </property>
     <property name="ExpandedKeys" display-name-key="ExpandedKeys_Display_Key" description-key="ExpandedKeys_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
+    <property name="CheckedKeys" display-name-key="CheckedKeys_Display_Key" description-key="CheckedKeys_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventName" display-name-key="EventName_Display_Key" description-key="EventName_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="EventKey" display-name-key="EventKey_Display_Key" description-key="EventKey_Desc_Key" of-type="SingleLine.Text" usage="output" required="false" />
     <property name="AutoWidth" display-name-key="AutoWidth_Display_Key" description-key="AutoWidth_Desc_Key" of-type="Whole.None" usage="output" required="false" />
@@ -31,6 +37,7 @@
     </data-set>
     <common-event name="OnSelect" pfx-default-value="Notify(&quot;Selected: &quot; &amp; Self.EventKey)" />
     <event name="OnOpenChange" display-name-key="OnOpenChange_Display_Key" description-key="OnOpenChange_Desc_Key" />
+    <event name="OnCheckedChange" display-name-key="OnCheckedChange_Display_Key" description-key="OnCheckedChange_Desc_Key" />
     <resources>
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />

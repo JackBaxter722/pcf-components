@@ -112,4 +112,29 @@ describe("Tree", () => {
         expect(ctx.events.OnSelect).not.toHaveBeenCalled();
         view.unmount();
     });
+
+    it("renders no checkbox and leaves CheckedKeys empty when SelectionType is none", () => {
+        const { control, view } = setup({ DefaultExpandAll: true });
+        expect(item("Plant").querySelector("input[type='checkbox']")).toBeNull();
+        expect(control.getOutputs().CheckedKeys).toBe("");
+        view.unmount();
+    });
+
+    it("checks a leaf under SelectionType multiselect, raises OnCheckedChange, and updates CheckedKeys", () => {
+        const { control, ctx, view } = setup({ DefaultExpandAll: true, SelectionType: "multiselect" });
+        const checkbox = item("Pump").querySelector("input[type='checkbox']") as HTMLElement;
+        expect(checkbox).not.toBeNull();
+        act(() => checkbox.click());
+        expect(ctx.events.OnCheckedChange).toHaveBeenCalledTimes(1);
+        // Checking pump (line1's only child) also fully checks line1 - Fluent's own checkbox cascade,
+        // not a mixed/partial state since every child under line1 ends up checked.
+        expect(control.getOutputs()).toMatchObject({ CheckedKeys: "pump,line1", EventName: "Check", EventKey: "pump" });
+        view.unmount();
+    });
+
+    it("renders a radio indicator under SelectionType single", () => {
+        const { view } = setup({ DefaultExpandAll: true, SelectionType: "single" });
+        expect(item("Plant").querySelector("input[type='radio']")).not.toBeNull();
+        view.unmount();
+    });
 });

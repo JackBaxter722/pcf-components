@@ -5,7 +5,8 @@
   "sizeTier": "icons",
   "verifiedAgainst": [
     "@fluentui/react-components@9.46.2",
-    "@fluentui/react-tree@9.17.2 (dist/index.d.ts)"
+    "@fluentui/react-tree@9.17.2 (dist/index.d.ts)",
+    "github.com/microsoft/fluentui packages/react-components/react-tree/stories/src/Tree/TreeSelection.stories.tsx"
   ],
   "stories": [
     {
@@ -44,18 +45,16 @@
     "DefaultExpandAll",
     "Size",
     "Appearance",
+    "SelectionType",
     "ExpandedKeys",
+    "CheckedKeys",
     "EventName",
     "EventKey",
     "AutoWidth",
     "AutoHeight"
   ],
-  "notes": "TREE vs FLATTREE DECISION (from the 9.46.2 react-tree 9.17.2 d.ts): Tree/TreeItem need a nested JSX structure (a TreeItem contains a Tree of children), which can only be produced from a flat ItemParentKey dataset by recursion. FlatTree/FlatTreeItem take a flat list where every item carries value, aria-level, aria-setsize and aria-posinset, and useHeadlessFlatTree_unstable(items[{value,parentValue,itemType?}], {openItems,onOpenChange,defaultOpenItems,selectionMode,checkedItems,onCheckedChange}) computes level/position/visibility from parentValue and returns getTreeProps() plus items() (each with getTreeItemProps(), level, index, position, childrenValues). That matches a flat dataset with ItemParentKey directly, so FlatTree + useHeadlessFlatTree_unstable was chosen. The d.ts documents FlatTree as an 'unofficial spec' and the hook carries the _unstable suffix: its API may change in a later Fluent release; the control pins the platform version (9.46.2) so this is a maintenance risk, not a runtime one. Verified usable through React.createElement (the hook runs inside a function component, tested in jest). ORDER: items are re-ordered depth-first with core buildItemTree (orphans with an unknown ItemParentKey and cycle members become roots), as FlatTree expects parents before their children. OPEN STATE: controlled through openItems/onOpenChange (TreeOpenChangeData {open, openItems, value, type}); held in the control instance so ExpandedKeys and the InputEvent commands work. SELECTION: Fluent selectionMode is checkbox/radio selection, not 'current item'; the control instead tracks one SelectedKey, highlights it with colorSubtleBackgroundSelected + aria-current and raises OnSelect when an enabled item is clicked. appearance (subtle|subtle-alpha|transparent), size (small|medium) are mapped.",
+  "notes": "TREE vs FLATTREE DECISION (from the 9.46.2 react-tree 9.17.2 d.ts): Tree/TreeItem need a nested JSX structure (a TreeItem contains a Tree of children), which can only be produced from a flat ItemParentKey dataset by recursion. FlatTree/FlatTreeItem take a flat list where every item carries value, aria-level, aria-setsize and aria-posinset, and useHeadlessFlatTree_unstable(items[{value,parentValue,itemType?}], {openItems,onOpenChange,defaultOpenItems,selectionMode,checkedItems,onCheckedChange}) computes level/position/visibility from parentValue and returns getTreeProps() plus items() (each with getTreeItemProps(), level, index, position, childrenValues). That matches a flat dataset with ItemParentKey directly, so FlatTree + useHeadlessFlatTree_unstable was chosen. The d.ts documents FlatTree as an 'unofficial spec' and the hook carries the _unstable suffix: its API may change in a later Fluent release; the control pins the platform version (9.46.2) so this is a maintenance risk, not a runtime one. Verified usable through React.createElement (the hook runs inside a function component, tested in jest). ORDER: items are re-ordered depth-first with core buildItemTree (orphans with an unknown ItemParentKey and cycle members become roots), as FlatTree expects parents before their children. OPEN STATE: controlled through openItems/onOpenChange (TreeOpenChangeData {open, openItems, value, type}); held in the control instance so ExpandedKeys and the InputEvent commands work. SELECTION: Fluent selectionMode is checkbox/radio selection, not 'current item'; the control instead tracks one SelectedKey, highlights it with colorSubtleBackgroundSelected + aria-current and raises OnSelect when an enabled item is clicked. appearance (subtle|subtle-alpha|transparent), size (small|medium) are mapped. Follow-up pass against the real Tree stories (storybooks.fluentui.dev's SPA still isn't readable directly; the .stories.tsx source on github.com/microsoft/fluentui was read instead, same fallback as DataGrid). TreeSelection.stories.tsx shows Fluent's own real selectionMode/checkedItems/onCheckedChange checkbox (multiselect) or radio (single) selection is a genuine, independently-controllable feature, not a substitute for the control's own SelectedKey (which tracks the current/highlighted item, Fluent's own distinction per that story: 'you are responsible for controlling the selection state'). Previously treated as entirely unmapped; now exposed as SelectionType (none default, single, multiselect) with a checked Store mirroring the open Store's pattern, and a CheckedKeys output - getTreeProps() already returns checkedItems/onCheckedChange merged in when selectionMode is set, and FlatTree/FlatTreeItem render the checkbox/radio indicator automatically once that reaches <FlatTree>, so no other rendering change was needed. Only entries whose TreeSelectionValue is exactly `true` go into CheckedKeys; a 'mixed' parent (some but not all children checked) is excluded, matching the checkbox's own tri-state semantics.",
   "unmappedProps": [
-    {
-      "prop": "selectionMode / checkedItems / onCheckedChange",
-      "reason": "Checkbox/radio selection of FlatTree is not exposed; the control offers one SelectedKey instead."
-    },
     {
       "prop": "navigationMode (tree|treegrid)",
       "reason": "Tree navigation only; treegrid needs actions/aside cells that are not expressible."

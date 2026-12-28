@@ -10,11 +10,13 @@ export interface IInputs {
     DefaultExpandAll: ComponentFramework.PropertyTypes.TwoOptionsProperty;
     Size: ComponentFramework.PropertyTypes.EnumProperty<"medium" | "small">;
     Appearance: ComponentFramework.PropertyTypes.EnumProperty<"subtle" | "subtle-alpha" | "transparent">;
+    SelectionType: ComponentFramework.PropertyTypes.EnumProperty<"none" | "single" | "multiselect">;
     Items: ComponentFramework.PropertyTypes.DataSet;
 }
 export interface IOutputs {
     SelectedKey?: string;
     ExpandedKeys?: string;
+    CheckedKeys?: string;
     EventName?: string;
     EventKey?: string;
     AutoWidth?: number;
