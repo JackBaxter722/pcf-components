@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CommentThread_Display_Key" xml:space="preserve">
+    <value>CommentThread</value>
+  </data>
+  <data name="CommentThread_Desc_Key" xml:space="preserve">
+    <value>A scrollable comment/message thread built on @fluentui-contrib/react-chat (Chat/ChatMessage/ChatMyMessage, the Teams chat package), with a text composer to post a new comment.</value>
+  </data>
+  <data name="NewComment_Display_Key" xml:space="preserve">
+    <value>NewComment</value>
+  </data>
+  <data name="NewComment_Desc_Key" xml:space="preserve">
+    <value>Composer text (two-way bound, like Textarea&apos;s Value); cleared after OnSubmit.</value>
+  </data>
+  <data name="Placeholder_Display_Key" xml:space="preserve">
+    <value>Placeholder</value>
+  </data>
+  <data name="Placeholder_Desc_Key" xml:space="preserve">
+    <value>Composer placeholder text.</value>
+  </data>
+  <data name="SubmitLabel_Display_Key" xml:space="preserve">
+    <value>SubmitLabel</value>
+  </data>
+  <data name="SubmitLabel_Desc_Key" xml:space="preserve">
+    <value>Submit button text.</value>
+  </data>
+  <data name="SubmitDisabled_Display_Key" xml:space="preserve">
+    <value>SubmitDisabled</value>
+  </data>
+  <data name="SubmitDisabled_Desc_Key" xml:space="preserve">
+    <value>Disables the submit button (e.g. while posting).</value>
+  </data>
+  <data name="ShowComposer_Display_Key" xml:space="preserve">
+    <value>ShowComposer</value>
+  </data>
+  <data name="ShowComposer_Desc_Key" xml:space="preserve">
+    <value>Shows the composer; hide it for a read-only thread.</value>
+  </data>
+  <data name="SubmittedComment_Display_Key" xml:space="preserve">
+    <value>SubmittedComment</value>
+  </data>
+  <data name="SubmittedComment_Desc_Key" xml:space="preserve">
+    <value>Text that was in the composer when Send was last pressed (NewComment is cleared right after).</value>
+  </data>
+  <data name="AutoWidth_Display_Key" xml:space="preserve">
+    <value>AutoWidth</value>
+  </data>
+  <data name="AutoWidth_Desc_Key" xml:space="preserve">
+    <value>Rendered width of the control in pixels (responsive: follows the allocated width).</value>
+  </data>
+  <data name="AutoHeight_Display_Key" xml:space="preserve">
+    <value>AutoHeight</value>
+  </data>
+  <data name="AutoHeight_Desc_Key" xml:space="preserve">
+    <value>Rendered content height of the control in pixels.</value>
+  </data>
+  <data name="Comments_Display_Key" xml:space="preserve">
+    <value>Comments</value>
+  </data>
+  <data name="Comments_Desc_Key" xml:space="preserve">
+    <value>One row per message, oldest first. Consecutive rows with the same CommentAuthor and IsMine are grouped (Teams-style) automatically.</value>
+  </data>
+  <data name="CommentKey_Display_Key" xml:space="preserve">
+    <value>CommentKey</value>
+  </data>
+  <data name="CommentKey_Desc_Key" xml:space="preserve">
+    <value>CommentKey</value>
+  </data>
+  <data name="CommentAuthor_Display_Key" xml:space="preserve">
+    <value>CommentAuthor</value>
+  </data>
+  <data name="CommentAuthor_Desc_Key" xml:space="preserve">
+    <value>Author display name; also the Avatar&apos;s name/initials source.</value>
+  </data>
+  <data name="CommentBody_Display_Key" xml:space="preserve">
+    <value>CommentBody</value>
+  </data>
+  <data name="CommentBody_Desc_Key" xml:space="preserve">
+    <value>CommentBody</value>
+  </data>
+  <data name="CommentTimestamp_Display_Key" xml:space="preserve">
+    <value>CommentTimestamp</value>
+  </data>
+  <data name="CommentTimestamp_Desc_Key" xml:space="preserve">
+    <value>Pre-formatted display text (e.g. &apos;2:41 PM&apos;).</value>
+  </data>
+  <data name="CommentImageUrl_Display_Key" xml:space="preserve">
+    <value>CommentImageUrl</value>
+  </data>
+  <data name="CommentImageUrl_Desc_Key" xml:space="preserve">
+    <value>Avatar photo URL.</value>
+  </data>
+  <data name="CommentColor_Display_Key" xml:space="preserve">
+    <value>CommentColor</value>
+  </data>
+  <data name="CommentColor_Desc_Key" xml:space="preserve">
+    <value>Avatar color; one of Avatar&apos;s named colors (see ProfileCard&apos;s Color for the list) or neutral/brand/colorful. Falls back to colorful.</value>
+  </data>
+  <data name="IsMine_Display_Key" xml:space="preserve">
+    <value>IsMine</value>
+  </data>
+  <data name="IsMine_Desc_Key" xml:space="preserve">
+    <value>Renders as ChatMyMessage (signed-in user, right-aligned) instead of ChatMessage.</value>
+  </data>
+  <data name="Decoration_Display_Key" xml:space="preserve">
+    <value>Decoration</value>
+  </data>
+  <data name="Decoration_Desc_Key" xml:space="preserve">
+    <value>&apos;important&apos; or &apos;urgent&apos; (also &apos;mention&apos;/&apos;mentionEveryone&apos; when IsMine is false); auto-renders Fluent&apos;s own decoration icon.</value>
+  </data>
+  <data name="Status_Display_Key" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Status_Desc_Key" xml:space="preserve">
+    <value>IsMine rows only: &apos;sending&apos;|&apos;received&apos;|&apos;read&apos;|&apos;failed&apos;|&apos;blocked&apos;|&apos;scheduled&apos;; auto-renders Fluent&apos;s own status icon.</value>
+  </data>
+  <data name="OnSubmit_Display_Key" xml:space="preserve">
+    <value>OnSubmit</value>
+  </data>
+  <data name="OnSubmit_Desc_Key" xml:space="preserve">
+    <value>Raised when the Send button is pressed (see SubmittedComment).</value>
+  </data>
+</root>

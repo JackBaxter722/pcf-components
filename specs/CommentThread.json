@@ -1,0 +1,151 @@
+{
+  "name": "CommentThread",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": [
+    "contrib_packages-react-chat-chat--docs"
+  ],
+  "template": "dataset",
+  "fluentDelivery": "bundled",
+  "usesIcons": false,
+  "sizeTier": "bundled-fluent",
+  "description": "A scrollable comment/message thread built on @fluentui-contrib/react-chat (Chat/ChatMessage/ChatMyMessage, the Teams chat package), with a text composer to post a new comment.",
+  "parityStatus": "verified",
+  "verifiedAgainst": [
+    "@fluentui-contrib/react-chat@0.2.2 (downloaded from npm; its own dist/.d.ts and lib/*.js read directly, its Storybook page itself is a client-rendered SPA a plain fetch cannot read)",
+    "@fluentui/react-components@9.75.3 (nested in packages/components/CommentThread/node_modules; react-chat's peerDependencies require >=9.70.0, above the platform's 9.46.2)"
+  ],
+  "parityNotes": "@fluentui-contrib/react-chat is a separate npm scope from @fluentui/react-components (a Microsoft contrib package, not part of the host's platform Fluent bundle at any version), so this is bundled (own copy of react-components pinned to 9.75.3, like DatePicker/Nav/PeoplePicker/TeachingPopover), sizeTier bundled-fluent. Chat is a plain styled div wrapper (useChat.js/renderChat.js: no built-in list role). ChatMessage (other people) and ChatMyMessage (the signed-in user) are read directly from useChatMessage.js/renderChatMessage.js and useChatMyMessage.js/renderChatMyMessage.js: both place author+timestamp+details in a name-line above body.children, then decorationLabel, the body, decorationIcon and reactions; avatar (ChatMessage only) and statusIcon/actions (ChatMyMessage only) render outside that structure, and the package itself gates the avatar slot off whenever attached is 'center'/'bottom' (useChatMessage.js), so this control always passes an Avatar and lets the package decide whether to show it. attached ('top'|'center'|'bottom'|unset) is computed, not a dataset column: consecutive rows with the same CommentAuthor and IsMine are grouped exactly like Teams groups consecutive messages from one person. decoration ('important'|'urgent'|'mention'|'mentionEveryone' on ChatMessage, 'important'|'urgent' only on ChatMyMessage per ChatMyMessageProps) and status ('sending'|'received'|'read'|'failed'|'blocked'|'scheduled', ChatMyMessage only) auto-render their own icon via the package's internal getDecorationIcon/getStatusIcon (confirmed in useChatMyMessage.js) - not this control's own icon registry, hence usesIcons: false. Avatar name/color/image reuse the exact Color enum and runtime validation already verified for AvatarGroup/ProfileCard. The README's own sample (Chat > ChatMessage avatar={<Avatar .../>} > ChatMyMessage) is the control's structural basis. The composer (NewComment/SubmitLabel/OnSubmit) is this control's own addition, not part of react-chat, modeled on Textarea's bound Value convention (SubmittedComment captures the text at the moment Send is pressed, since NewComment is cleared right after so the maker's bound variable empties for a 'type and send' flow).",
+  "properties": [
+    {
+      "name": "NewComment",
+      "ofType": "Multiple",
+      "usage": "bound",
+      "required": false,
+      "description": "Composer text (two-way bound, like Textarea's Value); cleared after OnSubmit."
+    },
+    {
+      "name": "Placeholder",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "Write a comment\u2026",
+      "description": "Composer placeholder text."
+    },
+    {
+      "name": "SubmitLabel",
+      "ofType": "SingleLine.Text",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "Send",
+      "description": "Submit button text."
+    },
+    {
+      "name": "SubmitDisabled",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Disables the submit button (e.g. while posting)."
+    },
+    {
+      "name": "ShowComposer",
+      "ofType": "TwoOptions",
+      "usage": "input",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows the composer; hide it for a read-only thread."
+    },
+    {
+      "name": "SubmittedComment",
+      "ofType": "Multiple",
+      "usage": "output",
+      "required": false,
+      "description": "Text that was in the composer when Send was last pressed (NewComment is cleared right after)."
+    }
+  ],
+  "events": [
+    {
+      "name": "OnSubmit",
+      "description": "Raised when the Send button is pressed (see SubmittedComment)."
+    }
+  ],
+  "datasets": [
+    {
+      "name": "Comments",
+      "description": "One row per message, oldest first. Consecutive rows with the same CommentAuthor and IsMine are grouped (Teams-style) automatically.",
+      "propertySet": [
+        {
+          "name": "CommentKey",
+          "ofType": "SingleLine.Text",
+          "usage": "input"
+        },
+        {
+          "name": "CommentAuthor",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Author display name; also the Avatar's name/initials source."
+        },
+        {
+          "name": "CommentBody",
+          "ofType": "Multiple",
+          "usage": "input"
+        },
+        {
+          "name": "CommentTimestamp",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Pre-formatted display text (e.g. '2:41 PM')."
+        },
+        {
+          "name": "CommentImageUrl",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Avatar photo URL."
+        },
+        {
+          "name": "CommentColor",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "Avatar color; one of Avatar's named colors (see ProfileCard's Color for the list) or neutral/brand/colorful. Falls back to colorful."
+        },
+        {
+          "name": "IsMine",
+          "ofType": "TwoOptions",
+          "usage": "input",
+          "description": "Renders as ChatMyMessage (signed-in user, right-aligned) instead of ChatMessage."
+        },
+        {
+          "name": "Decoration",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "'important' or 'urgent' (also 'mention'/'mentionEveryone' when IsMine is false); auto-renders Fluent's own decoration icon."
+        },
+        {
+          "name": "Status",
+          "ofType": "SingleLine.Text",
+          "usage": "input",
+          "description": "IsMine rows only: 'sending'|'received'|'read'|'failed'|'blocked'|'scheduled'; auto-renders Fluent's own status icon."
+        }
+      ]
+    }
+  ],
+  "unmappedProps": [
+    {
+      "prop": "ChatMessage/ChatMyMessage reactions, details, decorationLabel slots",
+      "reason": "Free-form slot content (e.g. custom reaction picker) is not expressible as PCF dataset columns."
+    },
+    {
+      "prop": "ChatMyMessage actions slot",
+      "reason": "Per-message hover actions (e.g. edit/delete) would need another dataset-of-datasets; out of scope for a first version."
+    },
+    {
+      "prop": "ChatMessage/ChatMyMessage persistentTimestamp, showAnimation",
+      "reason": "Per-message style flags; not exposed as per-row columns to keep the dataset small."
+    },
+    {
+      "prop": "Avatar active/activeAppearance/shape, presence badge",
+      "reason": "Not needed for a static message history; see ProfileCard's own unmapped notes for the same calls."
+    }
+  ]
+}
