@@ -1,0 +1,52 @@
+{
+  "component": "Field",
+  "status": "verified",
+  "fluentDelivery": "platform",
+  "sizeTier": "none",
+  "verifiedAgainst": [
+    "@fluentui/react-field@9.5.7",
+    "@fluentui/react-input@9.8.10",
+    "@fluentui/react-infolabel@0.4.1"
+  ],
+  "stories": [
+    {
+      "id": "components-field--default",
+      "status": "verified"
+    },
+    {
+      "id": "components-field--info",
+      "status": "verified"
+    }
+  ],
+  "mapsTo": [
+    "Value",
+    "Placeholder",
+    "Size",
+    "Label",
+    "Info",
+    "Hint",
+    "Required",
+    "ValidationMessage",
+    "ValidationState",
+    "Appearance",
+    "Type",
+    "Orientation",
+    "AutoWidth",
+    "AutoHeight"
+  ],
+  "notes": "docs/adr/0007 and packages/core/field.ts record a deliberate prior decision not to build a standalone Field control, reasoning that PCF has no children slot so Field only makes sense composed into a real control (Input, Textarea, Dropdown, ...). That reasoning still holds for Field's generic 'wrap any control' shape (FieldRenderFunction.stories.tsx, FieldComponentExamples.stories.tsx - arbitrary children are still not expressible in PCF). What was missing was a single real, reusable feature none of the existing field-template controls exposed: FieldInfo.stories.tsx shows Fluent's own real pattern for an info button next to a label - replacing Field's label slot with InfoLabel (@fluentui/react-infolabel), passing it an info tooltip. This control is Input's own, already-verified shape (Field wraps a plain Input; Value/Placeholder/Size/Appearance/Type map to InputProps, Label/Hint/Required/ValidationMessage/ValidationState/Orientation map to FieldProps, same as specs/Input.json) plus one new property, Info: when non-blank, the label slot is swapped for InfoLabel with that text as its popover content; when blank, Field's own plain Label slot renders exactly as it does for every other field-template control, so this is purely additive. FieldHorizontal/FieldRequired/FieldSize/FieldValidationMessage/FieldHint/FieldDisabled were all already covered via the shared fieldProps() helper (the same checks already done for Input/Textarea/Dropdown/RadioGroup).",
+  "unmappedProps": [
+    {
+      "prop": "children as a render function / arbitrary control composition",
+      "reason": "PCF has no children slot (docs/adr/0007); this control hosts a fixed Input, the one shape Field can take in PCF."
+    },
+    {
+      "prop": "contentBefore/contentAfter",
+      "reason": "Arbitrary React-node slots aren't expressible; same exclusion already made for Input."
+    },
+    {
+      "prop": "appearance (filled-darker-shadow/filled-lighter-shadow)",
+      "reason": "Deprecated InputProps values, excluded from the Appearance enum, same exclusion already made for Input."
+    }
+  ]
+}

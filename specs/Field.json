@@ -1,0 +1,66 @@
+{
+  "name": "Field",
+  "namespace": "FluentCAT",
+  "family": "Components",
+  "storyIds": ["components-field--default", "components-field--info"],
+  "template": "field",
+  "fluentDelivery": "platform",
+  "usesIcons": false,
+  "sizeTier": "none",
+  "description": "A bound text field, built like Input, that also supports an info button next to its label (via InfoLabel) - the one feature none of the other field-template controls expose.",
+  "parityStatus": "verified",
+  "verifiedAgainst": ["@fluentui/react-field@9.5.7", "@fluentui/react-input@9.8.10", "@fluentui/react-infolabel@0.4.1"],
+  "parityNotes": "docs/adr/0007 and packages/core/field.ts record a deliberate prior decision not to build a standalone Field control, reasoning that PCF has no children slot so Field only makes sense composed into a real control (Input, Textarea, Dropdown, ...). That reasoning still holds for Field's generic 'wrap any control' shape (FieldRenderFunction.stories.tsx, FieldComponentExamples.stories.tsx - arbitrary children are still not expressible in PCF). What was missing was a single real, reusable feature none of the existing field-template controls exposed: FieldInfo.stories.tsx shows Fluent's own real pattern for an info button next to a label - replacing Field's label slot with InfoLabel (@fluentui/react-infolabel), passing it an info tooltip. This control is Input's own, already-verified shape (Field wraps a plain Input; Value/Placeholder/Size/Appearance/Type map to InputProps, Label/Hint/Required/ValidationMessage/ValidationState/Orientation map to FieldProps, same as specs/Input.json) plus one new property, Info: when non-blank, the label slot is swapped for InfoLabel with that text as its popover content; when blank, Field's own plain Label slot renders exactly as it does for every other field-template control, so this is purely additive. FieldHorizontal/FieldRequired/FieldSize/FieldValidationMessage/FieldHint/FieldDisabled were all already covered via the shared fieldProps() helper (the same checks already done for Input/Textarea/Dropdown/RadioGroup).",
+  "properties": [
+    { "name": "Value", "ofType": "SingleLine.Text", "usage": "bound", "required": true, "description": "The field's bound text value." },
+    { "name": "Placeholder", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Placeholder text." },
+    { "name": "Size", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "medium", "description": "Fluent Input size.", "enumValues": [
+      { "name": "small", "displayName": "Small" },
+      { "name": "medium", "displayName": "Medium" },
+      { "name": "large", "displayName": "Large" }
+    ] },
+    { "name": "Label", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Field label." },
+    { "name": "Info", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Tooltip text shown via an info button next to the label; the label renders as plain text when this is empty." },
+    { "name": "Hint", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Field hint text shown under the control." },
+    { "name": "Required", "ofType": "TwoOptions", "usage": "input", "required": false, "defaultValue": "false", "description": "Field wrapper's required indicator." },
+    { "name": "ValidationMessage", "ofType": "SingleLine.Text", "usage": "input", "required": false, "description": "Field wrapper's validation message." },
+    { "name": "ValidationState", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "none", "description": "Field wrapper's validation state.", "enumValues": [
+      { "name": "none", "displayName": "None" },
+      { "name": "error", "displayName": "Error" },
+      { "name": "warning", "displayName": "Warning" },
+      { "name": "success", "displayName": "Success" }
+    ] },
+    { "name": "Appearance", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "outline", "description": "Fluent Input visual style.", "enumValues": [
+      { "name": "outline", "displayName": "Outline" },
+      { "name": "underline", "displayName": "Underline" },
+      { "name": "filled-darker", "displayName": "Filled darker" },
+      { "name": "filled-lighter", "displayName": "Filled lighter" }
+    ] },
+    { "name": "Type", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "text", "description": "Native input type.", "enumValues": [
+      { "name": "text", "displayName": "Text" },
+      { "name": "email", "displayName": "Email" },
+      { "name": "password", "displayName": "Password" },
+      { "name": "search", "displayName": "Search" },
+      { "name": "tel", "displayName": "Telephone" },
+      { "name": "url", "displayName": "URL" },
+      { "name": "number", "displayName": "Number" },
+      { "name": "date", "displayName": "Date" },
+      { "name": "datetime-local", "displayName": "Date and time" },
+      { "name": "month", "displayName": "Month" },
+      { "name": "time", "displayName": "Time" },
+      { "name": "week", "displayName": "Week" }
+    ] },
+    { "name": "Orientation", "ofType": "Enum", "usage": "input", "required": false, "defaultValue": "vertical", "description": "Label placement relative to the control.", "enumValues": [
+      { "name": "vertical", "displayName": "Vertical" },
+      { "name": "horizontal", "displayName": "Horizontal" }
+    ] }
+  ],
+  "events": [
+    { "name": "OnChange", "isCommonEvent": true, "description": "Raised when the bound Value changes (also drives notifyOutputChanged for the Value output)." }
+  ],
+  "unmappedProps": [
+    { "prop": "children as a render function / arbitrary control composition", "reason": "PCF has no children slot (docs/adr/0007); this control hosts a fixed Input, the one shape Field can take in PCF." },
+    { "prop": "contentBefore/contentAfter", "reason": "Arbitrary React-node slots aren't expressible; same exclusion already made for Input." },
+    { "prop": "appearance (filled-darker-shadow/filled-lighter-shadow)", "reason": "Deprecated InputProps values, excluded from the Appearance enum, same exclusion already made for Input." }
+  ]
+}
