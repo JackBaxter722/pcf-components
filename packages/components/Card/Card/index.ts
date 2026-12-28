@@ -2,9 +2,9 @@ import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
 import { BadgeProps } from "@fluentui/react-components";
 import { SizeTracker, withSizeReporting } from "../../../core/size";
-import { CardTileView } from "./CardTile";
+import { CardView } from "./Card";
 
-export class CardTile implements ComponentFramework.ReactControl<IInputs, IOutputs> {
+export class Card implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
     private context: ComponentFramework.Context<IInputs>;
     private readonly size = new SizeTracker(() => this.notifyOutputChanged());
@@ -26,7 +26,11 @@ export class CardTile implements ComponentFramework.ReactControl<IInputs, IOutpu
 
         return withSizeReporting(
             this.size,
-            React.createElement(CardTileView, {
+            React.createElement(CardView, {
+                appearance: p.Appearance.raw === "filled-alternative" || p.Appearance.raw === "outline" || p.Appearance.raw === "subtle" ? p.Appearance.raw : "filled",
+                orientation: p.Orientation.raw === "horizontal" ? "horizontal" : "vertical",
+                size: p.Size.raw === "small" || p.Size.raw === "large" ? p.Size.raw : "medium",
+                disabled: context.mode.isControlDisabled,
                 iconName: p.IconName.raw,
                 title: p.Title.raw ?? "",
                 subtitle: p.Subtitle.raw,

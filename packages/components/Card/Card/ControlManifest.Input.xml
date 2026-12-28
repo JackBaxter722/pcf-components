@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="FluentCAT" constructor="CardTile" version="0.0.1" display-name-key="CardTile_Display_Key" description-key="CardTile_Desc_Key" control-type="virtual">
+  <control namespace="FluentCAT" constructor="Card" version="0.0.1" display-name-key="Card_Display_Key" description-key="Card_Desc_Key" control-type="virtual">
     <external-service-usage enabled="false" />
+    <property name="Appearance" display-name-key="Appearance_Display_Key" description-key="Appearance_Desc_Key" of-type="Enum" usage="input" required="false" default-value="filled">
+      <value name="filled" display-name-key="Appearance_filled_Display_Key">filled</value>
+      <value name="filled-alternative" display-name-key="Appearance_filled-alternative_Display_Key">filled-alternative</value>
+      <value name="outline" display-name-key="Appearance_outline_Display_Key">outline</value>
+      <value name="subtle" display-name-key="Appearance_subtle_Display_Key">subtle</value>
+    </property>
+    <property name="Orientation" display-name-key="Orientation_Display_Key" description-key="Orientation_Desc_Key" of-type="Enum" usage="input" required="false" default-value="vertical">
+      <value name="vertical" display-name-key="Orientation_vertical_Display_Key">vertical</value>
+      <value name="horizontal" display-name-key="Orientation_horizontal_Display_Key">horizontal</value>
+    </property>
+    <property name="Size" display-name-key="Size_Display_Key" description-key="Size_Desc_Key" of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="small" display-name-key="Size_small_Display_Key">small</value>
+      <value name="medium" display-name-key="Size_medium_Display_Key">medium</value>
+      <value name="large" display-name-key="Size_large_Display_Key">large</value>
+    </property>
     <property name="IconName" display-name-key="IconName_Display_Key" description-key="IconName_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
     <property name="Title" display-name-key="Title_Display_Key" description-key="Title_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" pfx-default-value="&quot;Title&quot;" />
     <property name="Subtitle" display-name-key="Subtitle_Display_Key" description-key="Subtitle_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
@@ -34,7 +49,7 @@
       <code path="index.ts" order="1"/>
       <platform-library name="React" version="16.14.0" />
       <platform-library name="Fluent" version="9.46.2" />
-      <resx path="strings/CardTile.1033.resx" version="1.0.0" />
+      <resx path="strings/Card.1033.resx" version="1.0.0" />
     </resources>
   </control>
 </manifest>

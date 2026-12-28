@@ -8,7 +8,7 @@ import { AvatarGroup as AvatarGroupCtrl } from "../../packages/components/Avatar
 import { Badge as BadgeCtrl } from "../../packages/components/Badge/Badge/index";
 import { Breadcrumb as BreadcrumbCtrl } from "../../packages/components/Breadcrumb/Breadcrumb/index";
 import { Button as ButtonCtrl } from "../../packages/components/Button/Button/index";
-import { CardTile as CardTileCtrl } from "../../packages/components/CardTile/CardTile/index";
+import { Card as CardCtrl } from "../../packages/components/Card/Card/index";
 import { Checkbox as CheckboxCtrl } from "../../packages/components/Checkbox/Checkbox/index";
 import { Combobox as ComboboxCtrl } from "../../packages/components/Combobox/Combobox/index";
 import { DataGrid as DataGridCtrl } from "../../packages/components/DataGrid/DataGrid/index";
@@ -117,8 +117,8 @@ export const fixtures: Record<string, Fixture> = {
         height: 40,
     },
 
-    CardTile: {
-        Ctrl: CardTileCtrl,
+    Card: {
+        Ctrl: CardCtrl,
         parameters: {
             Title: "Pump Station 4",
             Subtitle: "Zone A",
